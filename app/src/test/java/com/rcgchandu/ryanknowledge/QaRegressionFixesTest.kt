@@ -183,4 +183,22 @@ class QaRegressionFixesTest {
 
         player.release()
     }
+
+    @Test
+    fun listenItem_toMediaItem_setsLocalConfigurationUriAndMetadata() {
+        val item = com.rcgchandu.ryanknowledge.audio.ListenItem(
+            id = "mc:math-ch01-0",
+            title = "The Everyday Hook",
+            subtitle = "Mathematics",
+            isRecall = false,
+            spokenText = "The Everyday Hook. Numbers are patterns."
+        )
+        val mediaItem = item.toMediaItem()
+        org.junit.Assert.assertNotNull(
+            "MediaItem must carry a localConfiguration URI so Media3 MediaSession accepts setMediaItems",
+            mediaItem.localConfiguration
+        )
+        assertEquals("ryanknowledge://listen/mc:math-ch01-0", mediaItem.localConfiguration?.uri?.toString())
+        assertEquals("The Everyday Hook. Numbers are patterns.", mediaItem.mediaMetadata.extras?.getString("spokenText"))
+    }
 }

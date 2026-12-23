@@ -31,6 +31,7 @@ data class ListenItem(
         }
         return MediaItem.Builder()
             .setMediaId(id)
+            .setUri("ryanknowledge://listen/$id")
             .setMediaMetadata(
                 MediaMetadata.Builder()
                     .setTitle(title)

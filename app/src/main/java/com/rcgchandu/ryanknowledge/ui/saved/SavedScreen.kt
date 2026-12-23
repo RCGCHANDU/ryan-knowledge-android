@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.rcgchandu.ryanknowledge.data.progress.UserNoteEntity
+import com.rcgchandu.ryanknowledge.domain.text.DisplayTextFormatter
 
 @Composable
 fun SavedScreen(
@@ -112,7 +113,7 @@ fun SavedScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(bm.titleSnapshot, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 Text(
-                                    "${bm.targetType.replace('_', ' ')} · ${bm.courseSlug}",
+                                    "${DisplayTextFormatter.formatTargetType(bm.targetType)} · ${state.courseTitleBySlug[bm.courseSlug] ?: DisplayTextFormatter.slugToTitle(bm.courseSlug)}",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

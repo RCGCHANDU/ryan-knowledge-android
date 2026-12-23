@@ -13,7 +13,8 @@ import kotlinx.coroutines.launch
 
 data class SavedUiState(
     val bookmarks: List<BookmarkEntity> = emptyList(),
-    val notes: List<UserNoteEntity> = emptyList()
+    val notes: List<UserNoteEntity> = emptyList(),
+    val courseTitleBySlug: Map<String, String> = emptyMap()
 )
 
 class SavedViewModel(private val container: AppContainer) : ViewModel() {
@@ -28,7 +29,13 @@ class SavedViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             val bookmarks = container.progressDb.bookmarkDao().getAll()
             val notes = container.progressDb.noteDao().getAll()
-            _state.value = SavedUiState(bookmarks = bookmarks, notes = notes)
+            val courseTitles = container.contentDb.catalogDao().getAllCourses()
+                .associate { it.slug to it.shortTitle }
+            _state.value = SavedUiState(
+                bookmarks = bookmarks,
+                notes = notes,
+                courseTitleBySlug = courseTitles
+            )
         }
     }
 

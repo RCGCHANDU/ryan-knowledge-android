@@ -20,7 +20,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import com.rcgchandu.ryanknowledge.ui.components.SubScreenTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -114,20 +114,9 @@ fun LabRunnerScreen(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = {
-                Text(
-                    text = labTitle.ifBlank { courseSlug },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.titleMedium
-                )
-            },
-            navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
-                }
-            },
+        SubScreenTopBar(
+            title = labTitle.ifBlank { courseSlug },
+            onBack = onBack,
             actions = {
                 IconButton(onClick = {
                     val activeSec = ((System.currentTimeMillis() - enterTimeMs) / 1000L).toInt().coerceAtLeast(10)

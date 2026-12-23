@@ -1,5 +1,7 @@
 package com.rcgchandu.ryanknowledge.ui.today
 
+import com.rcgchandu.ryanknowledge.domain.text.DisplayTextFormatter
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -175,7 +177,7 @@ fun TodayScreen(
                                 )
                                 Spacer(Modifier.height(6.dp))
                                 Text(
-                                    text = "${consistency.totalActiveDays} active days · ${consistency.cardsMastered} mastered",
+                                    text = "${DisplayTextFormatter.pluralize(consistency.totalActiveDays, "active day", "active days")} · ${consistency.cardsMastered} mastered",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.primary
                                 )

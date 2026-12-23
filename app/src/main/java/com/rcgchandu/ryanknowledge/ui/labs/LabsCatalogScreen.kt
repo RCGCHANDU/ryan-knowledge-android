@@ -24,7 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import com.rcgchandu.ryanknowledge.ui.components.SubScreenTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,13 +40,9 @@ fun LabsCatalogScreen(
     onOpenLab: (String) -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Interactive Labs (${state.courses.size})") },
-            navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
-                }
-            }
+        SubScreenTopBar(
+            title = "Interactive Labs (${state.courses.size})",
+            onBack = onBack
         )
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),

@@ -26,6 +26,7 @@ class AndroidTtsEngineAdapter(context: Context) : TtsEngineAdapter {
     private val appContext = context.applicationContext
     private var tts: TextToSpeech? = null
     private var ready: Boolean = false
+    private var initFinished: Boolean = false
     private var listener: TtsUtteranceListener? = null
     private var pendingSpeak: Pair<String, String>? = null
     private var desiredRate: Float = 1.0f
@@ -33,6 +34,7 @@ class AndroidTtsEngineAdapter(context: Context) : TtsEngineAdapter {
     init {
         try {
             tts = TextToSpeech(appContext) { status ->
+                initFinished = true
                 if (status == TextToSpeech.SUCCESS) {
                     val engine = tts ?: return@TextToSpeech
                     val langRes = engine.setLanguage(Locale.US)
@@ -67,9 +69,15 @@ class AndroidTtsEngineAdapter(context: Context) : TtsEngineAdapter {
                     }
                 } else {
                     ready = false
+                    val queued = pendingSpeak
+                    pendingSpeak = null
+                    if (queued != null) {
+                        listener?.onError(queued.second, status)
+                    }
                 }
             }
         } catch (_: Exception) {
+            initFinished = true
             ready = false
         }
     }
@@ -91,7 +99,10 @@ class AndroidTtsEngineAdapter(context: Context) : TtsEngineAdapter {
     override fun speak(text: String, utteranceId: String): Boolean {
         val engine = tts ?: return false
         if (!ready) {
-            pendingSpeak = text to utteranceId
+            if (!initFinished) {
+                pendingSpeak = text to utteranceId
+                return true
+            }
             return false
         }
         val res = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
@@ -106,6 +117,7 @@ class AndroidTtsEngineAdapter(context: Context) : TtsEngineAdapter {
     override fun shutdown() {
         pendingSpeak = null
         ready = false
+        initFinished = false
         runCatching { tts?.shutdown() }
         tts = null
     }

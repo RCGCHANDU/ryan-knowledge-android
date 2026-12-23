@@ -15,6 +15,24 @@
     }
   }
 
+  function postNavigate(href) {
+    if (!href) return;
+    var msg = JSON.stringify({ type: "navigate", href: href });
+    if (window.RkrBridge && typeof window.RkrBridge.postMessage === "function") {
+      try {
+        window.RkrBridge.postMessage(msg);
+        return;
+      } catch (e) {}
+    }
+    if (window.rkrNativeHeight && typeof window.rkrNativeHeight.onNavigate === "function") {
+      try {
+        window.rkrNativeHeight.onNavigate(href);
+        return;
+      } catch (e) {}
+    }
+    window.location.hash = href;
+  }
+
   function applyTheme(themeKey, fontScalePct) {
     currentTheme = themeKey || "light";
     document.documentElement.dataset.theme = currentTheme;
@@ -89,6 +107,54 @@
       });
     }).catch(function () {});
   }
+
+  function findNextFeedback(listEl) {
+    var sib = listEl.nextElementSibling;
+    while (sib) {
+      if (sib.classList && sib.classList.contains("rkr-quiz-feedback")) return sib;
+      if (sib.tagName === "H2" || sib.tagName === "H3" || (sib.classList && sib.classList.contains("rkr-quiz-options"))) {
+        return null;
+      }
+      sib = sib.nextElementSibling;
+    }
+    return null;
+  }
+
+  document.addEventListener("click", function (e) {
+    // 1. Intercept same-document hash routes (#/course/... and #/labs/...)
+    var link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (link) {
+      var href = link.getAttribute("href") || "";
+      if (href.indexOf("#/course/") === 0 || href.indexOf("#/labs/") === 0 ||
+          href.indexOf("#/course/") !== -1 || href.indexOf("#/labs/") !== -1) {
+        e.preventDefault();
+        postNavigate(href);
+        return;
+      }
+    }
+
+    // 2. Interactive quiz option selection
+    var optBtn = e.target && e.target.closest ? e.target.closest(".rkr-quiz-option") : null;
+    if (optBtn) {
+      var listEl = optBtn.closest(".rkr-quiz-options");
+      if (!listEl) return;
+      var allBtns = listEl.querySelectorAll(".rkr-quiz-option");
+      var isCorrect = optBtn.getAttribute("data-correct") === "true";
+      allBtns.forEach(function (btn) {
+        btn.classList.remove("is-selected", "is-correct", "is-wrong");
+        if (btn === optBtn) {
+          btn.classList.add("is-selected", isCorrect ? "is-correct" : "is-wrong");
+        } else if (!isCorrect && btn.getAttribute("data-correct") === "true") {
+          btn.classList.add("is-correct");
+        }
+      });
+      var feedback = findNextFeedback(listEl);
+      if (feedback) {
+        feedback.removeAttribute("hidden");
+      }
+      postHeight();
+    }
+  });
 
   window.__rkrApplyAppearance = applyTheme;
 

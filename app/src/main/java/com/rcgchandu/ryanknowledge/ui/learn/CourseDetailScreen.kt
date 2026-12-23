@@ -28,7 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import com.rcgchandu.ryanknowledge.ui.components.SubScreenTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,13 +49,9 @@ fun CourseDetailScreen(
     val pinned = course != null && course.slug in state.activeTrackIds
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text(course?.shortTitle ?: "Course", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
-                }
-            },
+        SubScreenTopBar(
+            title = course?.shortTitle ?: "Course",
+            onBack = onBack,
             actions = {
                 if (course != null) {
                     IconButton(onClick = { onTogglePin(course.slug) }) {

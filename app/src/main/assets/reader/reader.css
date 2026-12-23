@@ -203,3 +203,111 @@ details.study-details summary {
   max-width: 100%;
   height: auto;
 }
+
+/* Embedded Interactive Lab Card */
+.rkr-lab-card {
+  margin: 1.1em 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  background: var(--bg-elev);
+}
+.rkr-lab-card-badge {
+  display: inline-block;
+  font-size: 0.72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.rkr-lab-card-title {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.rkr-lab-card-desc {
+  margin: 0 0 10px;
+  font-size: 0.9em;
+  color: var(--ink-muted);
+}
+.rkr-lab-launch-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+/* Interactive Quiz Section */
+.rkr-quiz {
+  margin: 1.2em 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+.rkr-quiz-options {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.6em 0 0.8em;
+}
+.rkr-quiz-item {
+  margin: 0.45em 0;
+}
+.rkr-quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.94em;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.rkr-quiz-bullet {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-muted);
+}
+.rkr-quiz-option.is-correct {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.14);
+}
+.rkr-quiz-option.is-correct .rkr-quiz-bullet {
+  border-color: #16a34a;
+  background: #16a34a;
+}
+.rkr-quiz-option.is-wrong {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.12);
+}
+.rkr-quiz-option.is-wrong .rkr-quiz-bullet {
+  border-color: #dc2626;
+  background: #dc2626;
+}
+.rkr-quiz-feedback {
+  margin: 0.6em 0 1em;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 3px solid #16a34a;
+  background: var(--bg-subtle);
+  font-size: 0.92em;
+}
+.rkr-quiz-hint {
+  margin: 0.4em 0 0.7em;
+}

@@ -256,7 +256,7 @@ class TtsPlayer @JvmOverloads constructor(
         val clamped = playbackParameters.speed.coerceIn(0.8f, 2.0f)
         currentSpeed = clamped
         ttsAdapter.setSpeechRate(clamped)
-        if (currentPlayWhenReady && currentChunks.isNotEmpty() && thinkPauseJob?.isActive != true) {
+        if (currentPlayWhenReady && currentChunkIndex in currentChunks.indices && thinkPauseJob?.isActive != true) {
             speakCurrentChunk()
         }
         publishUiState()

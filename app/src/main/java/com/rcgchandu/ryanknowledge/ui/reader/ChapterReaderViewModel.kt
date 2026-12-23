@@ -7,6 +7,8 @@ import com.rcgchandu.ryanknowledge.AppContainer
 import com.rcgchandu.ryanknowledge.data.content.ChapterEntity
 import com.rcgchandu.ryanknowledge.data.content.MicroCardEntity
 import com.rcgchandu.ryanknowledge.data.content.TocItemDto
+import com.rcgchandu.ryanknowledge.domain.reader.ChapterHtmlPreprocessor
+import com.rcgchandu.ryanknowledge.domain.text.DisplayTextFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,7 +44,7 @@ class ChapterReaderViewModel(
             val course = container.contentDb.catalogDao().getCourseBySlug(courseSlug)
             val chapter = container.contentDb.chapterDao().getChapter(courseSlug, chapterSlug)
             val cards: List<MicroCardEntity> = container.contentDb.microCardDao().getCardsForChapter(courseSlug, chapterSlug)
-            val html = buildString {
+            val rawHtml = buildString {
                 if (chapter != null) {
                     append("<h1>").append(escapeHtml(chapter.title)).append("</h1>\n")
                 }
@@ -50,9 +52,12 @@ class ChapterReaderViewModel(
                     append(card.html).append("\n")
                 }
             }
+            val html = ChapterHtmlPreprocessor.preprocess(rawHtml, courseSlug)
             val toc = chapter?.tocJson?.let {
                 runCatching { json.decodeFromString<List<TocItemDto>>(it) }.getOrDefault(emptyList())
-            }.orEmpty()
+            }.orEmpty().map { item ->
+                item.copy(text = DisplayTextFormatter.formatMathText(item.text))
+            }
             val chKey = "$courseSlug/$chapterSlug"
             val progress = container.progressDb.progressDao().getChapterProgress(chKey)
             val bookmarked = container.progressDb.bookmarkDao().getByKey("chapter:$chKey") != null

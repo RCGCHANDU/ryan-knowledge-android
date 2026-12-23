@@ -30,7 +30,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import com.rcgchandu.ryanknowledge.ui.components.SubScreenTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,13 +72,9 @@ fun SettingsScreen(
     val formattedTime = String.format(java.util.Locale.US, "%02d:%02d", hour, minute)
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Settings") },
-            navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
-                }
-            }
+        SubScreenTopBar(
+            title = "Settings",
+            onBack = onBack
         )
         Column(
             modifier = Modifier

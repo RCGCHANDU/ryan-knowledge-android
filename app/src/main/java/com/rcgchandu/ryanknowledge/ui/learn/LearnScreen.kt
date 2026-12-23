@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun LearnScreen(
     state: LearnUiState,
+    onOpenPath: (String) -> Unit,
     onOpenCourse: (String) -> Unit,
     onToggleTrack: (trackId: String, trackType: String) -> Unit
 ) {
@@ -72,7 +73,9 @@ fun LearnScreen(
                 items(state.paths, key = { it.id }) { path ->
                     val pinned = path.id in state.activeTrackIds
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onOpenPath(path.id) },
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                         shape = RoundedCornerShape(16.dp)
                     ) {

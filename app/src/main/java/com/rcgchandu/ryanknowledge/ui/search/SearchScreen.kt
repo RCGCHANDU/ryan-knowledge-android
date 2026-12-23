@@ -26,8 +26,15 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.rcgchandu.ryanknowledge.domain.text.DisplayTextFormatter
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -45,6 +52,7 @@ fun SearchScreen(
         "glossary" to "Glossary",
         "lab" to "Labs"
     )
+    val highlightColor = MaterialTheme.colorScheme.primary
 
     Column(
         modifier = Modifier
@@ -117,7 +125,7 @@ fun SearchScreen(
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text(
-                            text = "${hit.entityType.replace('_', ' ').uppercase()} · ${hit.subtitle}",
+                            text = "${DisplayTextFormatter.formatTargetType(hit.entityType).uppercase()} · ${hit.subtitle}",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             maxLines = 1,
@@ -128,7 +136,7 @@ fun SearchScreen(
                         if (hit.matchedSnippet.isNotBlank()) {
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                hit.matchedSnippet,
+                                text = parseHighlightedSnippet(hit.matchedSnippet, highlightColor),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
@@ -142,3 +150,27 @@ fun SearchScreen(
         }
     }
 }
+
+internal fun parseHighlightedSnippet(raw: String, highlightColor: Color): AnnotatedString =
+    buildAnnotatedString {
+        var i = 0
+        while (i < raw.length) {
+            val start = raw.indexOf(SearchViewModel.HIGHLIGHT_START, i)
+            if (start < 0) {
+                append(raw.substring(i).replace(SearchViewModel.HIGHLIGHT_END.toString(), ""))
+                break
+            }
+            if (start > i) {
+                append(raw.substring(i, start))
+            }
+            val end = raw.indexOf(SearchViewModel.HIGHLIGHT_END, start + 1)
+            if (end < 0) {
+                append(raw.substring(start + 1))
+                break
+            }
+            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = highlightColor)) {
+                append(raw.substring(start + 1, end))
+            }
+            i = end + 1
+        }
+    }

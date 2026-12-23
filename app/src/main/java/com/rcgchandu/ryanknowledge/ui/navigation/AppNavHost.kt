@@ -43,6 +43,7 @@ import com.rcgchandu.ryanknowledge.ui.labs.LabsViewModel
 import com.rcgchandu.ryanknowledge.ui.learn.CourseDetailScreen
 import com.rcgchandu.ryanknowledge.ui.learn.LearnScreen
 import com.rcgchandu.ryanknowledge.ui.learn.LearnViewModel
+import com.rcgchandu.ryanknowledge.ui.learn.PathDetailScreen
 import com.rcgchandu.ryanknowledge.ui.reader.ChapterReaderScreen
 import com.rcgchandu.ryanknowledge.ui.reader.ChapterReaderViewModel
 import com.rcgchandu.ryanknowledge.ui.saved.SavedScreen
@@ -229,7 +230,7 @@ fun AppNavHost(
                     onToggleBookmark = { vm.toggleBookmark() },
                     onSaveNote = { vm.saveNote(it) },
                     onListenChapter = { container.listenController.startChapter(route.courseSlug, route.chapterSlug) },
-                    onOpenLab = { navController.navigate(AppRoutes.LabRunner(route.courseSlug)) },
+                    onOpenLab = { slug -> navController.navigate(AppRoutes.LabRunner(slug ?: route.courseSlug)) },
                     onOpenChapter = { c, ch, anchor ->
                         navController.navigate(AppRoutes.ChapterReader(c, ch, anchor))
                     }
@@ -242,8 +243,23 @@ fun AppNavHost(
                 LaunchedEffect(Unit) { vm.refresh() }
                 LearnScreen(
                     state = state,
+                    onOpenPath = { pathId -> navController.navigate(AppRoutes.PathDetail(pathId)) },
                     onOpenCourse = { slug -> navController.navigate(AppRoutes.CourseDetail(slug)) },
                     onToggleTrack = { id, type -> vm.toggleTrack(id, type) }
+                )
+            }
+
+            composable<AppRoutes.PathDetail> { entry ->
+                val route = entry.toRoute<AppRoutes.PathDetail>()
+                val vm: LearnViewModel = viewModel(factory = LearnViewModel.factory(container))
+                val state by vm.state.collectAsState()
+                LaunchedEffect(route.pathId) { vm.loadPath(route.pathId) }
+                PathDetailScreen(
+                    state = state,
+                    onBack = { navController.popBackStack() },
+                    onOpenCourse = { slug -> navController.navigate(AppRoutes.CourseDetail(slug)) },
+                    onOpenChapter = { c, ch -> navController.navigate(AppRoutes.ChapterReader(c, ch)) },
+                    onTogglePin = { pathId -> vm.toggleTrack(pathId, "path") }
                 )
             }
 

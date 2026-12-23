@@ -232,7 +232,7 @@ interface SearchDao {
         """
         SELECT d.rowid, d.entity_type, d.entity_id, d.course_slug, d.chapter_slug,
                d.pillar_id, d.title, d.subtitle,
-               snippet(search_doc_fts, '[', ']', '…', -1, 18) AS matched_snippet
+               snippet(search_doc_fts, char(1), char(2), '…', -1, 18) AS matched_snippet
         FROM search_doc d
         JOIN search_doc_fts f ON d.rowid = f.rowid
         WHERE search_doc_fts MATCH :sanitizedQuery
@@ -251,6 +251,30 @@ interface SearchDao {
         sanitizedQuery: String,
         entityType: String?,
         titleLike: String,
+        limit: Int = 60
+    ): List<SearchHitRow>
+
+    @Query(
+        """
+        SELECT d.rowid, d.entity_type, d.entity_id, d.course_slug, d.chapter_slug,
+               d.pillar_id, d.title, d.subtitle,
+               d.body_text AS matched_snippet
+        FROM search_doc d
+        WHERE (lower(d.title) LIKE :rawLike ESCAPE '\' OR lower(d.body_text) LIKE :rawLike ESCAPE '\')
+          AND (:entityType IS NULL OR d.entity_type = :entityType)
+        ORDER BY CASE WHEN lower(d.title) LIKE :rawLike ESCAPE '\' THEN 0 ELSE 1 END,
+                 CASE d.entity_type
+                     WHEN 'chapter' THEN 0
+                     WHEN 'glossary' THEN 1
+                     WHEN 'lab' THEN 2
+                     ELSE 3
+                 END
+        LIMIT :limit
+        """
+    )
+    suspend fun searchLiteral(
+        rawLike: String,
+        entityType: String?,
         limit: Int = 60
     ): List<SearchHitRow>
 

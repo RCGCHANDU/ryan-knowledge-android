@@ -2,7 +2,6 @@ package com.rcgchandu.ryanknowledge.ui.session
 
 import android.annotation.SuppressLint
 import android.view.ViewGroup
-import android.webkit.JavascriptInterface
 import android.webkit.WebSettings
 import android.webkit.WebView
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,12 +19,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
-import androidx.webkit.WebViewCompat
-import androidx.webkit.WebViewFeature
 import com.rcgchandu.ryanknowledge.webview.ReaderAssetLoader
+import com.rcgchandu.ryanknowledge.webview.ReaderBridgeHelper
 import com.rcgchandu.ryanknowledge.webview.ReaderWebViewClient
 import com.rcgchandu.ryanknowledge.webview.ThemeCssMapper
-import org.json.JSONObject
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -77,39 +74,14 @@ fun MicroCardWebView(
                 }
                 setBackgroundColor(0x00000000)
 
-                val handleHeightMessage: (String) -> Unit = { raw ->
-                    runCatching {
-                        val obj = JSONObject(raw)
-                        if (obj.optString("type") == "height") {
-                            val px = obj.optInt("px", 0)
-                            if (px > 0) {
-                                post { heightPx = (px * resources.displayMetrics.density).toInt().coerceAtLeast(320) }
-                            }
-                        }
-                    }
-                }
-
-                if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
-                    WebViewCompat.addWebMessageListener(
-                        this,
-                        "RkrBridge",
-                        setOf(ReaderAssetLoader.ORIGIN)
-                    ) { _, message, _, _, _ ->
-                        message.data?.let(handleHeightMessage)
-                    }
-                } else {
-                    addJavascriptInterface(
-                        object {
-                            @JavascriptInterface
-                            fun onHeightChanged(px: Int) {
-                                if (px > 0) {
-                                    post { heightPx = (px * resources.displayMetrics.density).toInt().coerceAtLeast(320) }
-                                }
-                            }
-                        },
-                        "rkrNativeHeight"
-                    )
-                }
+                ReaderBridgeHelper.attach(
+                    webView = this,
+                    onHeightCssPx = { cssPx ->
+                        heightPx = (cssPx * resources.displayMetrics.density).toInt().coerceAtLeast(320)
+                    },
+                    onOpenChapter = onOpenChapter,
+                    onOpenLab = onOpenLab
+                )
 
                 webViewClient = object : ReaderWebViewClient(
                     assetLoader = assetLoader,

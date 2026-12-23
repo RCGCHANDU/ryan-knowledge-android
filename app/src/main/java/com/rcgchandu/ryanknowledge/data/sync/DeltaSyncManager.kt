@@ -63,6 +63,7 @@ class DeltaSyncManager(
                         val body = resp.body?.string() ?: throw IOException("Empty manifest body")
                         Triple(body, resp.header("ETag").orEmpty(), false)
                     }
+                    404 -> throw IOException("Remote sync feed is not published yet (HTTP 404); using bundled offline library.")
                     else -> throw IOException("Manifest HTTP ${resp.code}")
                 }
             }

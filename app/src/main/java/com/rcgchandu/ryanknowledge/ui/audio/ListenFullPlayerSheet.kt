@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.rcgchandu.ryanknowledge.audio.AndroidTtsEngineAdapter
 import com.rcgchandu.ryanknowledge.audio.ListenUiState
+import com.rcgchandu.ryanknowledge.domain.text.DisplayTextFormatter
 import kotlin.math.abs
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -123,7 +124,7 @@ fun ListenFullPlayerSheet(
                     FilterChip(
                         selected = selected,
                         onClick = { onSpeedSelected(spd) },
-                        label = { Text(String.format(java.util.Locale.US, "%.2gx", spd)) }
+                        label = { Text(DisplayTextFormatter.formatPlaybackSpeed(spd)) }
                     )
                 }
             }

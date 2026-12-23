@@ -13,6 +13,9 @@ object AppRoutes {
     data class CourseDetail(val courseSlug: String)
 
     @Serializable
+    data class PathDetail(val pathId: String)
+
+    @Serializable
     data object Search
 
     @Serializable

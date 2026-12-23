@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.rcgchandu.ryanknowledge.audio.ListenUiState
+import com.rcgchandu.ryanknowledge.domain.text.DisplayTextFormatter
 
 @Composable
 fun ListenMiniPlayer(
@@ -63,7 +64,7 @@ fun ListenMiniPlayer(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "${state.currentIndex + 1}/${state.totalItems.coerceAtLeast(1)} · ${String.format(java.util.Locale.US, "%.2gx", state.speed)}",
+                    text = "${state.currentIndex + 1}/${state.totalItems.coerceAtLeast(1)} · ${DisplayTextFormatter.formatPlaybackSpeed(state.speed)}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1

@@ -17,17 +17,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.FormatListBulleted
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.List
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,7 +38,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,14 +46,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
+import com.rcgchandu.ryanknowledge.ui.components.SubScreenTopBar
 import com.rcgchandu.ryanknowledge.ui.theme.SuccessGreen
 import com.rcgchandu.ryanknowledge.webview.ReaderAssetLoader
+import com.rcgchandu.ryanknowledge.webview.ReaderBridgeHelper
 import com.rcgchandu.ryanknowledge.webview.ReaderWebViewClient
-import com.rcgchandu.ryanknowledge.webview.ThemeCssMapper
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
@@ -72,11 +73,12 @@ fun ChapterReaderScreen(
     onToggleBookmark: () -> Unit,
     onSaveNote: (String) -> Unit,
     onListenChapter: () -> Unit,
-    onOpenLab: () -> Unit,
+    onOpenLab: (String?) -> Unit,
     onOpenChapter: (String, String, String?) -> Unit
 ) {
     var showToc by remember { mutableStateOf(false) }
     var showNote by remember { mutableStateOf(false) }
+    var showOverflowMenu by remember { mutableStateOf(false) }
     var activeAnchor by remember(initialAnchor) { mutableStateOf(initialAnchor) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var pageLoaded by remember { mutableStateOf(false) }
@@ -163,29 +165,12 @@ fun ChapterReaderScreen(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = {
-                Text(
-                    text = state.chapter?.title ?: state.courseTitle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.titleMedium
-                )
-            },
-            navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
-                }
-            },
+        SubScreenTopBar(
+            title = state.chapter?.title ?: state.courseTitle,
+            onBack = onBack,
             actions = {
-                IconButton(onClick = { showToc = true }) {
-                    Icon(Icons.Rounded.List, contentDescription = "Table of contents")
-                }
                 IconButton(onClick = onListenChapter) {
                     Icon(Icons.Rounded.Headphones, contentDescription = "Listen to chapter")
-                }
-                IconButton(onClick = onOpenLab) {
-                    Icon(Icons.Rounded.Science, contentDescription = "Open lab")
                 }
                 IconButton(onClick = onToggleBookmark) {
                     Icon(
@@ -193,8 +178,39 @@ fun ChapterReaderScreen(
                         contentDescription = "Bookmark chapter"
                     )
                 }
-                IconButton(onClick = { showNote = true }) {
-                    Icon(Icons.Rounded.EditNote, contentDescription = "Chapter note")
+                Box {
+                    IconButton(onClick = { showOverflowMenu = true }) {
+                        Icon(Icons.Rounded.MoreVert, contentDescription = "More options")
+                    }
+                    DropdownMenu(
+                        expanded = showOverflowMenu,
+                        onDismissRequest = { showOverflowMenu = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("Table of contents") },
+                            leadingIcon = { Icon(Icons.AutoMirrored.Rounded.FormatListBulleted, contentDescription = null) },
+                            onClick = {
+                                showOverflowMenu = false
+                                showToc = true
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Open lab") },
+                            leadingIcon = { Icon(Icons.Rounded.Science, contentDescription = null) },
+                            onClick = {
+                                showOverflowMenu = false
+                                onOpenLab(null)
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Chapter note") },
+                            leadingIcon = { Icon(Icons.Rounded.EditNote, contentDescription = null) },
+                            onClick = {
+                                showOverflowMenu = false
+                                showNote = true
+                            }
+                        )
+                    }
                 }
             }
         )
@@ -220,10 +236,15 @@ fun ChapterReaderScreen(
                             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                             cacheMode = WebSettings.LOAD_NO_CACHE
                         }
+                        ReaderBridgeHelper.attach(
+                            webView = this,
+                            onOpenChapter = onOpenChapter,
+                            onOpenLab = { slug -> onOpenLab(slug) }
+                        )
                         webViewClient = object : ReaderWebViewClient(
                             assetLoader = assetLoader,
                             onOpenChapter = onOpenChapter,
-                            onOpenLab = { onOpenLab() }
+                            onOpenLab = { slug -> onOpenLab(slug) }
                         ) {
                             override fun onPageFinished(view: WebView, url: String) {
                                 super.onPageFinished(view, url)
@@ -260,11 +281,11 @@ fun ChapterReaderScreen(
                 if (state.isCompleted) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = SuccessGreen)
-                        Spacer(Modifier.width(4.dp))
+                        Spacer(Modifier.width(6.dp))
                         Text("Completed", color = SuccessGreen, style = MaterialTheme.typography.labelLarge)
                     }
                 } else {
-                    Button(onClick = onMarkRead) { Text("Mark Chapter Read") }
+                    Button(onClick = onMarkRead) { Text("Mark chapter read") }
                 }
             }
         }

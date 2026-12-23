@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plain International Research English — Interactive Study Hub</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --border: #d8e1eb;
+      --border-strong: #b6c4d4;
+      --text: #142030;
+      --text-muted: #4b5d73;
+      --accent: #0f766e;
+      --accent-hover: #0d5f59;
+      --accent-soft: #e6f4f1;
+      --accent-border: #99d6cd;
+      --secondary: #1d4ed8;
+      --secondary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #ecfdf5;
+      --success-border: #86efac;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1520;
+      --surface: #152030;
+      --surface-alt: #1b2a3e;
+      --border: #2a3c54;
+      --border-strong: #3f5573;
+      --text: #eef3f8;
+      --text-muted: #a6b7cc;
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: #113438;
+      --accent-border: #1d6465;
+      --secondary: #60a5fa;
+      --secondary-soft: #172a45;
+      --success: #4ade80;
+      --success-soft: #0f2f21;
+      --success-border: #1f6b47;
+      --warn: #fbbf24;
+      --warn-soft: #312510;
+      --warn-border: #785314;
+      --danger: #f87171;
+      --danger-soft: #35161b;
+      --danger-border: #7f2930;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+    }
+
+    .pill-link:hover, .btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #082026;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary:hover {
+      color: #082026;
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 1px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 650;
+      padding: 10px 16px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 78ch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Module Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .module-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .module-card h3 {
+      margin: 2px 0 0;
+      font-size: 1.04rem;
+    }
+
+    .module-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .module-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .inline-action {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--secondary);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .inline-action:hover {
+      text-decoration: underline;
+    }
+
+    /* Golden Rules Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .rule-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .rule-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 750;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    [data-theme="dark"] .rule-num {
+      color: #082026;
+    }
+
+    .rule-item strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .rule-item span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Progress Bar */
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Checklist */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .pass-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .pass-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pass-box-head h4 {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    .pass-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .pass-count.complete {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .check-label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-label.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Filter Bars */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .chip.active {
+      color: #082026;
+    }
+
+    .search-input {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 240px;
+      flex: 0 1 320px;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Before / After Lab Cards */
+    .lab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lab-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lab-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .lab-context {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .draft-box {
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+    }
+
+    .draft-before {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+    }
+
+    .draft-after {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+    }
+
+    .draft-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+
+    .draft-before .draft-tag {
+      color: var(--warn);
+    }
+
+    .draft-after .draft-tag {
+      color: var(--success);
+    }
+
+    .lab-reveal-area {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .why-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .why-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Flashcards */
+    .fc-stage {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .fc-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 270px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .flashcard:hover {
+      border-color: var(--accent);
+    }
+
+    .flashcard.flipped {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .fc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .fc-side-tag {
+      font-size: 0.78rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .fc-status-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .fc-status-tag.got {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .fc-status-tag.review {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .fc-body {
+      margin: 22px 0;
+      font-size: 1.12rem;
+      line-height: 1.55;
+    }
+
+    .fc-body .fc-example {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .fc-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .fc-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Quiz Arena */
+    .quiz-shell {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .quiz-nav-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-dot.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      color: var(--text);
+    }
+
+    .q-dot.correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .q-dot.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .quiz-prompt {
+      font-size: 1.08rem;
+      font-weight: 650;
+      margin: 10px 0 14px;
+    }
+
+    .quiz-quote {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 12px 15px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 0 0 16px;
+      font-size: 0.96rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-letter {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 750;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.opt-correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .option-btn.opt-correct .option-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.opt-wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .option-btn.opt-wrong .option-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .option-btn.opt-correct .option-letter,
+    [data-theme="dark"] .option-btn.opt-wrong .option-letter {
+      color: #082026;
+    }
+
+    kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 1px 0 var(--border-strong);
+      color: var(--text);
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .quiz-feedback.correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .quiz-feedback.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .breakdown-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    /* Phrasebank */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 12px;
+    }
+
+    .phrase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .phrase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phrase-text {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .slot-token {
+      display: inline-block;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    .phrase-note {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      font-size: 0.8rem;
+      padding: 5px 11px;
+    }
+
+    .copy-btn.copied {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px;
+      margin-top: 32px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 12px 14px 0; }
+      main { padding: 18px 14px 44px; }
+      .flashcard { padding: 20px 18px; min-height: 240px; }
+      .search-input { min-width: 100%; flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">Plain International Research English — Study Hub</h1>
+          <p class="brand-sub">Offline practice companion for Modules 1–6 (Active EAP built for a global ELF audience)</p>
+        </div>
+        <div class="header-actions">
+          <a class="pill-link" href="./README.md">Course Home</a>
+          <a class="pill-link" href="./00-complete-glossary-and-concept-map.md">A–Z Glossary</a>
+          <a class="pill-link" href="./COMPLETE-MASTER-GUIDE.md">Master Guide</a>
+          <button type="button" id="themeToggle" class="btn" aria-pressed="false" aria-label="Switch color theme">Dark Mode</button>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="Study Hub sections">
+        <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">1. Overview &amp; 5-Pass Checklist</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" data-tab="lab">2. Before / After Lab</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="false" data-tab="cards">3. Recall Flashcards</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" data-tab="quiz">4. Mastery Quiz Arena</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-phrases" aria-controls="panel-phrases" aria-selected="false" data-tab="phrases">5. ELF Phrasebank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="liveAnnouncer" class="sr-only" aria-live="polite"></div>
+
+    <!-- TAB 1: OVERVIEW & 5-PASS CHECKLIST -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="stack">
+        <div class="section-head">
+          <h2>Your Complete 6-Module System</h2>
+          <p>Start with one calm chunk at a time. Click any module to open its full lesson file, or jump directly into interactive rewrites and flashcards for that topic.</p>
+        </div>
+
+        <div id="moduleGrid" class="module-grid"></div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>The 10 Golden Rules of Plain International Research English</h2>
+            <p>Every rule below summarizes verified principles across Modules 1 through 6.</p>
+          </div>
+          <div id="goldenRulesGrid" class="rules-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>Compact IMRaD Verb Tense Reference</h2>
+            <p>In international research prose, verb tense signals time, certainty, and scope (Module 5).</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Verb Tense</th>
+                  <th>What It Signals</th>
+                  <th>Primary Sections</th>
+                  <th>Plain International Example</th>
+                  <th>Trap to Avoid</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Simple Present</strong><br><em>absorbs, shows, is</em></td>
+                  <td>Established scientific facts; what a figure or table displays on the page right now; accepted general claims.</td>
+                  <td>Introduction (Move 1), Results (visual pointers), Discussion (general takeaways).</td>
+                  <td><em>"Figure 2 <strong>shows</strong> the temperature drop."</em> / <em>"Dark surfaces <strong>absorb</strong> more solar radiation."</em></td>
+                  <td>Do not report a one-time lab result in Simple Present as if it were a universal law.</td>
+                </tr>
+                <tr>
+                  <td><strong>Simple Past</strong><br><em>coated, measured, dropped</em></td>
+                  <td>Specific completed actions, procedures, and observations from your study or one named earlier study.</td>
+                  <td>Abstract (methods &amp; data), Methods, Results (your data), Discussion (your specific data).</td>
+                  <td><em>"We <strong>coated</strong> six panels."</em> / <em>"Panel temperature <strong>dropped</strong> by 9.4 °C."</em></td>
+                  <td>Do not shift into Simple Present halfway through a Methods paragraph.</td>
+                </tr>
+                <tr>
+                  <td><strong>Present Perfect</strong><br><em>have tested, has increased</em></td>
+                  <td>Ongoing trends or groups of studies stretching from the past up to the present moment.</td>
+                  <td>Introduction (Move 1 literature trend &amp; Move 2 research gap).</td>
+                  <td><em>"Since 2020, engineers <strong>have tested</strong> three roof coatings."</em> / <em>"Few studies <strong>have measured</strong> school roofs."</em></td>
+                  <td>Never pair Present Perfect with a finished past year (write <em>"In 2018, engineers tested..."</em>, not <em>"have tested"</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Modals &amp; Future</strong><br><em>may, might, could, should</em></td>
+                  <td>Calibrated mechanisms, scope-bound implications, and concrete recommendations for future tests.</td>
+                  <td>Discussion (mechanisms &amp; limitations), Conclusion (future work).</td>
+                  <td><em>"Warmer water <strong>may</strong> soften polyester fibers."</em> / <em>"Future trials <strong>should</strong> test cotton blends."</em></td>
+                  <td>Never stack multiple hedges together (avoid <em>"might possibly could"</em>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="progress-header">
+            <div>
+              <h2 style="margin:0 0 4px;font-size:1.35rem;">Interactive 5-Pass Revision Checklist</h2>
+              <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Run one pass at a time from macro structure down to sentence rhythm (Module 6). Progress saves automatically in your browser.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong id="checklistSummary" style="font-size:0.92rem;">0 / 21 checks (0%)</strong>
+              <button type="button" id="resetChecklistBtn" class="btn btn-warn">Reset Checklist</button>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="checklistBar" class="progress-fill"></div>
+          </div>
+          <div id="checklistGrid" class="pass-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BEFORE / AFTER LAB -->
+    <section id="panel-lab" class="tab-panel" role="tabpanel" aria-labelledby="tab-lab">
+      <div class="section-head">
+        <h2>Before / After Rewrite Lab</h2>
+        <p>Read the messy <strong>Before</strong> draft first, spot the traps in your head, and then reveal the clean <strong>Plain International After</strong> version and diagnostic breakdown.</p>
+      </div>
+
+      <div class="toolbar">
+        <div id="labFilters" class="filter-pills" role="group" aria-label="Filter rewrites by module"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="search" id="labSearch" class="search-input" placeholder="Search traps (e.g., comma splice, email, passive)..." aria-label="Search Before and After examples">
+          <button type="button" id="labRevealAll" class="btn">Reveal All</button>
+          <button type="button" id="labHideAll" class="btn">Hide All</button>
+        </div>
+      </div>
+
+      <p id="labStatusLine" style="margin:0 0 14px;font-size:0.88rem;color:var(--text-muted);"></p>
+      <div id="labList" class="lab-list"></div>
+    </section>
+
+    <!-- TAB 3: ACTIVE RECALL FLASHCARDS -->
+    <section id="panel-cards" class="tab-panel" role="tabpanel" aria-labelledby="tab-cards">
+      <div class="section-head">
+        <h2>Active Recall Flashcards (30 Cards)</h2>
+        <p>Test your memory before flipping. Click the card (or press <kbd>Space</kbd> / <kbd>Enter</kbd>) to reveal the rule, and mark each card <strong>Got It</strong> or <strong>Review Again</strong>. Use <kbd>Left</kbd> / <kbd>Right</kbd> arrow keys to move across the deck.</p>
+      </div>
+
+      <div class="toolbar">
+        <div id="cardFilters" class="filter-pills" role="group" aria-label="Filter flashcards by category"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="fcReviewOnlyBtn" class="btn" aria-pressed="false">Review Again Only</button>
+          <button type="button" id="fcShuffleBtn" class="btn">Shuffle Deck</button>
+          <button type="button" id="fcResetBtn" class="btn btn-warn">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="fc-stage">
+        <div class="fc-stats">
+          <span id="fcCounter">Card 1 of 30</span>
+          <span id="fcMasteryText">Mastered: 0 / 30 (0%)</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:16px;" aria-hidden="true">
+          <div id="fcMasteryBar" class="progress-fill"></div>
+        </div>
+
+        <div id="fcContainer"></div>
+
+        <div class="fc-controls">
+          <div class="fc-btn-group">
+            <button type="button" id="fcPrevBtn" class="btn">Previous</button>
+            <button type="button" id="fcFlipBtn" class="btn btn-primary">Flip Card</button>
+            <button type="button" id="fcNextBtn" class="btn">Next</button>
+          </div>
+          <div class="fc-btn-group">
+            <button type="button" id="fcMarkReviewBtn" class="btn btn-warn">Review Again</button>
+            <button type="button" id="fcMarkGotBtn" class="btn btn-success">Got It</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MASTERY QUIZ ARENA -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="section-head">
+        <h2>Mastery Quiz Arena (20 Questions)</h2>
+        <p>Apply every rule across Modules 1–6. Every question gives an immediate explanation of why the correct option works and why the traps fail. Finish all 20 questions to unlock your module-by-module score breakdown and targeted retry mode.</p>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="progress-header">
+          <div>
+            <strong id="quizModeLabel">Full Mastery Quiz (20 Questions)</strong>
+            <span id="quizScoreText" style="margin-left:10px;color:var(--text-muted);font-size:0.9rem;">Answered: 0 / 20 | Score: 0</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="quizRetryMissedBtn" class="btn btn-warn" hidden>Retry Missed Questions</button>
+            <button type="button" id="quizRestartBtn" class="btn">Restart Full Quiz</button>
+          </div>
+        </div>
+
+        <div id="quizDots" class="quiz-nav-dots" role="navigation" aria-label="Quiz question numbers"></div>
+        <div id="quizCard" class="card"></div>
+        <div id="quizSummary" class="card" style="margin-top:18px;" hidden></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ELF PHRASEBANK -->
+    <section id="panel-phrases" class="tab-panel" role="tabpanel" aria-labelledby="tab-phrases">
+      <div class="section-head">
+        <h2>Searchable ELF Academic Phrasebank</h2>
+        <p>Clean, active, non-idiomatic sentence templates aligned with Modules 1–6. Replace the highlighted <code>[bracketed slots]</code> with your own variables and data, or click <strong>Copy</strong> to paste directly into your draft.</p>
+      </div>
+
+      <div class="toolbar">
+        <div id="phraseFilters" class="filter-pills" role="group" aria-label="Filter phrases by research move"></div>
+        <input type="search" id="phraseSearch" class="search-input" placeholder="Search phrases (e.g., Figure, limitation, email)..." aria-label="Search ELF Phrasebank">
+      </div>
+
+      <p id="phraseCountLine" style="margin:0 0 14px;font-size:0.88rem;color:var(--text-muted);"></p>
+      <div id="phraseGrid" class="phrase-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>Plain International Research English Curriculum — 100% offline, zero external dependencies.</div>
+      <div class="footer-links">
+        <a href="./README.md">README</a>
+        <a href="./00-complete-glossary-and-concept-map.md">Glossary</a>
+        <a href="./01-foundations-eap-elf.md">M1</a>
+        <a href="./02-active-sentences-and-flow.md">M2</a>
+        <a href="./03-international-vocabulary-elf.md">M3</a>
+        <a href="./04-logic-hedging-paragraphs.md">M4</a>
+        <a href="./05-research-genres-imrad-elf.md">M5</a>
+        <a href="./06-editing-labs-cheat-sheets.md">M6</a>
+        <a href="./COMPLETE-MASTER-GUIDE.md">Master Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         Safe Offline Storage Helpers
+      ----------------------------- */
+      const memoryStore = {};
+      function loadState(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+        }
+      }
+
+      function saveState(key, value) {
+        memoryStore[key] = value;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          /* Local file storage restricted; in-memory fallback remains active. */
+        }
+      }
+
+      function announce(msg) {
+        const el = document.getElementById("liveAnnouncer");
+        if (!el) return;
+        el.textContent = "";
+        window.setTimeout(function () {
+          el.textContent = msg;
+        }, 20);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatPhraseSlots(str) {
+        return escapeHtml(str).replace(/\[([^\]]+)\]/g, '<span class="slot-token">[$1]</span>');
+      }
+
+      /* -----------------------------
+         Curriculum Data (Aligned 100% with Verified Modules 1-6)
+      ----------------------------- */
+      const MODULES = [
+        {
+          id: "M1",
+          num: 1,
+          title: "Foundations: Plain English, ELF & Active EAP",
+          file: "./01-foundations-eap-elf.md",
+          desc: "Why nearly 3 in 4 English users worldwide learned it as an additional language, the Three Interlocking Pillars (ISO 24495-1, Seidlhofer/Jenkins ELF, Swales EAP), and debunking 5 outdated school myths."
+        },
+        {
+          id: "M2",
+          num: 2,
+          title: "The Engine of Active Sentences & Flow",
+          file: "./02-active-sentences-and-flow.md",
+          desc: "Gopen & Swan's cognitive flow (Subject-Verb proximity, Topic/Stress Positions, Given-Before-New), active voice + 4 legitimate passive uses, slaying zombie nouns, and unpacking noun stacks."
+        },
+        {
+          id: "M3",
+          num: 3,
+          title: "International Vocabulary, Precision & Traps",
+          file: "./03-international-vocabulary-elf.md",
+          desc: "The Golden Balance (core verbs vs. Latinate bloat AND single verbs vs. opaque phrasal verbs), One-Concept One-Term, global neutrality (SI units, ISO 8601), AWL/AKL families, reporting stance, and exact comparisons."
+        },
+        {
+          id: "M4",
+          num: 4,
+          title: "Academic Logic, Hedging & Paragraph Architecture",
+          file: "./04-logic-hedging-paragraphs.md",
+          desc: "Claim-Evidence-Reasoning-Micro-Link paragraphs, 6 logical connector families without clutter, punctuation as logic (semicolons, that vs. which, Oxford comma, This + Noun), hedging/boosting, and the 5-level statement ladder."
+        },
+        {
+          id: "M5",
+          num: 5,
+          title: "Real Research Genres: IMRaD, Visuals & Talks",
+          file: "./05-research-genres-imrad-elf.md",
+          desc: "Titles, 5-move Abstracts, Swales' CARS Introductions, reproducible Methods, objective Results, Inverted-Pyramid Discussions, the Verb Tense Map, genuine paraphrasing, assertion-evidence slides, Q&A, and global emails."
+        },
+        {
+          id: "M6",
+          num: 6,
+          title: "The 5-Pass Editing Playbook & Desk Tools",
+          file: "./06-editing-labs-cheat-sheets.md",
+          desc: "Macro-to-micro 5-Pass Revision System, 4 multi-paragraph STEM/social-science transformations, 5-level Mastery Practice Lab, printable checklist, phrasebank, and a weekly growth plan."
+        }
+      ];
+
+      const GOLDEN_RULES = [
+        { title: "Write for Global Intelligibility (ELF)", detail: "Most global science readers use English as an additional language; clarity beats local slang and sports idioms." },
+        { title: "Default to Active Voice (~75–85%)", detail: "Place real actors in the subject slot; reserve passive voice strictly for the 4 legitimate reasons." },
+        { title: "Keep Subject + Verb Close & Flow Given -> New", detail: "Keep 0–5 words between subject and verb; put familiar anchors first and key findings in the Stress Position." },
+        { title: "Slay Zombie Nouns & Unpack Noun Stacks", detail: "Revive 'conduct an analysis of' into 'analyze', and unpack 4+ word left-branching noun piles from right to left." },
+        { title: "Apply the Vocabulary Golden Balance", detail: "Cut bloated filler ('utilize' -> 'use') AND replace opaque phrasal verbs ('look into' -> 'investigate')." },
+        { title: "Keep One Term & Global Standards", detail: "Repeat exact key nouns instead of swapping synonyms; use SI units, ISO 8601 or spelled-out dates, and named countries." },
+        { title: "Wire Logic With Exact Connectors & Punctuation", detail: "Use 'because' (cause), 'whereas' (contrast), 'although' (concession), '; however,', 'that' vs. ', which', Oxford comma, and 'This + Noun'." },
+        { title: "Calibrate Certainty Honestly", detail: "Never hedge direct calibrated facts, avoid 'prove' outside math, never stack hedges, and state limits without apologizing." },
+        { title: "Follow IMRaD & the Verb Tense Map", detail: "Present = facts & visuals; Past = your methods & data; Present Perfect = ongoing trends; Modals = hedged mechanisms & future work." },
+        { title: "Target 15–22 Words Average & Revise in 5 Passes", detail: "Draft ideas freely first; then revise macro-to-micro from Structure down to the Read-Aloud Test." }
+      ];
+
+      const CHECKLIST_PASSES = [
+        {
+          id: "p1",
+          title: "Pass 1 — Structure & Logic",
+          items: [
+            { id: "p1_1", text: "Every paragraph defends one clear main claim stated in its Topic Sentence." },
+            { id: "p1_2", text: "Sentences chain Given-Before-New (familiar anchor first, new emphasis at the end)." },
+            { id: "p1_3", text: "Introduction follows CARS (Territory -> Gap -> Purpose); Discussion opens with the direct answer." },
+            { id: "p1_4", text: "Zero comma splices: every 'however', 'therefore', or 'consequently' follows a period or semicolon." }
+          ]
+        },
+        {
+          id: "p2",
+          title: "Pass 2 — Actors & Verbs",
+          items: [
+            { id: "p2_1", text: "Real actors sit in the subject slot using strong active verbs (~75–85% active voice)." },
+            { id: "p2_2", text: "Every remaining passive verb fits one of the 4 legitimate uses (lab prep, Given-Before-New flow, unknown actor, heavy end-agent)." },
+            { id: "p2_3", text: "Zombie nouns ('conducted an analysis of') are revived back into live verbs ('analyzed')." },
+            { id: "p2_4", text: "Subjects sit close to main verbs (0–5 words), and 4+ word left-branching noun stacks are unpacked." }
+          ]
+        },
+        {
+          id: "p3",
+          title: "Pass 3 — International / ELF Filter",
+          items: [
+            { id: "p3_1", text: "Zero culture-bound idioms ('silver bullet', 'ballpark figure', 'slam dunk', 'touch base')." },
+            { id: "p3_2", text: "Opaque phrasal verbs ('look into', 'put off', 'come up with') replaced with exact single verbs ('investigate', 'postpone', 'propose')." },
+            { id: "p3_3", text: "Unambiguous dates ('19 December 2026' or '2026-12-19'), SI units ('°C', 'mL', 'km'), and named countries/months (no 'this summer' or 'domestic')." },
+            { id: "p3_4", text: "Zero naked 'this', 'these', or 'which': every opener carries a specific summary noun ('This cooling drop...')." },
+            { id: "p3_5", text: "Unambiguous connectors: 'because' for cause, 'whereas' for contrast, 'although' for concession." }
+          ]
+        },
+        {
+          id: "p4",
+          title: "Pass 4 — Precision & Calibration",
+          items: [
+            { id: "p4_1", text: "Exact numbers, SI units, baselines, and sample sizes (n) replace vague words ('very', 'many', 'huge', 'fast')." },
+            { id: "p4_2", text: "Verb Tense Map verified across every section (Present, Past, Present Perfect, Modals)." },
+            { id: "p4_3", text: "One-Concept, One-Term Rule enforced (zero confusing synonym swapping for key variables)." },
+            { id: "p4_4", text: "Honest epistemic calibration: no empirical 'proves', no stacked double hedges, and no apologetic self-weakening." }
+          ]
+        },
+        {
+          id: "p5",
+          title: "Pass 5 — Rhythm, Visuals & Integrity",
+          items: [
+            { id: "p5_1", text: "Average sentence length sits near 15–22 words, with empty openers ('It is important to note that') cut." },
+            { id: "p5_2", text: "Parallel grammar and Oxford commas appear in every list of 3+ items." },
+            { id: "p5_3", text: "Every figure caption and table title passes the Standalone Test (variables, context, SI units, sample size n)." },
+            { id: "p5_4", text: "Every borrowed idea is genuinely paraphrased (zero patchwriting), cited accurately, and passes the Read-Aloud Test." }
+          ]
+        }
+      ];
+
+      const BEFORE_AFTER_LABS = [
+        {
+          id: "lab1",
+          module: "M1",
+          title: "Removing Insider Idioms and Hemisphere Traps",
+          context: "Context: Lab report describing battery tests at -10 °C maintaining 88% capacity.",
+          before: "Our preliminary ballpark estimate shows the battery holds up pretty well in winter.",
+          after: "Our initial estimate shows that the battery maintains 88% capacity at -10 °C.",
+          why: [
+            "Replaces the US baseball idiom ('ballpark') with transparent 'initial'.",
+            "Replaces the opaque phrasal verb ('holds up') and vague phrase ('pretty well') with an exact verb and metric ('maintains 88% capacity').",
+            "Replaces hemisphere-dependent 'in winter' with an exact SI temperature ('at -10 °C')."
+          ]
+        },
+        {
+          id: "lab2",
+          module: "M1",
+          title: "Stuffy Academic Fog to Crisp International Prose",
+          context: "Context: Summary of a battery-recycling chemistry experiment recovering 96% cobalt.",
+          before: "Substantial recovery of cobalt from discarded lithium-ion cells has been achieved via the utilization of an organic citric-acid leaching methodology.",
+          after: "Engineers recovered 96% of the cobalt from discarded lithium-ion batteries using a mild citric-acid solution.",
+          why: [
+            "Replaces passive voice ('has been achieved') and zombie nouns ('recovery', 'utilization') with a clear actor and live verb ('Engineers recovered').",
+            "Swaps vague 'Substantial' for the exact measurement ('96%').",
+            "Cuts decorative padding ('via the utilization of ... methodology' -> 'using ... solution'), reducing 20 words to 15."
+          ]
+        },
+        {
+          id: "lab3",
+          module: "M1",
+          title: "Fixing the Banned 'We' Myth (APA 7, IEEE & Nature)",
+          context: "Context: Engineering design log describing removing a circuit filter.",
+          before: "It was decided by the authors that the third filter would be removed from the circuit.",
+          after: "We removed the third filter from the circuit.",
+          why: [
+            "Follows modern APA 7 (Sections 4.13 & 4.16), IEEE, and Nature guidelines welcoming active first-person 'we' for research actions.",
+            "Cuts 16 words down to 8 while making human decision-making transparent."
+          ]
+        },
+        {
+          id: "lab4",
+          module: "M2",
+          title: "Repairing the Subject-Verb Separation Trap",
+          context: "Context: Environmental science sentence with 18 words wedged between subject and verb.",
+          before: "Microplastic fibers, which detach from synthetic clothing during routine household washing cycles and pass easily through standard municipal sewage filters, accumulate in coastal riverbeds.",
+          after: "Microplastic fibers accumulate in coastal riverbeds after detaching from synthetic clothing during household washing and passing through sewage filters.",
+          why: [
+            "Places the subject ('Microplastic fibers') directly beside its main verb ('accumulate') — zero working-memory overload.",
+            "Moves the secondary pathway details neatly after the core clause."
+          ]
+        },
+        {
+          id: "lab5",
+          module: "M2",
+          title: "Slaying Stacked Zombie Nouns and Empty Verbs",
+          context: "Context: Middle school psychology study on loud music lyrics and reading accuracy.",
+          before: "Our team performed an investigation into the effect of music volume on the concentration of eighth-grade students. We conducted a comparison of quiz scores and achieved a confirmation that loud lyrics caused a reduction in reading accuracy.",
+          after: "Our team investigated how music volume affects eighth-grade students' focus. We compared quiz scores and confirmed that loud lyrics reduced reading accuracy.",
+          why: [
+            "Revives five buried zombie nouns ('investigation', 'effect', 'comparison', 'confirmation', 'reduction') into live active verbs ('investigated', 'affects', 'compared', 'confirmed', 'reduced').",
+            "Eliminates four weak helper verbs ('performed', 'conducted', 'achieved', 'caused') and cuts word count from 37 to 22 (-41%)."
+          ]
+        },
+        {
+          id: "lab6",
+          module: "M2",
+          title: "Fixing a Dangling Modifier and Unpacking a Noun Stack",
+          context: "Context: Field chemistry Methods sentence with passive voice and a 6-word noun pile.",
+          before: "After calibrating the pH probe, three high-altitude mountain lake water acidity samples were tested.",
+          after: "After calibrating the pH probe, we tested acidity in three water samples from high-altitude mountain lakes.",
+          why: [
+            "Fixes the dangling modifier: water samples cannot calibrate a probe; placing 'we' directly after the comma assigns both actions to the real human actor.",
+            "Unpacks the 6-word left-branching noun stack ('high-altitude mountain lake water acidity samples') from right to left using clear prepositions ('in', 'from')."
+          ]
+        },
+        {
+          id: "lab7",
+          module: "M3",
+          title: "Solving the Vocabulary Paradox (Golden Balance)",
+          context: "Context: Hardware engineering update containing both Latinate bloat and opaque phrasal verbs.",
+          before: "Prior to commencing the trial, the engineers looked into the voltage drop and turned down an untested substitute.",
+          after: "Before beginning the trial, the engineers investigated the voltage drop and rejected an untested substitute.",
+          why: [
+            "Cuts bloated formal padding ('Prior to commencing' -> 'Before beginning') that adds zero precision.",
+            "Replaces opaque phrasal verbs ('looked into', 'turned down') with single exact international verbs ('investigated', 'rejected') that avoid split-particle confusion."
+          ]
+        },
+        {
+          id: "lab8",
+          module: "M3",
+          title: "Enforcing the One-Concept, One-Term Rule",
+          context: "Context: Pond water experiment damaged by literary 'elegant variation'.",
+          before: "We collected 30 pond water samples in sterile bottles. Each specimen rested at 20 °C for 2 hours. Next, we tested every unit for dissolved oxygen. Finally, we filtered each batch through paper mesh.",
+          after: "We collected 30 pond water samples in sterile bottles. Each sample rested at 20 °C for 2 hours. Next, we measured dissolved oxygen in each sample. Finally, we filtered each sample through paper mesh.",
+          why: [
+            "Calls the exact same 30 bottles 'sample' consistently instead of swapping in 'specimen', 'unit', and 'batch' (which imply four different technical categories).",
+            "Varies the action verbs ('collected', 'rested', 'measured', 'filtered') to keep the prose crisp without breaking lexical cohesion."
+          ]
+        },
+        {
+          id: "lab9",
+          module: "M3",
+          title: "Global Neutrality, Connector Lock & Percentage Points",
+          context: "Context: Test run on 4 July 2026 at 30.0 °C (86 °F); pass rates rose from 40% to 50%.",
+          before: "Since we ran the test last summer on 04/07/26 at 86 °F, pass rates jumped from 40% to 50%, a 10% increase, while control scores dropped.",
+          after: "Because we ran the test on 4 July 2026 at 30.0 °C, pass rates rose from 40% to 50% (an increase of 10 percentage points), whereas control scores fell.",
+          why: [
+            "Replaces causal 'Since' with 'Because' and contrastive 'while' with 'whereas'.",
+            "Replaces hemisphere-bound 'last summer', ambiguous '04/07/26', and Fahrenheit '86 °F' with spelled-out date and SI Celsius ('30.0 °C').",
+            "Fixes the mathematical trap: 40% to 50% is +10 percentage points (a 25% relative increase), NOT 'a 10% increase'."
+          ]
+        },
+        {
+          id: "lab10",
+          module: "M4",
+          title: "Punctuation as Logic: Comma Splice, 'that' vs. ', which', and Naked 'This'",
+          context: "Context: Only faulty batteries overheated during robotics testing; normal batteries stayed in the robot.",
+          before: "The batteries, which overheated during testing, were removed, however, the normal cells stayed in the robot. This improved safety.",
+          after: "The batteries that overheated during testing were removed; however, the normal cells remained in the robot. This selective removal improved safety.",
+          why: [
+            "Replaces non-restrictive ', which ... ,' with restrictive 'that' (no commas), clarifying that only overheating batteries — not all batteries — were removed.",
+            "Eliminates the comma splice around 'however' with a semicolon ('; however,').",
+            "Replaces naked 'This' with an unmistakable summary noun phrase ('This selective removal')."
+          ]
+        },
+        {
+          id: "lab11",
+          module: "M4",
+          title: "Eliminating Stacked Hedging and Apologetic Self-Weakening",
+          context: "Context: 12-panel school roof trial showing a 9.4 °C midday temperature drop.",
+          before: "Even though our tiny school trial probably has many flaws and is not very trustworthy, it might possibly suggest that shading could perhaps somewhat cool roofs.",
+          after: "In this 12-panel school trial, shading lowered midday roof temperatures by 9.4 °C. Testing full-scale roofs across wet and dry months will clarify year-round cooling performance.",
+          why: [
+            "Cuts six stacked hedges ('might', 'possibly', 'suggest', 'could', 'perhaps', 'somewhat') and states the measured observation directly.",
+            "Replaces self-weakening apologies with a confident claim-forward opening plus a constructive, objective next step."
+          ]
+        },
+        {
+          id: "lab12",
+          module: "M4",
+          title: "Stress-Position Concession & Separating Observation From Speculation",
+          context: "Context: 3-hour midday roof-tile test (37.8 °C white vs. 54.2 °C asphalt); white paint costs 20% more upfront.",
+          before: "Although white reflective paint lowered tile temperatures by 16.4 °C, it costs 20% more upfront, proving cities will definitely cool by 2 °C.",
+          after: "Although white reflective paint costs 20% more upfront, it lowered tile temperatures by 16.4 °C during our 3-hour midday test. Future city-scale trials could test whether wide roof coating lowers neighborhood air temperatures.",
+          why: [
+            "Flips the 'Although...' concession so the minor cost drawback sits first and the stronger 16.4 °C cooling finding owns the high-emphasis Stress Position.",
+            "Eliminates empirical 'proving' and separates direct Observation from clearly marked Speculation ('Future city-scale trials could test...')."
+          ]
+        },
+        {
+          id: "lab13",
+          module: "M5",
+          title: "Upgrading a Bloated Title and Cryptic Figure Caption",
+          context: "Context: Radish sprout test comparing red vs. blue LED light (n = 20 plants/group, 14 days, ±1 SD error bars).",
+          before: "Title: An Exploratory Investigation into the Study of Different LED Lights on Radish Sprouts. Caption: Fig. 1: Plant heights.",
+          after: "Title: Effect of Red Versus Blue LED Light on Radish Sprout Growth. Caption: Figure 1. Mean stem height (cm) of radish sprouts grown under red versus blue LED light after 14 days (n = 20 plants per group; error bars show ±1 standard deviation).",
+          why: [
+            "Cuts 7 words of empty title padding ('An Exploratory Investigation into the Study of') and leads with searchable variables.",
+            "Makes Figure 1 pass the Standalone Test by naming variables, SI unit ('cm'), duration ('14 days'), sample size ('n = 20'), and error-bar meaning."
+          ]
+        },
+        {
+          id: "lab14",
+          module: "M5",
+          title: "Fixing IMRaD Verb Tense Chaos and Passive Visual Filler",
+          context: "Context: Mini-report moving from literature trend -> lab method -> Figure 1 result.",
+          before: "Since 2020, engineers tested biodegradable plant pots. In our lab, we fill 30 peat pots and 30 rice-hull pots. As can be seen in Figure 1, rice-hull pots hold 15% more moisture after 10 days.",
+          after: "Since 2020, engineers have tested biodegradable plant pots. In our lab, we filled 30 peat pots and 30 rice-hull pots. Figure 1 shows that rice-hull pots held 15% more moisture after 10 days.",
+          why: [
+            "Uses Present Perfect ('have tested') for an ongoing trend since 2020 and Simple Past ('filled') for completed Methods.",
+            "Replaces passive filler ('As can be seen in') with the clean two-tense split: Simple Present ('Figure 1 shows') + Simple Past ('held') for specific study data."
+          ]
+        },
+        {
+          id: "lab15",
+          module: "M5",
+          title: "Patchwriting (Plagiarism Risk) vs. Genuine Paraphrase",
+          context: "Original (Kowalski, 2024): 'Replacing fluorescent classroom bulbs with tunable LEDs improved seventh-grade reading speed by 9% during morning sessions.'",
+          before: "Swapping out fluorescent schoolroom lights with adjustable LEDs boosted grade-seven reading pace by 9% in early-day classes (Kowalski, 2024).",
+          after: "During morning classes, seventh-grade students read 9% faster under tunable LED lighting than under traditional fluorescent bulbs (Kowalski, 2024).",
+          why: [
+            "Rebuilds the grammatical structure completely around a fresh human subject ('seventh-grade students read') instead of copying the original skeleton with thesaurus swaps.",
+            "Preserves exact technical terms ('tunable LED', 'fluorescent', '9%') and uses a clean non-integral citation."
+          ]
+        },
+        {
+          id: "lab16",
+          module: "M5",
+          title: "Bridging High- and Low-Context Courtesy in an International Email",
+          context: "Context: Junior high student requesting quick feedback on a two-paragraph Methods draft before 6 May 2026.",
+          before: "Subject: Hi | Hi Prof. Okafor, I hope you are having a great summer! I am emailing to touch base about getting some feedback on my draft by 05/06/26. Let me know! — Ryan",
+          after: "Subject: Feedback Request: Draft Methods Section — Grade 8 Water Filter Project | Dear Professor Okafor, I am preparing my science-fair report on low-cost sand water filters and would appreciate your advice on one section. Could you review my two-paragraph Methods draft (attached) to check whether my control setup is clear? My school deadline is 6 May 2026, so brief comments before 4 May 2026 would help greatly. If your schedule is full this week, I completely understand. Thank you for your time. Best regards, Ryan",
+          why: [
+            "Replaces vague subject ('Hi') with a searchable project label and opens with respectful address ('Dear Professor Okafor').",
+            "Removes hemisphere trap ('great summer'), baseball idiom ('touch base'), and ambiguous date ('05/06/26' -> '6 May 2026').",
+            "Makes one concrete, easy-to-answer request plus a considerate zero-pressure exit."
+          ]
+        },
+        {
+          id: "lab17",
+          module: "M5",
+          title: "Assertion-Evidence Slide Headline and Spoken ELF Script",
+          context: "Context: Science-fair presentation showing cold washes (113 fibers) vs. warm washes (188 fibers).",
+          before: "Slide Title: Results | Script: 'Okay, so let's dive into our numbers—long story short, cold water knocked it out of the park and cut threads by a ton.'",
+          after: "Slide Title: Cold Water (15 °C) Cut Microfiber Shedding by Nearly 40% | Script: 'Next, let us examine our main result. As this bar chart shows, washing polyester at 15 degrees Celsius released 113 fibers per swatch, compared with 188 fibers at 40 degrees. This drop represents nearly a 40 percent reduction.'",
+          why: [
+            "Turns a generic one-word slide label ('Results') into a complete, evidence-backed assertion headline.",
+            "Cuts three spoken idioms ('dive into', 'long story short', 'knocked it out of the park') and delivers clear spoken signposts with exact numbers."
+          ]
+        },
+        {
+          id: "lab18",
+          module: "M6",
+          title: "Full 5-Pass Mini-Paragraph Transformation (Climate Science)",
+          context: "Context: Austin sidewalk test on 12 July 2026 (36.7 °C air): shaded asphalt 34.8 °C vs. unshaded asphalt 51.2 °C.",
+          before: "As can be seen from our data on 07/12/26 when it was 98 °F, the tree-covered urban corridor surface pavement temperature average was 34.8 °C, since the open blacktop specimens averaged 51.2 °C. This showed a massive 32% temperature drop! Going forward, planners should put off bare sidewalks.",
+          after: "On 12 July 2026 at an air temperature of 36.7 °C, shaded asphalt averaged 34.8 °C, whereas unshaded asphalt averaged 51.2 °C. This 16.4 °C cooling difference indicates that tree canopy shade substantially lowers radiant heat stress along walkways. City planners should prioritize tree canopy planting over unshaded sidewalks.",
+          why: [
+            "Unpacks the 7-word noun stack, enforces One-Concept One-Term ('asphalt'), fixes '07/12/26' and '98 °F', and replaces ambiguous 'since' with contrastive 'whereas'.",
+            "Fixes the invalid Celsius percentage ('32%' divides interval-scale °C values!) by reporting the exact physical cooling difference ('16.4 °C cooling difference').",
+            "Replaces naked 'This', idiom 'Going forward', and phrasal verb 'put off' with active, globally transparent prose."
+          ]
+        },
+        {
+          id: "lab19",
+          module: "M6",
+          title: "Full 5-Pass Transformation (Computer Science & AI on Tablets)",
+          context: "Context: Eighth-grade tablet AI test (100 science questions): offline small language model (SLM) averaged 1.4 s vs. cloud AI model at 3.8 s.",
+          before: "A performance evaluation of a small quantized offline neural network model was carried out by our club to figure out if local AI can hold its own. As can be seen in Table 2, the tiny tablet engine took 1.4 seconds, while the cloud chatbot took 3.8 seconds. This proves local models are always faster.",
+          after: "Our club evaluated a quantized (memory-compressed) offline small language model (SLM) on classroom tablets. Table 2 shows that the offline SLM averaged 1.4 s per answer, whereas the cloud AI model averaged 3.8 s. These results indicate that the offline SLM cut response time by 63% across our 100 test questions.",
+          why: [
+            "Rescues the passive zombie noun ('A performance evaluation... was carried out by') into active 'Our club evaluated', unpacks the 6-word noun stack, and defines 'quantized' cleanly inline.",
+            "Removes phrasal verb ('figure out'), idiom ('hold its own'), passive filler ('As can be seen in'), ambiguous 'while', and elegant variation ('tiny tablet engine' -> consistent 'offline SLM').",
+            "Replaces naked 'This' and overclaiming 'proves ... always' with 'These results indicate' plus the verified latency cut ((3.8 - 1.4) / 3.8 = 63%)."
+          ]
+        },
+        {
+          id: "lab20",
+          module: "M6",
+          title: "Full 5-Pass Transformation (Educational Psychology — Spaced Quizzes)",
+          context: "Context: 96 seventh-grade algebra students on a 20-item retention test: spaced-practice group averaged 82% vs. single-session group at 61%.",
+          before: "Furthermore, moreover, the spaced group got 82%, whereas the cramming kids only managed 61%, which is a huge 21-point gap! Because our trial only covered one algebra unit, we really apologize for this weakness, however, teachers should definitely try out spaced quizzes.",
+          after: "The spaced-practice group averaged 82%, whereas the single-session group averaged 61% — a 21-percentage-point difference. Because this study tested one algebra unit, future trials should evaluate whether spaced retrieval produces similar retention gains across other math topics.",
+          why: [
+            "Removes over-signposting ('Furthermore, moreover'), casual wording ('got', 'cramming kids', 'managed'), and exclamation mark.",
+            "Fixes '21-point gap' on a 20-item test to exact '21-percentage-point difference' (a 20-item test cannot have a 21 raw-point gap!).",
+            "Eliminates the comma splice before 'however' and replaces apologetic self-weakening ('we really apologize') and phrasal verb ('try out') with a neutral scope statement and constructive next step."
+          ]
+        }
+      ];
+
+      const FLASHCARDS = [
+        /* Zombie Nouns (4) */
+        { id: "fc1", cat: "Zombie Nouns", front: "Revive this zombie noun phrase:\n\"conduct an analysis of\"", back: "analyze", example: "Before: We conducted an analysis of 120 rainfall logs. -> After: We analyzed 120 rainfall logs. (Saves 3 words.)" },
+        { id: "fc2", cat: "Zombie Nouns", front: "Revive this zombie noun phrase:\n\"carry out an evaluation of\"", back: "evaluate", example: "Before: Our club carried out an evaluation of three filters. -> After: Our club evaluated three filters. (Saves 4 words.)" },
+        { id: "fc3", cat: "Zombie Nouns", front: "Revive this zombie noun phrase:\n\"achieve a reduction in\"", back: "reduce", example: "Before: The coating achieved a reduction in heat transfer. -> After: The coating reduced heat transfer. (Saves 3 words.)" },
+        { id: "fc4", cat: "Zombie Nouns", front: "When ARE nominalizations genuinely useful in research prose?", back: "Three valid uses: (1) Recapping a prior sentence in Topic Position, (2) Naming established scientific concepts, (3) Comparing two processes directly.", example: "Valid recap: 'The alloy cooled in 2 s. This rapid cooling prevented large crystals from forming.' Valid concepts: photosynthesis, gravity, evaporation." },
+
+        /* Phrasal Verb Traps (4) */
+        { id: "fc5", cat: "Phrasal Verbs", front: "Replace this opaque phrasal verb with one exact international verb:\n\"look into\"", back: "investigate (or examine)", example: "Before: Our team will look into battery swelling. -> After: Our team will investigate battery swelling." },
+        { id: "fc6", cat: "Phrasal Verbs", front: "Replace this opaque phrasal verb with one exact international verb:\n\"put off\"", back: "postpone (or delay)", example: "Why: 'put' + 'off' is compositionally opaque and easily confused with 'turn off' or 'put out'. 'Postpone' carries one clear global meaning." },
+        { id: "fc7", cat: "Phrasal Verbs", front: "Replace this opaque phrasal verb with one exact international verb:\n\"come up with\"", back: "propose (or design / develop)", example: "Before: Students came up with a solar cooker. -> After: Students designed a solar cooker." },
+        { id: "fc8", cat: "Phrasal Verbs", front: "Replace this opaque phrasal verb with one exact international verb:\n\"turn down\"", back: "reject (or decline)", example: "Why: 'turn down' can also mean 'lower the heat or volume' and can split across clauses. 'Reject' eliminates both traps." },
+
+        /* Cultural Idioms (4) */
+        { id: "fc9", cat: "Cultural Idioms", front: "Replace this culture-bound idiom with plain international English:\n\"ballpark figure\"", back: "rough estimate / approximate value", example: "Origin trap: US baseball stadium metaphor. Plain: 'Our approximate estimate suggests 120 samples.'" },
+        { id: "fc10", cat: "Cultural Idioms", front: "Replace this culture-bound idiom with plain international English:\n\"silver bullet\"", back: "single complete solution / universal fix", example: "Origin trap: European folklore. Plain: 'Thicker insulation is not a single complete solution for building heat loss.'" },
+        { id: "fc11", cat: "Cultural Idioms", front: "Replace this culture-bound idiom with plain international English:\n\"move the goalposts\"", back: "change the evaluation criteria mid-study", example: "Origin trap: football/soccer metaphor. Plain wording names the exact methodological problem." },
+        { id: "fc12", cat: "Cultural Idioms", front: "Replace these two idioms:\n\"Achilles' heel\" and \"elephant in the room\"", back: "main weakness (critical vulnerability) / obvious unaddressed problem", example: "Plain: 'Moisture remains the coating's main weakness, and cost remains the main unaddressed obstacle.'" },
+
+        /* False Friends & Polysemy (4) */
+        { id: "fc13", cat: "False Friends", front: "What does \"significant\" mean strictly in research writing — and what should you write if you ran no statistical test?", back: "Strictly: statistically significant (unlikely by random chance, e.g., p < 0.05). Without a statistical test, write 'large', 'substantial', 'notable', or exact numbers.", example: "Before (no test): 'Battery charge dropped significantly.' -> After: 'Battery charge dropped by 35%.'" },
+        { id: "fc14", cat: "False Friends", front: "What is the scientific difference between a \"theory\" and a \"hypothesis\"?", back: "Hypothesis = a specific, testable prediction before an experiment. Theory = a widely tested, evidence-backed explanatory system (such as germ theory or plate tectonics).", example: "Correct: 'Our hypothesis is that salt lowers the freezing point of water.'" },
+        { id: "fc15", cat: "False Friends", front: "What is the unambiguous 4-part connector map fixing \"while\", \"since\", and \"as\"?", back: "Cause = because | Direct Contrast = whereas | Concession = although | Time = when / while / since.", example: "Before: 'Since it warmed, salt dissolved faster, while sugar stayed slow.' -> After: 'Because it warmed, salt dissolved faster, whereas sugar dissolved slowly.'" },
+        { id: "fc16", cat: "False Friends", front: "Interlingual false friends in ELF: What do \"actually\" and \"eventually\" mean in English (vs. French, Spanish, or German)?", back: "'actually' = in fact / really (NOT 'currently'). 'eventually' = in the end / after a delay (NOT 'possibly').", example: "When you mean right now, write 'currently'. When you mean maybe, write 'possibly' or 'potentially'." },
+
+        /* Hedging & Boosting (4) */
+        { id: "fc17", cat: "Hedging & Boosting", front: "Name the 4 Tools of Hedging in Plain International Research English.", back: "(1) Modal verbs (may, might, could), (2) Tentative verbs (suggest, indicate, appear to), (3) Qualifiers/adverbs (likely, approximately, predominantly), (4) Explicit scope limiters (under these laboratory conditions).", example: "Scope limiters are the strongest tool: they keep claims crisp inside honest boundaries." },
+        { id: "fc18", cat: "Hedging & Boosting", front: "Why do empirical scientists almost never write \"prove\" (or \"proven\")?", back: "Deductive 100% proof belongs to mathematics and formal logic. Empirical science can always be refined by new evidence, so write 'demonstrate', 'confirm', 'establish', or 'support'.", example: "Preferred: 'Four independent trials confirmed the 15% efficiency gain.'" },
+        { id: "fc19", cat: "Hedging & Boosting", front: "What is the One-Sentence Calibration Rule for observations vs. interpretations?", back: "Report direct calibrated observations plainly (zero hedges); calibrate interpretations with ONE clear hedge plus an explicit scope limiter; boost consistent, replicated results.", example: "Fact: 'The water reached 100 °C.' Interpretation: 'These trials suggest that shading lowers roof heat under dry midday sun.'" },
+        { id: "fc20", cat: "Hedging & Boosting", front: "How do you state a study limitation without apologetic self-weakening?", back: "Claim-Forward pattern: State your verified result confidently first, and then state the scope boundary neutrally paired with a concrete next test.", example: "'The filter removed 88% of visible sediment in this initial trial. Testing additional pond water sources will determine broader reliability.'" },
+
+        /* Punctuation Logic (4) */
+        { id: "fc21", cat: "Punctuation Logic", front: "How must you punctuate conjunctive adverbs like \"however\", \"therefore\", and \"consequently\" between two complete sentences?", back: "Always use a period ('. However,') or a semicolon ('; however,') — NEVER a comma alone (comma splice).", example: "Correct: 'The copper wire heated quickly; however, the plastic handle stayed cool.'" },
+        { id: "fc22", cat: "Punctuation Logic", front: "How does replacing \"that\" with \", which\" change the scientific meaning of a sentence?", back: "Restrictive 'that' (NO commas) narrows down ONLY the specified subset. Non-restrictive ', which' (WITH commas) adds extra detail about ALL items in the group.", example: "'Batteries that overheat were removed' = only faulty ones. 'Batteries, which overheat, were removed' = ALL batteries overheated and were removed!" },
+        { id: "fc23", cat: "Punctuation Logic", front: "Why do APA, IEEE, and international STEM guides recommend the Oxford (serial) comma?", back: "It prevents accidental grouping of the final two list items across global audiences.", example: "'lead, copper, and iron oxides' clearly separates three targets instead of reading as 'copper oxides and iron oxides'." },
+        { id: "fc24", cat: "Punctuation Logic", front: "How do you fix the \"Naked This / It / Which\" trap?", back: "Pair every sentence-opening 'This' or 'These' with a concrete summary noun ('This + Noun'), and split vague trailing ', which' clauses into a clean sentence.", example: "Before: 'Noise rose by 12 dB. This hurt testing.' -> After: 'Noise rose by 12 dB. This noise increase disrupted testing.'" },
+
+        /* IMRaD & CARS Moves (3) */
+        { id: "fc25", cat: "IMRaD & CARS", front: "Name the 5 Moves of a standalone Research Abstract in order.", back: "1. Context -> 2. Gap / Research Question -> 3. Method -> 4. Key Quantitative Results (never hide numbers!) -> 5. Main Takeaway / Impact.", example: "Target ~150–250 words; no figure pointers ('Figure 2') and no 'Results will be discussed'." },
+        { id: "fc26", cat: "IMRaD & CARS", front: "What are the 3 Moves of John Swales' CARS Model for Introductions?", back: "Move 1: Establish Territory (why it matters & prior work) -> Move 2: Establish the Niche (the Gap, signaled by 'However,') -> Move 3: Occupy the Niche (your purpose & variables).", example: "Start one step wider than your experiment — never at the dawn of human history." },
+        { id: "fc27", cat: "IMRaD & CARS", front: "What is the Inverted-Pyramid sequence for a Discussion & Conclusion section?", back: "1. Direct answer in Sentence 1 -> 2. Compare with earlier studies -> 3. Hedged mechanisms -> 4. Confident non-apologetic limitations -> 5. Practical significance & next test.", example: "Flip the Introduction funnel upside down: lead immediately with your answer, and then widen out." },
+
+        /* Verb Tenses & Visuals (3) */
+        { id: "fc28", cat: "Tenses & Visuals", front: "How does the Two-Tense Split work when pointing to a figure or table in Results?", back: "Simple Present for the visual pointer (it sits on the page right now) + Simple Past for your specific completed measurement.", example: "'Figure 3 shows (Present) that cold washes released (Past) 39.9% fewer fibers.'" },
+        { id: "fc29", cat: "Tenses & Visuals", front: "What are the 4 Legitimate Reasons to use Passive Voice?", back: "1. Routine lab Methods focus; 2. Preserving Given-Before-New topic flow; 3. Unknown or irrelevant actor; 4. Placing a long or surprising actor in the end Stress Position.", example: "Valid Methods passive: 'Samples were dried at 60 °C for 12 h.' Default active voice still wins ~75–85% of the time." },
+        { id: "fc30", cat: "Tenses & Visuals", front: "What are the 3 slices of the Math & Code Sandwich Rule, and where do captions sit?", back: "Math Sandwich: (1) Plain prose intro of what it calculates -> (2) Clean displayed formula -> (3) Define every variable with SI units + 1 intuition sentence. Captions: ABOVE tables, BELOW figures.", example: "Standalone captions always include variables, experimental context, SI units, sample size (n), and error-bar meaning." }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          id: "q1",
+          module: "M1",
+          topic: "ELF & Global Intelligibility",
+          prompt: "Which sentence best follows Plain International Research English (ELF) principles?",
+          quote: "",
+          options: [
+            "The cooling prototype knocked it out of the park during last summer's heat wave.",
+            "Substantial thermal mitigation was facilitated by the cooling apparatus under seasonal extremes.",
+            "The cooling prototype lowered indoor air temperature by 4.5 °C during the July 2025 heat wave in Madrid.",
+            "The cooling gadget held up super well when temperatures got crazy hot."
+          ],
+          correct: 2,
+          explanation: "Option C names the clear actor ('The cooling prototype'), uses an active verb ('lowered'), reports an exact SI unit ('4.5 °C'), and specifies month, year, and city ('July 2025 ... in Madrid'). Option A uses a US baseball idiom and hemisphere-bound 'last summer'; Option B uses passive voice and Latinate bloat; Option D uses casual slang and an opaque phrasal verb ('held up')."
+        },
+        {
+          id: "q2",
+          module: "M1",
+          topic: "Modern Style Guides (APA 7, IEEE, Nature)",
+          prompt: "Which statement accurately reflects modern international journal standards (APA 7, IEEE, and Nature)?",
+          quote: "",
+          options: [
+            "All three style guides forbid 'we' and require passive voice throughout every section.",
+            "APA 7 (Sections 4.11, 4.13, and 4.16), IEEE, and Nature support active voice and first-person 'we' (or 'I') for research actions, and APA 7 explicitly warns against anthropomorphism.",
+            "APA 7 recommends referring to yourself as 'the researcher' and writing 'the paper decided to test...'.",
+            "First-person pronouns are accepted only in casual blog posts, never in peer-reviewed science."
+          ],
+          correct: 1,
+          explanation: "APA 7 explicitly recommends active voice (4.13), instructs authors to use 'I' or 'we' rather than awkward third-person labels (4.16), and warns against anthropomorphism such as 'the paper decided' (4.11). IEEE and Nature likewise encourage active, clear first-person reporting."
+        },
+        {
+          id: "q3",
+          module: "M1",
+          topic: "ISO 24495-1 Plain English vs. 'Dumbed-Down' Prose",
+          prompt: "How does Plain International Research English handle exact technical terms such as 'lunar regolith' or 'photosynthesis'?",
+          quote: "",
+          options: [
+            "Delete all scientific vocabulary and replace it with baby talk like 'plant food-making'.",
+            "Keep exact technical terms, define unfamiliar ones concisely in plain prose on first use, and wrap them in clear active sentences.",
+            "Replace short everyday words like 'use' and 'begin' with longer words like 'utilize' and 'commence' to match the technical terms.",
+            "Hide every technical term inside unexplained three-letter acronyms."
+          ],
+          correct: 1,
+          explanation: "Plain English (ISO 24495-1: relevant, findable, understandable, usable) lowers grammatical cognitive load without diluting the science. Keep accurate terms, gloss unfamiliar ones once in plain language, and cut pretentious filler."
+        },
+        {
+          id: "q4",
+          module: "M2",
+          topic: "Given-Before-New Cohesion Flow",
+          prompt: "Sentence 1 states: 'Deep ocean trenches trap large amounts of organic carbon.' Which version of Sentence 2 maintains the strongest Given-Before-New flow?",
+          quote: "Sentence 1: Deep ocean trenches trap large amounts of organic carbon.",
+          options: [
+            "Specialized microbes consume this trapped carbon to survive without sunlight.",
+            "Sunlight never reaches deep ocean trenches where specialized microbes live.",
+            "This trapped carbon sustains specialized microbes that survive without sunlight.",
+            "Without sunlight, deep-sea survival depends on microbial consumption."
+          ],
+          correct: 2,
+          explanation: "Sentence 1 ends in the Stress Position with 'organic carbon' (New). Option C immediately anchors Sentence 2's Topic Position with 'This trapped carbon' (Given) and delivers the new discovery ('specialized microbes that survive without sunlight') in the Stress Position."
+        },
+        {
+          id: "q5",
+          module: "M2",
+          topic: "Active vs. Passive Grammar Anatomy",
+          prompt: "Which of the following sentences is ACTUALLY in the passive voice?",
+          quote: "",
+          options: [
+            "The copper solution was bright blue.",
+            "We measured the boiling point three times.",
+            "Twelve circuit boards were assembled in one hour.",
+            "The temperature rose rapidly after 12:00."
+          ],
+          correct: 2,
+          explanation: "Passive voice requires [Target Subject] + [form of 'to be'] + [Past Participle] ('Twelve circuit boards were assembled [by the robot]'). Option A uses 'was' as a linking verb with an adjective ('bright blue'), and Options B and D are active simple-past sentences."
+        },
+        {
+          id: "q6",
+          module: "M2",
+          topic: "Dangling Modifiers & Legitimate Passive Voice",
+          prompt: "Inspect these four sentences. Which one is grammatically clean AND uses passive voice for a legitimate reason?",
+          quote: "",
+          options: [
+            "After cooling the metal to 5 °C, the cracks were photographed.",
+            "The sudden atmospheric cooling was triggered by a previously undetected plume of reflective sulfate aerosols.",
+            "It was decided by the student authors that the third trial would be discarded.",
+            "Using a calibrated thermometer, the pond temperature was recorded every hour."
+          ],
+          correct: 1,
+          explanation: "Option B uses passive voice legitimately for Reason 4 (placing a long, complex, high-impact causal agent in the end Stress Position) and Reason 2 (keeping the familiar topic 'cooling' up front). Options A and D contain dangling modifiers (cracks cannot cool metal; temperature cannot hold a thermometer), and Option C is wordy unnecessary passive."
+        },
+        {
+          id: "q7",
+          module: "M2",
+          topic: "Zombie Nouns & Left-Branching Noun Stacks",
+          prompt: "Choose the cleanest rewrite of this overloaded sentence:",
+          quote: "An evaluation of the high-altitude weather balloon barometric pressure sensor accuracy was conducted by our physics club.",
+          options: [
+            "Our physics club conducted an evaluation of the high-altitude weather balloon barometric pressure sensor accuracy.",
+            "The accuracy evaluation of the high-altitude weather balloon barometric pressure sensor was performed by us.",
+            "Our physics club evaluated the accuracy of the barometric pressure sensor on a high-altitude weather balloon.",
+            "There was an accuracy evaluation done on the balloon pressure sensor by our club."
+          ],
+          correct: 2,
+          explanation: "Option C puts the actor ('Our physics club') in Topic Position, revives the zombie noun ('conducted an evaluation' -> 'evaluated'), and unpacks the 7-word noun stack cleanly from right to left using prepositions ('of', 'on')."
+        },
+        {
+          id: "q8",
+          module: "M3",
+          topic: "The Golden Balance of Word Choice",
+          prompt: "Which rewrite solves BOTH sides of the Vocabulary Paradox (cutting Latinate bloat AND replacing opaque phrasal verbs)?",
+          quote: "Prior to commencing the field study, engineers utilized a microscope to look into fiber cracking and put off replacing the seal.",
+          options: [
+            "Before beginning the field study, engineers used a microscope to investigate fiber cracking and postponed replacing the seal.",
+            "Prior to starting the field study, engineers utilized a microscope to check out fiber cracking and held off on replacing the seal.",
+            "Before commencing the field study, engineers employed a microscope to examine fiber cracking and put off seal replacement.",
+            "Before getting going on the field study, engineers used a microscope to figure out fiber cracking and delayed seal replacement."
+          ],
+          correct: 0,
+          explanation: "Option A replaces bloated Latinate padding ('Prior to commencing' -> 'Before beginning'; 'utilized' -> 'used') AND replaces both opaque phrasal verbs ('look into' -> 'investigate'; 'put off' -> 'postponed') with single exact international verbs."
+        },
+        {
+          id: "q9",
+          module: "M3",
+          topic: "Global Neutrality Standards",
+          prompt: "Which sentence contains ZERO regional, date, unit, or currency ambiguities for an international reader?",
+          quote: "",
+          options: [
+            "Last winter on 02/05/2026, domestic students built a $15 solar cooker tested at 68 °F.",
+            "On 5 February 2026 in Nairobi, Kenya, students aged 13 to 14 built a USD 15 solar cooker tested at 20.0 °C.",
+            "In the fall of 2026, 8th graders tested a 2-mile radio link costing $20.",
+            "During summer 2026, overseas teams recorded costs above 2 billion without specifying scale or currency."
+          ],
+          correct: 1,
+          explanation: "Option B uses a spelled-out date ('5 February 2026'), names the exact city and country ('Nairobi, Kenya'), defines grade by age ('aged 13 to 14'), labels the currency ('USD 15'), and reports SI Celsius ('20.0 °C')."
+        },
+        {
+          id: "q10",
+          module: "M3",
+          topic: "Scientific Polysemy & Connector Lock",
+          prompt: "Suppose NO statistical test was run, and rising heat CAUSED faster dissolving, whereas sugar dissolved slowly. Which sentence is exact?",
+          quote: "",
+          options: [
+            "Since the beaker warmed, salt dissolved significantly faster, while sugar stayed slow.",
+            "As the beaker warmed, salt showed a significant dissolve rate, since sugar dissolved slowly.",
+            "Because the beaker warmed, salt dissolved substantially faster, whereas sugar dissolved slowly.",
+            "My theory is that while the beaker warmed, salt dissolved literally way faster than sugar."
+          ],
+          correct: 2,
+          explanation: "Option C uses 'Because' strictly for cause, avoids 'significantly' when no statistical test was run (using 'substantially' instead), and uses 'whereas' strictly for direct contrast."
+        },
+        {
+          id: "q11",
+          module: "M3",
+          topic: "Quantitative Precision & Unambiguous Comparisons",
+          prompt: "Test pass rates rose from 40% to 50%, and Algorithm B finished in 2.0 s versus 6.0 s for Algorithm A. Which statement is mathematically accurate and unambiguous?",
+          quote: "",
+          options: [
+            "Pass rates rose by 10%, and Algorithm B ran three times faster than Algorithm A's speed.",
+            "Pass rates rose by 10 percentage points (a 25% relative increase), and Algorithm B ran three times as fast as Algorithm A.",
+            "Pass rates rose by 25 percentage points, and Algorithm B ran three times more fast than Algorithm A.",
+            "Pass rates jumped hugely, and Algorithm B was way faster than the old computer."
+          ],
+          correct: 1,
+          explanation: "Moving from 40% to 50% is an absolute rise of 10 percentage points (50 - 40 = 10) and a 25% relative increase (10 / 40 = 0.25). Comparing 'Algorithm B' directly with 'Algorithm A' using 'three times as fast as' eliminates both target mismatch and multiplier ambiguity."
+        },
+        {
+          id: "q12",
+          module: "M4",
+          topic: "Punctuation as Logic: Comma Splice & Restrictive 'that'",
+          prompt: "Only FAULTY batteries that exceed 60 °C must be removed (normal batteries stay). Which sentence punctuates BOTH clauses correctly?",
+          quote: "",
+          options: [
+            "Batteries, which exceed 60 °C, must be removed, however, normal cells can stay.",
+            "Batteries, that exceed 60 °C, must be removed; however, normal cells can stay.",
+            "Batteries that exceed 60 °C must be removed; however, normal cells can remain installed.",
+            "Batteries that exceed 60 °C must be removed, however normal cells can remain installed."
+          ],
+          correct: 2,
+          explanation: "Option C uses restrictive 'that' with NO commas to narrow the rule strictly to overheating batteries, and uses a semicolon before the conjunctive adverb 'however' ('; however,') to prevent a comma splice."
+        },
+        {
+          id: "q13",
+          module: "M4",
+          topic: "Oxford Comma & Fixing Naked 'This'",
+          prompt: "Which revision best fixes BOTH the Oxford comma ambiguity and the naked 'This' trap?",
+          quote: "The sensor detects lead, copper and iron oxides. This delayed calibration.",
+          options: [
+            "The sensor detects lead, copper, and iron oxides. This broad chemical sensitivity delayed calibration.",
+            "The sensor detects lead, copper and iron oxides. It delayed calibration.",
+            "The sensor detects lead, copper, and iron oxides, which delayed calibration.",
+            "The sensor detects lead copper and iron oxides. This delayed calibration."
+          ],
+          correct: 0,
+          explanation: "Option A adds the Oxford comma ('lead, copper, and iron oxides') so readers see three distinct targets, and anchors 'This' with an exact summary noun phrase ('This broad chemical sensitivity') instead of leaving a vague 'This', 'It', or trailing ', which'."
+        },
+        {
+          id: "q14",
+          module: "M4",
+          topic: "Epistemic Calibration & Concession-Refutation",
+          prompt: "Which Discussion sentence demonstrates honest calibration AND places the main strength in the Stress Position?",
+          quote: "",
+          options: [
+            "Our tiny 10-trial test might possibly perhaps prove that reflective coatings always cool every roof.",
+            "Although reflective paint cooled our test tiles by 16.4 °C, it costs 20% more upfront.",
+            "Although reflective paint costs 20% more upfront, it lowered tile temperatures by 16.4 °C in our 12-tile midday trial, indicating strong cooling potential under clear skies.",
+            "Our thermometer seemed to possibly indicate that the dark tile might have reached 54.2 °C."
+          ],
+          correct: 2,
+          explanation: "Option C puts the minor cost concession in the opening 'Although' subordinate clause, reports the direct 16.4 °C measurement plainly in the Stress Position (never hedging a raw observation), and calibrates the broader interpretation with one clean hedge ('indicating') plus an explicit scope limiter ('under clear skies')."
+        },
+        {
+          id: "q15",
+          module: "M5",
+          topic: "Swales' CARS Model (Introductions)",
+          prompt: "Arrange these three Introduction sentences into the correct CARS order (Move 1 Territory -> Move 2 Niche -> Move 3 Occupy Niche):",
+          quote: "(X) This study tests three low-cost audio monitors under simulated rain up to 50 mm/h. (Y) Ecologists use automated sound recorders to track forest birds. (Z) However, few field trials have tested whether low-cost sensors remain accurate during heavy tropical rainfall.",
+          options: [
+            "X -> Y -> Z",
+            "Y -> Z -> X",
+            "Z -> Y -> X",
+            "Y -> X -> Z"
+          ],
+          correct: 1,
+          explanation: "Move 1 (Y) establishes the broad territory in Simple Present; Move 2 (Z) signals the specific gap with 'However, few... have tested'; Move 3 (X) occupies the niche by stating what this exact study tests."
+        },
+        {
+          id: "q16",
+          module: "M5",
+          topic: "Master Research Verb Tense Map",
+          prompt: "Choose the sentence that obeys the Research Verb Tense Map cleanly in every clause:",
+          quote: "",
+          options: [
+            "In 2018, engineers have tested mechanical brushes, and Figure 2 showed that our coating removes 87% of dust.",
+            "Since 2020, engineers tested plant pots, and next we fill 30 pots with garden soil.",
+            "Figure 2 shows that cold-water washes released 39.9% fewer microfibers than warm-water washes.",
+            "Our 2026 classroom trial proves that warm water always softens polyester fibers."
+          ],
+          correct: 2,
+          explanation: "Option C uses the exact Two-Tense Split: Simple Present ('Figure 2 shows' — the figure sits on the page right now) paired with Simple Past ('released' — your completed study data). Option A pairs Present Perfect with a finished year ('In 2018... have tested'); Option B misuses Simple Past with 'Since 2020' and shifts into Present in Methods; Option D overclaims with 'proves' and 'always'."
+        },
+        {
+          id: "q17",
+          module: "M5",
+          topic: "Genuine Paraphrasing vs. Patchwriting & Citations",
+          prompt: "When summarizing one well-established fact in your Introduction where the science (not the author's name) is the main spotlight, what is the best approach?",
+          quote: "",
+          options: [
+            "Keep the original sentence order, swap five words with a thesaurus, and add no citation.",
+            "Hide the source, write the idea in a fresh active sentence structure while keeping exact technical terms, and attach a non-integral citation such as '(Morales, 2025)'.",
+            "Paste a four-sentence direct quote so you never change a single word.",
+            "Replace exact technical terms like 'carbon dioxide' with creative synonyms like 'airy double-oxygen gas'."
+          ],
+          correct: 1,
+          explanation: "Genuine paraphrasing hides the original text, rebuilds the sentence structure from scratch, preserves exact scientific terms, and credits the source. Non-integral citations '(Morales, 2025)' keep the scientific fact in the spotlight."
+        },
+        {
+          id: "q18",
+          module: "M6",
+          topic: "The 5-Pass Plain International Revision System",
+          prompt: "Why does the 5-Pass Revision System run Pass 1 (Structure & Logic) BEFORE Pass 5 (Rhythm & Compression)?",
+          quote: "",
+          options: [
+            "Because Pass 5 is optional and rarely needed in research writing.",
+            "Because fixing high-level paragraph unity and argument order first prevents you from wasting time polishing sentences you later reorganize or delete.",
+            "Because punctuation and active voice never affect sentence length.",
+            "Because readers check word counts before reading topic sentences."
+          ],
+          correct: 1,
+          explanation: "Editing macro-to-micro (Structure -> Actors/Verbs -> ELF Filter -> Precision/Calibration -> Rhythm/Compression) guarantees that your logic is solid before you polish wording, avoiding wasted effort on sentences that do not belong."
+        },
+        {
+          id: "q19",
+          module: "M6",
+          topic: "Physical Units & Quantitative Error Detection",
+          prompt: "In an outdoor roof study, dark asphalt averaged 50.6 °C and white reflective panels averaged 41.2 °C. Why is it scientifically INVALID to write 'white panels reduced roof temperature by 18.6%'?",
+          quote: "",
+          options: [
+            "Because 9.4 divided by 50.6 does not equal 18.6%.",
+            "Because percentages are banned in all scientific abstracts.",
+            "Because Celsius (°C) is an interval scale with an arbitrary zero point (not a ratio scale like Kelvin), so dividing raw °C values gives a meaningless percentage; report the exact 9.4 °C drop instead.",
+            "Because reflective paint can only be measured in Fahrenheit."
+          ],
+          correct: 2,
+          explanation: "9.4 / 50.6 is indeed 18.6% arithmetically, but the physical ratio is meaningless in °C (the exact same 9.4-degree drop is only 2.9% in Kelvin!). Always report exact absolute temperature differences ('a mean reduction of 9.4 °C')."
+        },
+        {
+          id: "q20",
+          module: "M6",
+          topic: "Spoken & Digital ELF (Slides, Q&A & Emails)",
+          prompt: "During an international science-fair Q&A, a judge asks a question about a variable you did NOT test (cotton-polyester blends). What is the strongest ELF response?",
+          quote: "",
+          options: [
+            "Invent a confident guess so you never admit you do not know something.",
+            "Say 'Sorry, my project is really small and flawed, so I have no idea.'",
+            "Paraphrase the question to confirm understanding, state honestly that you tested only 100% polyester, and briefly explain how you could test 50/50 blends next under the same temperatures.",
+            "Answer with idioms like 'That's a whole other can of worms, so let's touch base later.'"
+          ],
+          correct: 2,
+          explanation: "The 4-Step International Q&A Protocol builds credibility across accents and cultures: verify understanding, state honestly what you have not tested yet without bluffing or apologizing, and describe a concrete follow-up test."
+        }
+      ];
+
+      const PHRASEBANK = [
+        /* Intro */
+        { id: "ph1", cat: "Intro", text: "[Topic] plays a central role in [broader system or real-world problem].", note: "CARS Move 1 — Simple Present for established importance." },
+        { id: "ph2", cat: "Intro", text: "Over the past decade, researchers have investigated how [Factor A] affects [Outcome B].", note: "CARS Move 1 — Present Perfect for ongoing literature trends." },
+        { id: "ph3", cat: "Intro", text: "Prior studies consistently show that [established scientific principle].", note: "CARS Move 1 — summarizes broad agreement cleanly." },
+        { id: "ph4", cat: "Intro", text: "Because [Cause X] increases [Problem Y], engineers have developed [existing approach].", note: "Links cause and current solution using unambiguous 'Because'." },
+
+        /* Gap */
+        { id: "ph5", cat: "Gap", text: "However, few controlled studies have measured how [Factor A] performs under [specific condition].", note: "CARS Move 2 — clear contrast pivot + Present Perfect gap." },
+        { id: "ph6", cat: "Gap", text: "Earlier tests focused primarily on [Group X], leaving [Group Y] largely untested.", note: "CARS Move 2 — identifies exact missing population or boundary." },
+        { id: "ph7", cat: "Gap", text: "Although [Method A] lowers [Problem B], its high cost limits adoption in [context].", note: "CARS Move 2 — concessive 'Although' highlights practical gap." },
+        { id: "ph8", cat: "Gap", text: "This study tests whether [Intervention X] reduces [Metric Y] compared with [Control Z].", note: "CARS Move 3 — concrete, active statement of research purpose." },
+        { id: "ph9", cat: "Gap", text: "We hypothesized that [Condition A] would [increase / decrease] [Outcome B] by at least [X%].", note: "CARS Move 3 — testable quantitative hypothesis in Simple Past." },
+
+        /* Method */
+        { id: "ph10", cat: "Method", text: "On [Day Month Year] in [City, Country], we tested [N samples] across [K conditions].", note: "Globally neutral date, location, and sample size in active Simple Past." },
+        { id: "ph11", cat: "Method", text: "To isolate the effect of [Variable A], we kept [Control B] and [Control C] constant.", note: "Explains experimental control logic concisely." },
+        { id: "ph12", cat: "Method", text: "We randomly assigned [N participants / samples] to either [Group A] or [Group B].", note: "Active research decision using APA 7 / IEEE / Nature 'we'." },
+        { id: "ph13", cat: "Method", text: "Samples were dried at [X °C] for [Y h] before mass measurement.", note: "Legitimate passive voice (Reason 1) for standardized lab preparation." },
+        { id: "ph14", cat: "Method", text: "To verify measurement consistency, we repeated each trial [three] times and recorded the mean.", note: "Shows reproducibility clearly with exact replicate count." },
+
+        /* Results */
+        { id: "ph15", cat: "Results", text: "Figure [X] shows that [Group A] averaged [Value 1], whereas [Group B] averaged [Value 2].", note: "Two-Tense Split: Present pointer ('shows') + Past data ('averaged') + unambiguous 'whereas'." },
+        { id: "ph16", cat: "Results", text: "Table [X] summarizes [Metric A] and [Metric B] across all [N] trials.", note: "Active visual pointer replacing empty 'As can be seen in...'." },
+        { id: "ph17", cat: "Results", text: "Increasing [Variable X] from [V1] to [V2] raised [Outcome Y] by [Z units] (p < 0.01).", note: "Pairs exact baseline, exact gain, and statistical significance." },
+        { id: "ph18", cat: "Results", text: "Across [N] replicates, [Group A] outperformed [Group B] by [X units] (mean [Val 1] versus [Val 2]).", note: "Earned boosting for consistent direct measurements." },
+        { id: "ph19", cat: "Results", text: "Mean [Metric] did not differ significantly between [Group A] ([Val 1]) and [Group B] ([Val 2]; p > 0.05).", note: "Objective reporting of a statistically tested null or negative result." },
+
+        /* Comparison */
+        { id: "ph20", cat: "Comparison", text: "[Established finding or measured result] ([Author, Year]).", note: "Non-integral citation — keeps the scientific fact in the spotlight." },
+        { id: "ph21", cat: "Comparison", text: "[Author (Year)] demonstrated that [Condition A] lowered [Outcome B] by [X%].", note: "Integral citation — spotlights the researcher + strong-evidence verb." },
+        { id: "ph22", cat: "Comparison", text: "Our [X-unit] reduction aligns with earlier measurements by [Author (Year)], who reported [Y units].", note: "Connects your findings smoothly to published literature." },
+        { id: "ph23", cat: "Comparison", text: "Whereas [Author A (Year)] tested [Condition 1], [Author B (Year)] evaluated [Condition 2].", note: "Parallel integral contrast comparing two competing methods." },
+        { id: "ph24", cat: "Comparison", text: "In contrast to [Author (Year)], our trials showed no measurable drop in [Outcome].", note: "Respectful, objective reporting of contrasting results." },
+
+        /* Hedging */
+        { id: "ph25", cat: "Hedging", text: "These results indicate that [Factor A] substantially lowers [Outcome B] under [specific conditions].", note: "One clean tentative verb ('indicate') + explicit scope limiter." },
+        { id: "ph26", cat: "Hedging", text: "One likely mechanism is that [Process X] reduces [Resistance / Friction Y].", note: "Proposes an untested physical mechanism honestly with 'likely'." },
+        { id: "ph27", cat: "Hedging", text: "This [difference / drop / gain] may reflect [Mechanism A] rather than [Mechanism B].", note: "Pairs 'This + summary noun' with a single modal hedge ('may')." },
+        { id: "ph28", cat: "Hedging", text: "Under [dry / indoor / short-term] conditions, [Method X] appears to outperform [Method Y].", note: "Front-loads the scope boundary before the calibrated claim." },
+        { id: "ph29", cat: "Hedging", text: "Results from this [N-participant] pilot study suggest that [Factor A] improves [Metric B] during [context].", note: "Prevents overclaiming from small exploratory studies." },
+
+        /* Limitations */
+        { id: "ph30", cat: "Limitations", text: "Because our trials used [small-scale beakers / one school site], these counts reflect relative trends rather than full-scale totals.", note: "Confident, non-apologetic explanation of scope." },
+        { id: "ph31", cat: "Limitations", text: "Our dataset covers [four weeks in October 2026]; therefore, seasonal shifts remain outside the scope of this study.", note: "Exact month/year + proper semicolon before 'therefore'." },
+        { id: "ph32", cat: "Limitations", text: "Although [instrument limit] restricted accuracy above [50 mg/L], measurements remained reliable across the [5–50 mg/L] target range.", note: "Concession-refutation placing verified reliability in the Stress Position." },
+        { id: "ph33", cat: "Limitations", text: "Future experiments should test whether [Variable C] alters this effect under [outdoor / long-term] conditions.", note: "Turns a study boundary into a constructive next step." },
+
+        /* Q&A */
+        { id: "ph34", cat: "Q&A", text: "Thank you for that question. To confirm I understood correctly, are you asking whether [topic] affects [metric]?", note: "Step 1 of Q&A Protocol — verifies accuracy across accents and lets the whole room hear." },
+        { id: "ph35", cat: "Q&A", text: "Excuse me, I missed the final part of your question because of the room echo. Could you please repeat it slightly more slowly?", note: "Polite, poised clarification request in international rooms." },
+        { id: "ph36", cat: "Q&A", text: "Yes — we tested only [Material A] in this trial because prior studies identified [Material A] as the primary source of [effect].", note: "Step 2 — direct 1-sentence answer upfront, followed by concise reasoning." },
+        { id: "ph37", cat: "Q&A", text: "I do not know the exact effect on [Untested Condition] yet. Based on our current data, I expect [prediction], and we could test that next by [experiment].", note: "Step 3 — honest scientific poise with zero bluffing." },
+        { id: "ph38", cat: "Q&A", text: "Does that answer your question, or would you like more detail on our [method / sensor / control] setup?", note: "Step 4 — warm, professional check-back." },
+
+        /* International Emails */
+        { id: "ph39", cat: "International Emails", text: "Subject: Question About [Specific Method / Topic] — Grade [8] Science Project", note: "Clear, searchable subject line that earns fast replies." },
+        { id: "ph40", cat: "International Emails", text: "Dear [Dr. / Professor / Ms. Family Name], My name is [Name], and I am a junior high school student researching [specific topic] for my school science fair.", note: "Bridges high-context courtesy with low-context directness in Sentence 1." },
+        { id: "ph41", cat: "International Emails", text: "I recently read your [Year] paper on [topic] and found your [specific setup / table] particularly helpful.", note: "Shows genuine preparation without empty flattery." },
+        { id: "ph42", cat: "International Emails", text: "If your schedule allows, could you briefly answer one question by email? Did you measure [Variable] using [Option A] or [Option B]?", note: "Concrete either-or question that takes under 60 seconds to answer." },
+        { id: "ph43", cat: "International Emails", text: "My deadline is [Day Month Year]. If your schedule does not allow a reply this week, I completely understand. Thank you for your time. Best regards, [Name]", note: "Unambiguous spelled-out date + polite low-pressure exit." }
+      ];
+
+      /* -----------------------------
+         Theme Management
+      ----------------------------- */
+      const themeToggleBtn = document.getElementById("themeToggle");
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        themeToggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+        themeToggleBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      }
+
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const savedTheme = loadState("pire_theme", prefersDark ? "dark" : "light");
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener("click", function () {
+        const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        saveState("pire_theme", nextTheme);
+        announce("Switched to " + nextTheme + " theme.");
+      });
+
+      /* -----------------------------
+         Tab Navigation (Keyboard Friendly)
+      ----------------------------- */
+      const tabButtons = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+      const tabPanels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+
+      function activateTab(tabName, focusTab) {
+        tabButtons.forEach(function (btn) {
+          const isMatch = btn.getAttribute("data-tab") === tabName;
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+          btn.setAttribute("tabindex", isMatch ? "0" : "-1");
+          if (isMatch && focusTab) btn.focus();
+        });
+        tabPanels.forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === "panel-" + tabName);
+        });
+        saveState("pire_active_tab", tabName);
+      }
+
+      tabButtons.forEach(function (btn, index) {
+        btn.addEventListener("click", function () {
+          activateTab(btn.getAttribute("data-tab"), false);
+        });
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            const next = tabButtons[(index + 1) % tabButtons.length];
+            activateTab(next.getAttribute("data-tab"), true);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            const prev = tabButtons[(index - 1 + tabButtons.length) % tabButtons.length];
+            activateTab(prev.getAttribute("data-tab"), true);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            activateTab(tabButtons[0].getAttribute("data-tab"), true);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            activateTab(tabButtons[tabButtons.length - 1].getAttribute("data-tab"), true);
+          }
+        });
+      });
+
+      /* -----------------------------
+         Tab 1: Overview & 5-Pass Checklist
+      ----------------------------- */
+      function renderOverview() {
+        const modGrid = document.getElementById("moduleGrid");
+        modGrid.innerHTML = MODULES.map(function (m) {
+          return (
+            '<article class="module-card">' +
+              '<span class="module-badge">Module ' + m.num + '</span>' +
+              '<h3>' + escapeHtml(m.title) + '</h3>' +
+              '<p>' + escapeHtml(m.desc) + '</p>' +
+              '<div class="module-links">' +
+                '<a href="' + escapeHtml(m.file) + '">Open Lesson File</a>' +
+                '<span aria-hidden="true">·</span>' +
+                '<button type="button" class="inline-action" data-jump-lab="' + m.id + '">Practice Rewrites</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        modGrid.addEventListener("click", function (e) {
+          const jumpBtn = e.target.closest("[data-jump-lab]");
+          if (!jumpBtn) return;
+          labModuleFilter = jumpBtn.getAttribute("data-jump-lab");
+          renderLabFilters();
+          renderLabList();
+          activateTab("lab", false);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        const rulesGrid = document.getElementById("goldenRulesGrid");
+        rulesGrid.innerHTML = GOLDEN_RULES.map(function (r, idx) {
+          return (
+            '<div class="rule-item">' +
+              '<span class="rule-num">' + (idx + 1) + '</span>' +
+              '<div><strong>' + escapeHtml(r.title) + '</strong><span>' + escapeHtml(r.detail) + '</span></div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      let checklistState = loadState("pire_checklist_v1", {});
+
+      function renderChecklist() {
+        const grid = document.getElementById("checklistGrid");
+        let totalItems = 0;
+        let checkedItems = 0;
+
+        grid.innerHTML = CHECKLIST_PASSES.map(function (pass) {
+          const passTotal = pass.items.length;
+          let passDone = 0;
+          const itemsHtml = pass.items.map(function (item) {
+            totalItems += 1;
+            const isChecked = Boolean(checklistState[item.id]);
+            if (isChecked) {
+              checkedItems += 1;
+              passDone += 1;
+            }
+            return (
+              '<li>' +
+                '<label class="check-label' + (isChecked ? ' checked' : '') + '">' +
+                  '<input type="checkbox" data-check-id="' + item.id + '"' + (isChecked ? ' checked' : '') + '>' +
+                  '<span>' + escapeHtml(item.text) + '</span>' +
+                '</label>' +
+              '</li>'
+            );
+          }).join("");
+
+          const completeClass = passDone === passTotal ? " complete" : "";
+          return (
+            '<div class="pass-box">' +
+              '<div class="pass-box-head">' +
+                '<h4>' + escapeHtml(pass.title) + '</h4>' +
+                '<span class="pass-count' + completeClass + '">' + passDone + ' / ' + passTotal + '</span>' +
+              '</div>' +
+              '<ul class="check-list">' + itemsHtml + '</ul>' +
+            '</div>'
+          );
+        }).join("");
+
+        const pct = totalItems ? Math.round((checkedItems / totalItems) * 100) : 0;
+        document.getElementById("checklistSummary").textContent = checkedItems + " / " + totalItems + " checks (" + pct + "%)";
+        document.getElementById("checklistBar").style.width = pct + "%";
+      }
+
+      document.getElementById("checklistGrid").addEventListener("change", function (e) {
+        if (e.target.matches("input[data-check-id]")) {
+          const id = e.target.getAttribute("data-check-id");
+          checklistState[id] = e.target.checked;
+          saveState("pire_checklist_v1", checklistState);
+          renderChecklist();
+        }
+      });
+
+      document.getElementById("resetChecklistBtn").addEventListener("click", function () {
+        checklistState = {};
+        saveState("pire_checklist_v1", checklistState);
+        renderChecklist();
+        announce("5-Pass Revision Checklist reset to zero.");
+      });
+
+      /* -----------------------------
+         Tab 2: Before / After Lab
+      ----------------------------- */
+      let labModuleFilter = "ALL";
+      let labQuery = "";
+      const revealedLabs = {};
+
+      function getFilteredLabs() {
+        const q = labQuery.trim().toLowerCase();
+        return BEFORE_AFTER_LABS.filter(function (item) {
+          const modMatch = labModuleFilter === "ALL" || item.module === labModuleFilter;
+          if (!modMatch) return false;
+          if (!q) return true;
+          const haystack = (item.title + " " + item.context + " " + item.before + " " + item.after + " " + item.why.join(" ")).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      function renderLabFilters() {
+        const container = document.getElementById("labFilters");
+        const filters = ["ALL", "M1", "M2", "M3", "M4", "M5", "M6"];
+        container.innerHTML = filters.map(function (f) {
+          const count = f === "ALL" ? BEFORE_AFTER_LABS.length : BEFORE_AFTER_LABS.filter(function (x) { return x.module === f; }).length;
+          const label = f === "ALL" ? "All (" + count + ")" : "Mod " + f.slice(1) + " (" + count + ")";
+          return '<button type="button" class="chip' + (labModuleFilter === f ? ' active' : '') + '" data-lab-filter="' + f + '">' + label + '</button>';
+        }).join("");
+      }
+
+      function renderLabList() {
+        const items = getFilteredLabs();
+        const listEl = document.getElementById("labList");
+        const revealedCount = Object.keys(revealedLabs).filter(function (k) { return revealedLabs[k]; }).length;
+        document.getElementById("labStatusLine").textContent =
+          "Showing " + items.length + " of " + BEFORE_AFTER_LABS.length + " rewrite labs · Revealed in this session: " + revealedCount + " / " + BEFORE_AFTER_LABS.length;
+
+        if (!items.length) {
+          listEl.innerHTML = '<div class="empty-state">No rewrite labs matched your filter. Clear the search box or pick another module.</div>';
+          return;
+        }
+
+        listEl.innerHTML = items.map(function (item) {
+          const isOpen = Boolean(revealedLabs[item.id]);
+          return (
+            '<article class="lab-card">' +
+              '<div class="lab-meta">' +
+                '<h3 class="lab-title">' + escapeHtml(item.title) + '</h3>' +
+                '<span class="module-badge">Module ' + item.module.slice(1) + '</span>' +
+              '</div>' +
+              '<p class="lab-context">' + escapeHtml(item.context) + '</p>' +
+              '<div class="draft-box draft-before">' +
+                '<span class="draft-tag">Before (Spot the Traps)</span>' +
+                '<div>' + escapeHtml(item.before) + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn' + (isOpen ? '' : ' btn-primary') + '" data-toggle-lab="' + item.id + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+                (isOpen ? 'Hide Plain International Rewrite' : 'Reveal Plain International Rewrite & Why This Works') +
+              '</button>' +
+              (isOpen
+                ? '<div class="lab-reveal-area">' +
+                    '<div class="draft-box draft-after">' +
+                      '<span class="draft-tag">After (Plain International Research English)</span>' +
+                      '<div>' + escapeHtml(item.after) + '</div>' +
+                    '</div>' +
+                    '<strong style="font-size:0.9rem;">Why This Works:</strong>' +
+                    '<ul class="why-list">' +
+                      item.why.map(function (bullet) { return '<li>' + escapeHtml(bullet) + '</li>'; }).join("") +
+                    '</ul>' +
+                  '</div>'
+                : '') +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("labFilters").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-lab-filter]");
+        if (!btn) return;
+        labModuleFilter = btn.getAttribute("data-lab-filter");
+        renderLabFilters();
+        renderLabList();
+      });
+
+      document.getElementById("labSearch").addEventListener("input", function (e) {
+        labQuery = e.target.value;
+        renderLabList();
+      });
+
+      document.getElementById("labList").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-toggle-lab]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-toggle-lab");
+        revealedLabs[id] = !revealedLabs[id];
+        renderLabList();
+      });
+
+      document.getElementById("labRevealAll").addEventListener("click", function () {
+        getFilteredLabs().forEach(function (item) { revealedLabs[item.id] = true; });
+        renderLabList();
+        announce("Revealed all visible rewrites.");
+      });
+
+      document.getElementById("labHideAll").addEventListener("click", function () {
+        getFilteredLabs().forEach(function (item) { revealedLabs[item.id] = false; });
+        renderLabList();
+        announce("Hid all visible rewrites.");
+      });
+
+      /* -----------------------------
+         Tab 3: Active Recall Flashcards
+      ----------------------------- */
+      const CARD_CATEGORIES = ["All", "Zombie Nouns", "Phrasal Verbs", "Cultural Idioms", "False Friends", "Hedging & Boosting", "Punctuation Logic", "IMRaD & CARS", "Tenses & Visuals"];
+      let cardProgress = loadState("pire_flashcards_v1", {});
+      let cardCategory = "All";
+      let reviewOnly = false;
+      let cardOrder = FLASHCARDS.map(function (c) { return c.id; });
+      let currentCardIndex = 0;
+      let isCardFlipped = false;
+
+      function getVisibleCards() {
+        const map = {};
+        FLASHCARDS.forEach(function (c) { map[c.id] = c; });
+        return cardOrder
+          .map(function (id) { return map[id]; })
+          .filter(function (card) {
+            if (!card) return false;
+            if (cardCategory !== "All" && card.cat !== cardCategory) return false;
+            if (reviewOnly && cardProgress[card.id] !== "review") return false;
+            return true;
+          });
+      }
+
+      function renderCardFilters() {
+        const container = document.getElementById("cardFilters");
+        container.innerHTML = CARD_CATEGORIES.map(function (cat) {
+          const count = cat === "All" ? FLASHCARDS.length : FLASHCARDS.filter(function (c) { return c.cat === cat; }).length;
+          return '<button type="button" class="chip' + (cardCategory === cat ? ' active' : '') + '" data-card-cat="' + escapeHtml(cat) + '">' + escapeHtml(cat) + ' (' + count + ')</button>';
+        }).join("");
+      }
+
+      function renderFlashcard(restoreCardFocus) {
+        const cards = getVisibleCards();
+        const gotTotal = FLASHCARDS.filter(function (c) { return cardProgress[c.id] === "got"; }).length;
+        const reviewTotal = FLASHCARDS.filter(function (c) { return cardProgress[c.id] === "review"; }).length;
+        const pct = Math.round((gotTotal / FLASHCARDS.length) * 100);
+
+        document.getElementById("fcMasteryText").textContent =
+          "Got It: " + gotTotal + " / " + FLASHCARDS.length + " (" + pct + "%) · Review Again: " + reviewTotal;
+        document.getElementById("fcMasteryBar").style.width = pct + "%";
+
+        const container = document.getElementById("fcContainer");
+        const prevBtn = document.getElementById("fcPrevBtn");
+        const nextBtn = document.getElementById("fcNextBtn");
+        const flipBtn = document.getElementById("fcFlipBtn");
+        const gotBtn = document.getElementById("fcMarkGotBtn");
+        const revBtn = document.getElementById("fcMarkReviewBtn");
+
+        if (!cards.length) {
+          document.getElementById("fcCounter").textContent = "0 cards in current filter";
+          container.innerHTML = '<div class="empty-state">No cards marked "Review Again" in this category. Turn off "Review Again Only" to study the full deck.</div>';
+          [prevBtn, nextBtn, flipBtn, gotBtn, revBtn].forEach(function (b) { b.disabled = true; });
+          return;
+        }
+
+        [prevBtn, nextBtn, flipBtn, gotBtn, revBtn].forEach(function (b) { b.disabled = false; });
+        if (currentCardIndex >= cards.length) currentCardIndex = 0;
+        if (currentCardIndex < 0) currentCardIndex = cards.length - 1;
+
+        const card = cards[currentCardIndex];
+        const status = cardProgress[card.id] || "";
+        const statusText = status === "got" ? "Got It" : (status === "review" ? "Review Again" : "Unmarked");
+        const statusClass = status ? " " + status : "";
+
+        document.getElementById("fcCounter").textContent = "Card " + (currentCardIndex + 1) + " of " + cards.length + " · " + card.cat;
+
+        const bodyHtml = isCardFlipped
+          ? '<div><strong>' + escapeHtml(card.back).replace(/\n/g, "<br>") + '</strong>' +
+            '<div class="fc-example">' + escapeHtml(card.example) + '</div></div>'
+          : '<div>' + escapeHtml(card.front).replace(/\n/g, "<br>") + '</div>';
+
+        container.innerHTML =
+          '<button type="button" id="activeFlashcard" class="flashcard' + (isCardFlipped ? ' flipped' : '') + '" aria-label="Flashcard. Press Enter or Space to flip.">' +
+            '<div class="fc-top">' +
+              '<span class="fc-side-tag">' + (isCardFlipped ? 'Answer &amp; Rule' : 'Prompt — Think First') + ' (' + escapeHtml(card.cat) + ')</span>' +
+              '<span class="fc-status-tag' + statusClass + '">' + statusText + '</span>' +
+            '</div>' +
+            '<div class="fc-body">' + bodyHtml + '</div>' +
+            '<div class="fc-hint">' + (isCardFlipped ? 'Mark Got It or Review Again below, or press Right Arrow for the next card.' : 'Click anywhere on this card (or press Space / Enter) to reveal the answer.') + '</div>' +
+          '</button>';
+
+        const activeCardBtn = document.getElementById("activeFlashcard");
+        activeCardBtn.addEventListener("click", function () {
+          isCardFlipped = !isCardFlipped;
+          renderFlashcard(true);
+        });
+        if (restoreCardFocus) {
+          activeCardBtn.focus();
+        }
+      }
+
+      document.getElementById("cardFilters").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-card-cat]");
+        if (!btn) return;
+        cardCategory = btn.getAttribute("data-card-cat");
+        currentCardIndex = 0;
+        isCardFlipped = false;
+        renderCardFilters();
+        renderFlashcard();
+      });
+
+      document.getElementById("fcReviewOnlyBtn").addEventListener("click", function () {
+        reviewOnly = !reviewOnly;
+        this.setAttribute("aria-pressed", reviewOnly ? "true" : "false");
+        this.classList.toggle("btn-primary", reviewOnly);
+        currentCardIndex = 0;
+        isCardFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcShuffleBtn").addEventListener("click", function () {
+        for (let i = cardOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = cardOrder[i];
+          cardOrder[i] = cardOrder[j];
+          cardOrder[j] = temp;
+        }
+        currentCardIndex = 0;
+        isCardFlipped = false;
+        renderFlashcard();
+        announce("Flashcard deck shuffled.");
+      });
+
+      document.getElementById("fcResetBtn").addEventListener("click", function () {
+        cardProgress = {};
+        saveState("pire_flashcards_v1", cardProgress);
+        reviewOnly = false;
+        const revBtn = document.getElementById("fcReviewOnlyBtn");
+        revBtn.setAttribute("aria-pressed", "false");
+        revBtn.classList.remove("btn-primary");
+        currentCardIndex = 0;
+        isCardFlipped = false;
+        renderFlashcard();
+        announce("Flashcard progress reset.");
+      });
+
+      document.getElementById("fcFlipBtn").addEventListener("click", function () {
+        isCardFlipped = !isCardFlipped;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcPrevBtn").addEventListener("click", function () {
+        const cards = getVisibleCards();
+        if (!cards.length) return;
+        currentCardIndex = (currentCardIndex - 1 + cards.length) % cards.length;
+        isCardFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById("fcNextBtn").addEventListener("click", function () {
+        const cards = getVisibleCards();
+        if (!cards.length) return;
+        currentCardIndex = (currentCardIndex + 1) % cards.length;
+        isCardFlipped = false;
+        renderFlashcard();
+      });
+
+      function markCurrentCard(status) {
+        const cards = getVisibleCards();
+        if (!cards.length) return;
+        const card = cards[currentCardIndex];
+        cardProgress[card.id] = status;
+        saveState("pire_flashcards_v1", cardProgress);
+        const updatedCards = getVisibleCards();
+        if (updatedCards.length && !reviewOnly) {
+          currentCardIndex = (currentCardIndex + 1) % updatedCards.length;
+        } else if (currentCardIndex >= updatedCards.length) {
+          currentCardIndex = 0;
+        }
+        isCardFlipped = false;
+        renderFlashcard();
+        announce("Marked card as " + (status === "got" ? "Got It" : "Review Again") + ".");
+      }
+
+      document.getElementById("fcMarkGotBtn").addEventListener("click", function () {
+        markCurrentCard("got");
+      });
+
+      document.getElementById("fcMarkReviewBtn").addEventListener("click", function () {
+        markCurrentCard("review");
+      });
+
+      /* Keyboard shortcuts when Cards tab is active */
+      document.addEventListener("keydown", function (e) {
+        const cardsActive = document.getElementById("panel-cards").classList.contains("active");
+        if (!cardsActive) return;
+        if (e.target && e.target.closest && e.target.closest(".tab-bar")) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea") return;
+
+        if (e.key === "ArrowRight") {
+          const cards = getVisibleCards();
+          if (cards.length) {
+            e.preventDefault();
+            currentCardIndex = (currentCardIndex + 1) % cards.length;
+            isCardFlipped = false;
+            renderFlashcard(e.target && e.target.id === "activeFlashcard");
+          }
+        } else if (e.key === "ArrowLeft") {
+          const cards = getVisibleCards();
+          if (cards.length) {
+            e.preventDefault();
+            currentCardIndex = (currentCardIndex - 1 + cards.length) % cards.length;
+            isCardFlipped = false;
+            renderFlashcard(e.target && e.target.id === "activeFlashcard");
+          }
+        } else if ((e.key === " " || e.key === "Enter") && tag !== "button" && tag !== "a") {
+          const cards = getVisibleCards();
+          if (cards.length) {
+            e.preventDefault();
+            isCardFlipped = !isCardFlipped;
+            renderFlashcard(true);
+          }
+        }
+      });
+
+      /* -----------------------------
+         Tab 4: Mastery Quiz Arena
+      ----------------------------- */
+      let activeQuestionIds = QUIZ_QUESTIONS.map(function (q) { return q.id; });
+      let quizAnswers = loadState("pire_quiz_v1", {});
+      let currentQuizIdx = 0;
+      let isRetryMode = false;
+
+      function getQuestionById(id) {
+        for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+          if (QUIZ_QUESTIONS[i].id === id) return QUIZ_QUESTIONS[i];
+        }
+        return QUIZ_QUESTIONS[0];
+      }
+
+      function renderQuiz() {
+        const total = activeQuestionIds.length;
+        if (currentQuizIdx >= total) currentQuizIdx = 0;
+        const q = getQuestionById(activeQuestionIds[currentQuizIdx]);
+
+        let answeredCount = 0;
+        let correctCount = 0;
+        const missedIds = [];
+
+        activeQuestionIds.forEach(function (id) {
+          const item = getQuestionById(id);
+          if (Object.prototype.hasOwnProperty.call(quizAnswers, id)) {
+            answeredCount += 1;
+            if (quizAnswers[id] === item.correct) {
+              correctCount += 1;
+            } else {
+              missedIds.push(id);
+            }
+          }
+        });
+
+        document.getElementById("quizModeLabel").textContent = isRetryMode
+          ? "Retry Missed Questions (" + total + " Questions)"
+          : "Full Mastery Quiz (" + total + " Questions)";
+
+        document.getElementById("quizScoreText").textContent =
+          "Answered: " + answeredCount + " / " + total + " · Correct: " + correctCount;
+
+        const retryBtn = document.getElementById("quizRetryMissedBtn");
+        if (missedIds.length > 0 && answeredCount === total) {
+          retryBtn.hidden = false;
+          retryBtn.textContent = "Retry Missed Questions (" + missedIds.length + ")";
+        } else {
+          retryBtn.hidden = true;
+        }
+
+        /* Dots */
+        const dotsEl = document.getElementById("quizDots");
+        dotsEl.innerHTML = activeQuestionIds.map(function (id, idx) {
+          const item = getQuestionById(id);
+          let cls = "q-dot";
+          if (idx === currentQuizIdx) cls += " current";
+          if (Object.prototype.hasOwnProperty.call(quizAnswers, id)) {
+            cls += quizAnswers[id] === item.correct ? " correct" : " wrong";
+          }
+          return '<button type="button" class="' + cls + '" data-q-jump="' + idx + '" aria-label="Question ' + (idx + 1) + '">' + (idx + 1) + '</button>';
+        }).join("");
+
+        /* Question Card */
+        const hasAnswered = Object.prototype.hasOwnProperty.call(quizAnswers, q.id);
+        const chosen = quizAnswers[q.id];
+        const letters = ["A", "B", "C", "D"];
+
+        const optionsHtml = q.options.map(function (opt, idx) {
+          let cls = "option-btn";
+          if (hasAnswered) {
+            if (idx === q.correct) cls += " opt-correct";
+            else if (idx === chosen) cls += " opt-wrong";
+          }
+          return (
+            '<button type="button" class="' + cls + '" data-q-option="' + idx + '"' + (hasAnswered ? ' disabled' : '') + '>' +
+              '<span class="option-letter">' + letters[idx] + '</span>' +
+              '<span>' + escapeHtml(opt) + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        const feedbackHtml = hasAnswered
+          ? '<div class="quiz-feedback ' + (chosen === q.correct ? 'correct' : 'wrong') + '">' +
+              '<strong>' + (chosen === q.correct ? 'Correct!' : 'Not quite — correct answer is ' + letters[q.correct] + '.') + '</strong> ' +
+              escapeHtml(q.explanation) +
+            '</div>'
+          : '';
+
+        const quoteHtml = q.quote ? '<blockquote class="quiz-quote">' + escapeHtml(q.quote) + '</blockquote>' : '';
+
+        document.getElementById("quizCard").innerHTML =
+          '<div class="lab-meta">' +
+            '<span class="module-badge">Module ' + q.module.slice(1) + ' · ' + escapeHtml(q.topic) + '</span>' +
+            '<span style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">Question ' + (currentQuizIdx + 1) + ' of ' + total + '</span>' +
+          '</div>' +
+          '<p class="quiz-prompt">' + escapeHtml(q.prompt) + '</p>' +
+          quoteHtml +
+          '<div class="options-list">' + optionsHtml + '</div>' +
+          feedbackHtml +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn" id="qPrevBtn"' + (currentQuizIdx === 0 ? ' disabled' : '') + '>Previous Question</button>' +
+            '<button type="button" class="btn btn-primary" id="qNextBtn"' + (currentQuizIdx === total - 1 ? ' disabled' : '') + '>Next Question</button>' +
+          '</div>';
+
+        /* Breakdown Summary when complete */
+        const summaryEl = document.getElementById("quizSummary");
+        if (answeredCount === total) {
+          const pct = Math.round((correctCount / total) * 100);
+          const modStats = {};
+          ["M1", "M2", "M3", "M4", "M5", "M6"].forEach(function (m) {
+            modStats[m] = { total: 0, correct: 0 };
+          });
+          activeQuestionIds.forEach(function (id) {
+            const item = getQuestionById(id);
+            modStats[item.module].total += 1;
+            if (quizAnswers[id] === item.correct) modStats[item.module].correct += 1;
+          });
+
+          const cardsHtml = MODULES.filter(function (m) { return modStats[m.id].total > 0; }).map(function (m) {
+            const st = modStats[m.id];
+            const mPct = Math.round((st.correct / st.total) * 100);
+            return (
+              '<div class="breakdown-card">' +
+                '<div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:700;margin-bottom:6px;">' +
+                  '<span>Module ' + m.num + '</span>' +
+                  '<span>' + st.correct + ' / ' + st.total + ' (' + mPct + '%)</span>' +
+                '</div>' +
+                '<div class="progress-track"><div class="progress-fill" style="width:' + mPct + '%;"></div></div>' +
+                '<div style="margin-top:6px;font-size:0.8rem;"><a href="' + escapeHtml(m.file) + '">Review Module ' + m.num + '</a></div>' +
+              '</div>'
+            );
+          }).join("");
+
+          summaryEl.hidden = false;
+          summaryEl.innerHTML =
+            '<h3 style="margin:0 0 6px;">Score Summary: ' + correctCount + ' / ' + total + ' (' + pct + '%)</h3>' +
+            '<p style="margin:0;color:var(--text-muted);font-size:0.92rem;">' +
+              (missedIds.length === 0
+                ? 'Outstanding work — you answered every question accurately across this set!'
+                : 'Strong progress! Click "Retry Missed Questions" above to practice only the ' + missedIds.length + ' question(s) you missed, or review the module links below.') +
+            '</p>' +
+            '<div class="breakdown-grid">' + cardsHtml + '</div>';
+        } else {
+          summaryEl.hidden = true;
+        }
+      }
+
+      document.getElementById("quizDots").addEventListener("click", function (e) {
+        const dot = e.target.closest("[data-q-jump]");
+        if (!dot) return;
+        currentQuizIdx = Number(dot.getAttribute("data-q-jump"));
+        renderQuiz();
+      });
+
+      document.getElementById("quizCard").addEventListener("click", function (e) {
+        const optBtn = e.target.closest("[data-q-option]");
+        if (optBtn) {
+          const q = getQuestionById(activeQuestionIds[currentQuizIdx]);
+          if (Object.prototype.hasOwnProperty.call(quizAnswers, q.id)) return;
+          const choice = Number(optBtn.getAttribute("data-q-option"));
+          quizAnswers[q.id] = choice;
+          if (!isRetryMode) saveState("pire_quiz_v1", quizAnswers);
+          renderQuiz();
+          announce(choice === q.correct ? "Correct answer." : "Incorrect answer. Check the explanation below.");
+          return;
+        }
+        if (e.target.id === "qPrevBtn" && currentQuizIdx > 0) {
+          currentQuizIdx -= 1;
+          renderQuiz();
+        } else if (e.target.id === "qNextBtn" && currentQuizIdx < activeQuestionIds.length - 1) {
+          currentQuizIdx += 1;
+          renderQuiz();
+        }
+      });
+
+      document.getElementById("quizRetryMissedBtn").addEventListener("click", function () {
+        const missed = activeQuestionIds.filter(function (id) {
+          const item = getQuestionById(id);
+          return Object.prototype.hasOwnProperty.call(quizAnswers, id) && quizAnswers[id] !== item.correct;
+        });
+        if (!missed.length) return;
+        isRetryMode = true;
+        activeQuestionIds = missed;
+        quizAnswers = {};
+        currentQuizIdx = 0;
+        renderQuiz();
+        announce("Started retry mode with " + missed.length + " missed questions.");
+      });
+
+      document.getElementById("quizRestartBtn").addEventListener("click", function () {
+        isRetryMode = false;
+        activeQuestionIds = QUIZ_QUESTIONS.map(function (q) { return q.id; });
+        quizAnswers = {};
+        saveState("pire_quiz_v1", quizAnswers);
+        currentQuizIdx = 0;
+        renderQuiz();
+        announce("Restarted full 20-question quiz.");
+      });
+
+      /* -----------------------------
+         Tab 5: ELF Phrasebank
+      ----------------------------- */
+      const PHRASE_CATS = ["All", "Intro", "Gap", "Method", "Results", "Comparison", "Hedging", "Limitations", "Q&A", "International Emails"];
+      let phraseCat = "All";
+      let phraseQuery = "";
+
+      function copyTextToClipboard(text, callback) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            callback(true);
+          }).catch(function () {
+            fallbackCopy(text, callback);
+          });
+        } else {
+          fallbackCopy(text, callback);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        callback(ok);
+      }
+
+      function renderPhraseFilters() {
+        const container = document.getElementById("phraseFilters");
+        container.innerHTML = PHRASE_CATS.map(function (cat) {
+          const count = cat === "All" ? PHRASEBANK.length : PHRASEBANK.filter(function (p) { return p.cat === cat; }).length;
+          return '<button type="button" class="chip' + (phraseCat === cat ? ' active' : '') + '" data-phrase-cat="' + escapeHtml(cat) + '">' + escapeHtml(cat) + ' (' + count + ')</button>';
+        }).join("");
+      }
+
+      function renderPhrases() {
+        const q = phraseQuery.trim().toLowerCase();
+        const items = PHRASEBANK.filter(function (p) {
+          if (phraseCat !== "All" && p.cat !== phraseCat) return false;
+          if (!q) return true;
+          return (p.text + " " + p.note + " " + p.cat).toLowerCase().indexOf(q) !== -1;
+        });
+
+        document.getElementById("phraseCountLine").textContent =
+          "Showing " + items.length + " of " + PHRASEBANK.length + " clean ELF sentence templates.";
+
+        const grid = document.getElementById("phraseGrid");
+        if (!items.length) {
+          grid.innerHTML = '<div class="empty-state">No templates matched your search. Clear the search box or pick another category.</div>';
+          return;
+        }
+
+        grid.innerHTML = items.map(function (p) {
+          return (
+            '<article class="phrase-card">' +
+              '<div class="phrase-head">' +
+                '<span class="module-badge">' + escapeHtml(p.cat) + '</span>' +
+                '<button type="button" class="btn copy-btn" data-copy-id="' + p.id + '">Copy</button>' +
+              '</div>' +
+              '<p class="phrase-text">' + formatPhraseSlots(p.text) + '</p>' +
+              '<p class="phrase-note">' + escapeHtml(p.note) + '</p>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      document.getElementById("phraseFilters").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-phrase-cat]");
+        if (!btn) return;
+        phraseCat = btn.getAttribute("data-phrase-cat");
+        renderPhraseFilters();
+        renderPhrases();
+      });
+
+      document.getElementById("phraseSearch").addEventListener("input", function (e) {
+        phraseQuery = e.target.value;
+        renderPhrases();
+      });
+
+      document.getElementById("phraseGrid").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-copy-id]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-copy-id");
+        let target = null;
+        for (let i = 0; i < PHRASEBANK.length; i++) {
+          if (PHRASEBANK[i].id === id) { target = PHRASEBANK[i]; break; }
+        }
+        if (!target) return;
+        copyTextToClipboard(target.text, function (ok) {
+          btn.textContent = ok ? "Copied!" : "Select Text";
+          if (ok) btn.classList.add("copied");
+          announce(ok ? "Copied phrase to clipboard." : "Could not copy automatically.");
+          window.setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("copied");
+          }, 1800);
+        });
+      });
+
+      /* -----------------------------
+         Initialize All Views
+      ----------------------------- */
+      renderOverview();
+      renderChecklist();
+      renderLabFilters();
+      renderLabList();
+      renderCardFilters();
+      renderFlashcard();
+      renderQuiz();
+      renderPhraseFilters();
+      renderPhrases();
+
+      const savedTab = loadState("pire_active_tab", "overview");
+      const validTabs = ["overview", "lab", "cards", "quiz", "phrases"];
+      activateTab(validTabs.indexOf(savedTab) !== -1 ? savedTab : "overview", false);
+    })();
+  </script>
+  <script src="../embed-bridge.js" data-rkr-lab="academic-research-english"></script>
+</body>
+</html>

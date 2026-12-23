@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan's Interactive Ecology Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23E4F0EA' stroke='%231F4E3D' stroke-width='3'/%3E%3Cpath d='M13 31C13 19 22 12 34 12C34 24 27 33 15 33' fill='%233A7D5E' fill-opacity='0.3' stroke='%231F4E3D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 33C19 27 25 21 33 13' stroke='%231F4E3D' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+            <circle cx="24" cy="24" r="22" fill="#E4F0EA" stroke="#1F4E3D" stroke-width="2"/>
+            <path d="M13 31C13 19 22 12 34 12C34 24 27 33 15 33" fill="#3A7D5E" fill-opacity="0.22" stroke="#1F4E3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 33C19 27 25 21 33 13" stroke="#1F4E3D" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="33" cy="31" r="4" fill="#C86D3B"/>
+            <circle cx="16" cy="17" r="2.8" fill="#2C6E8A"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Ryan's Interactive Ecology Lab</h1>
+          <p class="brand-sub">Field Notebook &amp; Science Museum • One discovery at a time across all 8 Ecology modules</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="progress-widget" aria-label="Learning progress">
+          <div class="progress-stats">
+            <span id="progress-modules-label">Explored: <strong>0/8</strong> modules</span>
+            <span class="dot-sep" aria-hidden="true">•</span>
+            <span id="progress-quiz-label">Quiz: <strong>—</strong></span>
+          </div>
+          <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+            <div class="progress-bar-fill" id="overall-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="header-links">
+          <a href="../00-START-HERE-ROADMAP.md" class="chip-link" title="Open the reading roadmap">Roadmap</a>
+          <a href="../09-ecology-field-glossary-and-cheat-sheets.md" class="chip-link" title="Open the A-Z field glossary">Glossary</a>
+          <button type="button" class="icon-btn" id="reset-progress-btn" title="Reset saved progress" aria-label="Reset saved progress">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 10a6.5 6.5 0 1 0 1.9-4.6L3.5 7.3"/>
+              <path d="M3.5 3.5v3.8h3.8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tab-nav" aria-label="Ecology Lab sections">
+      <div class="tab-list" role="tablist" id="main-tablist">
+        <button type="button" class="tab-btn active" role="tab" id="tab-map" aria-selected="true" aria-controls="panel-map" data-tab="map">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5l5-2 4 2 5-2v12l-5 2-4-2-5 2V5z"/><path d="M8 3v12M12 5v12"/></svg>
+          <span>The Big Map</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-energy" aria-selected="false" aria-controls="panel-energy" data-tab="energy">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3L2.5 17h15L10 3z"/><path d="M5.5 11.5h9M7.3 8h5.4"/></svg>
+          <span>Energy Pyramid</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-cycles" aria-selected="false" aria-controls="panel-cycles" data-tab="cycles">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 0 1-11.2 4.5"/><path d="M3.5 10A6.5 6.5 0 0 1 14.7 5.5"/><path d="M14.5 2.8v3h-3M5.5 17.2v-3h3"/></svg>
+          <span>Nature's Cycles</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-populations" aria-selected="false" aria-controls="panel-populations" data-tab="populations">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 16.5h14M3 3.5v13"/><path d="M4.5 15c2.5-.2 4-2.5 5.2-6 1.2-3.2 2.8-4.5 6.3-4.5"/></svg>
+          <span>Populations</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-foodweb" aria-selected="false" aria-controls="panel-foodweb" data-tab="foodweb">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="4.5" r="2.2"/><circle cx="4.5" cy="14.5" r="2.2"/><circle cx="15.5" cy="14.5" r="2.2"/><path d="M8.7 6.3L5.7 12.5M11.3 6.3l3 6.2M6.8 14.5h6.4"/></svg>
+          <span>Food Web Lab</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-biomes" aria-selected="false" aria-controls="panel-biomes" data-tab="biomes">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.8 10h14.4M10 2.5c2.2 2 3.2 4.7 3.2 7.5S12.2 15.5 10 17.5C7.8 15.5 6.8 12.8 6.8 10S7.8 4.5 10 2.5z"/></svg>
+          <span>Biome Builder</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" data-tab="quiz">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M6.5 8.5h7M6.5 12h4.5"/></svg>
+          <span>Cards &amp; Quiz</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-container">
+    <!-- ==================== TAB 1: THE BIG MAP ==================== -->
+    <section id="panel-map" class="tab-panel active" role="tabpanel" aria-labelledby="tab-map">
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">8-Module Guided Explorer</span>
+          <h2>The Big Map of Ecology</h2>
+          <p>Ecology zooms smoothly from a single living organism all the way up to planet Earth. Pick any stepping stone below to explore one calm, bite-sized chapter at a time.</p>
+        </div>
+        <div class="scale-legend" aria-label="Scale progression">
+          <span>Single Organism</span>
+          <span aria-hidden="true">→</span>
+          <span>Ecosystems</span>
+          <span aria-hidden="true">→</span>
+          <span>Whole Biosphere</span>
+        </div>
+      </div>
+
+      <div class="module-ladder" id="module-ladder" role="list" aria-label="8 Ecology modules">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <article class="module-detail-card" id="module-detail-card" aria-live="polite">
+        <!-- Populated dynamically by app.js -->
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: ENERGY PYRAMID & 10% RULE ==================== -->
+    <section id="panel-energy" class="tab-panel" role="tabpanel" aria-labelledby="tab-energy" hidden>
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Module 2 Interactive Lab</span>
+          <h2>Energy Pyramid &amp; The 10% Rule</h2>
+          <p>Only a small fraction of energy passes from one trophic level to the next — the rest leaves as heat. Switch to <strong>Biomagnification</strong> to see why persistent toxins behave in the exact opposite way!</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Energy lab mode">
+          <button type="button" class="seg-btn active" id="mode-energy-btn" data-energy-mode="energy">Energy Pyramid</button>
+          <button type="button" class="seg-btn" id="mode-biomag-btn" data-energy-mode="biomag">Biomagnification</button>
+        </div>
+      </div>
+
+      <div class="lab-grid two-col-wide">
+        <div class="card visual-card">
+          <div class="card-header-row">
+            <h3 id="pyramid-visual-title">Live Trophic Energy Pyramid</h3>
+            <span class="badge badge-amber" id="pyramid-heat-badge">90% lost as heat per step</span>
+          </div>
+          <div class="svg-stage" id="energy-pyramid-stage">
+            <!-- Live SVG rendered by app.js -->
+          </div>
+          <div class="callout callout-insight" id="energy-insight-box" aria-live="polite">
+            <!-- Dynamic scientific insight -->
+          </div>
+        </div>
+
+        <div class="controls-column">
+          <div class="card control-card">
+            <h3>Experiment Controls</h3>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="producer-energy-slider">Producer Energy (Level 1)</label>
+                <output id="producer-energy-out" class="mono-val">10,000 kcal</output>
+              </div>
+              <input type="range" id="producer-energy-slider" min="1000" max="100000" step="1000" value="10000">
+              <div class="preset-row">
+                <button type="button" class="mini-chip" data-energy-preset="1000">1,000</button>
+                <button type="button" class="mini-chip" data-energy-preset="10000">10,000</button>
+                <button type="button" class="mini-chip" data-energy-preset="50000">50,000</button>
+                <button type="button" class="mini-chip" data-energy-preset="100000">100,000</button>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="transfer-eff-slider">Transfer Efficiency</label>
+                <output id="transfer-eff-out" class="mono-val">10%</output>
+              </div>
+              <input type="range" id="transfer-eff-slider" min="5" max="20" step="1" value="10">
+              <p class="field-hint">Nature averages ~10%. The remaining <strong id="heat-loss-pct">90%</strong> fuels movement, warmth, cellular respiration, and unconsumed biomass.</p>
+            </div>
+
+            <div class="slider-group" id="biomag-control-group" hidden>
+              <div class="slider-label-row">
+                <label for="toxin-base-slider">Producer Toxin Level (e.g., Mercury/DDT)</label>
+                <output id="toxin-base-out" class="mono-val">0.05 ppm</output>
+              </div>
+              <input type="range" id="toxin-base-slider" min="0.01" max="0.50" step="0.01" value="0.05">
+              <p class="field-hint">Because predators eat many prey and fat-soluble toxins don't burn off as heat, concentration multiplies up each level (~10× per step).</p>
+            </div>
+          </div>
+
+          <div class="card info-stack-card">
+            <h3>Why Rarely 6+ Trophic Levels?</h3>
+            <p id="level6-math-note" class="calm-text"></p>
+            <details class="gentle-details">
+              <summary>Wait — can a pyramid ever be upside-down?</summary>
+              <p><strong>Biomass</strong> and <strong>Numbers</strong> pyramids can flip upside-down! For example, one giant oak tree (producer) can feed thousands of caterpillars, and tiny ocean phytoplankton reproduce so fast that a smaller standing mass feeds a larger mass of zooplankton. However, an <strong>Energy Pyramid</strong> is <em>never</em> inverted — energy always decreases going up.</p>
+            </details>
+            <details class="gentle-details">
+              <summary>Bioaccumulation vs. Biomagnification</summary>
+              <p><strong>Bioaccumulation</strong> happens inside <em>one organism</em> as toxins build up over its lifetime faster than it can clear them. <strong>Biomagnification</strong> happens <em>across trophic levels</em> as each predator concentrates the toxins from all the prey it eats.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: NATURE'S CYCLES TRACER ==================== -->
+    <section id="panel-cycles" class="tab-panel" role="tabpanel" aria-labelledby="tab-cycles" hidden>
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Module 3 Interactive Lab</span>
+          <h2>Nature's Recycling Cycles Tracer</h2>
+          <p><strong>Core Law:</strong> Energy flows one-way and exits as heat, but <em>matter cycles forever</em>. Click any stop on the diagram — or press <strong>Next Step</strong> — to follow an atom around Earth.</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Choose biogeochemical cycle">
+          <button type="button" class="seg-btn active" data-cycle="water">Water Cycle</button>
+          <button type="button" class="seg-btn" data-cycle="carbon">Carbon Cycle</button>
+          <button type="button" class="seg-btn" data-cycle="nitrogen">Nitrogen Cycle</button>
+        </div>
+      </div>
+
+      <div class="lab-grid two-col-wide">
+        <div class="card visual-card">
+          <div class="card-header-row">
+            <h3 id="cycle-title">The Water Cycle (H₂O)</h3>
+            <div class="cycle-transport">
+              <button type="button" class="btn btn-soft" id="cycle-prev-btn">← Prev</button>
+              <button type="button" class="btn btn-primary" id="cycle-next-btn">Next Step →</button>
+              <button type="button" class="btn btn-soft" id="cycle-play-btn" aria-pressed="false">▶ Auto-Trace</button>
+            </div>
+          </div>
+          <div class="svg-stage" id="cycle-svg-stage">
+            <!-- Interactive SVG cycle rendered by app.js -->
+          </div>
+          <div class="step-dots" id="cycle-step-dots" aria-label="Cycle steps"></div>
+        </div>
+
+        <div class="controls-column">
+          <div class="card step-inspector-card" id="cycle-step-inspector" aria-live="polite">
+            <!-- Current cycle step explanation -->
+          </div>
+          <div class="card info-stack-card">
+            <h3 id="cycle-key-rule-title">Key Rule to Remember</h3>
+            <p id="cycle-key-rule-body" class="calm-text"></p>
+            <details class="gentle-details">
+              <summary>What about the Phosphorus Cycle?</summary>
+              <p>Phosphorus (essential for DNA and cell membranes) is the cycle with <strong>no major atmospheric gas phase</strong>! Instead, it weathers slowly out of rocks into soil and water, enters plants and food webs, returns via decomposition, and settles into ocean sediments to form new rock over millions of years.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: POPULATIONS & CARRYING CAPACITY ==================== -->
+    <section id="panel-populations" class="tab-panel" role="tabpanel" aria-labelledby="tab-populations" hidden>
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Module 4 Interactive Lab</span>
+          <h2>Population &amp; Carrying Capacity Simulator</h2>
+          <p>Compare unchecked <strong>Exponential (J-curve)</strong> growth against realistic <strong>Logistic (S-curve)</strong> growth limited by Carrying Capacity (<em>K</em>), trigger real ecological events, or watch Predator–Prey waves!</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Population simulator mode">
+          <button type="button" class="seg-btn active" data-pop-mode="growth">J vs. S Curves</button>
+          <button type="button" class="seg-btn" data-pop-mode="predprey">Hare &amp; Lynx Cycles</button>
+        </div>
+      </div>
+
+      <div class="lab-grid two-col-wide">
+        <div class="card visual-card">
+          <div class="card-header-row">
+            <h3 id="pop-chart-title">Exponential (J) vs. Logistic (S) Growth</h3>
+            <div class="chart-legend" id="pop-chart-legend"></div>
+          </div>
+          <div class="svg-stage" id="pop-svg-stage">
+            <!-- Live SVG graph rendered by app.js -->
+          </div>
+          <div class="metrics-row" id="pop-metrics-row"></div>
+          <div class="callout callout-insight" id="pop-commentary" aria-live="polite"></div>
+        </div>
+
+        <div class="controls-column">
+          <div class="card control-card" id="pop-growth-controls">
+            <h3>Population Parameters</h3>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="pop-n0-slider">Initial Population (<em>N</em><sub>0</sub>)</label>
+                <output id="pop-n0-out" class="mono-val">20</output>
+              </div>
+              <input type="range" id="pop-n0-slider" min="5" max="200" step="5" value="20">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="pop-r-slider">Intrinsic Growth Rate (<em>r</em>)</label>
+                <output id="pop-r-out" class="mono-val">0.25</output>
+              </div>
+              <input type="range" id="pop-r-slider" min="0.05" max="0.60" step="0.01" value="0.25">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="pop-k-slider">Carrying Capacity (<em>K</em>)</label>
+                <output id="pop-k-out" class="mono-val">500</output>
+              </div>
+              <input type="range" id="pop-k-slider" min="100" max="1000" step="25" value="500">
+            </div>
+
+            <div class="event-panel">
+              <h4>Trigger an Ecological Event (at Year 18)</h4>
+              <p class="field-hint">Notice how <em>K</em> is NOT fixed forever — changing the environment changes carrying capacity!</p>
+              <div class="event-btn-grid">
+                <button type="button" class="event-btn active" data-pop-event="none">Steady Habitat</button>
+                <button type="button" class="event-btn" data-pop-event="drought">Drought (Lowers K)</button>
+                <button type="button" class="event-btn" data-pop-event="food">New Food (Raises K)</button>
+                <button type="button" class="event-btn" data-pop-event="disease">Disease Outbreak</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card control-card" id="pop-predprey-controls" hidden>
+            <h3>Snowshoe Hare &amp; Canada Lynx Controls</h3>
+            <p class="field-hint">Watch how predator peaks always <strong>lag slightly behind</strong> prey peaks in a repeating boom-and-bust dance.</p>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="hare-rate-slider">Hare Reproduction Rate</label>
+                <output id="hare-rate-out" class="mono-val">0.55</output>
+              </div>
+              <input type="range" id="hare-rate-slider" min="0.35" max="0.80" step="0.05" value="0.55">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="lynx-hunt-slider">Lynx Hunting Efficiency</label>
+                <output id="lynx-hunt-out" class="mono-val">0.022</output>
+              </div>
+              <input type="range" id="lynx-hunt-slider" min="0.014" max="0.032" step="0.002" value="0.022">
+            </div>
+
+            <button type="button" class="btn btn-soft full-width" id="predprey-reset-btn">Reset Classic 10-Year Cycle</button>
+          </div>
+
+          <div class="card info-stack-card">
+            <h3>The Math Behind the Curves</h3>
+            <p class="equation-pill">Exponential: <code>dN/dt = rN</code> &nbsp;|&nbsp; Logistic: <code>dN/dt = rN(1 − N/K)</code></p>
+            <details class="gentle-details">
+              <summary>Density-Dependent vs. Density-Independent Factors</summary>
+              <p><strong>Density-dependent</strong> limits (competition, disease, predation) hit harder when a population gets crowded. <strong>Density-independent</strong> events (wildfires, flash floods, deep freezes) strike regardless of crowd size.</p>
+            </details>
+            <details class="gentle-details">
+              <summary>r-Selected vs. K-Selected Species</summary>
+              <p><strong>r-selected</strong> species (dandelions, frogs, bacteria) make many offspring quickly with little parenting. <strong>K-selected</strong> species (elephants, whales, eagles) invest heavily in a few offspring and thrive near carrying capacity <em>K</em>.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: FOOD WEB & KEYSTONE CASCADE ==================== -->
+    <section id="panel-foodweb" class="tab-panel" role="tabpanel" aria-labelledby="tab-foodweb" hidden>
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Module 5 Interactive Sandbox</span>
+          <h2>Yellowstone Food Web &amp; Keystone Cascade</h2>
+          <p>A <strong>keystone species</strong> has a massive effect on its ecosystem relative to its numbers. Toggle Gray Wolves (or Beavers and Elk) below to watch a live <strong>trophic cascade</strong> ripple all the way down to the riverbank!</p>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="btn btn-soft" data-web-preset="healthy">Healthy (1995+)</button>
+          <button type="button" class="btn btn-amber" data-web-preset="no-wolves">No Wolves (1926)</button>
+          <button type="button" class="btn btn-soft" data-web-preset="no-beavers">No Beavers</button>
+        </div>
+      </div>
+
+      <div class="lab-grid two-col-wide">
+        <div class="card visual-card">
+          <div class="card-header-row">
+            <h3>Interactive Yellowstone Trophic Web</h3>
+            <span class="badge badge-sage" id="web-state-badge">Balanced Trophic Cascade</span>
+          </div>
+          <div class="svg-stage" id="foodweb-svg-stage">
+            <!-- Live interactive SVG food web rendered by app.js -->
+          </div>
+          <div class="web-legend">
+            <span><i class="legend-dot dot-green"></i> Supports / Feeds</span>
+            <span><i class="legend-dot dot-amber"></i> Keeps in Check (Predation / Browsing)</span>
+            <span><i class="legend-dot dot-muted"></i> Link Broken / Weakened</span>
+          </div>
+        </div>
+
+        <div class="controls-column">
+          <div class="card control-card">
+            <h3>Toggle Species in the Ecosystem</h3>
+            <p class="field-hint">Click any switch (or click a species node in the web!) to test what happens when it disappears.</p>
+
+            <div class="toggle-stack">
+              <label class="species-toggle keystone-toggle">
+                <div class="toggle-text">
+                  <strong>Gray Wolves <span class="keystone-tag">Keystone</span></strong>
+                  <small>Apex predator • Keeps elk moving &amp; balanced</small>
+                </div>
+                <input type="checkbox" id="toggle-wolves" checked>
+                <span class="switch-ui" aria-hidden="true"></span>
+              </label>
+
+              <label class="species-toggle">
+                <div class="toggle-text">
+                  <strong>Beavers <span class="engineer-tag">Engineer</span></strong>
+                  <small>Builds dams • Creates wetlands &amp; slows erosion</small>
+                </div>
+                <input type="checkbox" id="toggle-beavers" checked>
+                <span class="switch-ui" aria-hidden="true"></span>
+              </label>
+
+              <label class="species-toggle">
+                <div class="toggle-text">
+                  <strong>Elk <span class="herbivore-tag">Herbivore</span></strong>
+                  <small>Primary consumer • Browses young willow &amp; aspen shoots</small>
+                </div>
+                <input type="checkbox" id="toggle-elk" checked>
+                <span class="switch-ui" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="pop-bars-section">
+              <h4>Live Ecosystem Health &amp; Populations</h4>
+              <div id="foodweb-bars" class="web-bars-list">
+                <!-- Live animated bars rendered by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <div class="card cascade-story-card" id="foodweb-story" aria-live="polite">
+            <!-- Plain-English cascade explanation -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: BIOME BUILDER ==================== -->
+    <section id="panel-biomes" class="tab-panel" role="tabpanel" aria-labelledby="tab-biomes" hidden>
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Module 6 Interactive Lab</span>
+          <h2>Earth's Biome Builder &amp; Aquatic Zones</h2>
+          <p>Two simple climate ingredients — <strong>Temperature</strong> and <strong>Precipitation</strong> — sculpt almost all land biomes on Earth. Dial them in, click anywhere on the Whittaker plot, or dive into Aquatic Zones!</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Biome lab mode">
+          <button type="button" class="seg-btn active" data-biome-mode="terrestrial">Terrestrial Biomes</button>
+          <button type="button" class="seg-btn" data-biome-mode="aquatic">Aquatic Zones</button>
+        </div>
+      </div>
+
+      <!-- Terrestrial View -->
+      <div id="biome-terrestrial-view" class="lab-grid two-col-wide">
+        <div class="card visual-card">
+          <div class="card-header-row">
+            <h3>Whittaker Climate–Biome Plot</h3>
+            <span class="field-hint">Tip: Click directly on the plot or drag sliders!</span>
+          </div>
+          <div class="svg-stage" id="whittaker-svg-stage">
+            <!-- Interactive Whittaker SVG rendered by app.js -->
+          </div>
+          <div class="preset-row biome-presets" id="biome-preset-chips">
+            <!-- Quick climate buttons -->
+          </div>
+        </div>
+
+        <div class="controls-column">
+          <div class="card control-card">
+            <h3>Dial In Climate</h3>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="biome-temp-slider">Mean Annual Temperature</label>
+                <output id="biome-temp-out" class="mono-val">14°C (57°F)</output>
+              </div>
+              <input type="range" id="biome-temp-slider" min="-15" max="30" step="1" value="14">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="biome-precip-slider">Annual Precipitation</label>
+                <output id="biome-precip-out" class="mono-val">1,200 mm (47 in)</output>
+              </div>
+              <input type="range" id="biome-precip-slider" min="100" max="3500" step="50" value="1200">
+            </div>
+          </div>
+
+          <div class="card biome-result-card" id="biome-result-card" aria-live="polite">
+            <!-- Live Biome card -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Aquatic View -->
+      <div id="biome-aquatic-view" class="lab-grid two-col-wide" hidden>
+        <div class="card visual-card">
+          <div class="card-header-row">
+            <h3>Ocean Depth &amp; Light Zones Explorer</h3>
+            <span class="badge badge-blue" id="aquatic-depth-badge">Depth: 50 m</span>
+          </div>
+          <div class="svg-stage" id="aquatic-svg-stage">
+            <!-- Interactive depth/light SVG rendered by app.js -->
+          </div>
+          <div class="slider-group aquatic-slider-wrap">
+            <div class="slider-label-row">
+              <label for="ocean-depth-slider">Submersible Depth (Click any layer or slide!)</label>
+              <output id="ocean-depth-out" class="mono-val">50 m</output>
+            </div>
+            <input type="range" id="ocean-depth-slider" min="0" max="4200" step="25" value="50">
+          </div>
+        </div>
+
+        <div class="controls-column">
+          <div class="card aquatic-detail-card" id="aquatic-detail-card" aria-live="polite">
+            <!-- Live zone info -->
+          </div>
+          <div class="card info-stack-card">
+            <h3>Freshwater &amp; Coastal Quick Switch</h3>
+            <div class="preset-row" id="freshwater-chips">
+              <button type="button" class="mini-chip active" data-fresh="wetlands">Wetlands</button>
+              <button type="button" class="mini-chip" data-fresh="estuaries">Estuaries</button>
+              <button type="button" class="mini-chip" data-fresh="lakes">Lakes &amp; Turnover</button>
+              <button type="button" class="mini-chip" data-fresh="rivers">Rivers &amp; Streams</button>
+            </div>
+            <p id="freshwater-note" class="calm-text" style="margin-top: 0.75rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: FLASHCARDS & MASTERY QUIZ ==================== -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Modules 1–8 Mastery Studio</span>
+          <h2>Flashcards &amp; Scenario Mastery Quiz</h2>
+          <p>Practice <strong>32 bite-sized flashcards</strong> across all 8 modules, then test your real-world ecology instincts with our <strong>16-question scenario quiz</strong> (instant explanations after every question!).</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Study mode">
+          <button type="button" class="seg-btn active" data-study-mode="flashcards">Flashcards (32)</button>
+          <button type="button" class="seg-btn" data-study-mode="quiz">Scenario Quiz (16)</button>
+        </div>
+      </div>
+
+      <!-- Flashcards View -->
+      <div id="study-flashcards-view">
+        <div class="card flashcard-toolbar">
+          <div class="filter-chips" id="fc-module-filters" role="group" aria-label="Filter flashcards by module">
+            <!-- Filter buttons M1..M8 + All -->
+          </div>
+          <div class="fc-actions-right">
+            <label class="inline-check">
+              <input type="checkbox" id="fc-unmastered-only">
+              <span>Unmastered only</span>
+            </label>
+            <button type="button" class="btn btn-soft" id="fc-shuffle-btn">Shuffle</button>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="fc-meta-row">
+            <span id="fc-counter" class="mono-val">Card 1 of 32</span>
+            <span id="fc-mastered-count" class="badge badge-sage">0 / 32 mastered</span>
+          </div>
+
+          <div class="flip-card-wrap">
+            <button type="button" class="flip-card" id="flashcard-btn" aria-label="Flip flashcard">
+              <div class="flip-card-inner" id="flashcard-inner">
+                <div class="flip-face flip-front">
+                  <span class="fc-module-tag" id="fc-front-module">Module 1</span>
+                  <h3 id="fc-front-term">Loading…</h3>
+                  <p class="fc-prompt" id="fc-front-prompt"></p>
+                  <span class="fc-hint">Click card or press Space to flip ↻</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <span class="fc-module-tag" id="fc-back-module">Module 1</span>
+                  <p class="fc-answer" id="fc-back-answer"></p>
+                  <div class="fc-hook" id="fc-back-hook"></div>
+                  <span class="fc-hint">Click card to flip back ↺</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="fc-controls">
+            <button type="button" class="btn btn-soft" id="fc-prev-btn">← Previous</button>
+            <button type="button" class="btn btn-primary" id="fc-flip-btn">Flip Card</button>
+            <button type="button" class="btn btn-sage" id="fc-master-btn">Mark Mastered ✓</button>
+            <button type="button" class="btn btn-soft" id="fc-next-btn">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz View -->
+      <div id="study-quiz-view" hidden>
+        <div class="card quiz-card" id="quiz-container" aria-live="polite">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Complete Ecology for Ryan</strong> • Offline Interactive Field Lab</p>
+      <div class="footer-links">
+        <a href="../00-START-HERE-ROADMAP.md">Start Here Roadmap</a>
+        <a href="../09-ecology-field-glossary-and-cheat-sheets.md">A–Z Glossary &amp; Cheat Sheets</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="ecology"></script>
+</body>
+</html>

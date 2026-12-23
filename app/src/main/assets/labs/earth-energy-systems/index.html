@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth &amp; Energy Systems Interactive Lab</title>
+  <link rel="stylesheet" href="./tailwind-offline.css" />
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #475569;
+      --content: #f1f5f9;
+      --link: #0284c7;
+      --code-foreground: #0f172a;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #16a34a;
+      --chart-6: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    input[type="range"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+    .pill-success {
+      background: color-mix(in srgb, var(--success) 16%, var(--card));
+      border-color: color-mix(in srgb, var(--success) 48%, var(--border));
+    }
+    .pill-warning {
+      background: color-mix(in srgb, var(--warning) 16%, var(--card));
+      border-color: color-mix(in srgb, var(--warning) 48%, var(--border));
+    }
+    .pill-error {
+      background: color-mix(in srgb, var(--error) 16%, var(--card));
+      border-color: color-mix(in srgb, var(--error) 48%, var(--border));
+    }
+    .pill-primary {
+      background: color-mix(in srgb, var(--primary) 14%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    }
+    .pill-chart2 {
+      background: color-mix(in srgb, var(--chart-2) 14%, var(--card));
+      border-color: color-mix(in srgb, var(--chart-2) 45%, var(--border));
+    }
+    .mission-done {
+      background: color-mix(in srgb, var(--success) 12%, var(--card));
+      border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+    }
+    .stage-active {
+      background: color-mix(in srgb, var(--primary) 12%, var(--card));
+      border-color: var(--primary);
+    }
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 min-w-0">
+
+    <!-- Header & Mission Progress -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8"></path>
+              <path d="M3.6 15h16.8"></path>
+              <path d="M11.5 3a17 17 0 0 0 0 18"></path>
+              <path d="M12.5 3a17 17 0 0 1 0 18"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)] leading-snug">
+              Earth &amp; Energy Systems Studio
+            </h1>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Hands-on physics lab for Ryan — tweak knobs, break balances, and watch Earth respond.
+            </p>
+          </div>
+        </div>
+
+        <!-- Compact Mission Progress -->
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3.5 py-2.5 sm:min-w-[230px] shrink-0">
+          <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-1.5">
+            <span class="text-[var(--muted-foreground)]">Lab Missions</span>
+            <span id="mission-count" class="font-mono tabular-nums text-[var(--foreground)]">0 / 8 Complete</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden">
+            <div id="mission-bar" class="h-full rounded-full bg-[var(--success)] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="mission-badge-banner" class="hidden rounded-lg border px-3.5 py-2.5 text-xs sm:text-sm font-medium pill-success flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span>Master Earth Systems Engineer unlocked! You completed all 8 physics experiments!</span>
+      </div>
+
+      <!-- Scrollable Tab Strip -->
+      <nav class="tab-strip flex overflow-x-auto whitespace-nowrap gap-2 pt-1 pb-1" role="tablist" aria-label="Physics Simulators">
+        <button id="tab-btn-climate" type="button" role="tab" aria-selected="true" aria-controls="panel-climate"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path></svg>
+          1. Climate Thermostat
+        </button>
+        <button id="tab-btn-energy" type="button" role="tab" aria-selected="false" aria-controls="panel-energy"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          2. Energy &amp; 2nd Law
+        </button>
+        <button id="tab-btn-carbon" type="button" role="tab" aria-selected="false" aria-controls="panel-carbon"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+          3. Carbon Bathtub
+        </button>
+        <button id="tab-btn-grid" type="button" role="tab" aria-selected="false" aria-controls="panel-grid"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"></rect><line x1="22" y1="11" x2="22" y2="13"></line><line x1="6" y1="11" x2="6" y2="13"></line><line x1="10" y1="11" x2="10" y2="13"></line></svg>
+          4. 24h City Power Grid
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: EARTH'S ENERGY BUDGET & CLIMATE THERMOSTAT                   -->
+    <!-- =================================================================== -->
+    <section id="panel-climate" role="tabpanel" aria-labelledby="tab-btn-climate" class="space-y-4 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
+        <!-- Left Controls Column -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">Climate Controls</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Adjust sunlight, reflectivity, and CO&#8322;</p>
+            </div>
+            <button id="c-reset" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              Reset
+            </button>
+          </div>
+
+          <!-- CO2 Quick Presets -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold text-[var(--muted-foreground)]">Quick Climate Eras (CO&#8322; Presets)</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="c-preset-0" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">No Greenhouse (0)</button>
+              <button id="c-preset-180" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Ice Age (180)</button>
+              <button id="c-preset-280" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Pre-Industrial (280)</button>
+              <button id="c-preset-420" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Today (420)</button>
+              <button id="c-preset-700" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">High Emissions (700)</button>
+            </div>
+          </div>
+
+          <!-- Sliders -->
+          <div class="space-y-3.5 pt-1">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs gap-2">
+                <label for="c-solar" class="font-semibold text-[var(--foreground)]">Solar Brightness</label>
+                <span id="c-solar-val" class="font-mono tabular-nums text-[var(--foreground)] font-semibold">100% (340 W/m&#178;)</span>
+              </div>
+              <input id="c-solar" type="range" min="90" max="110" step="0.5" value="100" class="w-full" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>90% Dim Sun</span>
+                <span>100% Today</span>
+                <span>110% Bright</span>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs gap-2">
+                <label for="c-albedo" class="font-semibold text-[var(--foreground)]">Base Surface Albedo (&alpha;)</label>
+                <span id="c-albedo-val" class="font-mono tabular-nums text-[var(--foreground)] font-semibold">0.30 (30% reflected)</span>
+              </div>
+              <input id="c-albedo" type="range" min="0.10" max="0.60" step="0.01" value="0.30" class="w-full" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>0.10 Dark Ocean</span>
+                <span>0.30 Earth Avg</span>
+                <span>0.60 Ice World</span>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs gap-2">
+                <label for="c-co2" class="font-semibold text-[var(--foreground)]">CO&#8322; Concentration</label>
+                <span id="c-co2-val" class="font-mono tabular-nums text-[var(--foreground)] font-semibold">420 ppm</span>
+              </div>
+              <input id="c-co2" type="range" min="0" max="1000" step="5" value="420" class="w-full" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>0 ppm</span>
+                <span>280 Pre-Ind</span>
+                <span>1000 ppm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ice-Albedo Feedback Toggle -->
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-3">
+              <label for="c-feedback" class="text-xs sm:text-sm font-semibold text-[var(--foreground)] cursor-pointer flex items-center gap-2">
+                <input id="c-feedback" type="checkbox" class="w-4 h-4 accent-[var(--primary)] rounded cursor-pointer" />
+                Ice-Albedo Feedback Loop
+              </label>
+              <span id="c-feedback-status" class="text-xs font-mono tabular-nums font-semibold px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">OFF</span>
+            </div>
+            <p id="c-feedback-note" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              When ON, cooling grows bright ice (&uarr; albedo &rarr; even colder!) and warming melts ice (&darr; albedo &rarr; even warmer!).
+            </p>
+          </div>
+
+          <!-- Collapsible Physics Box -->
+          <details class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 text-xs space-y-2">
+            <summary class="font-semibold text-[var(--foreground)] flex items-center justify-between gap-2">
+              <span>Peek at the Physics (No Scary Jargon!)</span>
+              <span class="text-[var(--muted-foreground)]">Click to expand</span>
+            </summary>
+            <div class="pt-2 space-y-2 text-[var(--muted-foreground)] leading-relaxed border-t border-[var(--card-border)]">
+              <p>
+                <strong class="text-[var(--foreground)]">1. Bare-Rock Balance:</strong> Sunlight delivers ~340 W/m&#178; averaged over Earth. Albedo (&alpha; = 0.30) reflects 30%, leaving ~238 W/m&#178; absorbed. By Stefan-Boltzmann's law, <span class="font-mono text-[var(--foreground)]">T&#8320; = (F_abs / &sigma;)^(1/4)</span> gives <strong class="text-[var(--foreground)]">&minus;18.6&deg;C</strong> without greenhouse gases!
+              </p>
+              <p>
+                <strong class="text-[var(--foreground)]">2. Real Greenhouse Effect:</strong> CO&#8322; and H&#8322;O molecules absorb outgoing infrared (IR) light and re-emit it in all directions — pushing Earth's final space-bound IR emission to a higher, colder layer of air. It's <em>not</em> a glass roof trapping convection; it slows heat escape until the surface warms ~32&deg;C to reach balance!
+              </p>
+              <p>
+                <strong class="text-[var(--foreground)]">3. Logarithmic Control Knob:</strong> Every doubling of CO&#8322; (e.g., 280 &rarr; 560 ppm) adds <span class="font-mono text-[var(--foreground)]">+3.7 W/m&#178;</span> of forcing and ~<strong class="text-[var(--foreground)]">+3.0&deg;C</strong> of long-term equilibrium warming. At 420 ppm today, Earth's equilibrium target is ~15.8&deg;C (actual measured temp is ~15.2&deg;C and still catching up as oceans warm).
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Right Visual & Telemetry Column -->
+        <div class="lg:col-span-7 space-y-4 min-w-0">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+            <!-- Top Metric Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 min-w-0">
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Equilibrium Temp</div>
+                <div id="c-temp-c" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-[var(--foreground)]">+15.8&deg;C</div>
+                <div id="c-temp-f" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">60.4&deg;F</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Radiative Forcing</div>
+                <div id="c-forcing" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-[var(--foreground)]">+2.17</div>
+                <div class="text-xs text-[var(--muted-foreground)]">W/m&#178; vs 1850</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Effective Albedo</div>
+                <div id="c-eff-albedo" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-[var(--foreground)]">0.30</div>
+                <div id="c-absorbed" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">238 W/m&#178; in</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Greenhouse Boost</div>
+                <div id="c-gh-boost" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-[var(--foreground)]">+34.2&deg;C</div>
+                <div id="c-state-badge" class="text-xs font-semibold truncate text-[var(--foreground)]">Modern Earth</div>
+              </div>
+            </div>
+
+            <!-- Thermometer Strip -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span>&minus;45&deg;C Snowball</span>
+                <span>0&deg;C Freezing</span>
+                <span>+14&deg;C Pre-Ind</span>
+                <span>+30&deg;C Hothouse</span>
+              </div>
+              <div class="relative h-3.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] overflow-hidden">
+                <div id="c-gauge-fill" class="h-full rounded-full transition-all duration-200" style="width: 80%; background: var(--chart-1);"></div>
+                <div id="c-gauge-marker" class="absolute top-0 bottom-0 w-1 bg-[var(--foreground)] transition-all duration-200" style="left: 80%;"></div>
+              </div>
+            </div>
+
+            <!-- Animated Energy Budget Canvas -->
+            <div class="w-full rounded-lg border border-[var(--card-border)] bg-[var(--content)] overflow-hidden">
+              <canvas id="climate-canvas" aria-label="Animated Earth energy budget diagram showing solar radiation, albedo reflection, and greenhouse infrared re-radiation"></canvas>
+            </div>
+          </div>
+
+          <!-- Tab 1 Mini-Missions -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+            <div id="m-climate-1" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-start gap-2.5">
+              <span class="mission-icon mt-0.5 text-sm font-bold text-[var(--muted-foreground)]" aria-hidden="true">&#9711;</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[var(--foreground)]">Try This #1: Freeze the Planet</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Drop CO&#8322; to 0 ppm to see Earth plunge to its bare blackbody temperature (~&minus;18&deg;C).</p>
+              </div>
+            </div>
+            <div id="m-climate-2" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-start gap-2.5">
+              <span class="mission-icon mt-0.5 text-sm font-bold text-[var(--muted-foreground)]" aria-hidden="true">&#9711;</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[var(--foreground)]">Try This #2: Ice-Albedo Runaway</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Turn Ice-Albedo Feedback ON and nudge Sun/CO&#8322; cooler until ice locks Earth below &minus;10&deg;C (&alpha; &ge; 0.45).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: FOLLOW THE ENERGY & 2ND LAW EXPLORER                         -->
+    <!-- =================================================================== -->
+    <section id="panel-energy" role="tabpanel" aria-labelledby="tab-btn-energy" class="hidden space-y-4 min-w-0">
+      <!-- Chain Selector + Input Energy Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3.5 min-w-0">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">Pick an Energy Transformation Chain</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Track every Joule: energy is never destroyed (1st Law), but spreads out as heat (2nd Law).</p>
+          </div>
+          <div class="flex items-center gap-3 bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2 shrink-0">
+            <label for="e-input" class="text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">Input Energy</label>
+            <input id="e-input" type="range" min="100" max="10000" step="100" value="1000" class="w-28 sm:w-36" />
+            <span id="e-input-val" class="text-xs font-mono tabular-nums font-bold text-[var(--foreground)] min-w-[68px] text-right">1,000 J</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="e-chain-food" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border transition-colors bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">1. Food Web Pyramid</button>
+          <button id="e-chain-fossil" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">2. Fossil Electricity</button>
+          <button id="e-chain-solar" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">3. Clean Solar + EV</button>
+          <button id="e-chain-heatpump" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">4. Heat Pump Magic (COP 3.5)</button>
+          <button id="e-chain-geo" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">5. Deep Earth Geothermal</button>
+        </div>
+
+        <!-- Optional Bulb Sub-toggle for Chain 2 -->
+        <div id="e-bulb-wrap" class="hidden flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--card-border)]">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">Compare Final Bulb:</span>
+          <button id="e-bulb-led" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">Modern LED Bulb (45%)</button>
+          <button id="e-bulb-inc" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold border bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">Old Incandescent Bulb (5%)</button>
+        </div>
+      </div>
+
+      <!-- Energy Accounting KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 min-w-0">
+          <div class="text-xs text-[var(--muted-foreground)]">Final Useful Output</div>
+          <div id="e-useful-out" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)] mt-0.5">0.10 J</div>
+          <div id="e-overall-eff" class="text-xs text-[var(--muted-foreground)]">0.01% end-to-end</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 min-w-0">
+          <div class="text-xs text-[var(--muted-foreground)]">Dissipated Heat / Lost</div>
+          <div id="e-waste-out" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)] mt-0.5">999.90 J</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Spread into surroundings</div>
+        </div>
+        <div class="bg-[var(--card)] border rounded-xl p-3.5 min-w-0 pill-success">
+          <div class="text-xs font-semibold text-[var(--foreground)]">1st Law Conservation Check</div>
+          <div id="e-first-law-check" class="text-sm font-bold font-mono tabular-nums text-[var(--foreground)] mt-1">1,000.0 J = 1,000.0 J (100%)</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Zero Joules created or lost!</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 min-w-0">
+          <div class="text-xs font-semibold text-[var(--foreground)]">2nd Law Insight</div>
+          <p id="e-second-law-note" class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">Each trophic step loses ~90% as body heat and motion.</p>
+        </div>
+      </div>
+
+      <!-- Heat Pump Special Explanation Banner -->
+      <div id="e-heatpump-callout" class="hidden rounded-xl border p-4 pill-primary space-y-1.5">
+        <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">Wait — How Can a Heat Pump Be "350% Efficient" Without Breaking Physics?!</div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          It does <strong class="text-[var(--foreground)]">NOT</strong> create energy! Instead of burning electricity to make heat from scratch (max 100%), a heat pump acts like a conveyor belt: it spends <strong class="text-[var(--foreground)]">1 unit of electricity</strong> to scoop <strong class="text-[var(--foreground)]">2.5 units of free thermal energy</strong> out of the outdoor air and carry both indoors. Total IN (<span class="font-mono text-[var(--foreground)]">1 + 2.5 = 3.5</span>) equals Total OUT (<span class="font-mono text-[var(--foreground)]">3.5</span>) — 1st &amp; 2nd Laws completely obeyed!
+        </p>
+      </div>
+
+      <!-- Sankey Energy Flow Visual + Stage Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div>
+            <h3 id="e-chain-title" class="text-sm sm:text-base font-bold text-[var(--foreground)]">Food Web (Trophic Pyramid)</h3>
+            <p id="e-chain-tagline" class="text-xs text-[var(--muted-foreground)]">Sun &rarr; Grass (1%) &rarr; Zebra (10%) &rarr; Lion (10%)</p>
+          </div>
+          <div id="e-sankey-container" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Click Any Stage to Inspect Energy &amp; Waste Heat</div>
+          <div id="e-stage-cards" class="space-y-2"></div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3.5 space-y-1.5">
+            <div id="e-inspector-title" class="text-sm font-bold text-[var(--foreground)]">Stage Details</div>
+            <p id="e-inspector-body" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+            <div id="e-inspector-math" class="text-xs font-mono tabular-nums text-[var(--foreground)] pt-1 border-t border-[var(--card-border)]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2 Mini-Missions -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+        <div id="m-energy-1" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-start gap-2.5">
+          <span class="mission-icon mt-0.5 text-sm font-bold text-[var(--muted-foreground)]" aria-hidden="true">&#9711;</span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[var(--foreground)]">Try This #3: Spot the 9&times; Bulb Upgrade</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Open Fossil Electricity and toggle between LED (45%) and Incandescent (5%) to compare useful light Joules.</p>
+          </div>
+        </div>
+        <div id="m-energy-2" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-start gap-2.5">
+          <span class="mission-icon mt-0.5 text-sm font-bold text-[var(--muted-foreground)]" aria-hidden="true">&#9711;</span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[var(--foreground)]">Try This #4: Crack the 350% Heat Pump</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Select Heat Pump Magic (COP 3.5) and click its Compressor stage to verify how 1 + 2.5 = 3.5 obeys the 1st Law.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: CARBON CYCLE BATHTUB SIMULATOR                               -->
+    <!-- =================================================================== -->
+    <section id="panel-carbon" role="tabpanel" aria-labelledby="tab-btn-carbon" class="hidden space-y-4 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
+        <!-- Controls -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">Bathtub Valve Controls</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">1 ppm CO&#8322; &approx; 2.12 GtC &bull; Starts 2025 at 422 ppm</p>
+            </div>
+            <button id="cb-reset" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Reset 2025</button>
+          </div>
+
+          <!-- Scenario Presets -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold text-[var(--muted-foreground)]">Quick Scenarios</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="cb-pre-bau" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Today (10.5)</button>
+              <button id="cb-pre-half" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Cut in Half (5.25)</button>
+              <button id="cb-pre-zero" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Net Zero (0)</button>
+              <button id="cb-pre-draw" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Drawdown (0 + Trees)</button>
+            </div>
+          </div>
+
+          <!-- Sliders -->
+          <div class="space-y-3.5">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs gap-2">
+                <label for="cb-emit" class="font-semibold text-[var(--foreground)]">Human Emissions (Faucet)</label>
+                <span class="font-mono tabular-nums font-semibold text-[var(--foreground)]">
+                  <span id="cb-emit-val">10.5</span> GtC/yr
+                </span>
+              </div>
+              <input id="cb-emit" type="range" min="0" max="20" step="0.25" value="10.5" class="w-full" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>0 (Net Zero)</span>
+                <span id="cb-emit-co2" class="font-mono tabular-nums">&approx; 38.5 GtCO&#8322;/yr</span>
+                <span>20 GtC/yr</span>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs gap-2">
+                <label for="cb-forest" class="font-semibold text-[var(--foreground)]">Forest &amp; Soil Sink Change</label>
+                <span id="cb-forest-val" class="font-mono tabular-nums font-semibold text-[var(--foreground)]">0.0 GtC/yr</span>
+              </div>
+              <input id="cb-forest" type="range" min="-2" max="2" step="0.2" value="0" class="w-full" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>&minus;2 Deforestation</span>
+                <span>0 Baseline</span>
+                <span>+2 Reforestation</span>
+              </div>
+            </div>
+
+            <!-- Ocean Uptake Toggle -->
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 flex items-center justify-between gap-2">
+              <label for="cb-ocean-toggle" class="text-xs font-semibold text-[var(--foreground)] cursor-pointer flex items-center gap-2">
+                <input id="cb-ocean-toggle" type="checkbox" checked class="w-4 h-4 accent-[var(--primary)] rounded cursor-pointer" />
+                Ocean Carbon Sink Active
+              </label>
+              <span id="cb-ocean-label" class="text-xs font-mono tabular-nums text-[var(--foreground)] font-semibold">&minus;2.8 GtC/yr</span>
+            </div>
+          </div>
+
+          <!-- Playback Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button id="cb-play" type="button" class="flex-1 min-w-[110px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              Play (2025 &rarr; 2100)
+            </button>
+            <button id="cb-step10" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              Step +10 Yrs
+            </button>
+          </div>
+
+          <!-- Fast Loop vs Slow Vault Explainer -->
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-[var(--foreground)]">Fast Loop vs. Slow Vault</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-md p-2.5">
+                <div class="font-semibold text-[var(--foreground)]">Fast Loop (Days&ndash;Decades)</div>
+                <p class="text-[var(--muted-foreground)] mt-1">Atmosphere (~895 GtC) &harr; Plants &amp; Soils (~2,000 GtC) &harr; Surface Ocean (~900 GtC). Balanced naturally!</p>
+              </div>
+              <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-md p-2.5">
+                <div class="font-semibold text-[var(--foreground)]">Slow Vault (Millions of Yrs)</div>
+                <p class="text-[var(--muted-foreground)] mt-1">Coal, Oil &amp; Gas (~4,000+ GtC) + Rocks (60M GtC). Burning fossil fuels opens a one-way pipe straight into the bathtub!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visuals -->
+        <div class="lg:col-span-7 space-y-4 min-w-0">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+            <!-- Telemetry Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 min-w-0">
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Year</div>
+                <div id="cb-year" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">2025</div>
+                <div id="cb-temp-proj" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">+1.8&deg;C eq.</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Atmospheric CO&#8322;</div>
+                <div id="cb-ppm" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">422.0 ppm</div>
+                <div id="cb-gtc" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">895 GtC</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Net Bathtub Flow</div>
+                <div id="cb-netflow" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">+5.3 GtC/yr</div>
+                <div id="cb-status-pill" class="text-xs font-semibold text-[var(--foreground)]">Filling Fast</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Natural Drains</div>
+                <div id="cb-ocean-sink-val" class="text-xs font-mono tabular-nums text-[var(--foreground)] mt-0.5">Ocean: &minus;2.8</div>
+                <div id="cb-land-sink-val" class="text-xs font-mono tabular-nums text-[var(--foreground)]">Land: &minus;2.4</div>
+              </div>
+            </div>
+
+            <!-- Bathtub Canvas + Time-Series Chart -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 min-w-0">
+              <div class="md:col-span-5 rounded-lg border border-[var(--card-border)] bg-[var(--content)] overflow-hidden">
+                <canvas id="bathtub-canvas" aria-label="Animated carbon bathtub showing human emissions faucet and ocean and forest drains"></canvas>
+              </div>
+              <div class="md:col-span-7 rounded-lg border border-[var(--card-border)] bg-[var(--content)] overflow-hidden">
+                <canvas id="carbon-chart-canvas" aria-label="Time series chart of atmospheric CO2 concentration from 2025 to 2100"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3 Mini-Missions -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+            <div id="m-carbon-1" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-start gap-2.5">
+              <span class="mission-icon mt-0.5 text-sm font-bold text-[var(--muted-foreground)]" aria-hidden="true">&#9711;</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[var(--foreground)]">Try This #5: Stabilize Before 450 ppm</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Reach year 2060+ with CO&#8322; below 450 ppm and net inflow &le; +0.5 GtC/yr.</p>
+              </div>
+            </div>
+            <div id="m-carbon-2" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-start gap-2.5">
+              <span class="mission-icon mt-0.5 text-sm font-bold text-[var(--muted-foreground)]" aria-hidden="true">&#9711;</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[var(--foreground)]">Try This #6: See Net Zero in Action</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Shut Human Emissions to 0 GtC/yr and advance to year 2045+ to watch the bathtub stop rising!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: BALANCE THE 24-HOUR CITY POWER GRID!                         -->
+    <!-- =================================================================== -->
+    <section id="panel-grid" role="tabpanel" aria-labelledby="tab-btn-grid" class="hidden space-y-4 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
+        <!-- Grid Controls -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">Sunbay City Dispatch Desk</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Keep supply = demand every hour to hold 60.00 Hz!</p>
+            </div>
+            <button id="g-reset" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Reset</button>
+          </div>
+
+          <!-- Weather Selector -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold text-[var(--muted-foreground)]">Today's Weather Forecast</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="g-weather-sunny" type="button" class="px-2 py-2 rounded-lg text-xs font-semibold border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">Sunny &amp; Breezy</button>
+              <button id="g-weather-cloudy" type="button" class="px-2 py-2 rounded-lg text-xs font-semibold border bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">Cloudy &amp; Calm</button>
+              <button id="g-weather-stormy" type="button" class="px-2 py-2 rounded-lg text-xs font-semibold border bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]">Stormy Windy</button>
+            </div>
+          </div>
+
+          <!-- Capacity Sliders -->
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="g-nuc" class="font-semibold text-[var(--foreground)]">Nuclear Baseload (24/7 Clean)</label>
+                <span id="g-nuc-val" class="font-mono tabular-nums font-semibold">150 MW</span>
+              </div>
+              <input id="g-nuc" type="range" min="0" max="600" step="25" value="150" class="w-full" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="g-sol" class="font-semibold text-[var(--foreground)]">Solar PV (Midday Peak, 0 at Night)</label>
+                <span id="g-sol-val" class="font-mono tabular-nums font-semibold">400 MW</span>
+              </div>
+              <input id="g-sol" type="range" min="0" max="1200" step="50" value="400" class="w-full" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="g-wnd" class="font-semibold text-[var(--foreground)]">Wind Turbines (Weather-Driven)</label>
+                <span id="g-wnd-val" class="font-mono tabular-nums font-semibold">200 MW</span>
+              </div>
+              <input id="g-wnd" type="range" min="0" max="900" step="50" value="200" class="w-full" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="g-gas" class="font-semibold text-[var(--foreground)]">Natural Gas Peaker (Auto-Backup, CO&#8322;)</label>
+                <span id="g-gas-val" class="font-mono tabular-nums font-semibold">450 MW</span>
+              </div>
+              <input id="g-gas" type="range" min="0" max="900" step="50" value="450" class="w-full" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="g-bat" class="font-semibold text-[var(--foreground)]">Grid Battery Storage (4-hr Rate)</label>
+                <span id="g-bat-val" class="font-mono tabular-nums font-semibold">400 MWh (100 MW)</span>
+              </div>
+              <input id="g-bat" type="range" min="0" max="2400" step="100" value="400" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Hour Scrubber -->
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="g-hour-slider" class="text-xs font-semibold text-[var(--foreground)]">Inspect Hour:</label>
+              <span id="g-hour-label" class="text-xs font-mono tabular-nums font-bold text-[var(--foreground)]">19:00 (Evening Peak)</span>
+              <button id="g-play" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Play 24h</button>
+            </div>
+            <input id="g-hour-slider" type="range" min="0" max="23" step="1" value="19" class="w-full" />
+            <div class="space-y-1 pt-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                <span>Battery Charge</span>
+                <span id="g-soc-label" class="font-mono tabular-nums font-semibold text-[var(--foreground)]">0 / 400 MWh</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden">
+                <div id="g-soc-bar" class="h-full rounded-full transition-all duration-200" style="width: 0%; background: var(--chart-3);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Dashboard Visual -->
+        <div class="lg:col-span-7 space-y-4 min-w-0">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+            <!-- Grid KPI Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 min-w-0">
+              <div id="g-freq-card" class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Grid Frequency</div>
+                <div id="g-freq" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">59.81 Hz</div>
+                <div id="g-freq-status" class="text-xs font-semibold text-[var(--foreground)]">Blackout Risk!</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">24h Reliability</div>
+                <div id="g-reliability" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">99.5%</div>
+                <div id="g-blackouts" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">1 hr shortfall</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Carbon Intensity</div>
+                <div id="g-carbon" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">190</div>
+                <div class="text-xs text-[var(--muted-foreground)]">gCO&#8322;/kWh</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 min-w-0">
+                <div class="text-xs text-[var(--muted-foreground)]">Est. Grid Cost</div>
+                <div id="g-cost" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">7.4 &cent;</div>
+                <div class="text-xs text-[var(--muted-foreground)]">per kWh</div>
+              </div>
+            </div>
+
+            <!-- 24-Hour Stacked Supply vs Demand Canvas -->
+            <div class="w-full rounded-lg border border-[var(--card-border)] bg-[var(--content)] overflow-hidden">
+              <canvas id="grid-canvas" aria-label="24-hour stacked electricity supply versus city demand chart"></canvas>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-[var(--muted-foreground)] px-1">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--chart-4);"></span>Nuclear</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--chart-6);"></span>Wind</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--warning);"></span>Solar</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--chart-2);"></span>Battery Out</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--chart-5);"></span>Gas Peaker</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--error);"></span>Shortfall</span>
+              <span class="inline-flex items-center gap-1.5 text-[var(--foreground)] font-medium"><span class="w-4 h-0.5 inline-block bg-[var(--foreground)]"></span>City Demand</span>
+            </div>
+
+            <!-- Hour Breakdown Strip -->
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5">
+              <div id="g-hour-summary" class="text-xs font-bold text-[var(--foreground)]">19:00 Dispatch Breakdown</div>
+              <div id="g-hour-breakdown" class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono tabular-nums text-[var(--muted-foreground)]"></div>
+            </div>
+          </div>
+
+          <!-- Tab 4 Mini-Missions -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+            <div id="m-grid-1" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-start gap-2.5">
+              <span class="mission-icon mt-0.5 text-sm font-bold text-[var(--muted-foreground)]" aria-hidden="true">&#9711;</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[var(--foreground)]">Try This #7: Clean Sunny City</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">In Sunny &amp; Breezy weather, keep Carbon &lt; 100 gCO&#8322;/kWh with 0 Blackouts all 24 hours!</p>
+              </div>
+            </div>
+            <div id="m-grid-2" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-start gap-2.5">
+              <span class="mission-icon mt-0.5 text-sm font-bold text-[var(--muted-foreground)]" aria-hidden="true">&#9711;</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[var(--foreground)]">Try This #8: Survive Cloudy &amp; Calm</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Switch to Cloudy &amp; Calm weather and balance the grid with 0 Blackouts through the evening peak.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // THEME HELPERS & CANVAS SETUP
+      // =====================================================================
+      function readToken(name, fallback) {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return val || fallback;
+      }
+
+      function getPalette() {
+        return {
+          bg: readToken('--background', '#0f172a'),
+          content: readToken('--content', '#1e293b'),
+          card: readToken('--card', '#1e293b'),
+          border: readToken('--border', '#334155'),
+          cardBorder: readToken('--card-border', '#334155'),
+          fg: readToken('--foreground', '#f8fafc'),
+          muted: readToken('--muted-foreground', '#94a3b8'),
+          primary: readToken('--primary', '#3b82f6'),
+          success: readToken('--success', '#22c55e'),
+          warning: readToken('--warning', '#f59e0b'),
+          error: readToken('--error', '#ef4444'),
+          c1: readToken('--chart-1', '#3b82f6'),
+          c2: readToken('--chart-2', '#10b981'),
+          c3: readToken('--chart-3', '#f59e0b'),
+          c4: readToken('--chart-4', '#8b5cf6'),
+          c5: readToken('--chart-5', '#ec4899'),
+          c6: readToken('--chart-6', '#06b6d4')
+        };
+      }
+
+      function isLightTheme() {
+        if (document.documentElement.classList && document.documentElement.classList.contains('light')) return true;
+        const bg = readToken('--background', '#0f172a');
+        const hm = bg.match(/^#([0-9a-f]{6})$/i);
+        if (hm) {
+          const n = parseInt(hm[1], 16);
+          const lum = 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+          return lum > 140;
+        }
+        return false;
+      }
+
+      function setupCanvas(canvas, cssHeight) {
+        const parent = canvas.parentElement;
+        const rect = parent.getBoundingClientRect();
+        const w = rect.width > 10 ? Math.floor(rect.width) : 280;
+        const h = cssHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          canvas.style.width = w + 'px';
+          canvas.style.height = h + 'px';
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function fmtNum(val, decimals) {
+        if (!Number.isFinite(val)) return '0';
+        return val.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function fmtJoules(j) {
+        if (!Number.isFinite(j)) return '0 J';
+        if (Math.abs(j) < 1e-9) return '0 J';
+        const frac = Math.abs(j - Math.round(j));
+        if (Math.abs(j) < 10) return j.toFixed(2) + ' J';
+        if (frac > 0.004 && frac < 0.996) {
+          return j.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' J';
+        }
+        return Math.round(j).toLocaleString('en-US') + ' J';
+      }
+
+      // =====================================================================
+      // GLOBAL MISSION TRACKER (8 MISSIONS)
+      // =====================================================================
+      const missions = {
+        'm-climate-1': false,
+        'm-climate-2': false,
+        'm-energy-1': false,
+        'm-energy-2': false,
+        'm-carbon-1': false,
+        'm-carbon-2': false,
+        'm-grid-1': false,
+        'm-grid-2': false
+      };
+
+      function completeMission(id) {
+        if (missions[id]) return;
+        missions[id] = true;
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('mission-done');
+          const icon = el.querySelector('.mission-icon');
+          if (icon) {
+            icon.innerHTML = '&#10003;';
+            icon.style.color = 'var(--success)';
+          }
+        }
+        const doneCount = Object.values(missions).filter(Boolean).length;
+        const total = Object.keys(missions).length;
+        document.getElementById('mission-count').textContent = doneCount + ' / ' + total + ' Complete';
+        document.getElementById('mission-bar').style.width = ((doneCount / total) * 100) + '%';
+        if (doneCount === total) {
+          document.getElementById('mission-badge-banner').classList.remove('hidden');
+        }
+      }
+
+      // =====================================================================
+      // TAB SWITCHING
+      // =====================================================================
+      let activeTab = 'climate';
+      const tabIds = ['climate', 'energy', 'carbon', 'grid'];
+
+      function switchTab(id) {
+        activeTab = id;
+        tabIds.forEach(function (t) {
+          const btn = document.getElementById('tab-btn-' + t);
+          const panel = document.getElementById('panel-' + t);
+          const isActive = t === id;
+          btn.setAttribute('aria-selected', String(isActive));
+          if (isActive) {
+            panel.classList.remove('hidden');
+            btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]';
+          } else {
+            panel.classList.add('hidden');
+            btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]';
+          }
+        });
+        redrawActiveTab();
+      }
+
+      tabIds.forEach(function (t) {
+        document.getElementById('tab-btn-' + t).addEventListener('click', function () {
+          switchTab(t);
+        });
+      });
+
+      // =====================================================================
+      // SIMULATOR 1: EARTH'S ENERGY BUDGET & CLIMATE THERMOSTAT
+      // =====================================================================
+      const SIGMA = 5.670374419e-8;
+      const SOLAR_BASE = 340.0; // W/m^2 global top-of-atmosphere avg
+      const T_BB_REF = Math.pow((SOLAR_BASE * (1 - 0.30)) / SIGMA, 0.25) - 273.15; // -18.61 C
+      const G_280 = 14.0 - T_BB_REF; // +32.61 C greenhouse baseline at 280 ppm
+      const ECS = 3.0; // C per CO2 doubling
+      const ICE_REF = 0.5 * (1 - Math.tanh((14.0 - 0.0) / 14.0));
+
+      const climateState = {
+        solarPct: 100,
+        albedo: 0.30,
+        co2: 420,
+        feedback: false,
+        result: null,
+        animPhase: 0
+      };
+
+      function calcGreenhouseBoost(co2) {
+        const c = Math.max(0, co2);
+        if (c >= 100) {
+          return G_280 + ECS * Math.log2(c / 280);
+        }
+        // Smooth C1 transition down to 0 C at 0 ppm (CO2 control-knob collapse)
+        const g100 = G_280 + ECS * Math.log2(100 / 280);
+        const slope100 = ECS / (100 * Math.LN2);
+        const A = 100 * slope100;
+        const B = g100 - A;
+        const u = c / 100;
+        return A * u + B * (1 - Math.pow(1 - u, 4));
+      }
+
+      function calcBlackbodyC(solarWm2, alpha) {
+        const absorbed = Math.max(1, solarWm2 * (1 - alpha));
+        return Math.pow(absorbed / SIGMA, 0.25) - 273.15;
+      }
+
+      function solveClimate(solarPct, baseAlbedo, co2, feedbackOn) {
+        const solarIn = SOLAR_BASE * (solarPct / 100);
+        const ghBoost = calcGreenhouseBoost(co2);
+        let effAlbedo = baseAlbedo;
+        let tempC = calcBlackbodyC(solarIn, effAlbedo) + ghBoost;
+        let iterations = 0;
+
+        if (feedbackOn) {
+          function targetAlbedoOf(a) {
+            const tVal = calcBlackbodyC(solarIn, a) + ghBoost;
+            const iceFrac = 0.5 * (1 - Math.tanh((tVal - 0.0) / 14.0));
+            return Math.max(0.10, Math.min(0.65, baseAlbedo + 0.32 * (iceFrac - ICE_REF)));
+          }
+          let converged = false;
+          for (let i = 0; i < 60; i++) {
+            iterations = i + 1;
+            const nextAlpha = targetAlbedoOf(effAlbedo);
+            const nextTemp = calcBlackbodyC(solarIn, nextAlpha) + ghBoost;
+            if (Math.abs(nextAlpha - effAlbedo) < 1e-5 && Math.abs(nextTemp - tempC) < 1e-4) {
+              effAlbedo = nextAlpha;
+              tempC = nextTemp;
+              converged = true;
+              break;
+            }
+            effAlbedo = nextAlpha;
+            tempC = nextTemp;
+          }
+          if (!converged) {
+            // Near a tipping-point bottleneck: bracket and bisect the exact physical fixed point
+            const f0 = targetAlbedoOf(effAlbedo) - effAlbedo;
+            const dir = f0 >= 0 ? 1 : -1;
+            let lo = effAlbedo;
+            let hi = effAlbedo;
+            for (let k = 0; k < 120; k++) {
+              iterations += 1;
+              const cand = Math.max(0.10, Math.min(0.65, hi + dir * 0.005));
+              const fc = targetAlbedoOf(cand) - cand;
+              if (fc * f0 <= 0 || cand === hi) {
+                hi = cand;
+                break;
+              }
+              lo = cand;
+              hi = cand;
+            }
+            let left = Math.min(lo, hi);
+            let right = Math.max(lo, hi);
+            const fLeft = targetAlbedoOf(left) - left;
+            for (let b = 0; b < 24; b++) {
+              iterations += 1;
+              const mid = 0.5 * (left + right);
+              const fm = targetAlbedoOf(mid) - mid;
+              effAlbedo = mid;
+              if (Math.abs(fm) < 1e-6) break;
+              if ((fm >= 0) === (fLeft >= 0)) left = mid;
+              else right = mid;
+            }
+            tempC = calcBlackbodyC(solarIn, effAlbedo) + ghBoost;
+          }
+        }
+
+        const absorbed = solarIn * (1 - effAlbedo);
+        const reflected = solarIn * effAlbedo;
+        const forcingCO2 = (ghBoost - G_280) * (3.71 / ECS);
+        const forcingSW = absorbed - SOLAR_BASE * (1 - 0.30);
+        const totalForcing = forcingSW + forcingCO2;
+        const iceFraction = Math.max(0, Math.min(1, 0.5 * (1 - Math.tanh((tempC - 0.0) / 14.0))));
+
+        let stateLabel = 'Pre-Industrial Balance';
+        if (tempC < -10) stateLabel = 'Snowball Earth';
+        else if (tempC < 12.8) stateLabel = 'Ice Age';
+        else if (tempC < 14.8) stateLabel = 'Pre-Industrial Balance';
+        else if (tempC < 17.5) stateLabel = 'Modern Earth';
+        else stateLabel = 'Hothouse Earth';
+
+        return {
+          solarIn: solarIn,
+          effAlbedo: effAlbedo,
+          absorbed: absorbed,
+          reflected: reflected,
+          ghBoost: ghBoost,
+          tempC: tempC,
+          tempF: (tempC * 9) / 5 + 32,
+          forcing: totalForcing,
+          iceFraction: iceFraction,
+          stateLabel: stateLabel,
+          iterations: iterations
+        };
+      }
+
+      function updateClimate() {
+        const r = solveClimate(climateState.solarPct, climateState.albedo, climateState.co2, climateState.feedback);
+        climateState.result = r;
+
+        document.getElementById('c-solar-val').textContent = fmtNum(climateState.solarPct, climateState.solarPct % 1 === 0 ? 0 : 1) + '% (' + Math.round(r.solarIn) + ' W/m\u00B2)';
+        document.getElementById('c-albedo-val').textContent = climateState.albedo.toFixed(2) + ' (' + Math.round(climateState.albedo * 100) + '% reflected)';
+        document.getElementById('c-co2-val').textContent = Math.round(climateState.co2) + ' ppm';
+
+        const fbStatus = document.getElementById('c-feedback-status');
+        fbStatus.textContent = climateState.feedback ? 'ACTIVE' : 'OFF';
+        fbStatus.style.color = climateState.feedback ? 'var(--primary)' : 'var(--muted-foreground)';
+        const fbNote = document.getElementById('c-feedback-note');
+        if (climateState.feedback) {
+          const deltaA = r.effAlbedo - climateState.albedo;
+          const dirText = Math.abs(deltaA) < 0.005
+            ? 'ice cover is in balance with your base albedo'
+            : deltaA > 0
+              ? 'growing ice raised albedo from ' + climateState.albedo.toFixed(2) + ' \u2192 ' + r.effAlbedo.toFixed(2) + ' (extra cooling!)'
+              : 'melting ice lowered albedo from ' + climateState.albedo.toFixed(2) + ' \u2192 ' + r.effAlbedo.toFixed(2) + ' (extra warming!)';
+          fbNote.textContent = 'Feedback converged in ' + r.iterations + ' steps: ' + dirText;
+        } else {
+          fbNote.textContent = 'When ON, cooling grows bright ice (\u2191 albedo \u2192 even colder!) and warming melts ice (\u2193 albedo \u2192 even warmer!).';
+        }
+
+        document.getElementById('c-temp-c').textContent = (r.tempC >= 0 ? '+' : '') + r.tempC.toFixed(1) + '\u00B0C';
+        document.getElementById('c-temp-f').textContent = r.tempF.toFixed(1) + '\u00B0F';
+        document.getElementById('c-forcing').textContent = (r.forcing >= 0 ? '+' : '') + r.forcing.toFixed(2);
+        document.getElementById('c-eff-albedo').textContent = r.effAlbedo.toFixed(2);
+        document.getElementById('c-absorbed').textContent = Math.round(r.absorbed) + ' W/m\u00B2 in';
+        document.getElementById('c-gh-boost').textContent = '+' + r.ghBoost.toFixed(1) + '\u00B0C';
+        document.getElementById('c-state-badge').textContent = r.stateLabel;
+
+        // Thermometer bar (-45 C to +30 C -> 0% to 100%)
+        const pct = Math.max(2, Math.min(100, ((r.tempC + 45) / 75) * 100));
+        const fill = document.getElementById('c-gauge-fill');
+        fill.style.width = pct + '%';
+        if (r.tempC < 0) fill.style.background = 'var(--chart-6)';
+        else if (r.tempC < 15) fill.style.background = 'var(--success)';
+        else if (r.tempC < 18) fill.style.background = 'var(--warning)';
+        else fill.style.background = 'var(--error)';
+        document.getElementById('c-gauge-marker').style.left = 'calc(' + pct + '% - 2px)';
+
+        // Check Missions
+        if (climateState.co2 === 0 && r.tempC <= -17) {
+          completeMission('m-climate-1');
+        }
+        if (climateState.feedback && r.effAlbedo >= 0.45 && r.tempC <= -10) {
+          completeMission('m-climate-2');
+        }
+
+        if (activeTab === 'climate') drawClimateCanvas();
+      }
+
+      function drawClimateCanvas() {
+        const canvas = document.getElementById('climate-canvas');
+        const r = climateState.result;
+        if (!canvas || !r) return;
+        const { ctx, w, h } = setupCanvas(canvas, 285);
+        const pal = getPalette();
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = pal.content;
+        ctx.fillRect(0, 0, w, h);
+
+        // Layout coordinates
+        const sunX = Math.max(42, w * 0.11);
+        const sunY = 58;
+        const earthX = w * 0.52;
+        const earthY = h + 125;
+        const earthR = 195;
+        const atmoR = earthR + 54;
+
+        // Subtle space stars (low contrast, clean)
+        ctx.fillStyle = pal.muted;
+        ctx.globalAlpha = 0.28;
+        const stars = [[0.25, 22], [0.42, 34], [0.68, 18], [0.82, 42], [0.91, 24], [0.33, 62], [0.76, 56]];
+        stars.forEach(function (s) {
+          ctx.beginPath();
+          ctx.arc(w * s[0], s[1], 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        // Atmosphere band (opacity scales with CO2)
+        const ghAlpha = Math.min(0.42, 0.04 + (climateState.co2 / 1000) * 0.36);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, atmoR, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.lineTo(earthX + earthR * Math.cos(Math.PI * 1.85), earthY + earthR * Math.sin(Math.PI * 1.85));
+        ctx.arc(earthX, earthY, earthR, Math.PI * 1.85, Math.PI * 1.15, true);
+        ctx.closePath();
+        ctx.fillStyle = pal.c4;
+        ctx.globalAlpha = ghAlpha;
+        ctx.fill();
+        ctx.globalAlpha = 0.65;
+        ctx.strokeStyle = pal.c4;
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, atmoR, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Earth body (ocean/land + dynamic ice coverage!)
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, earthR, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.fillStyle = pal.c1;
+        ctx.fillRect(0, 0, w, h);
+
+        // Land patch
+        ctx.fillStyle = pal.c2;
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.ellipse(earthX - 24, earthY - earthR + 36, 62, 26, -0.1, 0, Math.PI * 2);
+        ctx.ellipse(earthX + 58, earthY - earthR + 48, 52, 22, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Ice cap thickness driven by effective albedo / ice fraction
+        const iceRatio = climateState.feedback ? r.iceFraction : Math.max(0, Math.min(1, (r.effAlbedo - 0.12) / 0.48));
+        if (iceRatio > 0.03) {
+          ctx.fillStyle = isLightTheme() ? pal.card : pal.fg;
+          ctx.globalAlpha = Math.min(0.92, 0.30 + iceRatio * 0.62);
+          const capHeight = 14 + iceRatio * 68;
+          ctx.fillRect(earthX - earthR, earthY - earthR, earthR * 2, capHeight);
+        }
+        ctx.restore();
+
+        // Earth rim
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, earthR, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+
+        // Sun glow & body
+        const sunRadius = 21 + ((climateState.solarPct - 90) / 20) * 6;
+        ctx.save();
+        ctx.fillStyle = pal.warning;
+        ctx.globalAlpha = 0.22;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunRadius + 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Helper for animated dashed flow arrows
+        function drawEnergyArrow(x1, y1, x2, y2, color, widthPx, phaseSign) {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = Math.max(2, widthPx);
+          ctx.lineCap = 'round';
+          ctx.setLineDash([8, 6]);
+          ctx.lineDashOffset = -climateState.animPhase * phaseSign;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Arrowhead
+          const angle = Math.atan2(y2 - y1, x2 - x1);
+          const head = 8 + Math.min(5, widthPx * 0.4);
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - head * Math.cos(angle - 0.45), y2 - head * Math.sin(angle - 0.45));
+          ctx.lineTo(x2 - head * Math.cos(angle + 0.45), y2 - head * Math.sin(angle + 0.45));
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Surface impact point (scales cleanly on narrow mobile viewports)
+        const sx = Math.min(1, w / 460);
+        const hitDx = Math.round(58 * sx);
+        const hitX = earthX - hitDx;
+        const hitY = earthY - Math.sqrt(earthR * earthR - hitDx * hitDx);
+
+        // 1. Incoming Solar Beam (Yellow)
+        const inWidth = 3 + (r.solarIn / 340) * 4;
+        drawEnergyArrow(sunX + sunRadius + 4, sunY + 12, hitX, hitY - 4, pal.warning, inWidth, 1);
+
+        // 2. Reflected Solar Beam (Cyan, scales with Albedo!)
+        const refWidth = 1.5 + r.effAlbedo * 9;
+        const refEndX = hitX + Math.round(42 * sx);
+        const refEndY = 36;
+        drawEnergyArrow(hitX + 2, hitY - 6, refEndX, refEndY, pal.c6, refWidth, 1);
+
+        // 3. Outgoing Surface IR (Red-Orange)
+        const irDx = Math.round(42 * sx);
+        const irStartX = earthX + irDx;
+        const irStartY = earthY - Math.sqrt(earthR * earthR - irDx * irDx);
+        const atmoHitY = earthY - Math.sqrt(atmoR * atmoR - irDx * irDx);
+        const ghStrength = Math.min(1, r.ghBoost / 38);
+
+        // Surface -> Atmosphere IR
+        drawEnergyArrow(irStartX, irStartY - 4, irStartX, atmoHitY + 4, pal.error, 3.5 + ghStrength * 3, 1);
+
+        // Space-bound IR escaping from high atmosphere
+        drawEnergyArrow(irStartX + 10, atmoHitY - 4, irStartX + Math.round(28 * sx), 30, pal.error, 3.5, 1);
+
+        // Greenhouse Re-radiation Back Down (if CO2 > 0)
+        if (climateState.co2 > 0) {
+          const backDx = Math.round(86 * sx);
+          const backX = earthX + backDx;
+          const backSurfY = earthY - Math.sqrt(Math.max(100, earthR * earthR - backDx * backDx));
+          const backAtmoY = earthY - Math.sqrt(Math.max(100, atmoR * atmoR - backDx * backDx));
+          drawEnergyArrow(backX, backAtmoY + 6, backX - 8, backSurfY - 4, pal.c5, 2 + ghStrength * 5, 1);
+        }
+
+        // Crisp 12px Labels with pill backdrops (no overlap on narrow 360px screens)
+        function drawTag(text, x, y, color, align) {
+          ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+          const padX = 7;
+          const tw = ctx.measureText(text).width;
+          let bx = x;
+          if (align === 'center') bx = x - (tw + padX * 2) / 2;
+          else if (align === 'right') bx = x - (tw + padX * 2);
+          bx = Math.max(6, Math.min(w - tw - padX * 2 - 6, bx));
+          const by = Math.max(6, Math.min(h - 26, y));
+
+          ctx.fillStyle = pal.card;
+          ctx.globalAlpha = 0.92;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw + padX * 2, 22, 6);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+
+          ctx.fillStyle = pal.fg;
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.fillText(text, bx + padX, by + 11.5);
+        }
+
+        drawTag('Sun: ' + Math.round(r.solarIn) + ' W/m\u00B2', 10, sunY + sunRadius + 10, pal.warning, 'left');
+        drawTag('Reflected: ' + Math.round(r.reflected) + ' W/m\u00B2', w < 440 ? 10 : refEndX + 8, 10, pal.c6, 'left');
+        drawTag('IR to Space', w - 10, w < 440 ? 10 : 14, pal.error, 'right');
+        if (climateState.co2 > 0) {
+          drawTag('GH Back-IR (+' + r.ghBoost.toFixed(1) + '\u00B0C)', w - 10, Math.min(h - 68, atmoHitY + 12), pal.c5, 'right');
+        } else {
+          drawTag('No Greenhouse', w - 10, Math.min(h - 68, atmoHitY + 12), pal.muted, 'right');
+        }
+        drawTag('Surface: ' + (r.tempC >= 0 ? '+' : '') + r.tempC.toFixed(1) + '\u00B0C (' + r.stateLabel + ')', earthX, h - 30, pal.primary, 'center');
+      }
+
+      // Wire Climate Controls
+      document.getElementById('c-solar').addEventListener('input', function (e) {
+        climateState.solarPct = parseFloat(e.target.value);
+        updateClimate();
+      });
+      document.getElementById('c-albedo').addEventListener('input', function (e) {
+        climateState.albedo = parseFloat(e.target.value);
+        updateClimate();
+      });
+      document.getElementById('c-co2').addEventListener('input', function (e) {
+        climateState.co2 = parseFloat(e.target.value);
+        updateClimate();
+      });
+      document.getElementById('c-feedback').addEventListener('change', function (e) {
+        climateState.feedback = e.target.checked;
+        updateClimate();
+      });
+      [0, 180, 280, 420, 700].forEach(function (val) {
+        document.getElementById('c-preset-' + val).addEventListener('click', function () {
+          climateState.co2 = val;
+          document.getElementById('c-co2').value = val;
+          updateClimate();
+        });
+      });
+      document.getElementById('c-reset').addEventListener('click', function () {
+        climateState.solarPct = 100;
+        climateState.albedo = 0.30;
+        climateState.co2 = 420;
+        climateState.feedback = false;
+        document.getElementById('c-solar').value = 100;
+        document.getElementById('c-albedo').value = 0.30;
+        document.getElementById('c-co2').value = 420;
+        document.getElementById('c-feedback').checked = false;
+        updateClimate();
+      });
+
+      // =====================================================================
+      // SIMULATOR 2: FOLLOW THE ENERGY & 2ND LAW EXPLORER
+      // =====================================================================
+      const energyState = {
+        chainId: 'food',
+        bulbMode: 'led',
+        inputJ: 1000,
+        selectedStage: 0,
+        viewedBulbs: { led: false, inc: false }
+      };
+
+      const ENERGY_CHAINS = {
+        food: {
+          title: 'Food Web (Trophic Pyramid)',
+          tagline: 'Sun \u2192 Grass (1% capture) \u2192 Zebra (10%) \u2192 Lion (10%)',
+          inputLabel: 'Incoming Sunlight',
+          secondLaw: 'Only ~0.01% of sunlight reaches an apex predator — which is why ecosystems need vast fields of plants to feed a single lion!',
+          isHeatPump: false,
+          stages: [
+            {
+              name: '1. Grass (Photosynthesis)',
+              eff: 0.01,
+              form: 'Light \u2192 Plant Chemical Bonds (Glucose)',
+              waste: '99% reflects off leaves, evaporates water, or warms the soil and air.',
+              detail: 'Chlorophyll only absorbs specific red and blue wavelengths and spends energy running plant cells, capturing ~1% of total sunlight as biomass.'
+            },
+            {
+              name: '2. Zebra (Herbivore)',
+              eff: 0.10,
+              form: 'Plant Sugar \u2192 Animal Tissue & Muscle',
+              waste: '90% goes to walking, breathing, digestion, indigestible fiber, and warm body heat.',
+              detail: 'The classic 10% trophic rule: a zebra burns ~90% of the calories it eats just to stay alive and warm, storing only ~10% as new body mass.'
+            },
+            {
+              name: '3. Lion (Apex Predator)',
+              eff: 0.10,
+              form: 'Prey Biomass \u2192 Predator Biomass',
+              waste: '90% dissipates as sprinting kinetic energy, respiration, and body heat into the savanna air.',
+              detail: 'Another 10% step! Every Joule from the Sun is still accounted for — 99.99% has safely dispersed as gentle warmth across the ecosystem.'
+            }
+          ]
+        },
+        fossil: {
+          title: 'Fossil Electricity (Coal to Light)',
+          tagline: 'Coal Chemical \u2192 Steam Turbine (38%) \u2192 Power Grid (94%) \u2192 Bulb',
+          inputLabel: 'Coal Chemical Energy',
+          secondLaw: 'Heat engines hit the 2nd Law Carnot ceiling: most coal energy leaves the cooling towers as warm steam before electricity even enters a wire!',
+          isHeatPump: false,
+          getStages: function (bulbMode) {
+            const isLed = bulbMode === 'led';
+            return [
+              {
+                name: '1. Steam Boiler & Turbine',
+                eff: 0.38,
+                form: 'Chemical \u2192 Thermal \u2192 Spinning Motion \u2192 Electricity',
+                waste: '62% escapes as hot exhaust gases and warm cooling-tower vapor.',
+                detail: 'Burning coal boils water into high-pressure steam to spin a generator. Because the 2nd Law forbids turning 100% of heat into work, ~62% becomes waste heat.'
+              },
+              {
+                name: '2. Power Grid & Transformers',
+                eff: 0.94,
+                form: 'High-Voltage AC Electricity \u2192 Home Outlet',
+                waste: '6% warms up power lines and transformer coils due to electrical resistance.',
+                detail: 'Stepping voltage way up lowers current so wire losses stay small (~6% average loss across transmission and local distribution).'
+              },
+              {
+                name: isLed ? '3. Modern LED Bulb (45%)' : '3. Old Incandescent Bulb (5%)',
+                eff: isLed ? 0.45 : 0.05,
+                form: 'Electricity \u2192 Visible Light Photons',
+                waste: isLed
+                  ? '55% becomes gentle warmth in the LED heat sink.'
+                  : '95% becomes scorching infrared heat in a glowing tungsten wire!',
+                detail: isLed
+                  ? 'LEDs excite electrons across a semiconductor directly into visible light, giving 9\u00D7 more light per Joule than an incandescent bulb!'
+                  : 'An incandescent bulb is basically a tiny space heater that happens to glow — 95% of the electricity turns straight into unwanted heat!'
+              }
+            ];
+          }
+        },
+        solar: {
+          title: 'Clean Solar PV + Electric Vehicle',
+          tagline: 'Sunlight \u2192 Solar PV (22%) \u2192 Battery (90%) \u2192 Electric Motor (90%)',
+          inputLabel: 'Sunlight on Rooftop Panel',
+          secondLaw: 'Once electricity is made, batteries and electric motors skip combustion entirely — delivering ~81% of plug electricity straight to the wheels!',
+          isHeatPump: false,
+          stages: [
+            {
+              name: '1. Solar PV Panel',
+              eff: 0.22,
+              form: 'Sunlight Photons \u2192 DC Electricity',
+              waste: '78% reflects off the glass or warms up the dark silicon cells.',
+              detail: 'Silicon solar cells knock electrons loose directly with no moving parts. Quantum physics (the Shockley-Queisser limit) caps single-layer panels around ~22% in practice.'
+            },
+            {
+              name: '2. Lithium-Ion Battery',
+              eff: 0.90,
+              form: 'Electricity \u2192 Reversible Chemical Storage \u2192 Electricity',
+              waste: '10% turns into mild battery warmth during charging and discharging.',
+              detail: 'Shuttling lithium ions back and forth is remarkably clean — 9 out of 10 electrical Joules come right back out when you press the pedal.'
+            },
+            {
+              name: '3. Electric Motor & Drivetrain',
+              eff: 0.90,
+              form: 'Electricity \u2192 Magnetic Torque \u2192 Wheel Motion',
+              waste: '10% warms the motor windings, power inverter, and gears.',
+              detail: 'Compare this 90% electric motor to a gasoline car engine (~20–25% efficient because burning fuel obeys the Carnot heat-engine ceiling!).'
+            }
+          ]
+        },
+        heatpump: {
+          title: 'Heat Pump Magic (COP 3.5)',
+          tagline: '1 part Electricity + 2.5 parts Outside Air Heat \u2192 3.5 parts Indoor Warmth',
+          inputLabel: 'Electricity Paid For',
+          secondLaw: 'A heat pump obeys both Laws of Thermodynamics: it spends work to pump heat uphill from cold air outside into your warm living room!',
+          isHeatPump: true,
+          stages: [
+            {
+              name: '1. Outdoor Evaporator (Free Air Heat)',
+              eff: 1.0,
+              form: 'Cold Outdoor Air Thermal Energy (+2.5\u00D7 Bonus!)',
+              waste: '0 J destroyed — outdoor air gets slightly cooler as refrigerant absorbs its molecular jiggling.',
+              detail: 'Even frosty 0\u00B0C air is 273 Kelvin above absolute zero! A super-cold liquid refrigerant boils outdoors, soaking up 2.5 units of free thermal energy for every 1 unit of electricity.'
+            },
+            {
+              name: '2. Compressor & Refrigerant Loop',
+              eff: 1.0,
+              form: '1.0\u00D7 Electricity + 2.5\u00D7 Outdoor Heat = 3.5\u00D7 Hot Gas',
+              waste: 'Even the compressor motor warmth joins the indoor heating stream!',
+              detail: 'Squeezing the refrigerant gas raises its temperature above room temperature so heat flows naturally into your house. Total energy IN = 1.0 + 2.5 = 3.5!'
+            },
+            {
+              name: '3. Indoor Heat Exchanger',
+              eff: 1.0,
+              form: '3.5\u00D7 Cozy Indoor Warmth (COP = 3.5 / 350%)',
+              waste: 'Zero mystery energy created — every single Joule came from the outlet (1.0\u00D7) or outside air (2.5\u00D7).',
+              detail: 'That is why a heat pump uses ~3.5\u00D7 less electricity than a toaster-coil space heater (COP 1.0) for the exact same cozy room!'
+            }
+          ]
+        },
+        geo: {
+          title: 'Deep Earth Geothermal Power',
+          tagline: 'Mantle Radioactive Heat \u2192 Hot Rock Well (75%) \u2192 Steam Turbine (15%) \u2192 Grid (94%)',
+          inputLabel: 'Deep Earth Thermal Heat',
+          secondLaw: 'Earth\'s interior radiates ~47 TW (~0.03% of solar), running 24/7. Lower underground steam temperatures mean ~15% electric conversion — while leftover warm water can heat towns directly!',
+          isHeatPump: false,
+          stages: [
+            {
+              name: '1. Deep Hot Rock & Production Well',
+              eff: 0.75,
+              form: 'Radioactive Decay & Primordial Heat \u2192 Pressurized Steam',
+              waste: '25% conducts back into cooler rock layers on the way up the wellbore.',
+              detail: 'Decay of uranium, thorium, and potassium inside Earth\'s mantle keeps deep rock hot for billions of years, boiling injected water into pressurized steam.'
+            },
+            {
+              name: '2. Geothermal Steam Turbine',
+              eff: 0.15,
+              form: 'Thermal Steam \u2192 Spinning Turbine \u2192 Electricity',
+              waste: '85% exits as warm water/vapor (often recycled for district heating in places like Iceland!).',
+              detail: 'Because geothermal steam (~150–250\u00B0C) is cooler than a coal furnace (~600\u00B0C), Carnot\'s 2nd Law limit gives ~15% electricity — steady day and night, rain or shine!'
+            },
+            {
+              name: '3. Local Grid & Home Delivery',
+              eff: 0.94,
+              form: '24/7 Clean Baseload Electricity',
+              waste: '6% warms power lines and transformers.',
+              detail: 'Geothermal provides reliable carbon-free baseload electricity that never depends on clouds or wind.'
+            }
+          ]
+        }
+      };
+
+      function getCurrentEnergyData() {
+        const chain = ENERGY_CHAINS[energyState.chainId];
+        const stages = chain.getStages ? chain.getStages(energyState.bulbMode) : chain.stages;
+        const inputJ = energyState.inputJ;
+
+        if (chain.isHeatPump) {
+          const outsideJ = inputJ * 2.5;
+          const totalInJ = inputJ + outsideJ;
+          return {
+            chain: chain,
+            stages: stages,
+            isHeatPump: true,
+            inputJ: inputJ,
+            outsideJ: outsideJ,
+            totalInJ: totalInJ,
+            usefulFinal: totalInJ,
+            wasteTotal: 0,
+            overallEffPct: 350.0,
+            stageFlows: [
+              { inJ: outsideJ, usefulJ: outsideJ, wasteJ: 0, cumWaste: 0 },
+              { inJ: totalInJ, usefulJ: totalInJ, wasteJ: 0, cumWaste: 0 },
+              { inJ: totalInJ, usefulJ: totalInJ, wasteJ: 0, cumWaste: 0 }
+            ]
+          };
+        }
+
+        let current = inputJ;
+        let cumWaste = 0;
+        const stageFlows = stages.map(function (st) {
+          const inJ = current;
+          const usefulJ = inJ * st.eff;
+          const wasteJ = inJ - usefulJ;
+          cumWaste += wasteJ;
+          current = usefulJ;
+          return { inJ: inJ, usefulJ: usefulJ, wasteJ: wasteJ, cumWaste: cumWaste };
+        });
+
+        return {
+          chain: chain,
+          stages: stages,
+          isHeatPump: false,
+          inputJ: inputJ,
+          outsideJ: 0,
+          totalInJ: inputJ,
+          usefulFinal: current,
+          wasteTotal: cumWaste,
+          overallEffPct: (current / inputJ) * 100,
+          stageFlows: stageFlows
+        };
+      }
+
+      function renderEnergy() {
+        const data = getCurrentEnergyData();
+
+        // Update active chain button styles
+        Object.keys(ENERGY_CHAINS).forEach(function (cid) {
+          const btn = document.getElementById('e-chain-' + cid);
+          const isAct = cid === energyState.chainId;
+          btn.className = isAct
+            ? 'px-3 py-2 rounded-lg text-xs font-semibold border transition-colors bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'px-3 py-2 rounded-lg text-xs font-semibold border transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]';
+        });
+
+        // Show/hide fossil bulb toggle & heat pump callout
+        const bulbWrap = document.getElementById('e-bulb-wrap');
+        if (energyState.chainId === 'fossil') {
+          bulbWrap.classList.remove('hidden');
+          energyState.viewedBulbs[energyState.bulbMode] = true;
+          if (energyState.viewedBulbs.led && energyState.viewedBulbs.inc) {
+            completeMission('m-energy-1');
+          }
+        } else {
+          bulbWrap.classList.add('hidden');
+        }
+
+        ['led', 'inc'].forEach(function (m) {
+          const b = document.getElementById('e-bulb-' + m);
+          const act = energyState.bulbMode === m;
+          b.className = act
+            ? 'px-3 py-1.5 rounded-md text-xs font-semibold border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'px-3 py-1.5 rounded-md text-xs font-semibold border bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]';
+        });
+
+        const hpCallout = document.getElementById('e-heatpump-callout');
+        if (data.isHeatPump) hpCallout.classList.remove('hidden');
+        else hpCallout.classList.add('hidden');
+
+        // Readouts
+        document.getElementById('e-input-val').textContent = fmtJoules(data.inputJ);
+        document.getElementById('e-chain-title').textContent = data.chain.title;
+        document.getElementById('e-chain-tagline').textContent = data.chain.tagline;
+        document.getElementById('e-useful-out').textContent = fmtJoules(data.usefulFinal);
+        document.getElementById('e-overall-eff').textContent = data.isHeatPump
+          ? 'COP 3.5 (350% of electricity paid)'
+          : (data.overallEffPct < 0.1 ? data.overallEffPct.toFixed(2) : data.overallEffPct.toFixed(1)) + '% end-to-end';
+        document.getElementById('e-waste-out').textContent = data.isHeatPump
+          ? '0 J wasted (+' + fmtJoules(data.outsideJ) + ' harvested!)'
+          : fmtJoules(data.wasteTotal);
+
+        const accounted = data.usefulFinal + data.wasteTotal;
+        document.getElementById('e-first-law-check').textContent = data.isHeatPump
+          ? fmtJoules(data.inputJ) + ' + ' + fmtJoules(data.outsideJ) + ' = ' + fmtJoules(data.usefulFinal)
+          : fmtJoules(accounted) + ' / ' + fmtJoules(data.totalInJ) + ' (100.0%)';
+        document.getElementById('e-second-law-note').textContent = data.chain.secondLaw;
+
+        // Build Crisp Horizontal Sankey-Style Flow Bars (HTML/SVG)
+        const sankeyEl = document.getElementById('e-sankey-container');
+        if (data.isHeatPump) {
+          const elecPct = (data.inputJ / data.totalInJ) * 100;
+          const airPct = (data.outsideJ / data.totalInJ) * 100;
+          sankeyEl.innerHTML =
+            '<div class="space-y-3 min-w-[300px]">' +
+              '<div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">' +
+                '<div class="flex flex-wrap justify-between gap-2 text-xs font-semibold"><span>Inputs Entering Heat Pump (100% of Total Heat)</span><span class="font-mono tabular-nums">' + fmtJoules(data.totalInJ) + '</span></div>' +
+                '<div class="w-full h-7 rounded-md overflow-hidden flex border border-[var(--border)]">' +
+                  '<div style="width:' + elecPct.toFixed(1) + '%; background: var(--chart-3);" class="h-full" title="Electricity Paid For"></div>' +
+                  '<div style="width:' + airPct.toFixed(1) + '%; background: var(--chart-6);" class="h-full" title="Free Outdoor Air Thermal Energy"></div>' +
+                '</div>' +
+                '<div class="flex flex-wrap gap-4 text-xs text-[var(--foreground)] font-mono tabular-nums">' +
+                  '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-3);"></span>Electricity: ' + fmtJoules(data.inputJ) + ' (1.0&times;)</span>' +
+                  '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-6);"></span>Free Outdoor Air Heat: ' + fmtJoules(data.outsideJ) + ' (2.5&times;)</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex justify-center text-xs font-semibold text-[var(--muted-foreground)]">&darr; Compressor squeezes refrigerant to pump warmth indoors &darr;</div>' +
+              '<div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">' +
+                '<div class="flex flex-wrap justify-between gap-2 text-xs font-semibold"><span>Indoor Warmth Delivered (COP 3.5)</span><span class="font-mono tabular-nums">' + fmtJoules(data.usefulFinal) + ' (3.5&times;)</span></div>' +
+                '<div class="w-full h-7 rounded-md overflow-hidden flex border border-[var(--border)]">' +
+                  '<div style="width:100%; background: var(--success);" class="h-full" title="Indoor Warmth Delivered"></div>' +
+                '</div>' +
+                '<div class="text-xs text-[var(--muted-foreground)]">1st Law Accounting: <strong class="text-[var(--foreground)] font-mono tabular-nums">' + fmtJoules(data.inputJ) + ' + ' + fmtJoules(data.outsideJ) + ' = ' + fmtJoules(data.usefulFinal) + '</strong> (100% conserved, zero energy created!)</div>' +
+              '</div>' +
+            '</div>';
+        } else {
+          let rowsHtml = '<div class="space-y-2.5 min-w-[300px]">';
+          // Start Row
+          rowsHtml +=
+            '<div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1.5">' +
+              '<div class="flex justify-between text-xs font-semibold gap-2">' +
+                '<span>Start: ' + data.chain.inputLabel + '</span>' +
+                '<span class="font-mono tabular-nums">' + fmtJoules(data.inputJ) + ' (100%)</span>' +
+              '</div>' +
+              '<div class="w-full h-6 rounded-md overflow-hidden flex border border-[var(--border)]">' +
+                '<div style="width:100%; background: var(--chart-1);" class="h-full"></div>' +
+              '</div>' +
+            '</div>';
+
+          data.stages.forEach(function (st, idx) {
+            const fl = data.stageFlows[idx];
+            const usefulPctOfTotal = (fl.usefulJ / data.inputJ) * 100;
+            const stageWastePct = (fl.wasteJ / data.inputJ) * 100;
+            const prevWastePct = ((fl.cumWaste - fl.wasteJ) / data.inputJ) * 100;
+            // Ensure tiny slices remain visually perceptible (min 3px bar sliver)
+            const uWidth = usefulPctOfTotal > 0 ? Math.max(1.5, usefulPctOfTotal) : 0;
+            const remain = Math.max(0, 100 - uWidth);
+            const sumW = stageWastePct + prevWastePct;
+            const swWidth = sumW > 0 ? (stageWastePct / sumW) * remain : 0;
+            const pwWidth = sumW > 0 ? (prevWastePct / sumW) * remain : 0;
+            const isSel = idx === energyState.selectedStage;
+
+            rowsHtml +=
+              '<button type="button" data-stage-idx="' + idx + '" class="e-sankey-row w-full text-left bg-[var(--content)] border rounded-lg p-3 space-y-1.5 transition-colors ' + (isSel ? 'border-[var(--primary)]' : 'border-[var(--card-border)]') + '">' +
+                '<div class="flex flex-wrap justify-between items-center text-xs gap-1">' +
+                  '<span class="font-semibold text-[var(--foreground)]">' + st.name + '</span>' +
+                  '<span class="font-mono tabular-nums text-[var(--foreground)]">Useful: <strong>' + fmtJoules(fl.usefulJ) + '</strong> + Heat: ' + fmtJoules(fl.cumWaste) + ' = ' + fmtJoules(data.inputJ) + '</span>' +
+                '</div>' +
+                '<div class="w-full h-6 rounded-md overflow-hidden flex border border-[var(--border)]">' +
+                  '<div style="width:' + uWidth.toFixed(2) + '%; background: var(--success);" title="Useful energy continuing"></div>' +
+                  '<div style="width:' + swWidth.toFixed(2) + '%; background: var(--warning);" title="Heat dissipated at this step"></div>' +
+                  '<div style="width:' + pwWidth.toFixed(2) + '%; background: var(--border);" title="Earlier steps waste heat"></div>' +
+                '</div>' +
+                '<div class="flex justify-between text-xs text-[var(--muted-foreground)]">' +
+                  '<span>Step efficiency: ' + Math.round(st.eff * 100) + '%</span>' +
+                  '<span>Lost here: ' + fmtJoules(fl.wasteJ) + '</span>' +
+                '</div>' +
+              '</button>';
+          });
+
+          // Legend
+          rowsHtml +=
+            '<div class="flex flex-wrap gap-4 pt-1 text-xs text-[var(--muted-foreground)]">' +
+              '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--success);"></span>Useful Energy</span>' +
+              '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--warning);"></span>Waste Heat (This Stage)</span>' +
+              '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--border);"></span>Earlier Heat Already Dispersed</span>' +
+            '</div>';
+          rowsHtml += '</div>';
+          sankeyEl.innerHTML = rowsHtml;
+
+          sankeyEl.querySelectorAll('.e-sankey-row').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              selectEnergyStage(parseInt(btn.getAttribute('data-stage-idx'), 10));
+            });
+          });
+        }
+
+        // Render Stage Cards
+        const cardsEl = document.getElementById('e-stage-cards');
+        cardsEl.innerHTML = '';
+        data.stages.forEach(function (st, idx) {
+          const isSel = idx === energyState.selectedStage;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left rounded-lg border p-2.5 transition-colors ' + (isSel ? 'stage-active' : 'bg-[var(--content)] border-[var(--card-border)]');
+          btn.innerHTML =
+            '<div class="flex items-center justify-between gap-2 text-xs font-semibold text-[var(--foreground)]">' +
+              '<span>' + st.name + '</span>' +
+              '<span class="font-mono tabular-nums text-[var(--muted-foreground)]">' + (data.isHeatPump ? 'COP 3.5' : Math.round(st.eff * 100) + '%') + '</span>' +
+            '</div>' +
+            '<div class="text-xs text-[var(--muted-foreground)] mt-0.5">' + st.form + '</div>';
+          btn.addEventListener('click', function () {
+            selectEnergyStage(idx);
+          });
+          cardsEl.appendChild(btn);
+        });
+
+        // Inspector Details
+        const selIdx = Math.min(energyState.selectedStage, data.stages.length - 1);
+        const selStage = data.stages[selIdx];
+        const selFlow = data.stageFlows[selIdx];
+        document.getElementById('e-inspector-title').textContent = selStage.name;
+        document.getElementById('e-inspector-body').textContent = selStage.detail + ' Waste heat check: ' + selStage.waste;
+        document.getElementById('e-inspector-math').textContent = data.isHeatPump
+          ? '1st Law Check: ' + fmtJoules(data.inputJ) + ' (Electricity) + ' + fmtJoules(data.outsideJ) + ' (Outside Air) = ' + fmtJoules(data.usefulFinal) + ' Indoor Heat!'
+          : 'Stage In: ' + fmtJoules(selFlow.inJ) + ' \u2192 Useful: ' + fmtJoules(selFlow.usefulJ) + ' + Heat: ' + fmtJoules(selFlow.wasteJ) + ' (100% conserved)';
+      }
+
+      function selectEnergyStage(idx) {
+        energyState.selectedStage = idx;
+        if (energyState.chainId === 'heatpump' && idx >= 1) {
+          completeMission('m-energy-2');
+        }
+        renderEnergy();
+      }
+
+      Object.keys(ENERGY_CHAINS).forEach(function (cid) {
+        document.getElementById('e-chain-' + cid).addEventListener('click', function () {
+          energyState.chainId = cid;
+          energyState.selectedStage = 0;
+          renderEnergy();
+        });
+      });
+      document.getElementById('e-bulb-led').addEventListener('click', function () {
+        energyState.bulbMode = 'led';
+        renderEnergy();
+      });
+      document.getElementById('e-bulb-inc').addEventListener('click', function () {
+        energyState.bulbMode = 'inc';
+        renderEnergy();
+      });
+      document.getElementById('e-input').addEventListener('input', function (e) {
+        energyState.inputJ = parseFloat(e.target.value);
+        renderEnergy();
+      });
+
+      // =====================================================================
+      // SIMULATOR 3: CARBON CYCLE BATHTUB SIMULATOR
+      // =====================================================================
+      const GTC_PER_PPM = 2.12;
+      const PREIND_GTC = 280.0 * GTC_PER_PPM; // 593.6 GtC
+      const START_YEAR = 2025;
+      const END_YEAR = 2100;
+      const START_PPM = 422.0;
+
+      const carbonState = {
+        emissions: 10.5,
+        forestBoost: 0.0,
+        oceanOn: true,
+        year: START_YEAR,
+        atmC: START_PPM * GTC_PER_PPM,
+        history: [{ year: START_YEAR, ppm: START_PPM }],
+        playing: false,
+        timerId: null,
+        ripplePhase: 0
+      };
+
+      function calcCarbonRates(atmC, emissions, forestBoost, oceanOn) {
+        const ppm = atmC / GTC_PER_PPM;
+        const excessAtm = Math.max(0, atmC - PREIND_GTC);
+        const eqWarm = Math.max(0, 3.0 * Math.log2(Math.max(280, ppm) / 280));
+        // Sinks weaken slightly as planet warms & surface ocean buffers saturate
+        const satFactor = Math.max(0.55, 1.0 - 0.06 * Math.max(0, eqWarm - 1.5));
+
+        const oceanSink = oceanOn
+          ? (0.24 * satFactor * emissions + 0.0012 * excessAtm * satFactor)
+          : 0;
+        const landNatural = 0.21 * satFactor * emissions + 0.0008 * excessAtm * satFactor;
+        const landTotal = landNatural + forestBoost;
+        const totalDrain = oceanSink + landTotal;
+        const netFlow = emissions - totalDrain;
+
+        return {
+          ppm: ppm,
+          eqWarm: eqWarm,
+          oceanSink: oceanSink,
+          landTotal: landTotal,
+          totalDrain: totalDrain,
+          netFlow: netFlow
+        };
+      }
+
+      function stepCarbonOneYear() {
+        if (carbonState.year >= END_YEAR) {
+          stopCarbonPlay();
+          return;
+        }
+        const rates = calcCarbonRates(carbonState.atmC, carbonState.emissions, carbonState.forestBoost, carbonState.oceanOn);
+        carbonState.atmC = Math.max(180 * GTC_PER_PPM, carbonState.atmC + rates.netFlow);
+        carbonState.year += 1;
+        carbonState.history.push({ year: carbonState.year, ppm: carbonState.atmC / GTC_PER_PPM });
+        updateCarbonUI();
+      }
+
+      function stopCarbonPlay() {
+        carbonState.playing = false;
+        if (carbonState.timerId) {
+          clearInterval(carbonState.timerId);
+          carbonState.timerId = null;
+        }
+        document.getElementById('cb-play').textContent = carbonState.year >= END_YEAR ? 'Reached 2100 (Reset)' : 'Play (2025 \u2192 2100)';
+      }
+
+      function resetCarbon() {
+        stopCarbonPlay();
+        carbonState.year = START_YEAR;
+        carbonState.atmC = START_PPM * GTC_PER_PPM;
+        carbonState.history = [{ year: START_YEAR, ppm: START_PPM }];
+        updateCarbonUI();
+      }
+
+      function updateCarbonUI() {
+        const rates = calcCarbonRates(carbonState.atmC, carbonState.emissions, carbonState.forestBoost, carbonState.oceanOn);
+
+        document.getElementById('cb-emit-val').textContent = carbonState.emissions.toFixed(2).replace(/\.00$/, '.0');
+        document.getElementById('cb-emit-co2').textContent = '\u2248 ' + (carbonState.emissions * 3.667).toFixed(1) + ' GtCO\u2082/yr';
+        document.getElementById('cb-forest-val').textContent = (carbonState.forestBoost >= 0 ? '+' : '') + carbonState.forestBoost.toFixed(1) + ' GtC/yr';
+        document.getElementById('cb-ocean-label').textContent = carbonState.oceanOn ? ('\u2212' + rates.oceanSink.toFixed(1) + ' GtC/yr') : 'OFF (0.0)';
+
+        document.getElementById('cb-year').textContent = String(carbonState.year);
+        document.getElementById('cb-temp-proj').textContent = '+' + rates.eqWarm.toFixed(1) + '\u00B0C eq.';
+        document.getElementById('cb-ppm').textContent = rates.ppm.toFixed(1) + ' ppm';
+        document.getElementById('cb-gtc').textContent = Math.round(carbonState.atmC) + ' GtC';
+        document.getElementById('cb-netflow').textContent = (rates.netFlow >= 0 ? '+' : '\u2212') + Math.abs(rates.netFlow).toFixed(1) + ' GtC/yr';
+
+        const statusEl = document.getElementById('cb-status-pill');
+        if (rates.netFlow > 2.5) {
+          statusEl.textContent = 'Filling Fast';
+          statusEl.style.color = 'var(--error)';
+        } else if (rates.netFlow > 0.35) {
+          statusEl.textContent = 'Still Rising!';
+          statusEl.style.color = 'var(--warning)';
+        } else if (rates.netFlow >= -0.8) {
+          statusEl.textContent = 'Stabilized!';
+          statusEl.style.color = 'var(--success)';
+        } else {
+          statusEl.textContent = 'Draining Down';
+          statusEl.style.color = 'var(--chart-6)';
+        }
+
+        document.getElementById('cb-ocean-sink-val').textContent = carbonState.oceanOn
+          ? ('Ocean: \u2212' + rates.oceanSink.toFixed(1))
+          : 'Ocean: OFF';
+        const landSign = rates.landTotal >= 0 ? '\u2212' : '+';
+        document.getElementById('cb-land-sink-val').textContent = 'Land: ' + landSign + Math.abs(rates.landTotal).toFixed(1);
+
+        // Missions
+        if (carbonState.year >= 2060 && rates.ppm < 450 && rates.netFlow <= 0.5) {
+          completeMission('m-carbon-1');
+        }
+        if (carbonState.emissions === 0 && carbonState.year >= 2045) {
+          completeMission('m-carbon-2');
+        }
+
+        if (activeTab === 'carbon') {
+          drawBathtubCanvas(rates);
+          drawCarbonChartCanvas();
+        }
+      }
+
+      function drawBathtubCanvas(rates) {
+        const canvas = document.getElementById('bathtub-canvas');
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvas(canvas, 250);
+        const pal = getPalette();
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = pal.content;
+        ctx.fillRect(0, 0, w, h);
+
+        // Bathtub geometry (adapts cleanly to narrow ~220-240px desktop split & mobile)
+        const tubX = Math.max(12, Math.round(w * 0.08));
+        const tubW = Math.max(120, w - tubX * 2);
+        const tubTop = 64;
+        const tubH = 118;
+        const tubBot = tubTop + tubH;
+
+        // Water level mapped 280 ppm (12%) -> 700 ppm (96%)
+        const fillFrac = Math.max(0.08, Math.min(0.96, (rates.ppm - 260) / 440));
+        const waterH = tubH * fillFrac;
+        const waterY = tubBot - waterH;
+
+        // Faucet pipe
+        const spoutX = w * 0.5;
+        ctx.strokeStyle = pal.muted;
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(14, 24);
+        ctx.lineTo(spoutX, 24);
+        ctx.lineTo(spoutX, 42);
+        ctx.stroke();
+
+        // Pouring stream from faucet (thickness proportional to emissions)
+        if (carbonState.emissions > 0.05) {
+          const streamW = 2 + (carbonState.emissions / 20) * 14;
+          ctx.fillStyle = pal.error;
+          ctx.globalAlpha = 0.85;
+          ctx.fillRect(spoutX - streamW / 2, 42, streamW, Math.max(8, waterY - 42));
+          ctx.globalAlpha = 1;
+        }
+
+        // Bathtub interior water with gentle wave
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(tubX, tubTop, tubW, tubH, [4, 4, 18, 18]);
+        ctx.clip();
+
+        ctx.fillStyle = rates.ppm >= 450 ? pal.warning : pal.c1;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.moveTo(tubX, tubBot);
+        for (let x = tubX; x <= tubX + tubW; x += 6) {
+          const wave = Math.sin((x * 0.08) + carbonState.ripplePhase) * 2.5;
+          ctx.lineTo(x, waterY + wave);
+        }
+        ctx.lineTo(tubX + tubW, tubBot);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // 450 ppm dashed danger line inside tub
+        const line450Frac = (450 - 260) / 440;
+        const line450Y = tubBot - tubH * line450Frac;
+        ctx.strokeStyle = pal.error;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(tubX, line450Y);
+        ctx.lineTo(tubX + tubW, line450Y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Bathtub rim outline
+        ctx.strokeStyle = pal.fg;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(tubX, tubTop, tubW, tubH, [4, 4, 18, 18]);
+        ctx.stroke();
+
+        // Two Drains (Ocean & Forest/Soil)
+        const d1X = Math.max(46, Math.round(tubX + tubW * 0.26));
+        const d2X = Math.min(w - 46, Math.round(tubX + tubW * 0.74));
+
+        // Ocean Drain
+        ctx.strokeStyle = carbonState.oceanOn ? pal.c6 : pal.error;
+        ctx.lineWidth = Math.max(3, Math.min(10, 2 + rates.oceanSink * 1.4));
+        ctx.beginPath();
+        ctx.moveTo(d1X, tubBot);
+        ctx.lineTo(d1X, tubBot + 26);
+        ctx.stroke();
+
+        // Land Drain
+        const landColor = rates.landTotal >= 0 ? pal.c2 : pal.error;
+        ctx.strokeStyle = landColor;
+        ctx.lineWidth = Math.max(3, Math.min(10, 2 + Math.abs(rates.landTotal) * 1.4));
+        ctx.beginPath();
+        ctx.moveTo(d2X, tubBot);
+        ctx.lineTo(d2X, tubBot + 26);
+        ctx.stroke();
+
+        // Crisp 12px Labels with high-contrast pill placed cleanly below 450 ppm dashed line
+        ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+        ctx.fillStyle = pal.fg;
+        ctx.textAlign = 'center';
+        ctx.fillText('Faucet: +' + carbonState.emissions.toFixed(1) + ' GtC/yr', spoutX, 14);
+
+        const tubTxt = w < 270
+          ? (rates.ppm.toFixed(0) + ' ppm')
+          : (rates.ppm.toFixed(0) + ' ppm (' + Math.round(carbonState.atmC) + ' GtC)');
+        const tubTw = Math.min(tubW - 12, ctx.measureText(tubTxt).width + 14);
+        const tubLy = tubBot - 22;
+        ctx.fillStyle = pal.card;
+        ctx.globalAlpha = 0.92;
+        ctx.beginPath();
+        ctx.roundRect(w * 0.5 - tubTw / 2, tubLy - 11, tubTw, 22, 6);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = pal.fg;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tubTxt, w * 0.5, tubLy);
+        ctx.textBaseline = 'alphabetic';
+
+        ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+        ctx.fillStyle = pal.error;
+        ctx.textAlign = 'right';
+        ctx.fillText('450 ppm', tubX + tubW - 6, line450Y - 5);
+
+        ctx.fillStyle = pal.fg;
+        ctx.textAlign = 'center';
+        ctx.fillText(carbonState.oceanOn ? 'Ocean \u2212' + rates.oceanSink.toFixed(1) : 'Ocean OFF', d1X, h - 14);
+        const lTxt = rates.landTotal >= 0 ? ('Land \u2212' + rates.landTotal.toFixed(1)) : ('Land +' + Math.abs(rates.landTotal).toFixed(1));
+        ctx.fillText(lTxt, d2X, h - 14);
+      }
+
+      function drawCarbonChartCanvas() {
+        const canvas = document.getElementById('carbon-chart-canvas');
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvas(canvas, 250);
+        const pal = getPalette();
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = pal.content;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 48;
+        const padR = 16;
+        const padT = 24;
+        const padB = 32;
+        const cw = w - padL - padR;
+        const ch = h - padT - padB;
+
+        // Precompute projected 2025-2100 trajectory so Y-axis always bounds both history & projection
+        const projPts = [{ year: carbonState.year, ppm: carbonState.atmC / GTC_PER_PPM }];
+        let simAtm = carbonState.atmC;
+        for (let yr = carbonState.year + 1; yr <= END_YEAR; yr++) {
+          const rt = calcCarbonRates(simAtm, carbonState.emissions, carbonState.forestBoost, carbonState.oceanOn);
+          simAtm = Math.max(180 * GTC_PER_PPM, simAtm + rt.netFlow);
+          projPts.push({ year: yr, ppm: simAtm / GTC_PER_PPM });
+        }
+
+        let maxPpm = 520;
+        let minPpm = 340;
+        carbonState.history.forEach(function (p) {
+          if (p.ppm > maxPpm) maxPpm = p.ppm;
+          if (p.ppm < minPpm) minPpm = p.ppm;
+        });
+        projPts.forEach(function (p) {
+          if (p.ppm > maxPpm) maxPpm = p.ppm;
+          if (p.ppm < minPpm) minPpm = p.ppm;
+        });
+
+        const minY = minPpm < 300 ? 200 : 300;
+        const stepY = maxPpm > 850 ? 200 : maxPpm > 650 ? 150 : 100;
+        const maxY = Math.max(550, Math.ceil((maxPpm + 40) / stepY) * stepY);
+
+        function xOf(yr) {
+          return padL + ((yr - START_YEAR) / (END_YEAR - START_YEAR)) * cw;
+        }
+        function yOf(ppm) {
+          return padT + ch - ((ppm - minY) / (maxY - minY)) * ch;
+        }
+
+        // Horizontal gridlines
+        ctx.font = '12px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (let v = minY; v <= maxY; v += stepY) {
+          const y = yOf(v);
+          ctx.strokeStyle = pal.border;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(String(v), padL - 6, y);
+        }
+
+        // Clip reference lines & trajectories cleanly inside plot frame
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padL, padT, cw, ch);
+        ctx.clip();
+
+        // Reference line: 450 ppm
+        const y450 = yOf(450);
+        ctx.strokeStyle = pal.error;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(padL, y450);
+        ctx.lineTo(w - padR, y450);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = pal.error;
+        ctx.textAlign = 'right';
+        ctx.fillText('450 ppm threshold', w - padR - 4, y450 > padT + 18 ? y450 - 9 : y450 + 11);
+
+        // Reference line: 350 ppm
+        const y350 = yOf(350);
+        ctx.strokeStyle = pal.success;
+        ctx.lineWidth = 1.25;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(padL, y350);
+        ctx.lineTo(w - padR, y350);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Forecast dashed projection under current slider settings
+        ctx.strokeStyle = pal.muted;
+        ctx.lineWidth = 1.75;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        projPts.forEach(function (pt, idx) {
+          const x = xOf(pt.year);
+          const y = yOf(pt.ppm);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Recorded path solid curve
+        ctx.strokeStyle = pal.primary;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        carbonState.history.forEach(function (pt, idx) {
+          const x = xOf(pt.year);
+          const y = yOf(pt.ppm);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        // Current point dot (drawn unclipped on top of plot edge)
+        const last = carbonState.history[carbonState.history.length - 1];
+        ctx.fillStyle = pal.primary;
+        ctx.beginPath();
+        ctx.arc(xOf(last.year), Math.max(padT, Math.min(padT + ch, yOf(last.ppm))), 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // X-axis year labels
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        [2025, 2050, 2075, 2100].forEach(function (yr) {
+          ctx.fillText(String(yr), xOf(yr), h - padB + 8);
+        });
+
+        // Title (responsive for narrow mobile screens)
+        ctx.fillStyle = pal.fg;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+        const chartTitle = w < 410
+          ? 'CO\u2082 (ppm): Solid = Now | Dashed = Proj'
+          : 'Atmospheric CO\u2082 (ppm) — Solid: Elapsed | Dashed: Projected';
+        ctx.fillText(chartTitle, padL, 6);
+      }
+
+      // Wire Carbon Controls
+      document.getElementById('cb-emit').addEventListener('input', function (e) {
+        carbonState.emissions = parseFloat(e.target.value);
+        updateCarbonUI();
+      });
+      document.getElementById('cb-forest').addEventListener('input', function (e) {
+        carbonState.forestBoost = parseFloat(e.target.value);
+        updateCarbonUI();
+      });
+      document.getElementById('cb-ocean-toggle').addEventListener('change', function (e) {
+        carbonState.oceanOn = e.target.checked;
+        updateCarbonUI();
+      });
+      document.getElementById('cb-play').addEventListener('click', function () {
+        if (carbonState.playing) {
+          stopCarbonPlay();
+        } else {
+          if (carbonState.year >= END_YEAR) resetCarbon();
+          carbonState.playing = true;
+          document.getElementById('cb-play').textContent = 'Pause';
+          carbonState.timerId = setInterval(stepCarbonOneYear, 180);
+        }
+      });
+      document.getElementById('cb-step10').addEventListener('click', function () {
+        for (let i = 0; i < 10; i++) {
+          if (carbonState.year < END_YEAR) stepCarbonOneYear();
+        }
+        if (carbonState.year >= END_YEAR) {
+          stopCarbonPlay();
+        }
+      });
+      document.getElementById('cb-reset').addEventListener('click', resetCarbon);
+
+      document.getElementById('cb-pre-bau').addEventListener('click', function () {
+        carbonState.emissions = 10.5;
+        carbonState.forestBoost = 0;
+        carbonState.oceanOn = true;
+        syncCarbonSliders();
+      });
+      document.getElementById('cb-pre-half').addEventListener('click', function () {
+        carbonState.emissions = 5.25;
+        carbonState.forestBoost = 0;
+        carbonState.oceanOn = true;
+        syncCarbonSliders();
+      });
+      document.getElementById('cb-pre-zero').addEventListener('click', function () {
+        carbonState.emissions = 0;
+        carbonState.forestBoost = 0;
+        carbonState.oceanOn = true;
+        syncCarbonSliders();
+      });
+      document.getElementById('cb-pre-draw').addEventListener('click', function () {
+        carbonState.emissions = 0;
+        carbonState.forestBoost = 2.0;
+        carbonState.oceanOn = true;
+        syncCarbonSliders();
+      });
+
+      function syncCarbonSliders() {
+        document.getElementById('cb-emit').value = carbonState.emissions;
+        document.getElementById('cb-forest').value = carbonState.forestBoost;
+        document.getElementById('cb-ocean-toggle').checked = carbonState.oceanOn;
+        updateCarbonUI();
+      }
+
+      // =====================================================================
+      // SIMULATOR 4: BALANCE THE 24-HOUR CITY POWER GRID!
+      // =====================================================================
+      const CITY_DEMAND = [
+        340, 320, 310, 310, 325, 360,
+        440, 540, 610, 630, 640, 650,
+        660, 660, 650, 660, 700, 770,
+        840, 860, 810, 720, 580, 440
+      ];
+      const SOLAR_SHAPE = [
+        0, 0, 0, 0, 0, 0,
+        0.06, 0.22, 0.45, 0.68, 0.85, 0.96,
+        1.00, 0.96, 0.84, 0.65, 0.42, 0.18,
+        0.03, 0, 0, 0, 0, 0
+      ];
+      const WEATHER_PROFILES = {
+        sunny: {
+          label: 'Sunny & Breezy',
+          solarMult: 1.00,
+          wind: [0.45, 0.48, 0.46, 0.42, 0.38, 0.35, 0.32, 0.30, 0.28, 0.30, 0.34, 0.38, 0.42, 0.46, 0.50, 0.54, 0.56, 0.52, 0.48, 0.45, 0.44, 0.45, 0.46, 0.45]
+        },
+        cloudy: {
+          label: 'Cloudy & Calm',
+          solarMult: 0.22,
+          wind: [0.18, 0.16, 0.15, 0.14, 0.15, 0.16, 0.18, 0.20, 0.22, 0.22, 0.20, 0.18, 0.16, 0.16, 0.18, 0.20, 0.22, 0.20, 0.18, 0.16, 0.15, 0.15, 0.16, 0.17]
+        },
+        stormy: {
+          label: 'Stormy Windy Night',
+          solarMult: 0.35,
+          wind: [0.82, 0.88, 0.92, 0.90, 0.85, 0.78, 0.70, 0.62, 0.58, 0.55, 0.58, 0.62, 0.68, 0.74, 0.80, 0.86, 0.90, 0.94, 0.95, 0.92, 0.88, 0.85, 0.84, 0.82]
+        }
+      };
+
+      const gridState = {
+        weather: 'sunny',
+        nuc: 150,
+        sol: 400,
+        wnd: 200,
+        gas: 450,
+        bat: 400,
+        selectedHour: 19,
+        playing: false,
+        timerId: null,
+        sim: null
+      };
+
+      function simulateGrid24h(st) {
+        const prof = WEATHER_PROFILES[st.weather];
+        const maxBattPower = st.bat > 0 ? st.bat / 4 : 0;
+        const chargeEff = 0.90;
+        let soc = st.bat * 0.5; // Starts day at 50% charge
+
+        const hours = [];
+        let totalDemand = 0;
+        let totalUnmet = 0;
+        let totalEmissionsKg = 0;
+        let totalGasMWh = 0;
+        let blackoutHours = 0;
+
+        for (let h = 0; h < 24; h++) {
+          const demand = CITY_DEMAND[h];
+          const nucGen = st.nuc;
+          const solGen = st.sol * SOLAR_SHAPE[h] * prof.solarMult;
+          const wndGen = st.wnd * prof.wind[h];
+          const cleanGen = nucGen + solGen + wndGen;
+
+          let battCharge = 0;
+          let battDischarge = 0;
+          let gasUsed = 0;
+          let unmet = 0;
+          let curtailed = 0;
+
+          if (cleanGen >= demand) {
+            const surplus = cleanGen - demand;
+            const room = Math.max(0, st.bat - soc);
+            battCharge = Math.min(surplus, maxBattPower, room / chargeEff);
+            soc = Math.min(st.bat, soc + battCharge * chargeEff);
+            curtailed = Math.max(0, surplus - battCharge);
+          } else {
+            const deficit = demand - cleanGen;
+            battDischarge = Math.min(deficit, maxBattPower, soc);
+            soc = Math.max(0, soc - battDischarge);
+            const remDeficit = Math.max(0, deficit - battDischarge);
+            gasUsed = Math.min(remDeficit, st.gas);
+            unmet = Math.max(0, remDeficit - gasUsed);
+          }
+
+          if (unmet > 0.5) blackoutHours += 1;
+
+          // Useful clean fractions serving demand + charging
+          const cleanUsed = Math.max(0, cleanGen - curtailed);
+          const cleanScale = cleanGen > 0 ? cleanUsed / cleanGen : 0;
+          const nucUsed = nucGen * cleanScale;
+          const solUsed = solGen * cleanScale;
+          const wndUsed = wndGen * cleanScale;
+
+          // Lifecycle carbon (gCO2/kWh * MWh = kg CO2)
+          totalEmissionsKg += nucUsed * 12 + solUsed * 40 + wndUsed * 12 + gasUsed * 490;
+          totalGasMWh += gasUsed;
+          totalDemand += demand;
+          totalUnmet += unmet;
+
+          const freq = unmet > 0.5 ? Math.max(57.5, 60.0 - 2.5 * (unmet / demand)) : 60.0;
+
+          // Served stacks (for clean stacked chart up to demand)
+          const nucServed = Math.min(demand, nucGen);
+          const wndServed = Math.min(Math.max(0, demand - nucServed), wndGen);
+          const solServed = Math.min(Math.max(0, demand - nucServed - wndServed), solGen);
+
+          hours.push({
+            h: h,
+            demand: demand,
+            nuc: nucGen,
+            sol: solGen,
+            wnd: wndGen,
+            nucServed: nucServed,
+            wndServed: wndServed,
+            solServed: solServed,
+            battCharge: battCharge,
+            battDischarge: battDischarge,
+            gasUsed: gasUsed,
+            unmet: unmet,
+            curtailed: curtailed,
+            socEnd: soc,
+            freq: freq
+          });
+        }
+
+        const totalServedRaw = Math.max(0, totalDemand - totalUnmet);
+        const carbonIntensity = totalServedRaw > 0 ? totalEmissionsKg / totalServedRaw : 0;
+        const reliability = Math.max(0, Math.min(100, (1 - totalUnmet / totalDemand) * 100));
+
+        // Estimated daily cost in cents/kWh
+        const dailyCostDollars =
+          st.nuc * 2160 +
+          st.sol * 240 +
+          st.wnd * 450 +
+          st.gas * 150 +
+          st.bat * 120 +
+          totalGasMWh * 65;
+        const costCentsPerKwh = (dailyCostDollars / totalDemand) / 10;
+
+        return {
+          hours: hours,
+          totalDemand: totalDemand,
+          totalUnmet: totalUnmet,
+          blackoutHours: blackoutHours,
+          reliability: reliability,
+          carbonIntensity: carbonIntensity,
+          costCentsPerKwh: costCentsPerKwh
+        };
+      }
+
+      function hourPhaseLabel(h) {
+        if (h < 6) return 'Overnight Low';
+        if (h < 10) return 'Morning Ramp';
+        if (h < 16) return 'Midday Solar Peak';
+        if (h < 21) return 'Evening Duck Curve';
+        return 'Late Evening';
+      }
+
+      function updateGridUI() {
+        const sim = simulateGrid24h(gridState);
+        gridState.sim = sim;
+
+        // Weather buttons
+        ['sunny', 'cloudy', 'stormy'].forEach(function (wKey) {
+          const btn = document.getElementById('g-weather-' + wKey);
+          const act = gridState.weather === wKey;
+          btn.className = act
+            ? 'px-2 py-2 rounded-lg text-xs font-semibold border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'px-2 py-2 rounded-lg text-xs font-semibold border bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]';
+        });
+
+        // Slider labels
+        document.getElementById('g-nuc-val').textContent = gridState.nuc + ' MW';
+        document.getElementById('g-sol-val').textContent = gridState.sol + ' MW';
+        document.getElementById('g-wnd-val').textContent = gridState.wnd + ' MW';
+        document.getElementById('g-gas-val').textContent = gridState.gas + ' MW';
+        document.getElementById('g-bat-val').textContent = gridState.bat + ' MWh (' + Math.round(gridState.bat / 4) + ' MW)';
+
+        const hr = sim.hours[gridState.selectedHour];
+        const hh = String(hr.h).padStart(2, '0') + ':00';
+        document.getElementById('g-hour-label').textContent = hh + ' (' + hourPhaseLabel(hr.h) + ')';
+
+        // Frequency meter
+        const freqEl = document.getElementById('g-freq');
+        const freqSt = document.getElementById('g-freq-status');
+        const freqCard = document.getElementById('g-freq-card');
+        freqEl.textContent = hr.freq.toFixed(2) + ' Hz';
+        if (hr.unmet > 0.5) {
+          freqSt.textContent = 'BLACKOUT (\u2212' + Math.round(hr.unmet) + ' MW)';
+          freqSt.style.color = 'var(--error)';
+          freqCard.className = 'rounded-lg p-2.5 min-w-0 border pill-error';
+        } else {
+          freqSt.textContent = 'Balanced (Nominal)';
+          freqSt.style.color = 'var(--success)';
+          freqCard.className = 'rounded-lg p-2.5 min-w-0 border pill-success';
+        }
+
+        document.getElementById('g-reliability').textContent = sim.reliability.toFixed(1) + '%';
+        document.getElementById('g-blackouts').textContent = sim.blackoutHours === 0
+          ? '0 blackout hrs!'
+          : sim.blackoutHours + ' hr shortfall';
+        document.getElementById('g-carbon').textContent = String(Math.round(sim.carbonIntensity));
+        document.getElementById('g-cost').textContent = sim.costCentsPerKwh.toFixed(1) + '\u00A2';
+
+        // Battery SoC bar
+        const socPct = gridState.bat > 0 ? (hr.socEnd / gridState.bat) * 100 : 0;
+        document.getElementById('g-soc-label').textContent = Math.round(hr.socEnd) + ' / ' + gridState.bat + ' MWh (' + Math.round(socPct) + '%)';
+        document.getElementById('g-soc-bar').style.width = socPct.toFixed(1) + '%';
+
+        // Hour breakdown
+        document.getElementById('g-hour-summary').textContent = hh + ' Dispatch — Demand: ' + Math.round(hr.demand) + ' MW';
+        const parts = [
+          'Nuclear: ' + Math.round(hr.nuc) + ' MW',
+          'Solar: ' + Math.round(hr.sol) + ' MW',
+          'Wind: ' + Math.round(hr.wnd) + ' MW',
+          'Battery: ' + (hr.battDischarge > 0.5 ? ('+' + Math.round(hr.battDischarge) + ' MW out') : hr.battCharge > 0.5 ? ('\u2212' + Math.round(hr.battCharge) + ' MW chg') : '0 MW'),
+          'Gas: ' + Math.round(hr.gasUsed) + ' MW'
+        ];
+        if (hr.curtailed > 0.5) parts.push('Curtailed: ' + Math.round(hr.curtailed) + ' MW');
+        if (hr.unmet > 0.5) parts.push('SHORTFALL: ' + Math.round(hr.unmet) + ' MW');
+        document.getElementById('g-hour-breakdown').innerHTML = parts.map(function (p) {
+          return '<span>' + p + '</span>';
+        }).join('');
+
+        // Check Missions
+        if (gridState.weather === 'sunny' && sim.blackoutHours === 0 && sim.carbonIntensity < 100) {
+          completeMission('m-grid-1');
+        }
+        if (gridState.weather === 'cloudy' && sim.blackoutHours === 0) {
+          completeMission('m-grid-2');
+        }
+
+        if (activeTab === 'grid') drawGridCanvas();
+      }
+
+      function drawGridCanvas() {
+        const canvas = document.getElementById('grid-canvas');
+        const sim = gridState.sim;
+        if (!canvas || !sim) return;
+        const { ctx, w, h } = setupCanvas(canvas, 290);
+        const pal = getPalette();
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = pal.content;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 46;
+        const padR = 14;
+        const padT = 24;
+        const padB = 46;
+        const cw = w - padL - padR;
+        const ch = h - padT - padB;
+        const maxMW = 1000;
+        const colW = cw / 24;
+
+        function yOf(mw) {
+          return padT + ch - (Math.min(maxMW, mw) / maxMW) * ch;
+        }
+
+        // Gridlines
+        ctx.font = '12px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        [0, 250, 500, 750, 1000].forEach(function (v) {
+          const y = yOf(v);
+          ctx.strokeStyle = pal.border;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(String(v), padL - 6, y);
+        });
+
+        // Draw Stacked Hourly Bars
+        sim.hours.forEach(function (hr, i) {
+          const x = padL + i * colW + 1.5;
+          const bw = Math.max(4, colW - 3);
+          let acc = 0;
+
+          const stacks = [
+            { val: hr.nucServed, color: pal.c4 },       // Nuclear
+            { val: hr.wndServed, color: pal.c6 },       // Wind
+            { val: hr.solServed, color: pal.warning },  // Solar
+            { val: hr.battDischarge, color: pal.c2 },   // Battery Out
+            { val: hr.gasUsed, color: pal.c5 },         // Gas Peaker
+            { val: hr.unmet, color: pal.error }         // Blackout Shortfall
+          ];
+
+          stacks.forEach(function (seg) {
+            if (seg.val <= 0.2) return;
+            const yTop = yOf(acc + seg.val);
+            const yBot = yOf(acc);
+            ctx.fillStyle = seg.color;
+            ctx.globalAlpha = seg.color === pal.error ? 0.88 : 0.82;
+            ctx.fillRect(x, yTop, bw, Math.max(1, yBot - yTop));
+            acc += seg.val;
+          });
+          ctx.globalAlpha = 1;
+
+          // Highlight selected hour column
+          if (i === gridState.selectedHour) {
+            ctx.strokeStyle = pal.fg;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x - 1, padT, bw + 2, ch);
+          }
+        });
+
+        // Bold City Demand Curve Overlay
+        ctx.strokeStyle = pal.fg;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        sim.hours.forEach(function (hr, i) {
+          const cx = padL + (i + 0.5) * colW;
+          const cy = yOf(hr.demand);
+          if (i === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        });
+        ctx.stroke();
+
+        // X-axis hour ticks
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.font = '12px system-ui, -apple-system, sans-serif';
+        [0, 4, 8, 12, 16, 20, 23].forEach(function (hrNum) {
+          const cx = padL + (hrNum + 0.5) * colW;
+          ctx.fillText(String(hrNum).padStart(2, '0') + 'h', cx, padT + ch + 6);
+        });
+
+        // Top Chart Title
+        ctx.fillStyle = pal.fg;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+        ctx.fillText(w < 380 ? '24h Supply vs Demand (MW)' : '24-Hour Electricity Supply vs. City Demand (MW)', padL, 5);
+
+        // Bottom hint
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.font = '12px system-ui, -apple-system, sans-serif';
+        ctx.fillText(w < 380 ? 'Tap any hour bar to inspect' : 'Solid line = City Demand (MW)  \u2022  Tap any hour bar to inspect', w * 0.5, h - 4);
+      }
+
+      // Click on Grid Canvas to pick hour
+      document.getElementById('grid-canvas').addEventListener('click', function (e) {
+        const canvas = e.currentTarget;
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const padL = 46;
+        const padR = 14;
+        const cw = rect.width - padL - padR;
+        if (x >= padL && x <= rect.width - padR) {
+          const hIdx = Math.max(0, Math.min(23, Math.floor(((x - padL) / cw) * 24)));
+          gridState.selectedHour = hIdx;
+          document.getElementById('g-hour-slider').value = hIdx;
+          updateGridUI();
+        }
+      });
+
+      // Wire Grid Controls
+      ['sunny', 'cloudy', 'stormy'].forEach(function (wKey) {
+        document.getElementById('g-weather-' + wKey).addEventListener('click', function () {
+          gridState.weather = wKey;
+          updateGridUI();
+        });
+      });
+      ['nuc', 'sol', 'wnd', 'gas', 'bat'].forEach(function (k) {
+        document.getElementById('g-' + k).addEventListener('input', function (e) {
+          gridState[k] = parseFloat(e.target.value);
+          updateGridUI();
+        });
+      });
+      document.getElementById('g-hour-slider').addEventListener('input', function (e) {
+        gridState.selectedHour = parseInt(e.target.value, 10);
+        updateGridUI();
+      });
+
+      function stopGridPlay() {
+        gridState.playing = false;
+        if (gridState.timerId) {
+          clearInterval(gridState.timerId);
+          gridState.timerId = null;
+        }
+        document.getElementById('g-play').textContent = 'Play 24h';
+      }
+
+      document.getElementById('g-play').addEventListener('click', function () {
+        if (gridState.playing) {
+          stopGridPlay();
+        } else {
+          gridState.playing = true;
+          document.getElementById('g-play').textContent = 'Pause';
+          gridState.timerId = setInterval(function () {
+            gridState.selectedHour = (gridState.selectedHour + 1) % 24;
+            document.getElementById('g-hour-slider').value = gridState.selectedHour;
+            updateGridUI();
+          }, 420);
+        }
+      });
+
+      document.getElementById('g-reset').addEventListener('click', function () {
+        stopGridPlay();
+        gridState.weather = 'sunny';
+        gridState.nuc = 150;
+        gridState.sol = 400;
+        gridState.wnd = 200;
+        gridState.gas = 450;
+        gridState.bat = 400;
+        gridState.selectedHour = 19;
+        document.getElementById('g-nuc').value = 150;
+        document.getElementById('g-sol').value = 400;
+        document.getElementById('g-wnd').value = 200;
+        document.getElementById('g-gas').value = 450;
+        document.getElementById('g-bat').value = 400;
+        document.getElementById('g-hour-slider').value = 19;
+        updateGridUI();
+      });
+
+      // =====================================================================
+      // ANIMATION LOOP, RESIZE & LIVE THEME SYNC
+      // =====================================================================
+      function redrawActiveTab() {
+        if (activeTab === 'climate') drawClimateCanvas();
+        else if (activeTab === 'carbon') {
+          const rt = calcCarbonRates(carbonState.atmC, carbonState.emissions, carbonState.forestBoost, carbonState.oceanOn);
+          drawBathtubCanvas(rt);
+          drawCarbonChartCanvas();
+        } else if (activeTab === 'grid') {
+          drawGridCanvas();
+        }
+      }
+
+      let lastTick = 0;
+      function animate(ts) {
+        if (ts - lastTick >= 45) {
+          lastTick = ts;
+          if (activeTab === 'climate') {
+            climateState.animPhase = (climateState.animPhase + 1.4) % 140;
+            drawClimateCanvas();
+          } else if (activeTab === 'carbon') {
+            carbonState.ripplePhase = (carbonState.ripplePhase + 0.22) % (Math.PI * 2);
+            const rt = calcCarbonRates(carbonState.atmC, carbonState.emissions, carbonState.forestBoost, carbonState.oceanOn);
+            drawBathtubCanvas(rt);
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('themechange', redrawActiveTab);
+      window.addEventListener('resize', redrawActiveTab);
+
+      // Initialize all 4 simulators
+      updateClimate();
+      renderEnergy();
+      updateCarbonUI();
+      updateGridUI();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="earth-energy-systems"></script>
+</body>
+</html>

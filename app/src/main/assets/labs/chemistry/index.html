@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Chemistry for Ryan — Interactive Study Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button id="sidebar-toggle" class="icon-btn" type="button" aria-label="Toggle navigation sidebar" title="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <button id="brand-home-btn" class="brand-btn" type="button" title="Go to Study Studio Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M9 3h6M10 3v5.2L5.1 17.4A2.5 2.5 0 0 0 7.3 21h9.4a2.5 2.5 0 0 0 2.2-3.6L14 8.2V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7.5 15h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="10.5" cy="18" r="1.1" fill="currentColor"/>
+              <circle cx="13.8" cy="17.2" r="0.9" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Complete Chemistry</strong>
+            <span class="brand-sub">Study Studio for Ryan</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="topbar-center" id="topbar-context">
+        <!-- Populated dynamically with current chapter/lab pill or Focus Mode switch -->
+      </div>
+
+      <div class="topbar-right">
+        <div class="font-controls" role="group" aria-label="Reading text size">
+          <button id="font-dec-btn" class="pill-btn" type="button" title="Decrease font size" aria-label="Decrease font size">A−</button>
+          <button id="font-inc-btn" class="pill-btn" type="button" title="Increase font size" aria-label="Increase font size">A+</button>
+        </div>
+
+        <button id="theme-toggle" class="pill-btn theme-btn" type="button" aria-label="Toggle dark or light theme" title="Switch light / dark theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace Layout -->
+    <div class="workspace">
+      <!-- Left Navigation Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Curriculum and Interactive Labs">
+        <!-- Overall Progress Card -->
+        <section class="progress-card" aria-label="Course progress">
+          <div class="progress-header">
+            <span class="progress-title">Course Progress</span>
+            <span id="progress-count" class="progress-count">0 / 28 completed</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0" id="progress-bar-role">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progress-pct">0% mastered</span>
+            <button id="nav-home-link" class="text-link-btn" type="button">Studio Home</button>
+          </div>
+        </section>
+
+        <!-- Full-Text Search -->
+        <section class="search-box" aria-label="Search course">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search all 28 chapters & terms..."
+              autocomplete="off"
+              aria-label="Search across all chapters"
+            />
+            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <div id="search-results" class="search-results" hidden></div>
+        </section>
+
+        <!-- Prominent Interactive Labs Section -->
+        <section class="sidebar-section labs-sidebar-section" aria-label="Interactive Chemistry Labs">
+          <div class="sidebar-section-header">
+            <span class="section-eyebrow">HANDS-ON PLAYGROUND</span>
+            <span class="labs-count-badge">6 Labs</span>
+          </div>
+          <nav id="labs-nav-list" class="labs-nav-list"></nav>
+        </section>
+
+        <!-- Collapsible 7-Part + Reference Curriculum Tree -->
+        <section class="sidebar-section curriculum-section" aria-label="Curriculum chapters">
+          <div class="sidebar-section-header">
+            <span class="section-eyebrow">CURRICULUM (7 PARTS + TOOLKIT)</span>
+            <button id="collapse-all-btn" class="mini-link-btn" type="button" title="Expand or collapse all parts">Collapse</button>
+          </div>
+          <nav id="curriculum-tree" class="curriculum-tree"></nav>
+        </section>
+      </aside>
+
+      <!-- Main Reading & Lab Stage -->
+      <main id="main-stage" class="main-stage" tabindex="-1">
+        <div id="stage-inner" class="stage-inner">
+          <!-- Rendered dynamically by app.js & labs.js -->
+          <noscript>
+            <div class="callout callout-trap">
+              <strong>JavaScript is required:</strong> Please enable JavaScript in your browser to use the Complete Chemistry Study Studio and Interactive Labs.
+            </div>
+          </noscript>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Local offline scripts (zero external CDN dependencies) -->
+  <script src="content-data.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="chemistry"></script>
+</body>
+</html>

@@ -1,0 +1,577 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "866234d57bbf5b3e266a391789f460ce",
+    "entities": [
+      {
+        "tableName": "fsrs_card_state",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`card_id` TEXT NOT NULL, `state` TEXT NOT NULL, `stability` REAL NOT NULL, `difficulty` REAL NOT NULL, `due_utc_ms` INTEGER NOT NULL, `last_review_utc_ms` INTEGER, `elapsed_days` INTEGER NOT NULL, `scheduled_days` INTEGER NOT NULL, `reps` INTEGER NOT NULL, `lapses` INTEGER NOT NULL, `unlocked_at_utc_ms` INTEGER NOT NULL, `unlock_source` TEXT NOT NULL, PRIMARY KEY(`card_id`))",
+        "fields": [
+          {
+            "fieldPath": "cardId",
+            "columnName": "card_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stability",
+            "columnName": "stability",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "difficulty",
+            "columnName": "difficulty",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dueUtcMs",
+            "columnName": "due_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastReviewUtcMs",
+            "columnName": "last_review_utc_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "elapsedDays",
+            "columnName": "elapsed_days",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scheduledDays",
+            "columnName": "scheduled_days",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reps",
+            "columnName": "reps",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lapses",
+            "columnName": "lapses",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unlockedAtUtcMs",
+            "columnName": "unlocked_at_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unlockSource",
+            "columnName": "unlock_source",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "card_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_fsrs_card_state_state_due_utc_ms",
+            "unique": false,
+            "columnNames": [
+              "state",
+              "due_utc_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fsrs_card_state_state_due_utc_ms` ON `${TABLE_NAME}` (`state`, `due_utc_ms`)"
+          }
+        ]
+      },
+      {
+        "tableName": "review_log",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `card_id` TEXT NOT NULL, `rating` INTEGER NOT NULL, `prev_state` TEXT NOT NULL, `new_state` TEXT NOT NULL, `stability` REAL NOT NULL, `difficulty` REAL NOT NULL, `elapsed_days` INTEGER NOT NULL, `scheduled_days` INTEGER NOT NULL, `reviewed_at_utc_ms` INTEGER NOT NULL, `local_date` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cardId",
+            "columnName": "card_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rating",
+            "columnName": "rating",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "prevState",
+            "columnName": "prev_state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "newState",
+            "columnName": "new_state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stability",
+            "columnName": "stability",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "difficulty",
+            "columnName": "difficulty",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "elapsedDays",
+            "columnName": "elapsed_days",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scheduledDays",
+            "columnName": "scheduled_days",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reviewedAtUtcMs",
+            "columnName": "reviewed_at_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localDate",
+            "columnName": "local_date",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_review_log_local_date_card_id",
+            "unique": false,
+            "columnNames": [
+              "local_date",
+              "card_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_review_log_local_date_card_id` ON `${TABLE_NAME}` (`local_date`, `card_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "micro_card_progress",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`micro_card_id` TEXT NOT NULL, `course_slug` TEXT NOT NULL, `chapter_slug` TEXT NOT NULL, `completed_at_utc_ms` INTEGER NOT NULL, `listen_completed` INTEGER NOT NULL, PRIMARY KEY(`micro_card_id`))",
+        "fields": [
+          {
+            "fieldPath": "microCardId",
+            "columnName": "micro_card_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "courseSlug",
+            "columnName": "course_slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chapterSlug",
+            "columnName": "chapter_slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "completedAtUtcMs",
+            "columnName": "completed_at_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "listenCompleted",
+            "columnName": "listen_completed",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "micro_card_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_micro_card_progress_course_slug_chapter_slug",
+            "unique": false,
+            "columnNames": [
+              "course_slug",
+              "chapter_slug"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_micro_card_progress_course_slug_chapter_slug` ON `${TABLE_NAME}` (`course_slug`, `chapter_slug`)"
+          }
+        ]
+      },
+      {
+        "tableName": "chapter_progress",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`chapter_key` TEXT NOT NULL, `course_slug` TEXT NOT NULL, `chapter_slug` TEXT NOT NULL, `completed_at_utc_ms` INTEGER, `last_scroll_pct` REAL NOT NULL, `updated_at_utc_ms` INTEGER NOT NULL, PRIMARY KEY(`chapter_key`))",
+        "fields": [
+          {
+            "fieldPath": "chapterKey",
+            "columnName": "chapter_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "courseSlug",
+            "columnName": "course_slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chapterSlug",
+            "columnName": "chapter_slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "completedAtUtcMs",
+            "columnName": "completed_at_utc_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastScrollPct",
+            "columnName": "last_scroll_pct",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtUtcMs",
+            "columnName": "updated_at_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "chapter_key"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_chapter_progress_course_slug",
+            "unique": false,
+            "columnNames": [
+              "course_slug"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_chapter_progress_course_slug` ON `${TABLE_NAME}` (`course_slug`)"
+          }
+        ]
+      },
+      {
+        "tableName": "lab_progress",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`course_slug` TEXT NOT NULL, `explored_at_utc_ms` INTEGER NOT NULL, `visit_count` INTEGER NOT NULL, `total_active_sec` INTEGER NOT NULL, PRIMARY KEY(`course_slug`))",
+        "fields": [
+          {
+            "fieldPath": "courseSlug",
+            "columnName": "course_slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exploredAtUtcMs",
+            "columnName": "explored_at_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "visitCount",
+            "columnName": "visit_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalActiveSec",
+            "columnName": "total_active_sec",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "course_slug"
+          ]
+        }
+      },
+      {
+        "tableName": "active_track",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`track_id` TEXT NOT NULL, `track_type` TEXT NOT NULL, `priority_order` INTEGER NOT NULL, `added_at_utc_ms` INTEGER NOT NULL, PRIMARY KEY(`track_id`))",
+        "fields": [
+          {
+            "fieldPath": "trackId",
+            "columnName": "track_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trackType",
+            "columnName": "track_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priorityOrder",
+            "columnName": "priority_order",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "addedAtUtcMs",
+            "columnName": "added_at_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "track_id"
+          ]
+        }
+      },
+      {
+        "tableName": "bookmark",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`target_key` TEXT NOT NULL, `target_type` TEXT NOT NULL, `target_id` TEXT NOT NULL, `course_slug` TEXT NOT NULL, `chapter_slug` TEXT, `title_snapshot` TEXT NOT NULL, `created_at_utc_ms` INTEGER NOT NULL, PRIMARY KEY(`target_key`))",
+        "fields": [
+          {
+            "fieldPath": "targetKey",
+            "columnName": "target_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetType",
+            "columnName": "target_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetId",
+            "columnName": "target_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "courseSlug",
+            "columnName": "course_slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chapterSlug",
+            "columnName": "chapter_slug",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "titleSnapshot",
+            "columnName": "title_snapshot",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtUtcMs",
+            "columnName": "created_at_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "target_key"
+          ]
+        }
+      },
+      {
+        "tableName": "user_note",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`target_key` TEXT NOT NULL, `target_type` TEXT NOT NULL, `target_id` TEXT NOT NULL, `course_slug` TEXT NOT NULL, `chapter_slug` TEXT, `title_snapshot` TEXT NOT NULL, `body` TEXT NOT NULL, `updated_at_utc_ms` INTEGER NOT NULL, PRIMARY KEY(`target_key`))",
+        "fields": [
+          {
+            "fieldPath": "targetKey",
+            "columnName": "target_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetType",
+            "columnName": "target_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetId",
+            "columnName": "target_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "courseSlug",
+            "columnName": "course_slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chapterSlug",
+            "columnName": "chapter_slug",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "titleSnapshot",
+            "columnName": "title_snapshot",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "body",
+            "columnName": "body",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtUtcMs",
+            "columnName": "updated_at_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "target_key"
+          ]
+        }
+      },
+      {
+        "tableName": "daily_activity",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`local_date` TEXT NOT NULL, `micro_cards_done` INTEGER NOT NULL, `reviews_done` INTEGER NOT NULL, `chapters_done` INTEGER NOT NULL, `labs_explored` INTEGER NOT NULL, `bridges_done` INTEGER NOT NULL, `floor_met` INTEGER NOT NULL, `floor_met_at_utc_ms` INTEGER, PRIMARY KEY(`local_date`))",
+        "fields": [
+          {
+            "fieldPath": "localDate",
+            "columnName": "local_date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "microCardsDone",
+            "columnName": "micro_cards_done",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reviewsDone",
+            "columnName": "reviews_done",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chaptersDone",
+            "columnName": "chapters_done",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "labsExplored",
+            "columnName": "labs_explored",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bridgesDone",
+            "columnName": "bridges_done",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "floorMet",
+            "columnName": "floor_met",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "floorMetAtUtcMs",
+            "columnName": "floor_met_at_utc_ms",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "local_date"
+          ]
+        }
+      },
+      {
+        "tableName": "bridge_exploration",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`bridge_id` TEXT NOT NULL, `explored_at_utc_ms` INTEGER NOT NULL, PRIMARY KEY(`bridge_id`))",
+        "fields": [
+          {
+            "fieldPath": "bridgeId",
+            "columnName": "bridge_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exploredAtUtcMs",
+            "columnName": "explored_at_utc_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "bridge_id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '866234d57bbf5b3e266a391789f460ce')"
+    ]
+  }
+}

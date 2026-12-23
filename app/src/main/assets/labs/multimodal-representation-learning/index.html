@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimodal Representation Learning Interactive Lab</title>
+<link rel="stylesheet" href="./tailwind-offline.css" />
+<style>
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --primary: #e11d48;
+    --primary-foreground: #ffffff;
+    --muted-foreground: #475569;
+    --success: #16a34a;
+    --warning: #d97706;
+    --error: #dc2626;
+    --chart-1: #2563eb;
+    --chart-2: #0d9488;
+    --chart-3: #e11d48;
+  }
+  /* Only semantic theme tokens are used below. */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    border: 1px solid var(--border); border-radius: 0.5rem;
+    padding: 0.45rem 0.8rem; font-size: 0.875rem; line-height: 1.25rem;
+    background: var(--card); color: var(--foreground);
+    cursor: pointer; transition: border-color .15s, background .15s, color .15s, transform .1s;
+  }
+  .btn:hover { border-color: var(--primary); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-primary, .btn[aria-pressed="true"], .tab-btn[aria-selected="true"] {
+    background: var(--primary); color: var(--primary-foreground); border-color: var(--primary);
+  }
+  .tab-btn {
+    display: inline-block; border: 1px solid var(--border); border-radius: 9999px;
+    padding: 0.45rem 0.95rem; font-size: 0.875rem; font-weight: 600;
+    background: var(--card); color: var(--foreground); cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .tab-btn:hover { border-color: var(--primary); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  input[type="range"] { accent-color: var(--primary); width: 100%; }
+  input[type="checkbox"] { accent-color: var(--primary); width: 1rem; height: 1rem; }
+  .discover {
+    border-left: 4px solid var(--primary);
+    background: color-mix(in srgb, var(--primary) 9%, var(--card));
+  }
+  .soft-track { background: color-mix(in srgb, var(--muted-foreground) 22%, transparent); }
+  .soft-primary { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+  .soft-success { background: color-mix(in srgb, var(--success) 14%, transparent); }
+  .soft-error { background: color-mix(in srgb, var(--error) 14%, transparent); }
+  .soft-warning { background: color-mix(in srgb, var(--warning) 16%, transparent); }
+  .chip-label { background: color-mix(in srgb, var(--card) 86%, transparent); }
+  .opt-btn {
+    width: 100%; text-align: left; border: 1px solid var(--border); border-radius: 0.6rem;
+    padding: 0.6rem 0.8rem; background: var(--card); color: var(--foreground); cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-correct { border-color: var(--success) !important; background: color-mix(in srgb, var(--success) 16%, var(--card)); }
+  .opt-wrong { border-color: var(--error) !important; background: color-mix(in srgb, var(--error) 14%, var(--card)); }
+  .mcell { transition: background .45s, box-shadow .45s; }
+  .tile-overlay { transition: opacity .35s; }
+  .bar-fill { transition: width .35s, left .35s, background .35s; }
+  canvas { touch-action: none; display: block; }
+  details > summary { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    .mcell, .tile-overlay, .bar-fill, .btn, .tab-btn { transition: none !important; }
+  }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+<div class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4 min-w-0">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5">
+    <p class="text-xs uppercase tracking-wide text-[var(--muted-foreground)]">Companion to the Multimodal Representation Learning Guide</p>
+    <h1 class="text-xl sm:text-2xl font-bold mt-1">Multimodal Representation Learning Interactive Lab</h1>
+    <p class="text-sm text-[var(--muted-foreground)] mt-1 max-w-3xl">Five hands-on labs, Ryan. Drag, click, and even break things on purpose. Every number on screen is computed live, so you can check the math yourself with a pencil.</p>
+  </header>
+
+  <!-- ===================== TABS ===================== -->
+  <nav class="overflow-x-auto whitespace-nowrap pb-1" aria-label="Lab sections">
+    <div class="inline-flex gap-2" role="tablist">
+      <button class="tab-btn" role="tab" data-tab="t1" aria-selected="true">1. Meaning Map</button>
+      <button class="tab-btn" role="tab" data-tab="t2" aria-selected="false">2. CLIP Matching Game</button>
+      <button class="tab-btn" role="tab" data-tab="t3" aria-selected="false">3. Fusion Kitchen</button>
+      <button class="tab-btn" role="tab" data-tab="t4" aria-selected="false">4. Attention Spotlight</button>
+      <button class="tab-btn" role="tab" data-tab="t5" aria-selected="false">5. Mastery Check-In</button>
+    </div>
+  </nav>
+
+  <!-- ===================== TAB 1: MEANING MAP ===================== -->
+  <section id="t1" class="tab-panel space-y-4" role="tabpanel">
+    <div class="discover rounded-lg border border-[var(--border)] p-3 text-sm">
+      <span class="font-semibold">What You'll Discover:</span> how an AI turns a photo and a sentence into arrows on a "meaning map", and how the <em>angle</em> between two arrows tells you whether they mean the same thing.
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-5">
+      <div class="lg:col-span-3 min-w-0 rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnBefore" class="btn" aria-pressed="true">Before Alignment (Starting Gap)</button>
+          <button id="btnAfter" class="btn" aria-pressed="false">After CLIP Alignment</button>
+          <label id="gapLabel" class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+            <input id="gapToggle" type="checkbox" checked> Keep the realistic small gap
+          </label>
+        </div>
+        <div id="mapWrap" class="w-full flex justify-center">
+          <canvas id="mapCanvas" role="img" aria-label="2D meaning map with draggable photo and text vectors"></canvas>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-3" style="background:var(--chart-1)"></span>photo vector (square)</span>
+          <span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full" style="background:var(--chart-2)"></span>caption vector (circle)</span>
+          <span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full border border-dashed" style="border-color:var(--chart-3)"></span>meaning neighborhood</span>
+          <span>dashed line = a photo and its matching caption</span>
+        </div>
+        <p id="alignStatus" class="text-sm"></p>
+        <p class="text-xs text-[var(--muted-foreground)]"><span class="font-semibold">How to play:</span> drag the big round tips of <b style="color:var(--chart-1)">v_img</b> and <b style="color:var(--chart-2)">v_txt</b>. Tap any small square to load that photo into v_img, or any small circle to load that caption into v_txt.</p>
+      </div>
+
+      <div class="lg:col-span-2 min-w-0 space-y-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-2">
+          <h3 class="font-semibold">Live Math Panel</h3>
+          <div class="font-mono text-xs sm:text-sm space-y-2 tabular-nums break-words">
+            <div><b style="color:var(--chart-1)">v_img</b> = <span id="mImg"></span> &nbsp; <b style="color:var(--chart-2)">v_txt</b> = <span id="mTxt"></span></div>
+            <div class="pt-2 border-t border-[var(--border)]"><span class="text-[var(--muted-foreground)]">Dot product = x1·x2 + y1·y2</span><br><span id="mDot"></span></div>
+            <div><span class="text-[var(--muted-foreground)]">Length |v_img| = √(x1² + y1²)</span><br><span id="mL1"></span></div>
+            <div><span class="text-[var(--muted-foreground)]">Length |v_txt| = √(x2² + y2²)</span><br><span id="mL2"></span></div>
+            <div><span class="text-[var(--muted-foreground)]">Cosine similarity = dot ÷ (|v_img| × |v_txt|)</span><br><span id="mCos"></span></div>
+            <div><span class="text-[var(--muted-foreground)]">Angle θ = arccos(cosine)</span><br><span id="mAng"></span></div>
+          </div>
+          <div class="pt-1">
+            <div class="relative h-3 rounded-full soft-track">
+              <div class="absolute top-0 bottom-0 w-px" style="left:50%;background:var(--muted-foreground)"></div>
+              <div id="mMarker" class="bar-fill absolute -top-1 w-5 h-5 rounded-full border-2" style="left:50%;transform:translateX(-50%);background:var(--primary);border-color:var(--card)"></div>
+            </div>
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)] mt-1"><span>-1 opposite</span><span>0 unrelated</span><span>+1 same</span></div>
+          </div>
+          <p id="mVerdict" class="text-sm font-medium"></p>
+          <p class="text-xs text-[var(--muted-foreground)]">Try it: make one arrow twice as long without turning it. The dot product changes, but the cosine does not. Cosine only cares about <em>direction</em>.</p>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-2">
+          <h3 class="font-semibold">Quick Experiments</h3>
+          <div class="flex flex-wrap gap-2">
+            <button class="btn text-xs" data-preset="same">Same direction, different lengths</button>
+            <button class="btn text-xs" data-preset="right">90° apart</button>
+            <button class="btn text-xs" data-preset="opp">Opposite directions</button>
+            <button class="btn text-xs" data-preset="close">Close neighbors</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-2">
+          <h3 class="font-semibold">Island Check: who is the dog photo close to?</h3>
+          <div id="islandCheck" class="space-y-2 text-xs"></div>
+          <p id="nearestLine" class="text-sm"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 2: CLIP MATCHING GAME ===================== -->
+  <section id="t2" class="tab-panel space-y-4 hidden" role="tabpanel">
+    <div class="discover rounded-lg border border-[var(--border)] p-3 text-sm">
+      <span class="font-semibold">What You'll Discover:</span> how CLIP learns by playing a matching game: it makes true photo-caption pairs (the diagonal) glow hot and mismatched pairs go cold, while the InfoNCE loss drops.
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-5">
+      <div class="lg:col-span-3 min-w-0 rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnTrain" class="btn btn-primary">Run 1 Training Step</button>
+          <button id="btnResetClip" class="btn">Reset (Untrained)</button>
+          <span id="stepCount" class="text-xs text-[var(--muted-foreground)] font-mono"></span>
+        </div>
+        <div>
+          <label for="tauSlider" class="text-sm font-medium flex flex-wrap justify-between gap-2">
+            <span>Temperature τ (the sharpness dial)</span>
+            <span class="font-mono tabular-nums"><span id="tauVal"></span> <span id="tauMood" class="text-xs text-[var(--muted-foreground)]"></span></span>
+          </label>
+          <input id="tauSlider" type="range" min="0.1" max="2" step="0.05" value="0.5">
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)]"><span>0.1 sharp and confident</span><span>2.0 soft and unsure</span></div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[460px] border-separate text-sm" style="border-spacing:6px">
+            <thead id="matHead"></thead>
+            <tbody id="matBody"></tbody>
+          </table>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">Each cell shows the softmax probability (big number) that the photo in that row matches that caption, plus the raw cosine similarity s. Each <b>row</b> is a 3-choice question: "Which caption belongs to this photo?" Tap a row to see its math below.</p>
+      </div>
+
+      <div class="lg:col-span-2 min-w-0 space-y-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-3">
+          <h3 class="font-semibold">InfoNCE Loss Scoreboard</h3>
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="rounded-lg border border-[var(--border)] p-2"><div class="text-xs text-[var(--muted-foreground)]">Photo → Caption loss</div><div id="lossI2T" class="font-mono text-lg font-bold tabular-nums"></div></div>
+            <div class="rounded-lg border border-[var(--border)] p-2"><div class="text-xs text-[var(--muted-foreground)]">Caption → Photo loss</div><div id="lossT2I" class="font-mono text-lg font-bold tabular-nums"></div></div>
+            <div class="rounded-lg border border-[var(--border)] p-2 col-span-2 soft-primary"><div class="text-xs text-[var(--muted-foreground)]">Symmetric InfoNCE loss (average of both)</div><div id="lossSym" class="font-mono text-2xl font-bold tabular-nums"></div></div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] space-y-1">
+            <div>Random guessing among 3 captions gives loss = ln 3 ≈ 1.099. Perfect matching gives 0.</div>
+            <div>Rows that pick the right caption: <b id="accVal" class="text-[var(--foreground)]"></b></div>
+          </div>
+          <div>
+            <svg id="spark" viewBox="0 0 300 80" preserveAspectRatio="none" class="w-full h-20 rounded-md border border-[var(--border)]"></svg>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Loss after each training step (recorded at the τ you had when you pressed the button).</div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-2">
+          <h3 class="font-semibold">Row Math: <span id="rowTitle"></span></h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs font-mono tabular-nums">
+              <thead><tr class="text-[var(--muted-foreground)] text-left"><th class="py-1 pr-2 font-normal">caption</th><th class="pr-2 font-normal">s</th><th class="pr-2 font-normal">s ÷ τ</th><th class="pr-2 font-normal">e^(s÷τ)</th><th class="font-normal">p</th></tr></thead>
+              <tbody id="rowBody"></tbody>
+            </table>
+          </div>
+          <p id="rowLoss" class="text-xs font-mono"></p>
+          <details class="text-xs text-[var(--muted-foreground)]">
+            <summary class="font-semibold text-[var(--foreground)]">Level-Up Math: the InfoNCE formula</summary>
+            <div class="mt-2 space-y-1">
+              <p>For photo i: p(i→j) = e^(s_ij ÷ τ) ÷ Σ_k e^(s_ik ÷ τ). That is the softmax of row i.</p>
+              <p>Photo → Caption loss = average over rows of −ln p(i→i). Caption → Photo loss does the same down each column. CLIP averages the two (a "symmetric" loss).</p>
+              <p>s_ij is the cosine similarity of the L2-normalized photo and caption vectors, so it lives between −1 and +1. Real CLIP learns τ during training and ends near 0.01, which makes it very sharp.</p>
+              <p>Here, each training step nudges every similarity by −0.4 × (average of the row error and column error), where error = p − (1 if it is the true pair, else 0). That is the direction of the real gradient on the similarities. Real CLIP moves the encoder weights instead, which changes these similarities indirectly.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 3: FUSION KITCHEN ===================== -->
+  <section id="t3" class="tab-panel space-y-4 hidden" role="tabpanel">
+    <div class="discover rounded-lg border border-[var(--border)] p-3 text-sm">
+      <span class="font-semibold">What You'll Discover:</span> why fixed-rule Late Fusion (simply averaging the senses) gets fooled by sarcasm or a pitch-black camera, and how multiplying senses together (Synergy) or learning trust knobs (Gating) fixes each problem.
+    </div>
+
+    <div id="scenarioPicker" class="grid gap-2 sm:grid-cols-3"></div>
+
+    <div class="grid gap-4 lg:grid-cols-5">
+      <div class="lg:col-span-2 min-w-0 rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-3">
+        <div>
+          <div class="text-xs uppercase tracking-wide text-[var(--muted-foreground)]" id="scTag"></div>
+          <h3 class="font-semibold text-lg" id="scTitle"></h3>
+          <p class="text-sm mt-1" id="scStory"></p>
+          <p class="text-sm mt-2"><b>Question:</b> <span id="scQuestion"></span></p>
+          <p class="text-sm"><b>True answer:</b> <span id="scTruth"></span></p>
+        </div>
+        <div id="scInputs" class="space-y-3 pt-2 border-t border-[var(--border)]"></div>
+        <button id="btnResetScenario" class="btn text-xs">Reset this scenario</button>
+        <p class="text-xs text-[var(--muted-foreground)]">Each sense gives a score from −1 to +1. Final scores of +0.25 or more count as a "positive / yes" decision, −0.25 or less as "negative / no", and anything in between as "unsure".</p>
+      </div>
+
+      <div class="lg:col-span-3 min-w-0 space-y-4">
+        <div class="grid gap-3 md:grid-cols-3" id="fusionCards"></div>
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-2">
+          <h3 class="font-semibold">Why did that happen?</h3>
+          <div id="fusionWhy" class="text-sm space-y-2"></div>
+          <details class="text-xs text-[var(--muted-foreground)]">
+            <summary class="font-semibold text-[var(--foreground)]">Level-Up Math: how real models do this</summary>
+            <div class="mt-2 space-y-1">
+              <p><b>Late fusion:</b> z = (s_1 + s_2 + ... + s_n) ÷ n. Each sense's model decides alone, then they vote.</p>
+              <p><b>Multiplicative / bilinear fusion:</b> a learned layer can use products like a × b (or the full outer product v_img ⊗ v_txt). A product is large and positive when both agree, and negative when they point opposite ways, so it can detect "positive words AND negative tone". Here: z = tanh(0.5·a + 0.5·b + 1.0·(a × b)), with weights chosen as if they had been learned on sarcasm examples. tanh just squashes the result back into −1 … +1.</p>
+              <p><b>Gated fusion:</b> a small gate network looks at signal quality and outputs trust values; real models usually use g = sigmoid(w · features). Here the trust values are normalized so they add up to 1: g_i = trust_i ÷ total trust, then z = Σ g_i · s_i.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 4: ATTENTION SPOTLIGHT ===================== -->
+  <section id="t4" class="tab-panel space-y-4 hidden" role="tabpanel">
+    <div class="discover rounded-lg border border-[var(--border)] p-3 text-sm">
+      <span class="font-semibold">What You'll Discover:</span> how one word of a question can shine a spotlight on exactly the parts of a picture it cares about (cross-attention), and why squeezing thousands of video patches through 32 "reporter" tokens saves an enormous amount of compute.
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="min-w-0 rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-3">
+        <h3 class="font-semibold">Buddy's Park, cut into a 4 × 4 grid of image patches</h3>
+        <div id="patchGrid" class="grid grid-cols-4 gap-1 w-full max-w-[440px] mx-auto"></div>
+        <p class="text-xs text-[var(--muted-foreground)]">Each patch offers a <b>Key</b> (the label on its locker: "I contain dog / ball / sky...") and a <b>Value</b> (what is inside: here, its main color). The brighter the glow, the more attention the word pays to that patch.</p>
+      </div>
+
+      <div class="min-w-0 rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-3">
+        <h3 class="font-semibold">Ask the picture a question</h3>
+        <p class="text-xs text-[var(--muted-foreground)]">Click a word. It becomes the <b>Query (Q)</b>: "what am I looking for?"</p>
+        <div id="wordRow" class="flex flex-wrap gap-2"></div>
+        <p id="wordNote" class="text-sm"></p>
+        <div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1">Top 3 patches by attention weight</div>
+          <div id="topPatches" class="space-y-1.5 text-xs"></div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1">Weighted Value readout = Σ weight × Value (color mix)</div>
+          <div id="valueMix" class="space-y-1.5 text-xs"></div>
+          <p id="valueAnswer" class="text-sm mt-2"></p>
+        </div>
+        <details class="text-xs text-[var(--muted-foreground)]">
+          <summary class="font-semibold text-[var(--foreground)]">Level-Up Math: the attention formula, with real numbers</summary>
+          <div id="attnMath" class="mt-2 space-y-1 font-mono break-words"></div>
+        </details>
+        <p class="text-xs text-[var(--muted-foreground)]">In a real model, each word's query is first mixed with the other words (self-attention), and many attention "heads" look at the image at the same time. Here we show one head and one word at a time so you can see it clearly.</p>
+      </div>
+    </div>
+
+    <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-3">
+      <h3 class="font-semibold">Token Bottleneck Lab (Q-Former / Perceiver Resampler)</h3>
+      <p class="text-sm">A video frame becomes 256 patch tokens. Self-attention makes every token compare itself with every other token, so the work grows like N × N. A bottleneck sends in a fixed team of 32 learned "reporter" query tokens that read the whole crowd and hand the language model a short 32-token briefing.</p>
+      <div>
+        <label for="frameSlider" class="text-sm font-medium flex justify-between"><span>Video length</span><span class="font-mono tabular-nums"><span id="frameVal"></span> frames</span></label>
+        <input id="frameSlider" type="range" min="1" max="30" step="1" value="10">
+      </div>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-2">
+          <div class="text-sm font-semibold" style="color:var(--error)">Raw: feed every patch in</div>
+          <div class="font-mono text-xs tabular-nums space-y-1">
+            <div>Tokens N = <span id="bnFrames"></span> frames × 256 = <b id="bnN"></b></div>
+            <div>Attention pairs N² = <b id="bnN2"></b></div>
+          </div>
+          <div id="frameStrip" class="flex flex-wrap gap-0.5"></div>
+          <div class="text-xs text-[var(--muted-foreground)]">each small square = 1 frame = 256 patch tokens</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-2">
+          <div class="text-sm font-semibold" style="color:var(--success)">Bottleneck: 32 reporter queries</div>
+          <div class="font-mono text-xs tabular-nums space-y-1">
+            <div>Cross-attention: 32 × N = <b id="bnCross"></b></div>
+            <div>The language model then reads 32 tokens: 32² = <b>1,024</b> pairs</div>
+          </div>
+          <div class="flex flex-wrap gap-1" id="reporterDots"></div>
+          <div class="text-xs text-[var(--muted-foreground)]">always 32 reporters, no matter how long the video is</div>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="text-xs text-[var(--muted-foreground)]">Work compared on the same scale (full bar = raw cost at 30 frames)</div>
+        <div class="flex items-center gap-2 text-xs"><span class="w-24 shrink-0">Raw N²</span><div class="flex-1 h-4 rounded soft-track overflow-hidden"><div id="barRaw" class="bar-fill h-full rounded" style="background:var(--error);width:0%"></div></div></div>
+        <div class="flex items-center gap-2 text-xs"><span class="w-24 shrink-0">Bottleneck 32N</span><div class="flex-1 h-4 rounded soft-track overflow-hidden"><div id="barBn" class="bar-fill h-full rounded" style="background:var(--success);width:0%;min-width:3px"></div></div></div>
+      </div>
+      <p id="bnVerdict" class="text-sm font-medium"></p>
+      <p class="text-xs text-[var(--muted-foreground)]">This compares the fusion / language-model step (the vision encoder still encodes each frame's 256 patches per frame). BLIP-2's Q-Former uses 32 learned queries on images (extended to video in models like Video-LLaMA), and Flamingo's Perceiver Resampler uses 64 learned latents directly on video. Double the video length and raw N² becomes 4 times bigger, while 32 × N only doubles.</p>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 5: MASTERY CHECK-IN ===================== -->
+  <section id="t5" class="tab-panel space-y-4 hidden" role="tabpanel">
+    <div class="discover rounded-lg border border-[var(--border)] p-3 text-sm">
+      <span class="font-semibold">What You'll Discover:</span> which big ideas from all 10 modules you have truly locked in, and exactly which ones are worth a second look.
+    </div>
+    <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span>Answered <b id="qAnswered">0</b> / 12 · Score <b id="qScore">0</b></span>
+        <button id="btnRetake" class="btn text-xs">Restart quiz</button>
+      </div>
+      <div class="h-2.5 rounded-full soft-track overflow-hidden flex">
+        <div id="qBarCorrect" class="bar-fill h-full" style="background:var(--success);width:0%"></div>
+        <div id="qBarWrong" class="bar-fill h-full" style="background:var(--error);width:0%"></div>
+      </div>
+      <div id="qDots" class="overflow-x-auto whitespace-nowrap pb-1"></div>
+    </div>
+    <div id="quizCard" class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-5 space-y-3"></div>
+    <div id="quizSummary" class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-5 space-y-3 hidden"></div>
+  </section>
+
+  <p class="text-xs text-center text-[var(--muted-foreground)] pb-2">All numbers in this lab are small toy examples chosen to make the ideas visible. Real models use vectors with hundreds or thousands of dimensions, but the math is exactly the same.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= SHARED HELPERS ================= */
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const nz = (x) => (x === 0 ? 0 : x); // removes negative zero
+  const fx = (x, d) => nz(Number(x.toFixed(d))).toFixed(d);
+  const f1 = (x) => fx(x, 1);
+  const f2 = (x) => fx(x, 2);
+  const f3 = (x) => fx(x, 3);
+  const par = (s, x) => (x < 0 ? '(' + s + ')' : s); // wrap negatives in brackets
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function cssVar(name) {
+    const a = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    if (a) return a;
+    return getComputedStyle(document.body).getPropertyValue(name).trim();
+  }
+  function themeColors() {
+    const fg = cssVar('--foreground') || getComputedStyle(document.body).color;
+    const pick = (n) => cssVar(n) || fg;
+    return {
+      fg: fg, muted: pick('--muted-foreground'), border: pick('--border'), card: pick('--card'),
+      c1: pick('--chart-1'), c2: pick('--chart-2'), c3: pick('--chart-3'), c4: pick('--chart-4'),
+      primary: pick('--primary'),
+      font: getComputedStyle(document.body).fontFamily || 'sans-serif'
+    };
+  }
+
+  /* ================= TABS ================= */
+  let mapReady = false;
+  function showTab(id) {
+    $$('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== id));
+    $$('.tab-btn').forEach((b) => {
+      const on = b.dataset.tab === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+    if (id === 't1' && mapReady) mapResize();
+  }
+  $$('.tab-btn').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  /* =========================================================
+     TAB 1: MEANING MAP
+     ========================================================= */
+  const R = 5;
+  const canvas = $('#mapCanvas');
+  const ctx = canvas.getContext('2d');
+  const wrap = $('#mapWrap');
+  let mSize = 320, mScale = 1, dpr = 1;
+  const vec = { img: [3.0, 1.0], txt: [1.5, 3.0] };
+  let aligned = false, gapOn = true, dragging = null, hoverHandle = null, anim = null;
+
+  const CONCEPTS = [
+    { key: 'dog',    label: 'Dog',    anchor: [3.2, 1.6],   before: { photo: [2.0, -2.2], text: [-3.6, -0.2] } },
+    { key: 'ball',   label: 'Ball',   anchor: [1.8, 3.2],   before: { photo: [3.3, -3.0], text: [-2.6, -1.1] } },
+    { key: 'pizza',  label: 'Pizza',  anchor: [-3.0, 2.0],  before: { photo: [2.7, -1.5], text: [-3.0, 0.5] } },
+    { key: 'guitar', label: 'Guitar', anchor: [-1.6, -3.2], before: { photo: [3.7, -2.1], text: [-3.9, -1.0] } }
+  ];
+  const pos = {};
+  CONCEPTS.forEach((c) => { pos['p_' + c.key] = c.before.photo.slice(); pos['t_' + c.key] = c.before.text.slice(); });
+
+  const toPx = (x, y) => [mSize / 2 + x * mScale, mSize / 2 - y * mScale];
+  const toWorld = (px, py) => [(px - mSize / 2) / mScale, (mSize / 2 - py) / mScale];
+  const r1 = (v) => nz(Math.round(v * 10) / 10);
+  const cosOf = (u, v) => {
+    const L = Math.hypot(u[0], u[1]) * Math.hypot(v[0], v[1]);
+    return L < 1e-9 ? NaN : clamp((u[0] * v[0] + u[1] * v[1]) / L, -1, 1);
+  };
+
+  function mapResize() {
+    const w = wrap.clientWidth;
+    if (!w) return;
+    mSize = Math.max(260, Math.min(w, 470));
+    dpr = window.devicePixelRatio || 1;
+    canvas.style.width = mSize + 'px';
+    canvas.style.height = mSize + 'px';
+    canvas.width = Math.round(mSize * dpr);
+    canvas.height = Math.round(mSize * dpr);
+    mScale = (mSize / 2 - 18) / R;
+    mapDraw();
+  }
+
+  function seg(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+
+  function mapDraw() {
+    const C = themeColors();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, mSize, mSize);
+    ctx.globalAlpha = 1;
+    ctx.setLineDash([]);
+
+    // grid
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = C.border;
+    for (let i = -R; i <= R; i++) {
+      const a = toPx(i, -R), b = toPx(i, R); seg(a[0], a[1], b[0], b[1]);
+      const c = toPx(-R, i), d = toPx(R, i); seg(c[0], c[1], d[0], d[1]);
+    }
+    // axes
+    ctx.strokeStyle = C.muted; ctx.lineWidth = 1.5;
+    let a = toPx(-R, 0), b = toPx(R, 0); seg(a[0], a[1], b[0], b[1]);
+    a = toPx(0, -R); b = toPx(0, R); seg(a[0], a[1], b[0], b[1]);
+    // tick labels (12px minimum)
+    ctx.font = '12px ' + C.font;
+    ctx.fillStyle = C.muted;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (let i = -4; i <= 4; i += 2) { if (!i) continue; const p = toPx(i, 0); ctx.fillText(String(i), p[0], p[1] + 3); }
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let i = -4; i <= 4; i += 2) { if (!i) continue; const p = toPx(0, i); ctx.fillText(String(i), p[0] - 4, p[1]); }
+
+    // meaning neighborhoods
+    CONCEPTS.forEach((c) => {
+      const p = toPx(c.anchor[0], c.anchor[1]);
+      const rad = 0.85 * mScale;
+      ctx.beginPath(); ctx.arc(p[0], p[1], rad, 0, Math.PI * 2);
+      ctx.globalAlpha = 0.13; ctx.fillStyle = C.c3; ctx.fill();
+      ctx.globalAlpha = 0.8; ctx.setLineDash([4, 4]); ctx.strokeStyle = C.c3; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.font = 'bold 12px ' + C.font; ctx.fillStyle = C.fg; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText(c.label + ' zone', p[0], p[1] - rad - 3);
+    });
+
+    // matching-pair lines
+    ctx.lineWidth = 1.25; ctx.setLineDash([3, 3]); ctx.strokeStyle = C.muted; ctx.globalAlpha = 0.75;
+    CONCEPTS.forEach((c) => {
+      const p = toPx(pos['p_' + c.key][0], pos['p_' + c.key][1]);
+      const t = toPx(pos['t_' + c.key][0], pos['t_' + c.key][1]);
+      seg(p[0], p[1], t[0], t[1]);
+    });
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+    // island points
+    ctx.font = '12px ' + C.font; ctx.textBaseline = 'middle';
+    CONCEPTS.forEach((c) => {
+      const p = toPx(pos['p_' + c.key][0], pos['p_' + c.key][1]);
+      ctx.fillStyle = C.c1; ctx.strokeStyle = C.card; ctx.lineWidth = 2;
+      ctx.fillRect(p[0] - 5.5, p[1] - 5.5, 11, 11); ctx.strokeRect(p[0] - 5.5, p[1] - 5.5, 11, 11);
+      const pFlip = p[0] > mSize - 64;
+      ctx.fillStyle = C.fg; ctx.textAlign = pFlip ? 'right' : 'left'; ctx.fillText(c.key, pFlip ? p[0] - 9 : p[0] + 9, p[1] + 1);
+      const t = toPx(pos['t_' + c.key][0], pos['t_' + c.key][1]);
+      ctx.beginPath(); ctx.arc(t[0], t[1], 6, 0, Math.PI * 2);
+      ctx.fillStyle = C.c2; ctx.fill(); ctx.strokeStyle = C.card; ctx.stroke();
+      const tFlip = t[0] < 72;
+      ctx.fillStyle = C.fg; ctx.textAlign = tFlip ? 'left' : 'right'; ctx.fillText('"' + c.key + '"', tFlip ? t[0] + 9 : t[0] - 9, t[1] + 1);
+    });
+
+    // angle wedge between v_img and v_txt
+    const o = toPx(0, 0);
+    const Li = Math.hypot(vec.img[0], vec.img[1]), Lt = Math.hypot(vec.txt[0], vec.txt[1]);
+    if (Li > 1e-9 && Lt > 1e-9) {
+      const a1 = Math.atan2(vec.img[1], vec.img[0]);
+      const a2 = Math.atan2(vec.txt[1], vec.txt[0]);
+      let diff = a2 - a1;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff <= -Math.PI) diff += 2 * Math.PI;
+      const rr = 30;
+      ctx.beginPath(); ctx.moveTo(o[0], o[1]);
+      ctx.arc(o[0], o[1], rr, -a1, -a1 - diff, diff > 0);
+      ctx.closePath();
+      ctx.globalAlpha = 0.28; ctx.fillStyle = C.c4; ctx.fill();
+      ctx.globalAlpha = 1; ctx.strokeStyle = C.c4; ctx.lineWidth = 1.5; ctx.stroke();
+      const mid = a1 + diff / 2;
+      const deg = Math.acos(cosOf(vec.img, vec.txt)) * 180 / Math.PI;
+      ctx.font = 'bold 12px ' + C.font; ctx.fillStyle = C.fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('θ ' + deg.toFixed(0) + '°', o[0] + Math.cos(mid) * (rr + 20), o[1] - Math.sin(mid) * (rr + 20));
+    }
+
+    // vectors
+    [['img', C.c1, 'v_img'], ['txt', C.c2, 'v_txt']].forEach((it) => {
+      const v = vec[it[0]];
+      const tip = toPx(v[0], v[1]);
+      ctx.strokeStyle = it[1]; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+      seg(o[0], o[1], tip[0], tip[1]);
+      if (hoverHandle === it[0] || dragging === it[0]) {
+        ctx.beginPath(); ctx.arc(tip[0], tip[1], 16, 0, Math.PI * 2);
+        ctx.globalAlpha = 0.25; ctx.fillStyle = it[1]; ctx.fill(); ctx.globalAlpha = 1;
+      }
+      ctx.beginPath(); ctx.arc(tip[0], tip[1], 9, 0, Math.PI * 2);
+      ctx.fillStyle = it[1]; ctx.fill(); ctx.strokeStyle = C.card; ctx.lineWidth = 2.5; ctx.stroke();
+      const L = Math.hypot(v[0], v[1]) || 1;
+      let lx = tip[0] + (v[0] / L) * 22, ly = tip[1] - (v[1] / L) * 22;
+      lx = clamp(lx, 26, mSize - 26); ly = clamp(ly, 10, mSize - 10);
+      ctx.font = 'bold 12px ' + C.font; ctx.fillStyle = it[1]; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(it[2], lx, ly);
+    });
+    ctx.lineCap = 'butt';
+  }
+
+  function updateMath() {
+    const x1 = vec.img[0], y1 = vec.img[1], x2 = vec.txt[0], y2 = vec.txt[1];
+    const p1 = x1 * x2, p2 = y1 * y2, D = p1 + p2;
+    const s1 = x1 * x1 + y1 * y1, s2 = x2 * x2 + y2 * y2;
+    const L1 = Math.sqrt(s1), L2 = Math.sqrt(s2);
+    $('#mImg').textContent = '[' + f1(x1) + ', ' + f1(y1) + ']';
+    $('#mTxt').textContent = '[' + f1(x2) + ', ' + f1(y2) + ']';
+    $('#mDot').innerHTML = par(f1(x1), x1) + '×' + par(f1(x2), x2) + ' + ' + par(f1(y1), y1) + '×' + par(f1(y2), y2) +
+      ' = ' + f2(p1) + ' + ' + par(f2(p2), p2) + ' = <b>' + f2(D) + '</b>';
+    $('#mL1').innerHTML = '√(' + par(f1(x1), x1) + '² + ' + par(f1(y1), y1) + '²) = √' + f2(s1) + ' ≈ <b>' + f3(L1) + '</b>';
+    $('#mL2').innerHTML = '√(' + par(f1(x2), x2) + '² + ' + par(f1(y2), y2) + '²) = √' + f2(s2) + ' ≈ <b>' + f3(L2) + '</b>';
+    const verdict = $('#mVerdict');
+    if (L1 < 1e-9 || L2 < 1e-9) {
+      $('#mCos').innerHTML = '<b>undefined</b>: a zero-length arrow has no direction';
+      $('#mAng').textContent = 'undefined';
+      $('#mMarker').style.left = '50%';
+      verdict.textContent = 'Drag the arrow away from the center: an arrow of length 0 points nowhere.';
+      verdict.style.color = 'var(--warning)';
+      return;
+    }
+    const c = clamp(D / (L1 * L2), -1, 1);
+    const ang = Math.acos(c) * 180 / Math.PI;
+    $('#mCos').innerHTML = f2(D) + ' ÷ (' + f3(L1) + ' × ' + f3(L2) + ') ≈ <b>' + f3(c) + '</b>';
+    $('#mAng').innerHTML = 'arccos(' + f3(c) + ') ≈ <b>' + ang.toFixed(1) + '°</b>';
+    $('#mMarker').style.left = ((c + 1) / 2 * 100) + '%';
+    if (c >= 0.9) { verdict.textContent = 'Almost the same direction: the AI would say these mean nearly the same thing.'; verdict.style.color = 'var(--success)'; }
+    else if (c >= 0.5) { verdict.textContent = 'Same general direction: related meanings.'; verdict.style.color = 'var(--success)'; }
+    else if (c > -0.2) { verdict.textContent = 'Wide angle, close to 90°: weakly related or unrelated.'; verdict.style.color = 'var(--warning)'; }
+    else { verdict.textContent = 'Pointing away from each other: very different meanings.'; verdict.style.color = 'var(--error)'; }
+  }
+
+  function simRow(label, c) {
+    const col = c >= 0.5 ? 'var(--success)' : (c > -0.2 ? 'var(--warning)' : 'var(--error)');
+    const left = c >= 0 ? 50 : 50 + c * 50, width = Math.abs(c) * 50;
+    return '<div><div class="flex justify-between gap-2"><span>' + label + '</span><span class="font-mono tabular-nums font-semibold">' + f3(c) + '</span></div>' +
+      '<div class="relative h-2 rounded-full soft-track mt-1"><div class="absolute top-0 bottom-0 rounded-full" style="left:' + left + '%;width:' + width + '%;background:' + col + '"></div>' +
+      '<div class="absolute -top-0.5 -bottom-0.5 w-px" style="left:50%;background:var(--muted-foreground)"></div></div></div>';
+  }
+
+  function updateIslandCheck() {
+    const dp = pos.p_dog;
+    $('#islandCheck').innerHTML =
+      simRow('Dog photo ↔ "dog" caption', cosOf(dp, pos.t_dog)) +
+      simRow('Dog photo ↔ "pizza" caption', cosOf(dp, pos.t_pizza)) +
+      simRow('Dog photo ↔ guitar photo', cosOf(dp, pos.p_guitar));
+    let best = null, bestC = -2;
+    CONCEPTS.forEach((c) => {
+      [['p_', ' photo'], ['t_', ' caption']].forEach((k) => {
+        const id = k[0] + c.key;
+        if (id === 'p_dog') return;
+        const cc = cosOf(dp, pos[id]);
+        if (cc > bestC) { bestC = cc; best = (k[0] === 't_' ? '"' + c.key + '"' : c.key) + k[1]; }
+      });
+    });
+    $('#nearestLine').innerHTML = 'Closest item to the dog photo (highest cosine): <b>' + esc(best) + '</b>' +
+      (best === '"dog" caption' ? ' <span style="color:var(--success)">✓ meaning wins</span>' : ' <span style="color:var(--error)">✗ modality wins, not meaning</span>');
+  }
+
+  function updateAlignStatus() {
+    const el = $('#alignStatus');
+    if (!aligned) {
+      el.innerHTML = '<b>Before alignment (starting gap):</b> the photo encoder and the text encoder each invented their own map. All photos huddle on one island (bottom right) and all captions on another (left), so the dog photo is closer to the <em>guitar photo</em> than to the word "dog". (Researchers save the official name <em>modality gap</em> for the smaller separation that remains even after CLIP alignment.)';
+    } else if (gapOn) {
+      el.innerHTML = '<b>After CLIP alignment:</b> every photo moves next to its matching caption inside the same meaning zone. Look closely: every photo sits a little to the lower right of its caption. That consistent offset is the real <b>modality gap</b>: photos and captions stay in two slightly separate "cones", yet they are lined up across the gap.';
+    } else {
+      el.innerHTML = '<b>Idealized view (gap hidden):</b> photos and captions almost overlap. Real CLIP models keep a small, consistent modality gap, so check the box again to see the realistic version.';
+    }
+    $('#gapLabel').style.opacity = aligned ? '1' : '0.5';
+    $('#gapToggle').disabled = !aligned;
+  }
+
+  function targets() {
+    const g = gapOn ? 0.4 : 0.08;
+    const t = {};
+    CONCEPTS.forEach((c) => {
+      if (aligned) {
+        t['p_' + c.key] = [c.anchor[0] + g, c.anchor[1] - g];
+        t['t_' + c.key] = [c.anchor[0] - g, c.anchor[1] + g];
+      } else {
+        t['p_' + c.key] = c.before.photo.slice();
+        t['t_' + c.key] = c.before.text.slice();
+      }
+    });
+    return t;
+  }
+
+  function animateIslands() {
+    const from = {};
+    Object.keys(pos).forEach((k) => { from[k] = pos[k].slice(); });
+    const to = targets();
+    const dur = reduceMotion ? 0 : 950;
+    const t0 = performance.now();
+    if (anim) cancelAnimationFrame(anim);
+    const tick = (now) => {
+      const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      Object.keys(pos).forEach((k) => {
+        pos[k][0] = from[k][0] + (to[k][0] - from[k][0]) * e;
+        pos[k][1] = from[k][1] + (to[k][1] - from[k][1]) * e;
+      });
+      updateIslandCheck();
+      mapDraw();
+      anim = t < 1 ? requestAnimationFrame(tick) : null;
+    };
+    anim = requestAnimationFrame(tick);
+  }
+
+  function mapUpdate() { updateMath(); mapDraw(); }
+
+  function evPx(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function hitHandle(px, py) {
+    let best = null, bestD = 22;
+    ['txt', 'img'].forEach((k) => {
+      const t = toPx(vec[k][0], vec[k][1]);
+      const d = Math.hypot(px - t[0], py - t[1]);
+      if (d < bestD) { bestD = d; best = k; }
+    });
+    return best;
+  }
+  function hitPoint(px, py) {
+    let best = null, bestD = 14;
+    Object.keys(pos).forEach((k) => {
+      const t = toPx(pos[k][0], pos[k][1]);
+      const d = Math.hypot(px - t[0], py - t[1]);
+      if (d < bestD) { bestD = d; best = k; }
+    });
+    return best;
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const p = evPx(e);
+    const h = hitHandle(p[0], p[1]);
+    if (h) {
+      dragging = h;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+      canvas.style.cursor = 'grabbing';
+      e.preventDefault();
+      mapDraw();
+      return;
+    }
+    const pt = hitPoint(p[0], p[1]);
+    if (pt) {
+      const v = [r1(pos[pt][0]), r1(pos[pt][1])];
+      if (pt.charAt(0) === 'p') vec.img = v; else vec.txt = v;
+      mapUpdate();
+    }
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const p = evPx(e);
+    if (dragging) {
+      const w = toWorld(p[0], p[1]);
+      vec[dragging] = [clamp(r1(w[0]), -R, R), clamp(r1(w[1]), -R, R)];
+      mapUpdate();
+      e.preventDefault();
+    } else {
+      const h = hitHandle(p[0], p[1]);
+      if (h !== hoverHandle) { hoverHandle = h; mapDraw(); }
+      canvas.style.cursor = h ? 'grab' : (hitPoint(p[0], p[1]) ? 'pointer' : 'default');
+    }
+  });
+  const endDrag = (e) => {
+    if (!dragging) return;
+    dragging = null;
+    try { canvas.releasePointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+    canvas.style.cursor = 'default';
+    mapDraw();
+  };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('pointerleave', () => { if (!dragging && hoverHandle) { hoverHandle = null; mapDraw(); } });
+
+  $('#btnBefore').addEventListener('click', () => {
+    if (!aligned) return;
+    aligned = false;
+    $('#btnBefore').setAttribute('aria-pressed', 'true'); $('#btnAfter').setAttribute('aria-pressed', 'false');
+    updateAlignStatus(); animateIslands();
+  });
+  $('#btnAfter').addEventListener('click', () => {
+    if (aligned) return;
+    aligned = true;
+    $('#btnAfter').setAttribute('aria-pressed', 'true'); $('#btnBefore').setAttribute('aria-pressed', 'false');
+    updateAlignStatus(); animateIslands();
+  });
+  $('#gapToggle').addEventListener('change', (e) => { gapOn = e.target.checked; updateAlignStatus(); animateIslands(); });
+
+  const PRESETS = {
+    same: [[1.5, 1.0], [3.0, 2.0]],
+    right: [[3.0, 0.0], [0.0, 3.0]],
+    opp: [[3.0, 1.0], [-3.0, -1.0]],
+    close: [[3.0, 1.0], [2.5, 1.5]]
+  };
+  $$('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const p = PRESETS[b.dataset.preset];
+    vec.img = p[0].slice(); vec.txt = p[1].slice();
+    mapUpdate();
+  }));
+
+  /* =========================================================
+     TAB 2: CLIP MATCHING GAME
+     ========================================================= */
+  const PHOTOS = ['Golden Retriever photo', 'Cheese Pizza photo', 'Electric Guitar photo'];
+  const PHOTO_SHORT = ['Golden Retriever', 'Cheese Pizza', 'Electric Guitar'];
+  const CAPS = ['"Buddy chasing a red ball"', '"Hot melted mozzarella slice"', '"Acoustic strings & rock chords"'];
+  const CAP_SHORT = ['"Buddy..."', '"mozzarella..."', '"strings..."'];
+  const S0 = [[0.18, 0.22, 0.15], [0.20, 0.17, 0.24], [0.21, 0.16, 0.19]];
+  const ETA = 0.4;
+  let S = S0.map((r) => r.slice());
+  let tau = 0.5, steps = 0, selRow = 0, lossHist = [];
+
+  function softmax(arr, t) {
+    const z = arr.map((v) => v / t);
+    const m = Math.max.apply(null, z);
+    const e = z.map((v) => Math.exp(v - m));
+    const s = e.reduce((a, b) => a + b, 0);
+    return e.map((v) => v / s);
+  }
+  function clipStats() {
+    const Prow = S.map((r) => softmax(r, tau));
+    const colP = [0, 1, 2].map((j) => softmax(S.map((r) => r[j]), tau)); // colP[j][i] = p(caption j -> photo i)
+    let li = 0, lt = 0, acc = 0;
+    for (let i = 0; i < 3; i++) {
+      li -= Math.log(Prow[i][i]);
+      lt -= Math.log(colP[i][i]);
+      if (Prow[i].indexOf(Math.max.apply(null, Prow[i])) === i) acc++;
+    }
+    li /= 3; lt /= 3;
+    return { Prow: Prow, colP: colP, li: li, lt: lt, L: (li + lt) / 2, acc: acc };
+  }
+  function trainStep() {
+    const st = clipStats();
+    lossHist.length === 0 && lossHist.push(st.L);
+    const next = S.map((r, i) => r.map((v, j) => {
+      const target = i === j ? 1 : 0;
+      const g = ((st.Prow[i][j] - target) + (st.colP[j][i] - target)) / 2;
+      return clamp(v - ETA * g, -1, 1);
+    }));
+    S = next;
+    steps++;
+    lossHist.push(clipStats().L);
+    renderClip();
+  }
+  function resetClip() {
+    S = S0.map((r) => r.slice());
+    steps = 0;
+    lossHist = [clipStats().L];
+    renderClip();
+  }
+  function tauMood(t) { return t < 0.3 ? '(very sharp)' : (t <= 1 ? '(balanced)' : '(soft, unsure)'); }
+
+  function renderClip() {
+    const st = clipStats();
+    $('#tauVal').textContent = 'τ = ' + tau.toFixed(2);
+    $('#tauMood').textContent = tauMood(tau);
+    $('#stepCount').textContent = 'training steps: ' + steps;
+    let head = '<tr><th class="text-left text-xs font-normal text-[var(--muted-foreground)] align-bottom">photo ↓ / caption →</th>';
+    CAPS.forEach((c) => { head += '<th class="text-xs font-semibold align-bottom px-1">' + esc(c) + '</th>'; });
+    head += '<th class="text-xs font-normal text-[var(--muted-foreground)] align-bottom">verdict</th></tr>';
+    $('#matHead').innerHTML = head;
+    let body = '';
+    for (let i = 0; i < 3; i++) {
+      const isSel = i === selRow;
+      body += '<tr class="cursor-pointer" data-row="' + i + '">';
+      body += '<th class="text-left text-xs font-semibold pr-1 rounded-md ' + (isSel ? 'soft-primary' : '') + '" style="padding:6px">' + (isSel ? '▶ ' : '') + esc(PHOTOS[i]) + '</th>';
+      let best = 0;
+      for (let j = 0; j < 3; j++) {
+        const p = st.Prow[i][j];
+        if (p > st.Prow[i][best]) best = j;
+        const diag = i === j;
+        const pct = Math.round(p * 100);
+        const mix = diag ? Math.round(8 + p * 34) : Math.round(p * 32);
+        const colr = diag ? 'var(--success)' : 'var(--error)';
+        const glow = diag && p > 0.6 ? 'box-shadow:0 0 0 2px var(--success),0 0 14px color-mix(in srgb, var(--success) 55%, transparent);' : '';
+        body += '<td class="mcell text-center rounded-lg border border-[var(--border)]" style="padding:8px 4px;background:color-mix(in srgb, ' + colr + ' ' + mix + '%, transparent);' + glow + '">' +
+          '<div class="text-base font-bold tabular-nums">' + pct + '%</div><div class="text-xs text-[var(--foreground)] opacity-80 font-mono tabular-nums">s = ' + f2(S[i][j]) + '</div></td>';
+      }
+      const ok = best === i;
+      body += '<td class="text-xs text-center" style="color:' + (ok ? 'var(--success)' : 'var(--error)') + '">' + (ok ? '✓ right' : '✗ picks ' + esc(CAP_SHORT[best])) + '</td>';
+      body += '</tr>';
+    }
+    $('#matBody').innerHTML = body;
+    $$('#matBody tr').forEach((tr) => tr.addEventListener('click', () => { selRow = Number(tr.dataset.row); renderClip(); }));
+
+    $('#lossI2T').textContent = st.li.toFixed(3);
+    $('#lossT2I').textContent = st.lt.toFixed(3);
+    $('#lossSym').textContent = st.L.toFixed(3);
+    $('#accVal').textContent = st.acc + ' / 3';
+
+    // row math
+    $('#rowTitle').textContent = PHOTO_SHORT[selRow];
+    const row = S[selRow];
+    const ex = row.map((v) => Math.exp(v / tau));
+    const sum = ex.reduce((a, b) => a + b, 0);
+    let rb = '';
+    for (let j = 0; j < 3; j++) {
+      const strong = j === selRow ? ' style="color:var(--success);font-weight:700"' : '';
+      rb += '<tr' + strong + '><td class="py-0.5 pr-2">' + esc(CAP_SHORT[j]) + '</td><td class="pr-2">' + f2(row[j]) + '</td><td class="pr-2">' + f2(row[j] / tau) + '</td><td class="pr-2">' + ex[j].toFixed(3) + '</td><td>' + (ex[j] / sum).toFixed(3) + '</td></tr>';
+    }
+    rb += '<tr class="text-[var(--muted-foreground)]"><td class="pt-1">sum</td><td></td><td></td><td class="pt-1">' + sum.toFixed(3) + '</td><td class="pt-1">1.000</td></tr>';
+    $('#rowBody').innerHTML = rb;
+    const pc = ex[selRow] / sum;
+    $('#rowLoss').innerHTML = 'p(correct) = ' + ex[selRow].toFixed(3) + ' ÷ ' + sum.toFixed(3) + ' = ' + pc.toFixed(3) + ' → loss for this row = −ln(' + pc.toFixed(3) + ') = <b>' + (-Math.log(pc)).toFixed(3) + '</b>';
+
+    renderSpark();
+  }
+
+  function renderSpark() {
+    const svg = $('#spark');
+    const n = lossHist.length;
+    const ymax = Math.max(1.2, Math.max.apply(null, lossHist));
+    const span = Math.max(5, n - 1);
+    const pts = lossHist.map((L, i) => [8 + (i / span) * 284, 74 - (L / ymax) * 66]);
+    const chance = 74 - (Math.log(3) / ymax) * 66;
+    let s = '<line x1="0" x2="300" y1="' + chance + '" y2="' + chance + '" style="stroke:var(--muted-foreground)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>';
+    if (n > 1) s += '<polyline fill="none" style="stroke:var(--primary)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="' + pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>';
+    pts.forEach((p) => { s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3" style="fill:var(--primary)"/>'; });
+    svg.innerHTML = s;
+  }
+
+  $('#btnTrain').addEventListener('click', trainStep);
+  $('#btnResetClip').addEventListener('click', resetClip);
+  $('#tauSlider').addEventListener('input', (e) => { tau = Number(e.target.value); renderClip(); });
+
+  /* =========================================================
+     TAB 3: FUSION KITCHEN
+     ========================================================= */
+  const SCEN_DEFAULTS = {
+    A: {
+      title: 'Buddy in Sunny Park', tag: 'Scenario A · Redundancy (senses agree)', short: 'Image and audio agree',
+      story: 'Buddy is bounding across a sunny park. The camera sees a wagging tail and a big doggy grin. The microphone hears excited, happy barks.',
+      question: 'How is Buddy feeling?', truth: 'pos', truthText: 'Buddy is happy.',
+      labels: { pos: 'Happy, playful Buddy', neu: 'Unsure', neg: 'Upset Buddy' },
+      groupA: 'Image', groupB: 'Audio',
+      mods: [
+        { id: 'img', name: 'Image', desc: 'wagging tail, doggy grin', score: 0.9, trust: 0.9, group: 'a' },
+        { id: 'aud', name: 'Audio', desc: 'excited, happy barks', score: 0.8, trust: 0.85, group: 'b' }
+      ]
+    },
+    B: {
+      title: 'The Sarcastic Friend', tag: 'Scenario B · Synergy (meaning hides in the combination)', short: 'Happy words, annoyed tone',
+      story: 'Your friend sees the board and says: "Oh great, another pop quiz!" The words sound cheerful, but the voice is flat and annoyed, and there is a big eye-roll.',
+      question: 'How does your friend really feel?', truth: 'neg', truthText: 'Annoyed. The cheerful words are sarcasm.',
+      labels: { pos: 'Happy (fell for the words)', neu: 'Neutral (confused)', neg: 'Annoyed: sarcasm decoded' },
+      groupA: 'Words', groupB: 'Tone (average of voice and eye-roll)',
+      mods: [
+        { id: 'txt', name: 'Text', desc: '"Oh great, another pop quiz!"', score: 0.8, trust: 0.9, group: 'a' },
+        { id: 'voice', name: 'Voice', desc: 'flat, annoyed tone', score: -0.7, trust: 0.8, group: 'b' },
+        { id: 'eye', name: 'Eye-roll', desc: 'big dramatic eye-roll', score: -0.6, trust: 0.7, group: 'b' }
+      ]
+    },
+    C: {
+      title: 'Dark-Room Robot', tag: 'Scenario C · Missing / noisy sense', short: 'Camera fails in the dark',
+      story: 'A home robot must decide whether Buddy is in the room. As the lights go out, its camera stops seeing Buddy and starts reporting an "empty room". The microphone still hears panting and paw taps, and the LiDAR depth sensor still feels a dog-shaped blob.',
+      question: 'Is Buddy in the room?', truth: 'pos', truthText: 'Yes, Buddy is in the room.',
+      labels: { pos: 'Yes, Buddy IS here', neu: 'Not sure', neg: 'No dog here' },
+      groupA: 'Camera', groupB: 'Other senses (average of mic and LiDAR)',
+      darkness: 0.85,
+      mods: [
+        { id: 'cam', name: 'Camera', desc: 'clear in light; goes blind in the dark', score: 0.9, trust: 1, group: 'a', computed: true },
+        { id: 'mic', name: 'Microphone', desc: 'panting and paw taps', score: 0.6, trust: 0.8, group: 'b' },
+        { id: 'lidar', name: 'LiDAR', desc: 'dog-shaped blob 2 m away', score: 0.7, trust: 0.9, group: 'b' }
+      ]
+    }
+  };
+  const deep = (o) => JSON.parse(JSON.stringify(o));
+  let SCEN = deep(SCEN_DEFAULTS);
+  let scKey = 'A';
+
+  function applyDarkness(sc) {
+    if (sc.darkness === undefined) return;
+    const cam = sc.mods[0];
+    cam.score = Math.round((0.9 - 1.8 * sc.darkness) * 100) / 100;
+    cam.trust = Math.round(Math.max(0.05, 1 - sc.darkness) * 100) / 100;
+  }
+  const avgOf = (arr) => arr.reduce((s, x) => s + x.score, 0) / arr.length;
+  function classify(v) { return v >= 0.25 ? 'pos' : (v <= -0.25 ? 'neg' : 'neu'); }
+
+  function fuse(sc) {
+    const m = sc.mods;
+    const late = m.reduce((s, x) => s + x.score, 0) / m.length;
+    const A = m.filter((x) => x.group === 'a'), B = m.filter((x) => x.group === 'b');
+    const a = avgOf(A), b = avgOf(B);
+    const I = a * b;
+    const raw = 0.5 * a + 0.5 * b + 1.0 * I;
+    const mult = Math.tanh(raw);
+    const noX = Math.tanh(0.5 * a + 0.5 * b);
+    const T = m.reduce((s, x) => s + x.trust, 0);
+    const gates = m.map((x) => x.trust / T);
+    const gated = m.reduce((s, x, i) => s + gates[i] * x.score, 0);
+    return { late: late, a: a, b: b, I: I, raw: raw, mult: mult, noX: noX, T: T, gates: gates, gated: gated, nA: A.length, nB: B.length };
+  }
+
+  function meter(v) {
+    const col = v >= 0.25 ? 'var(--success)' : (v <= -0.25 ? 'var(--error)' : 'var(--warning)');
+    const left = v >= 0 ? 50 : 50 + v * 50, width = Math.abs(v) * 50;
+    return '<div class="relative h-4 rounded-full soft-track mt-2">' +
+      '<div class="absolute top-0 bottom-0 bar-fill rounded-full" style="left:' + left + '%;width:' + width + '%;background:' + col + '"></div>' +
+      '<div class="absolute -top-1 -bottom-1 w-0.5" style="left:50%;background:var(--muted-foreground)"></div></div>' +
+      '<div class="flex justify-between text-xs text-[var(--muted-foreground)] mt-1"><span>−1</span><span>0</span><span>+1</span></div>';
+  }
+
+  function renderPicker() {
+    let h = '';
+    ['A', 'B', 'C'].forEach((k) => {
+      const s = SCEN[k];
+      const on = k === scKey;
+      h += '<button class="btn flex-col !items-start text-left w-full" data-sc="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="font-semibold">' + k + '. ' + esc(s.title) + '</span><span class="text-xs opacity-90">' + esc(s.short) + '</span></button>';
+    });
+    $('#scenarioPicker').innerHTML = h;
+    $$('#scenarioPicker [data-sc]').forEach((b) => b.addEventListener('click', () => { scKey = b.dataset.sc; renderPicker(); renderScenario(true); }));
+  }
+
+  function renderScenario(rebuildInputs) {
+    const sc = SCEN[scKey];
+    applyDarkness(sc);
+    $('#scTag').textContent = sc.tag;
+    $('#scTitle').textContent = sc.title;
+    $('#scStory').textContent = sc.story;
+    $('#scQuestion').textContent = sc.question;
+    $('#scTruth').textContent = sc.truthText;
+
+    if (rebuildInputs) {
+      let h = '';
+      if (sc.darkness !== undefined) {
+        h += '<div class="rounded-lg p-2 soft-warning"><label for="darkSlider" class="text-sm font-semibold flex justify-between"><span>Darkness / camera noise</span><span class="font-mono tabular-nums" id="darkVal"></span></label>' +
+          '<input id="darkSlider" type="range" min="0" max="100" step="5" value="' + Math.round(sc.darkness * 100) + '">' +
+          '<div class="text-xs text-[var(--muted-foreground)] mt-1 font-mono">Camera score = 0.90 − 1.80 × darkness · trust = max(0.05, 1 − darkness)</div></div>';
+      }
+      sc.mods.forEach((m, i) => {
+        h += '<div><div class="flex justify-between gap-2 text-sm"><span><b>' + esc(m.name) + '</b> <span class="text-xs text-[var(--muted-foreground)]">' + esc(m.desc) + '</span></span>' +
+          '<span class="font-mono tabular-nums text-xs whitespace-nowrap">score <b id="modVal' + i + '"></b> · trust <span id="modTrust' + i + '"></span></span></div>' +
+          '<input type="range" min="-1" max="1" step="0.05" id="modSlider' + i + '" data-i="' + i + '" value="' + m.score + '"' + (m.computed ? ' disabled' : '') + ' aria-label="' + esc(m.name) + ' score"></div>';
+      });
+      $('#scInputs').innerHTML = h;
+      $$('#scInputs input[data-i]').forEach((inp) => inp.addEventListener('input', (e) => {
+        const i = Number(e.target.dataset.i);
+        SCEN[scKey].mods[i].score = Number(e.target.value);
+        renderScenario(false);
+      }));
+      const ds = $('#darkSlider');
+      if (ds) ds.addEventListener('input', (e) => { SCEN[scKey].darkness = Number(e.target.value) / 100; renderScenario(false); });
+    }
+    if (sc.darkness !== undefined) {
+      $('#darkVal').textContent = Math.round(sc.darkness * 100) + '%';
+      $('#modSlider0').value = sc.mods[0].score;
+    }
+    sc.mods.forEach((m, i) => {
+      $('#modVal' + i).textContent = (m.score > 0 ? '+' : '') + f2(m.score);
+      $('#modTrust' + i).textContent = f2(m.trust);
+    });
+
+    const r = fuse(sc);
+    const scores = sc.mods.map((m) => par(f2(m.score), m.score)).join(' + ');
+    const lateMath = '(' + scores + ') ÷ ' + sc.mods.length + ' = <b>' + f3(r.late) + '</b>';
+    const aDesc = r.nA > 1 ? 'average of group A' : sc.mods.filter((x) => x.group === 'a')[0].name.toLowerCase();
+    const multMath =
+      'a = ' + esc(sc.groupA) + ' = ' + f3(r.a) + '<br>' +
+      'b = ' + esc(sc.groupB) + ' = ' + f3(r.b) + '<br>' +
+      'a × b = ' + par(f3(r.a), r.a) + ' × ' + par(f3(r.b), r.b) + ' = <b>' + f3(r.I) + '</b><br>' +
+      'raw = 0.5a + 0.5b + 1.0(a×b) = ' + f3(0.5 * r.a) + ' + ' + par(f3(0.5 * r.b), r.b) + ' + ' + par(f3(r.I), r.I) + ' = ' + f3(r.raw) + '<br>' +
+      'z = tanh(' + f3(r.raw) + ') = <b>' + f3(r.mult) + '</b><br>' +
+      '<span class="text-[var(--muted-foreground)]">without the × term: tanh(' + f3(0.5 * r.a + 0.5 * r.b) + ') = ' + f3(r.noX) + '</span>';
+    void aDesc;
+    let gateMath = '';
+    sc.mods.forEach((m, i) => { gateMath += 'g_' + esc(m.id) + ' = ' + f2(m.trust) + ' ÷ ' + f2(r.T) + ' = ' + f3(r.gates[i]) + '<br>'; });
+    gateMath += 'z = ' + sc.mods.map((m, i) => f3(r.gates[i]) + '×' + par(f2(m.score), m.score)).join(' + ') + ' = <b>' + f3(r.gated) + '</b>';
+
+    const methods = [
+      { name: 'Late Fusion', sub: 'Simple average: every sense gets an equal vote', v: r.late, math: lateMath },
+      { name: 'Synergy Fusion', sub: 'Multiplicative: adds an a × b interaction feature', v: r.mult, math: multMath },
+      { name: 'Gated Fusion', sub: 'Dynamic trust weights: g = trust ÷ total trust', v: r.gated, math: gateMath }
+    ];
+    const openMath = rebuildInputs ? [] : $$('#fusionCards details').map((d) => d.open);
+    let cards = '';
+    methods.forEach((m, idx) => {
+      const cls = classify(m.v);
+      const ok = cls === sc.truth;
+      cards += '<div class="rounded-xl bg-[var(--card)] border p-3 space-y-1 min-w-0" style="border-color:' + (ok ? 'var(--success)' : 'var(--error)') + '">' +
+        '<div class="font-semibold">' + m.name + '</div><div class="text-xs text-[var(--muted-foreground)]">' + m.sub + '</div>' +
+        meter(m.v) +
+        '<div class="flex items-baseline justify-between gap-2 pt-1"><span class="font-mono text-xl font-bold tabular-nums">' + (m.v > 0 ? '+' : '') + f3(m.v) + '</span>' +
+        '<span class="text-xs font-semibold" style="color:' + (ok ? 'var(--success)' : 'var(--error)') + '">' + (ok ? '✓ correct' : '✗ wrong') + '</span></div>' +
+        '<div class="text-sm font-medium">' + esc(sc.labels[cls]) + '</div>' +
+        '<details class="text-xs pt-1"' + (openMath[idx] ? ' open' : '') + '><summary class="text-[var(--muted-foreground)]">Show the exact math</summary><div class="font-mono mt-1 break-words leading-relaxed">' + m.math + '</div></details>' +
+        '</div>';
+    });
+    $('#fusionCards').innerHTML = cards;
+    $('#fusionWhy').innerHTML = whyText(sc, r);
+  }
+
+  function whyText(sc, r) {
+    const ok = (v) => classify(v) === sc.truth;
+    const lines = [];
+    if (scKey === 'A') {
+      lines.push('This is <b>redundancy</b>: the image and the audio tell the same story, so every method gets it right when both senses are clear.');
+      lines.push('Notice the multiplicative term a × b = ' + f3(r.I) + '. When senses agree, the product is positive, so Synergy Fusion becomes <em>extra</em> confident (' + f3(r.mult) + ' versus ' + f3(r.late) + ' for the plain average).');
+      lines.push('Try dragging Audio below zero. Now the senses disagree and the methods start to split. Redundancy is the easy case, and a safety net: if one sense failed, the other could still carry the answer.');
+    } else if (scKey === 'B') {
+      lines.push('This is <b>synergy</b>: "sarcastic" is not inside the words, the voice, or the eye-roll alone. It only appears when you combine them.');
+      lines.push('<b>Late Fusion</b> averages the votes into ' + f3(r.late) + (ok(r.late) ? '.' : ', which lands in the "neutral" zone. Fixed-rule averaging never asks <em>how</em> the senses relate, so opposite votes just cancel out.'));
+      lines.push('<b>Gated Fusion</b> gives ' + f3(r.gated) + '. ' + (ok(r.gated) ? 'With these settings it happens to work.' : 'All three senses are clear, trustworthy signals, so gating still mostly averages them. Gating picks <em>who</em> to trust; it cannot invent a new meaning from a combination.'));
+      lines.push('<b>Synergy Fusion</b> has a feature that fires when positive words meet a negative tone: a × b = ' + par(f3(r.a), r.a) + ' × ' + par(f3(r.b), r.b) + ' = ' + f3(r.I) + '. ' +
+        (r.I < 0 ? 'That negative product pulls the score from ' + f3(r.noX) + ' (without it) down to ' + f3(r.mult) + (ok(r.mult) ? ': sarcasm decoded.' : '.') : 'Right now the senses agree, so there is no sarcasm to detect.'));
+    } else {
+      const d = Math.round(sc.darkness * 100);
+      lines.push('Darkness is at <b>' + d + '%</b>, so the camera now scores ' + f2(sc.mods[0].score) + ' and its trust is ' + f2(sc.mods[0].trust) + '. ' + (d >= 50 ? 'In the dark, the camera turns into a confident liar: it sees an "empty room".' : 'The camera still mostly works. Push darkness up to watch what happens.'));
+      lines.push('<b>Late Fusion</b> (' + f3(r.late) + '): ' + (ok(r.late) ? 'still correct for now, but the blind camera keeps a full one-third vote.' : 'the blind camera keeps a full one-third vote and drags the answer into the wrong zone.'));
+      lines.push('<b>Synergy Fusion</b> (' + f3(r.mult) + '): ' + (ok(r.mult) ? 'fine while the camera is healthy.' : 'even worse here! Multiplying by a garbage signal spreads the garbage into the interaction term (a × b = ' + f3(r.I) + ').'));
+      lines.push('<b>Gated Fusion</b> (' + f3(r.gated) + '): ' + (ok(r.gated) ? 'it notices the camera signal is poor and turns its gate down to ' + f3(r.gates[0]) + ', so the microphone and LiDAR carry the decision.' : 'struggling with these settings. Try raising the microphone or LiDAR scores.'));
+      lines.push('<span class="text-[var(--muted-foreground)]">Takeaway: multiplicative fusion is the tool for synergy, and gating is the tool for unreliable senses. Real systems often combine both, and train with "modality dropout" so they practice working with a sense missing.</span>');
+    }
+    return lines.map((l) => '<p>' + l + '</p>').join('');
+  }
+
+  $('#btnResetScenario').addEventListener('click', () => { SCEN[scKey] = deep(SCEN_DEFAULTS[scKey]); renderScenario(true); });
+
+  /* =========================================================
+     TAB 4: CROSS-ATTENTION SPOTLIGHT + BOTTLENECK
+     ========================================================= */
+  const DIMS = ['dog', 'ball/toy', 'vivid color', 'plants', 'sky', 'man-made'];
+  const COLORS = ['red', 'golden', 'green', 'blue', 'brown'];
+  const PT = {
+    sky:   { name: 'Sky',      k: [0, 0, 0.3, 0, 1, 0],   v: 'blue' },
+    trees: { name: 'Trees',    k: [0, 0, 0.3, 1, 0, 0],   v: 'green' },
+    fence: { name: 'Fence',    k: [0, 0, 0.1, 0, 0, 1],   v: 'brown' },
+    bench: { name: 'Bench',    k: [0, 0, 0.1, 0.1, 0, 1], v: 'brown' },
+    head:  { name: 'Buddy',    k: [1, 0.1, 0.5, 0, 0, 0], v: 'golden', full: 'Buddy (head)' },
+    body:  { name: 'Buddy',    k: [1, 0.2, 0.5, 0, 0, 0], v: 'golden', full: 'Buddy (body)' },
+    grass: { name: 'Grass',    k: [0, 0, 0.2, 0.8, 0, 0], v: 'green' },
+    ball:  { name: 'Red Ball', k: [0, 1, 1, 0.1, 0, 0],   v: 'red' }
+  };
+  const LAYOUT = ['sky', 'sky', 'sky', 'sky', 'trees', 'trees', 'fence', 'fence', 'bench', 'head', 'body', 'grass', 'grass', 'grass', 'ball', 'grass'];
+  const WORDS = [
+    { w: 'What',    q: [0.6, 0.6, 0.6, 0.6, 0.6, 0.6], note: '"What" is a question word, not a thing, so its attention spreads almost evenly over the whole scene. The Value readout becomes a blurry average.' },
+    { w: 'color',   q: [0, 2, 8, 0, 0, 0],               note: '"color" looks for vivid-color patches. The red ball is the most vivid thing in the park, so it wins most of the attention.' },
+    { w: 'is',      q: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3], note: '"is" carries almost no visual meaning, so attention is nearly uniform.' },
+    { w: "Buddy's", q: [8, 1, 0, 0, 0, 0],               note: '"Buddy\'s" searches for dog features, so the two Buddy patches light up and the Value readout turns golden.' },
+    { w: 'red',     q: [0, 3, 8, 0, 0, 0],               note: '"red" wants vivid color (with a hint of toy), so the ball patch dominates.' },
+    { w: 'ball?',   q: [1, 8, 2, 0, 0, 0],               note: '"ball?" searches for round toys. The Red Ball patch grabs most of the attention, and its Value (red) answers the question.' }
+  ];
+  let selWord = 1;
+  const SQRT_D = Math.sqrt(6);
+
+  function tileSVG(type) {
+    const s = (f, o) => 'style="fill:var(' + f + ');opacity:' + o + '"';
+    switch (type) {
+      case 'sky':
+        return '<rect width="100" height="100" ' + s('--chart-1', 0.22) + '/><ellipse cx="38" cy="45" rx="20" ry="9" ' + s('--muted-foreground', 0.3) + '/><ellipse cx="55" cy="40" rx="16" ry="10" ' + s('--muted-foreground', 0.3) + '/>';
+      case 'trees':
+        return '<rect width="100" height="100" ' + s('--success', 0.1) + '/><polygon points="30,20 12,70 48,70" ' + s('--success', 0.6) + '/><polygon points="70,25 52,72 88,72" ' + s('--success', 0.5) + '/><rect x="27" y="70" width="6" height="18" ' + s('--muted-foreground', 0.6) + '/><rect x="67" y="72" width="6" height="16" ' + s('--muted-foreground', 0.6) + '/>';
+      case 'fence':
+        return '<rect width="100" height="100" ' + s('--success', 0.08) + '/>' + [12, 36, 60, 84].map((x) => '<rect x="' + (x - 4) + '" y="30" width="8" height="58" ' + s('--muted-foreground', 0.55) + '/>').join('') + '<rect x="0" y="44" width="100" height="6" ' + s('--muted-foreground', 0.5) + '/><rect x="0" y="66" width="100" height="6" ' + s('--muted-foreground', 0.5) + '/>';
+      case 'bench':
+        return '<rect width="100" height="100" ' + s('--success', 0.12) + '/><rect x="14" y="44" width="72" height="8" rx="2" ' + s('--muted-foreground', 0.65) + '/><rect x="14" y="58" width="72" height="8" rx="2" ' + s('--muted-foreground', 0.65) + '/><rect x="20" y="66" width="6" height="20" ' + s('--muted-foreground', 0.6) + '/><rect x="74" y="66" width="6" height="20" ' + s('--muted-foreground', 0.6) + '/>';
+      case 'head':
+        return '<rect width="100" height="100" ' + s('--success', 0.12) + '/><circle cx="58" cy="56" r="24" ' + s('--warning', 0.85) + '/><ellipse cx="38" cy="50" rx="9" ry="16" ' + s('--warning', 1) + '/><circle cx="64" cy="50" r="3.5" ' + s('--foreground', 0.85) + '/><circle cx="78" cy="62" r="4" ' + s('--foreground', 0.85) + '/>';
+      case 'body':
+        return '<rect width="100" height="100" ' + s('--success', 0.12) + '/><ellipse cx="44" cy="58" rx="34" ry="17" ' + s('--warning', 0.85) + '/><rect x="18" y="66" width="7" height="22" ' + s('--warning', 0.9) + '/><rect x="58" y="66" width="7" height="22" ' + s('--warning', 0.9) + '/><path d="M78 52 Q92 38 90 28" stroke-width="6" fill="none" style="stroke:var(--warning)"/>';
+      case 'grass':
+        return '<rect width="100" height="100" ' + s('--success', 0.2) + '/>' + [15, 35, 55, 75].map((x) => '<path d="M' + x + ' 85 L' + (x + 4) + ' 62 L' + (x + 8) + ' 85" ' + s('--success', 0.7) + '/>').join('');
+      case 'ball':
+        return '<rect width="100" height="100" ' + s('--success', 0.2) + '/><circle cx="50" cy="58" r="22" ' + s('--error', 0.95) + '/><path d="M32 50 Q50 66 68 50" stroke-width="3" fill="none" style="stroke:var(--card);opacity:.8"/>';
+      default: return '';
+    }
+  }
+
+  function buildGrid() {
+    let h = '';
+    LAYOUT.forEach((type, i) => {
+      h += '<div class="relative aspect-square rounded-md overflow-hidden border border-[var(--border)] bg-[var(--card)]" data-tile="' + i + '">' +
+        '<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" aria-hidden="true">' + tileSVG(type) + '</svg>' +
+        '<div class="tile-overlay absolute inset-0" id="ov' + i + '" style="background:var(--primary);opacity:0"></div>' +
+        '<div class="absolute top-0.5 left-0.5 right-0.5 text-xs font-semibold leading-tight"><span class="chip-label rounded px-1">' + esc(PT[type].name) + '</span></div>' +
+        '<div class="absolute bottom-0.5 right-0.5 text-xs font-mono font-bold tabular-nums chip-label rounded px-1" id="wt' + i + '"></div>' +
+        '</div>';
+    });
+    $('#patchGrid').innerHTML = h;
+  }
+
+  function buildWords() {
+    let h = '';
+    WORDS.forEach((w, i) => { h += '<button class="btn" data-word="' + i + '" aria-pressed="' + (i === selWord ? 'true' : 'false') + '">' + esc(w.w) + '</button>'; });
+    $('#wordRow').innerHTML = h;
+    $$('#wordRow [data-word]').forEach((b) => b.addEventListener('click', () => { selWord = Number(b.dataset.word); buildWords(); renderAttention(); }));
+  }
+
+  function attention(q) {
+    const scores = LAYOUT.map((t) => PT[t].k.reduce((s, kv, d) => s + kv * q[d], 0) / SQRT_D);
+    const m = Math.max.apply(null, scores);
+    const e = scores.map((s) => Math.exp(s - m));
+    const sum = e.reduce((a, b) => a + b, 0);
+    return { scores: scores, w: e.map((x) => x / sum) };
+  }
+
+  function renderAttention() {
+    const W = WORDS[selWord];
+    const at = attention(W.q);
+    at.w.forEach((w, i) => {
+      $('#ov' + i).style.opacity = (0.04 + 0.68 * Math.min(1, w / 0.55)).toFixed(3);
+      const pct = w * 100;
+      $('#wt' + i).textContent = pct < 1 ? '<1%' : Math.round(pct) + '%';
+    });
+    $('#wordNote').innerHTML = '<b>Query = "' + esc(W.w) + '".</b> ' + esc(W.note);
+    const order = at.w.map((w, i) => i).sort((a, b) => at.w[b] - at.w[a]).slice(0, 3);
+    $('#topPatches').innerHTML = order.map((i, r) => {
+      const t = PT[LAYOUT[i]];
+      return '<div class="flex items-center gap-2"><span class="w-32 shrink-0">' + (r + 1) + '. ' + esc(t.full || t.name) + ' <span class="text-[var(--muted-foreground)]">(r' + (Math.floor(i / 4) + 1) + ',c' + (i % 4 + 1) + ')</span></span>' +
+        '<div class="flex-1 h-2.5 rounded-full soft-track overflow-hidden"><div class="bar-fill h-full rounded-full" style="width:' + (at.w[i] * 100).toFixed(1) + '%;background:var(--primary)"></div></div>' +
+        '<span class="font-mono tabular-nums w-12 text-right">' + (at.w[i] * 100).toFixed(1) + '%</span></div>';
+    }).join('');
+    const mix = COLORS.map((c) => at.w.reduce((s, w, i) => s + (PT[LAYOUT[i]].v === c ? w : 0), 0));
+    const chartVar = { red: '--error', golden: '--warning', green: '--success', blue: '--chart-1', brown: '--muted-foreground' };
+    $('#valueMix').innerHTML = COLORS.map((c, j) =>
+      '<div class="flex items-center gap-2"><span class="w-14 shrink-0">' + c + '</span>' +
+      '<div class="flex-1 h-2.5 rounded-full soft-track overflow-hidden"><div class="bar-fill h-full rounded-full" style="width:' + (mix[j] * 100).toFixed(1) + '%;background:var(' + chartVar[c] + ')"></div></div>' +
+      '<span class="font-mono tabular-nums w-12 text-right">' + (mix[j] * 100).toFixed(1) + '%</span></div>').join('');
+    const bestJ = mix.indexOf(Math.max.apply(null, mix));
+    const strong = mix[bestJ] >= 0.5;
+    $('#valueAnswer').innerHTML = strong
+      ? 'Blended Value leans strongly <b>' + COLORS[bestJ] + '</b> (' + (mix[bestJ] * 100).toFixed(0) + '%). This word found what it was looking for.'
+      : 'Blended Value is a muddy mix (top: ' + COLORS[bestJ] + ' at ' + (mix[bestJ] * 100).toFixed(0) + '%). This word does not point at one thing.';
+    const top = order[0];
+    const k = PT[LAYOUT[top]].k;
+    const dot = k.reduce((s, kv, d) => s + kv * W.q[d], 0);
+    $('#attnMath').innerHTML =
+      '<div>Key dimensions: [' + DIMS.join(', ') + ']</div>' +
+      '<div>Q("' + esc(W.w) + '") = [' + W.q.join(', ') + ']</div>' +
+      '<div>K(' + esc(PT[LAYOUT[top]].full || PT[LAYOUT[top]].name) + ') = [' + k.join(', ') + ']</div>' +
+      '<div>Q·K = ' + W.q.map((qv, d) => qv + '×' + k[d]).join(' + ') + ' = ' + f2(dot) + '</div>' +
+      '<div>score = Q·K ÷ √d = ' + f2(dot) + ' ÷ √6 ≈ ' + f3(dot / SQRT_D) + '</div>' +
+      '<div>weight_i = e^(score_i) ÷ Σ_j e^(score_j) over all 16 patches = ' + (at.w[top] * 100).toFixed(1) + '%</div>' +
+      '<div>output = Σ weight_i × Value_i (the color mix above)</div>';
+  }
+
+  // Bottleneck
+  function renderBottleneck() {
+    const F = Number($('#frameSlider').value);
+    const N = F * 256, N2 = N * N, cross = 32 * N, maxN2 = Math.pow(30 * 256, 2);
+    const fmt = (x) => x.toLocaleString('en-US');
+    $('#frameVal').textContent = F;
+    $('#bnFrames').textContent = F;
+    $('#bnN').textContent = fmt(N);
+    $('#bnN2').textContent = fmt(N2);
+    $('#bnCross').textContent = fmt(cross);
+    $('#barRaw').style.width = (N2 / maxN2 * 100).toFixed(2) + '%';
+    $('#barBn').style.width = (cross / maxN2 * 100).toFixed(3) + '%';
+    let strip = '';
+    for (let i = 0; i < F; i++) strip += '<span class="inline-block w-3.5 h-3.5 rounded-sm" style="background:var(--error);opacity:.75"></span>';
+    $('#frameStrip').innerHTML = strip;
+    $('#bnVerdict').innerHTML = 'Bottleneck saves N² ÷ (32 × N) = N ÷ 32 = <b>' + fmt(N / 32) + '×</b> less attention work' +
+      (F === 1 ? ' (even one frame is 256 tokens!)' : '') + '. At ' + F + ' frame' + (F > 1 ? 's' : '') + ' the raw model compares <b>' + fmt(N2) + '</b> token pairs.';
+  }
+  (function buildReporters() {
+    let h = '';
+    for (let i = 0; i < 32; i++) h += '<span class="inline-block w-3 h-3 rounded-full" style="background:var(--success)"></span>';
+    $('#reporterDots').innerHTML = h;
+  })();
+  $('#frameSlider').addEventListener('input', renderBottleneck);
+
+  /* =========================================================
+     TAB 5: MASTERY CHECK-IN QUIZ
+     ========================================================= */
+  const QUIZ = [
+    { mod: 'Module 1 · What is a modality?', concept: 'Modalities and heterogeneity', lab: null,
+      q: 'Which of these is the best description of a modality?',
+      opts: ['A type of information channel with its own structure, like images, audio, text, or LiDAR depth', 'Any file larger than 1 megabyte', 'The final answer an AI model gives', 'A special kind of neural network layer'],
+      a: 0,
+      why: 'A modality is a "sense" for an AI: a kind of signal with its own shape. Images are grids of pixels, audio is a fast wave (often 16,000 numbers per second), and text is a sequence of discrete tokens. These structural differences are called heterogeneity.' },
+    { mod: 'Module 1 · Interactions', concept: 'Synergy', lab: 't3',
+      q: 'Your friend says "Oh great, another pop quiz!" in a flat voice while rolling their eyes. The words alone sound happy. Which interaction explains how you know they are annoyed?',
+      opts: ['Redundancy: the senses repeat the same information', 'Uniqueness: only one sense holds the clue', 'Synergy: combining the senses creates a new meaning none of them has alone', 'Heterogeneity: the senses have different data formats'],
+      a: 2,
+      why: '"Sarcastic" does not live in the words, the voice, or the eye-roll by itself. It appears only when you combine them: positive words + negative tone = sarcasm. That is synergy (Fusion Kitchen, Scenario B).' },
+    { mod: 'Module 2 · Embeddings', concept: 'Cosine similarity', lab: 't1',
+      q: 'v_img = [3, 4] and v_txt = [6, 8]. What is their cosine similarity?',
+      opts: ['0', '0.5', '1', '50'],
+      a: 2,
+      why: 'Dot product = 3×6 + 4×8 = 18 + 32 = 50. Lengths: |v_img| = √(9 + 16) = 5 and |v_txt| = √(36 + 64) = 10. Cosine = 50 ÷ (5 × 10) = 1. The arrows point in exactly the same direction; v_txt is just twice as long. (50 is the dot product, not the cosine.)' },
+    { mod: 'Module 3 · Joint vs. coordinated', concept: 'Coordinated representations', lab: 't1',
+      q: 'You are building a photo-search app: people type words, and the app finds matching photos from a library that was processed long before anyone typed anything. Which strategy fits best?',
+      opts: ['Joint representation: one network that must see the photo and the text together', 'Coordinated representation: separate image and text encoders that map into a shared, aligned space', 'No alignment: compare raw pixels directly to raw letters', 'Use only a text encoder and ignore the photos'],
+      a: 1,
+      why: 'Coordinated spaces let you encode every photo once, store the vectors, and later encode just the typed words, then look up the nearest photo vectors. A joint model needs both inputs at the same time, so it would have to re-run on every (query, photo) pair.' },
+    { mod: 'Module 4 · Contrastive learning', concept: 'InfoNCE and CLIP', lab: 't2',
+      q: 'In CLIP training, a batch of N photos and N captions makes an N × N similarity grid. What does the InfoNCE loss push the model to do?',
+      opts: ['Make every cell in the grid equal', 'Make the diagonal (true photo-caption pairs) high and the off-diagonal (mismatched) cells low', 'Make only the first row high', 'Make all the photos similar to each other'],
+      a: 1,
+      why: 'Each row is a multiple-choice question: "Which caption belongs to this photo?" Softmax turns the row into probabilities, and the loss is −ln(probability of the correct caption). CLIP does this in both directions and averages them. Temperature τ controls how sharp those probabilities are (try it in Lab 2).' },
+    { mod: 'Module 4 · Beyond CLIP', concept: 'ImageBind and emergent alignment', lab: null,
+      q: 'ImageBind can match a sound recording to a thermal (heat-camera) image, even though it never trained on a single audio-thermal pair. How?',
+      opts: ['It secretly trained on audio-thermal pairs', 'Every modality was aligned to images, so images act as a shared hub that links audio and thermal indirectly', 'Audio and thermal data are stored in the same file format', 'It converts every sound into text first'],
+      a: 1,
+      why: 'ImageBind pairs each modality with images (image-text, image-audio, image-depth, image-thermal, image-IMU). Because everything is pulled into the same image-anchored space, audio and thermal end up near each other when they describe the same thing: an emergent link, like two people who become friends through the same friend.' },
+    { mod: 'Modules 5 & 8 · Fusion timing and missing senses', concept: 'Early vs. late fusion', lab: 't3',
+      q: 'The Dark-Room Robot\'s camera suddenly goes completely black. Which classic fusion timing keeps working most gracefully?',
+      opts: ['Early fusion, because all raw inputs were glued together at the start', 'Late fusion, because each sense has its own complete expert, so the others can still vote', 'Neither: every multimodal model fails completely when one sense breaks', 'Early fusion, because it has more parameters'],
+      a: 1,
+      why: 'In late fusion each sense has its own complete judge, so a dead sensor\'s vote can be dropped or down-weighted while the others still decide. Early fusion mixes raw inputs into one blob from the start, so a black camera corrupts everything downstream. Lab 3 shows that if the blind camera keeps a full vote, plain averaging still gets dragged down; that is why gated fusion and modality-dropout training help (Module 8).' },
+    { mod: 'Module 5 · The math of mixing', concept: 'FiLM and multiplicative fusion', lab: null,
+      q: 'In FiLM (Feature-wise Linear Modulation), what does the question text do to the image features?',
+      opts: ['Deletes the image features it does not like', 'Produces a scale knob (γ) and a shift knob (β) for each image feature, computing γ × feature + β', 'Converts the image into words', 'Averages the question score and the image score at the very end'],
+      a: 1,
+      why: 'FiLM lets one sense turn the volume and brightness knobs of the other. If the question asks about color, γ can amplify color-detecting features and turn down shape features. It is a cheap multiplicative interaction, far smaller than a full bilinear outer product (1000 × 1000 = 1,000,000 numbers).' },
+    { mod: 'Module 6 · Attention-based fusion', concept: 'Cross-attention Q, K, V', lab: 't4',
+      q: 'In cross-attention where the question "What color is Buddy\'s ball?" looks at an image, where do the Queries, Keys, and Values come from?',
+      opts: ['Q, K, and V all come from the text', 'Q from the text tokens; K and V from the image patches', 'Q from the image patches; K and V from the text', 'Q from random noise; K and V from the labels'],
+      a: 1,
+      why: 'The text does the searching, so it supplies the Queries ("what am I looking for?"). Each image patch offers a Key ("the label on my locker") and a Value ("what is inside"). Weights = softmax(Q·K ÷ √d), and the output is the weighted mix of Values, exactly what Lab 4\'s spotlight shows.' },
+    { mod: 'Modules 6 & 9 · Bottlenecks and connectors', concept: 'Q-Former bottleneck', lab: 't4',
+      q: 'BLIP-2 connects a frozen image encoder to a frozen language model using a Q-Former with 32 learned query tokens. Why?',
+      opts: ['To make the image bigger and sharper', 'To compress hundreds or thousands of visual tokens into a short, fixed summary the language model can afford to read', 'To translate the image into another language', 'Because language models can only count to 32'],
+      a: 1,
+      why: 'Self-attention cost grows like N² because every token compares with every other. 30 frames × 256 patches = 7,680 tokens, which is about 59 million pairs! 32 "reporter" queries read the whole crowd with cross-attention (32 × N comparisons) and hand the language model a compact 32-token briefing. Flamingo\'s Perceiver Resampler uses the same idea.' },
+    { mod: 'Module 7 · Discrete and generative representations', concept: 'VQ-VAE codebooks', lab: null,
+      q: 'A VQ-VAE has a codebook of 4 "LEGO bricks": c1 = [1, 0], c2 = [0, 1], c3 = [−1, 0], c4 = [0.5, 0.5]. An image patch encodes to [0.9, 0.2]. Which token does it snap to?',
+      opts: ['c1', 'c2', 'c3', 'c4'],
+      a: 0,
+      why: 'Pick the codebook vector with the smallest squared distance. c1: 0.1² + 0.2² = 0.05. c4: 0.4² + 0.3² = 0.25. c2: 0.9² + 0.8² = 1.45. c3: 1.9² + 0.2² = 3.65. So the patch becomes token c1. Turning pictures and sounds into discrete token IDs lets a model treat them like words. Latent diffusion models take a different route: they work with continuous compressed latents and steer each denoising step with text through cross-attention.' },
+    { mod: 'Module 10 · Failure modes', concept: 'Modality laziness and shortcuts', lab: null,
+      q: 'A vision-language model is shown a photo of snow glowing pink at sunset and asked "What color is the snow?" It answers "white" without really looking. What is this failure called?',
+      opts: ['Modality laziness / a unimodal shortcut: relying on text memory instead of the image', 'Too much synergy', 'A perfect zero-shot answer', 'The modality gap making the image vector too long'],
+      a: 0,
+      why: 'During training, "snow" and "white" appear together so often that the language side can guess without checking the photo. Researchers fight this with counter-examples, balanced training (for example, gradient modulation so the slower sense is not starved), and tests that force the model to actually look.' }
+  ];
+  const LAB_NAMES = { t1: 'Lab 1: Meaning Map', t2: 'Lab 2: CLIP Matching Game', t3: 'Lab 3: Fusion Kitchen', t4: 'Lab 4: Attention Spotlight' };
+  let answers = new Array(QUIZ.length).fill(null);
+  let qi = 0;
+  const LETTERS = ['A', 'B', 'C', 'D'];
+
+  function quizStats() {
+    let answered = 0, correct = 0;
+    answers.forEach((a, i) => { if (a !== null) { answered++; if (a === QUIZ[i].a) correct++; } });
+    return { answered: answered, correct: correct };
+  }
+
+  function renderQuizChrome() {
+    const st = quizStats();
+    $('#qAnswered').textContent = st.answered;
+    $('#qScore').textContent = st.correct;
+    $('#qBarCorrect').style.width = (st.correct / QUIZ.length * 100) + '%';
+    $('#qBarWrong').style.width = ((st.answered - st.correct) / QUIZ.length * 100) + '%';
+    let d = '<div class="inline-flex gap-1.5">';
+    QUIZ.forEach((q, i) => {
+      const a = answers[i];
+      const bg = a === null ? 'var(--card)' : (a === q.a ? 'var(--success)' : 'var(--error)');
+      const fg = a === null ? 'var(--foreground)' : 'var(--card)';
+      const ring = i === qi ? 'box-shadow:0 0 0 2px var(--primary);' : '';
+      d += '<button class="w-8 h-8 rounded-full border border-[var(--border)] text-xs font-semibold" style="background:' + bg + ';color:' + fg + ';' + ring + '" data-q="' + i + '" aria-label="Question ' + (i + 1) + '">' + (i + 1) + '</button>';
+    });
+    d += '</div>';
+    $('#qDots').innerHTML = d;
+    $$('#qDots [data-q]').forEach((b) => b.addEventListener('click', () => { qi = Number(b.dataset.q); $('#quizSummary').classList.add('hidden'); $('#quizCard').classList.remove('hidden'); renderQuiz(); }));
+  }
+
+  function renderQuiz() {
+    const Q = QUIZ[qi];
+    const a = answers[qi];
+    let h = '<div class="text-xs uppercase tracking-wide text-[var(--muted-foreground)]">Question ' + (qi + 1) + ' of ' + QUIZ.length + ' · ' + esc(Q.mod) + '</div>';
+    h += '<h3 class="text-base sm:text-lg font-semibold">' + esc(Q.q) + '</h3><div class="space-y-2">';
+    Q.opts.forEach((o, i) => {
+      let cls = 'opt-btn';
+      if (a !== null) { if (i === Q.a) cls += ' opt-correct'; else if (i === a) cls += ' opt-wrong'; }
+      h += '<button class="' + cls + '" data-opt="' + i + '"' + (a !== null ? ' disabled' : '') + '><span class="font-semibold mr-2">' + LETTERS[i] + '.</span>' + esc(o) + '</button>';
+    });
+    h += '</div>';
+    if (a !== null) {
+      const ok = a === Q.a;
+      h += '<div class="rounded-lg p-3 text-sm space-y-1 ' + (ok ? 'soft-success' : 'soft-error') + '">' +
+        '<div class="font-semibold" style="color:' + (ok ? 'var(--success)' : 'var(--error)') + '">' + (ok ? '✓ Correct!' : '✗ Not quite. The answer is ' + LETTERS[Q.a] + '.') + '</div>' +
+        '<div>' + esc(Q.why) + '</div>' +
+        (Q.lab ? '<button class="btn text-xs mt-1" data-goto="' + Q.lab + '">Explore it in ' + LAB_NAMES[Q.lab] + '</button>' : '') +
+        '</div>';
+    }
+    const st = quizStats();
+    h += '<div class="flex flex-wrap justify-between gap-2 pt-1">' +
+      '<button class="btn" id="qPrev"' + (qi === 0 ? ' disabled' : '') + '>← Previous</button>' +
+      (st.answered === QUIZ.length
+        ? '<button class="btn btn-primary" id="qFinish">See my results</button>'
+        : '<button class="btn btn-primary" id="qNext"' + (qi === QUIZ.length - 1 ? ' disabled' : '') + '>Next →</button>') +
+      '</div>';
+    $('#quizCard').innerHTML = h;
+    $$('#quizCard [data-opt]').forEach((b) => b.addEventListener('click', () => {
+      if (answers[qi] !== null) return;
+      answers[qi] = Number(b.dataset.opt);
+      renderQuiz();
+    }));
+    $$('#quizCard [data-goto]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.goto)));
+    const prev = $('#qPrev'); if (prev) prev.addEventListener('click', () => { if (qi > 0) { qi--; renderQuiz(); } });
+    const next = $('#qNext'); if (next) next.addEventListener('click', () => { if (qi < QUIZ.length - 1) { qi++; renderQuiz(); } });
+    const fin = $('#qFinish'); if (fin) fin.addEventListener('click', renderSummary);
+    renderQuizChrome();
+  }
+
+  function renderSummary() {
+    const st = quizStats();
+    const missed = QUIZ.map((q, i) => ({ q: q, i: i })).filter((x) => answers[x.i] !== x.q.a);
+    let msg;
+    if (st.correct === 12) msg = 'A perfect 12 out of 12. You have the whole map of multimodal representation learning in your head.';
+    else if (st.correct >= 9) msg = 'Excellent work. You have the big ideas locked in; polish the few below and you will have mastered the whole map.';
+    else if (st.correct >= 6) msg = 'Solid foundation. The concepts below are worth one more pass, and each one has a lab or a module to help.';
+    else msg = 'Good start. These ideas are genuinely tricky. Revisit the concepts below one at a time, using the labs to see them move.';
+    let h = '<h3 class="text-lg font-semibold">Your Results: ' + st.correct + ' / ' + QUIZ.length + '</h3>' +
+      '<div class="h-3 rounded-full soft-track overflow-hidden"><div class="h-full rounded-full" style="width:' + (st.correct / QUIZ.length * 100) + '%;background:var(--success)"></div></div>' +
+      '<p class="text-sm">' + esc(msg) + '</p>';
+    if (missed.length) {
+      h += '<h4 class="font-semibold pt-2">Review Missed Concepts</h4><div class="space-y-2">';
+      missed.forEach((x) => {
+        h += '<div class="rounded-lg border border-[var(--border)] p-3 text-sm space-y-1">' +
+          '<div class="text-xs text-[var(--muted-foreground)]">' + esc(x.q.mod) + ' · Question ' + (x.i + 1) + '</div>' +
+          '<div class="font-semibold">' + esc(x.q.concept) + '</div>' +
+          '<div class="text-[var(--muted-foreground)]">Key idea: ' + esc(x.q.why) + '</div>' +
+          '<div class="flex flex-wrap gap-2 pt-1"><button class="btn text-xs" data-review="' + x.i + '">Re-read question ' + (x.i + 1) + '</button>' +
+          (x.q.lab ? '<button class="btn text-xs" data-goto="' + x.q.lab + '">Open ' + LAB_NAMES[x.q.lab] + '</button>' : '') + '</div></div>';
+      });
+      h += '</div>';
+    } else {
+      h += '<p class="text-sm" style="color:var(--success)">Nothing to review. Try explaining the Fusion Kitchen results to a friend: teaching is the final level of mastery.</p>';
+    }
+    h += '<button class="btn btn-primary" id="qRetake2">Retake the quiz</button>';
+    const box = $('#quizSummary');
+    box.innerHTML = h;
+    box.classList.remove('hidden');
+    $('#quizCard').classList.add('hidden');
+    $$('#quizSummary [data-goto]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.goto)));
+    $$('#quizSummary [data-review]').forEach((b) => b.addEventListener('click', () => {
+      qi = Number(b.dataset.review); box.classList.add('hidden'); $('#quizCard').classList.remove('hidden'); renderQuiz();
+    }));
+    $('#qRetake2').addEventListener('click', resetQuiz);
+  }
+
+  function resetQuiz() {
+    answers = new Array(QUIZ.length).fill(null);
+    qi = 0;
+    $('#quizSummary').classList.add('hidden');
+    $('#quizCard').classList.remove('hidden');
+    renderQuiz();
+  }
+  $('#btnRetake').addEventListener('click', resetQuiz);
+
+  /* ================= INIT + THEME / RESIZE ================= */
+  updateMath();
+  updateIslandCheck();
+  updateAlignStatus();
+  resetClip();
+  renderPicker();
+  renderScenario(true);
+  buildGrid();
+  buildWords();
+  renderAttention();
+  renderBottleneck();
+  renderQuiz();
+  mapReady = true;
+  mapResize();
+  requestAnimationFrame(mapResize);
+
+  window.addEventListener('resize', mapResize);
+  window.addEventListener('themechange', mapDraw);
+  if (window.ResizeObserver) {
+    let lastW = 0;
+    new ResizeObserver(() => { const w = wrap.clientWidth; if (w && w !== lastW) { lastW = w; mapResize(); } }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    // Also redraw if the host flips a theme class/attribute on <html> without firing themechange.
+    new MutationObserver(() => mapDraw()).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+  }
+})();
+</script>
+<script src="../embed-bridge.js" data-rkr-lab="multimodal-representation-learning"></script>
+</body>
+</html>

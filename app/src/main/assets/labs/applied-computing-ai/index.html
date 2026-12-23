@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan's Interactive Computing &amp; AI Learning Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <rect x="9" y="9" width="6" height="6"></rect>
+            <line x1="9" y1="1" x2="9" y2="4"></line>
+            <line x1="15" y1="1" x2="15" y2="4"></line>
+            <line x1="9" y1="20" x2="9" y2="23"></line>
+            <line x1="15" y1="20" x2="15" y2="23"></line>
+            <line x1="20" y1="9" x2="23" y2="9"></line>
+            <line x1="20" y1="14" x2="23" y2="14"></line>
+            <line x1="1" y1="9" x2="4" y2="9"></line>
+            <line x1="1" y1="14" x2="4" y2="14"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Ryan's Computing &amp; AI Playground</h1>
+          <p class="brand-subtitle">Interactive Offline Field Guide &bull; Zero Dependencies</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="header-progress-pill" title="Overall handbook progress">
+          <span class="progress-dot" aria-hidden="true"></span>
+          <span id="header-progress-text">0 / 38 chapters</span>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../README.md">Handbook Home</a>
+        <a class="btn btn-ghost btn-sm" href="../labs/README.md">Python Labs</a>
+        <button id="theme-toggle" class="btn btn-outline btn-sm" type="button" aria-label="Toggle dark and light theme">
+          <span id="theme-icon" aria-hidden="true"></span>
+          <span id="theme-label">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tab-nav" role="tablist" aria-label="Learning modules">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-stack" id="tab-stack" data-tab="stack" type="button">
+        <span class="tab-badge">1</span> 10-Layer Stack
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-roadmap" id="tab-roadmap" data-tab="roadmap" type="button">
+        <span class="tab-badge">2</span> 38-Chapter Tracker
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-binary" id="tab-binary" data-tab="binary" type="button">
+        <span class="tab-badge">3</span> Binary, RGB &amp; Gates
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-bigo" id="tab-bigo" data-tab="bigo" type="button">
+        <span class="tab-badge">4</span> Big-O Visualizer
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ai" id="tab-ai" data-tab="ai" type="button">
+        <span class="tab-badge">5</span> Gradient Descent &amp; Neuron
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-attention" id="tab-attention" data-tab="attention" type="button">
+        <span class="tab-badge">6</span> Attention &amp; Quiz
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: THE 10-LAYER COMPUTING STACK EXPLORER                     -->
+    <!-- ================================================================ -->
+    <section id="panel-stack" class="tab-panel active" role="tabpanel" aria-labelledby="tab-stack">
+      <div class="section-intro">
+        <div>
+          <h2>The 10-Layer Computing Stack</h2>
+          <p>From tiny electricity switches at the bottom to modern AI Agents at the top. Click any layer to see how it works and jump straight to its handbook chapter.</p>
+        </div>
+        <div class="stack-nav-controls">
+          <button id="stack-down-btn" class="btn btn-outline btn-sm" type="button">&darr; Deeper Layer</button>
+          <button id="stack-up-btn" class="btn btn-outline btn-sm" type="button">&uarr; Higher Layer</button>
+        </div>
+      </div>
+
+      <div class="stack-layout">
+        <div class="card stack-tower-card">
+          <div class="tower-caption">
+            <span>Top: Modern AI &amp; Apps</span>
+            <span>Click any layer</span>
+          </div>
+          <div id="stack-list" class="stack-list" role="listbox" aria-label="10 computing layers"></div>
+          <div class="tower-caption tower-caption-bottom">
+            <span>Bottom: Physics &amp; Electricity</span>
+            <span>Foundation of all tech</span>
+          </div>
+        </div>
+
+        <article class="card stack-detail-card" id="stack-detail" aria-live="polite">
+          <div class="detail-top-meta">
+            <span id="stack-detail-layer-num" class="pill pill-accent">Layer 1</span>
+            <span id="stack-detail-track" class="pill pill-muted">Track 1</span>
+          </div>
+          <h3 id="stack-detail-title" class="detail-title">Electricity, Transistors &amp; Binary</h3>
+          <p id="stack-detail-summary" class="detail-lead"></p>
+
+          <div class="callout callout-analogy">
+            <div class="callout-label">Everyday Analogy</div>
+            <p id="stack-detail-analogy"></p>
+          </div>
+
+          <div class="callout callout-warning">
+            <div class="callout-label">What breaks if this layer vanishes?</div>
+            <p id="stack-detail-breaks"></p>
+          </div>
+
+          <div class="detail-links-section">
+            <h4>Read the Matching Chapters</h4>
+            <div id="stack-detail-chapters" class="link-chip-list"></div>
+          </div>
+
+          <div class="detail-links-section" id="stack-detail-lab-wrap">
+            <h4>Try It Hands-On</h4>
+            <div id="stack-detail-lab"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: 38-CHAPTER CURRICULUM CHECKLIST & PROGRESS TRACKER        -->
+    <!-- ================================================================ -->
+    <section id="panel-roadmap" class="tab-panel" role="tabpanel" aria-labelledby="tab-roadmap">
+      <div class="section-intro">
+        <div>
+          <h2>38-Chapter Curriculum Checklist</h2>
+          <p>Check off chapters as you go! Your progress saves automatically in your browser (offline via <code>localStorage</code>) and every chapter links straight to its Markdown guide.</p>
+        </div>
+        <div class="tracker-reset-wrap">
+          <button id="reset-progress-btn" class="btn btn-outline btn-sm" type="button">Reset Progress</button>
+          <span id="reset-confirm-group" class="confirm-group hidden">
+            <span class="confirm-text">Clear all checkmarks?</span>
+            <button id="confirm-reset-yes" class="btn btn-danger btn-sm" type="button">Yes, Reset</button>
+            <button id="confirm-reset-no" class="btn btn-ghost btn-sm" type="button">Cancel</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="card progress-hero-card">
+        <div class="progress-stats-row">
+          <div>
+            <div class="stat-label">Overall Completion</div>
+            <div class="stat-big"><span id="tracker-done-count">0</span> <span class="stat-sub">/ 38 chapters (<span id="tracker-percent">0</span>%)</span></div>
+          </div>
+          <div class="progress-time-box">
+            <div class="stat-label">Estimated Time Remaining</div>
+            <div class="stat-medium" id="tracker-time-remaining">~9.5 hrs</div>
+          </div>
+        </div>
+        <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tracker-progress-aria">
+          <div id="tracker-progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="tracker-controls">
+          <div id="track-filter-pills" class="filter-pills">
+            <button class="pill-btn active" data-track="all" type="button">All Tracks (38)</button>
+            <button class="pill-btn" data-track="0" type="button">Track 0: Start Here (4)</button>
+            <button class="pill-btn" data-track="1" type="button">Track 1: Computing (11)</button>
+            <button class="pill-btn" data-track="2" type="button">Track 2: Software Eng (8)</button>
+            <button class="pill-btn" data-track="3" type="button">Track 3: AI &amp; ML (15)</button>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Filter chapters</span>
+            <input id="chapter-search-input" type="search" placeholder="Search chapters (e.g. Git, GPU, Transformers)..." autocomplete="off">
+          </label>
+        </div>
+      </div>
+
+      <div id="curriculum-container" class="curriculum-container"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: BINARY, RGB & LOGIC GATE SANDBOX                          -->
+    <!-- ================================================================ -->
+    <section id="panel-binary" class="tab-panel" role="tabpanel" aria-labelledby="tab-binary">
+      <div class="section-intro">
+        <div>
+          <h2>Binary, RGB Color &amp; Logic Gate Sandbox</h2>
+          <p>Flip individual bits, mix 24-bit colors, and test how logic gates make decisions from 0s and 1s.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="../labs/01_binary_and_logic_gates.py">View Lab 01 Code &rarr;</a>
+      </div>
+
+      <!-- 8-Bit Binary Switchboard -->
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>1. Interactive 8-Bit Byte Switchboard</h3>
+            <p class="muted-text">Click any bit switch below to flip it between <strong>0 (OFF)</strong> and <strong>1 (ON)</strong>.</p>
+          </div>
+          <div class="preset-row">
+            <button class="btn btn-ghost btn-xs" data-byte-preset="82" type="button">'R' (82)</button>
+            <button class="btn btn-ghost btn-xs" data-byte-preset="65" type="button">'A' (65)</button>
+            <button class="btn btn-ghost btn-xs" data-byte-preset="42" type="button">42</button>
+            <button class="btn btn-ghost btn-xs" data-byte-preset="255" type="button">Max (255)</button>
+            <button class="btn btn-ghost btn-xs" data-byte-preset="0" type="button">Zero (0)</button>
+            <button id="byte-random-btn" class="btn btn-outline btn-xs" type="button">Random</button>
+          </div>
+        </div>
+
+        <div id="bit-switches" class="bit-switches-grid" role="group" aria-label="8-bit binary switches"></div>
+
+        <div class="binary-equation" id="binary-breakdown">64 + 16 + 2 = 82</div>
+
+        <div class="readout-grid-4">
+          <div class="readout-box">
+            <span class="readout-label">8-Bit Binary</span>
+            <span class="readout-val mono" id="bin-out-binary">01010010</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Decimal (Base 10)</span>
+            <span class="readout-val mono" id="bin-out-decimal">82</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Hexadecimal (Base 16)</span>
+            <span class="readout-val mono" id="bin-out-hex">0x52</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">ASCII Character</span>
+            <span class="readout-val" id="bin-out-ascii">'R'</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- 24-Bit RGB Color Mixer -->
+        <div class="card">
+          <h3>2. 24-Bit RGB Color Mixer (3 Bytes = 16.7M Colors!)</h3>
+          <p class="muted-text">Every pixel on your screen uses 3 bytes: Red, Green, and Blue (0&ndash;255 each).</p>
+
+          <div id="rgb-swatch" class="rgb-swatch">
+            <span id="rgb-swatch-hex" class="rgb-swatch-code mono">#4F46E5</span>
+            <span id="rgb-swatch-dec" class="rgb-swatch-sub mono">rgb(79, 70, 229)</span>
+          </div>
+
+          <div class="rgb-sliders">
+            <div class="rgb-row">
+              <div class="rgb-row-head">
+                <label for="rgb-r"><strong>Red</strong> (<span id="rgb-r-val" class="mono">79</span>)</label>
+                <span id="rgb-r-bin" class="mono small-bin">01001111</span>
+                <button class="btn btn-ghost btn-xs" id="send-byte-r" type="button">Use 8-bit byte</button>
+              </div>
+              <input id="rgb-r" type="range" min="0" max="255" value="79" class="slider slider-r">
+            </div>
+
+            <div class="rgb-row">
+              <div class="rgb-row-head">
+                <label for="rgb-g"><strong>Green</strong> (<span id="rgb-g-val" class="mono">70</span>)</label>
+                <span id="rgb-g-bin" class="mono small-bin">01000110</span>
+                <button class="btn btn-ghost btn-xs" id="send-byte-g" type="button">Use 8-bit byte</button>
+              </div>
+              <input id="rgb-g" type="range" min="0" max="255" value="70" class="slider slider-g">
+            </div>
+
+            <div class="rgb-row">
+              <div class="rgb-row-head">
+                <label for="rgb-b"><strong>Blue</strong> (<span id="rgb-b-val" class="mono">229</span>)</label>
+                <span id="rgb-b-bin" class="mono small-bin">11100101</span>
+                <button class="btn btn-ghost btn-xs" id="send-byte-b" type="button">Use 8-bit byte</button>
+              </div>
+              <input id="rgb-b" type="range" min="0" max="255" value="229" class="slider slider-b">
+            </div>
+          </div>
+
+          <div class="rgb-full-bits mono" id="rgb-24bit-str">24-bit pixel: 01001111 01000110 11100101</div>
+        </div>
+
+        <!-- Interactive Logic Gate Tester -->
+        <div class="card">
+          <h3>3. Interactive Logic Gate Tester</h3>
+          <p class="muted-text">Toggle inputs <strong>A</strong> and <strong>B</strong>, pick a gate, and watch the electric signal flow!</p>
+
+          <div class="gate-controls-row">
+            <div class="gate-input-toggles">
+              <button id="gate-toggle-a" class="signal-btn on" type="button">Input A: <strong id="gate-val-a">1</strong></button>
+              <button id="gate-toggle-b" class="signal-btn" type="button">Input B: <strong id="gate-val-b">0</strong></button>
+            </div>
+            <div id="gate-selector" class="filter-pills">
+              <button class="pill-btn active" data-gate="AND" type="button">AND</button>
+              <button class="pill-btn" data-gate="OR" type="button">OR</button>
+              <button class="pill-btn" data-gate="XOR" type="button">XOR</button>
+              <button class="pill-btn" data-gate="NAND" type="button">NAND</button>
+              <button class="pill-btn" data-gate="NOR" type="button">NOR</button>
+              <button class="pill-btn" data-gate="NOT" type="button">NOT A</button>
+            </div>
+          </div>
+
+          <div class="gate-visual-wrap">
+            <svg id="gate-svg" class="viz-svg" viewBox="0 0 420 150" role="img" aria-label="Interactive logic gate diagram"></svg>
+          </div>
+
+          <p id="gate-explanation" class="gate-explanation"></p>
+
+          <div class="gate-bottom-grid">
+            <table class="truth-table" aria-label="Logic gate truth table">
+              <thead>
+                <tr id="truth-table-head">
+                  <th>A</th><th>B</th><th>Output</th>
+                </tr>
+              </thead>
+              <tbody id="truth-table-body"></tbody>
+            </table>
+            <div class="all-gates-mini">
+              <div class="mini-title">All Gates Right Now</div>
+              <div id="all-gates-summary" class="all-gates-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: BIG-O ALGORITHM SPEED VISUALIZER                          -->
+    <!-- ================================================================ -->
+    <section id="panel-bigo" class="tab-panel" role="tabpanel" aria-labelledby="tab-bigo">
+      <div class="section-intro">
+        <div>
+          <h2>Big-O Speed Visualizer</h2>
+          <p>Drag <strong>N</strong> (number of items) from 1 to 100 and FEEL why smart algorithms like Binary Search and Merge Sort crush brute-force code.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="../labs/02_algorithms_race.py">View Lab 02 Code &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div class="bigo-toolbar">
+          <div class="slider-group bigo-slider-group">
+            <label for="bigo-n-slider">Input Size <strong>N = <span id="bigo-n-value" class="mono accent-text">25</span></strong> items</label>
+            <input id="bigo-n-slider" type="range" min="1" max="100" value="25" class="slider">
+          </div>
+          <div class="preset-row">
+            <button class="btn btn-ghost btn-xs" data-bigo-preset="5" type="button">N = 5</button>
+            <button class="btn btn-ghost btn-xs" data-bigo-preset="20" type="button">N = 20</button>
+            <button class="btn btn-ghost btn-xs" data-bigo-preset="50" type="button">N = 50</button>
+            <button class="btn btn-ghost btn-xs" data-bigo-preset="100" type="button">N = 100</button>
+            <button id="bigo-scale-toggle" class="btn btn-outline btn-xs" type="button">Switch to Log Y-Axis</button>
+          </div>
+        </div>
+
+        <div class="svg-chart-wrap">
+          <svg id="bigo-svg" class="viz-svg" viewBox="0 0 700 340" role="img" aria-label="Big-O growth curves chart"></svg>
+        </div>
+
+        <div id="bigo-cards" class="bigo-cards-grid"></div>
+
+        <div class="callout callout-analogy" id="bigo-realworld-callout">
+          <div class="callout-label">What if N = 1,000,000 items (1 million)?</div>
+          <p id="bigo-million-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 5: AI GRADIENT DESCENT & ARTIFICIAL NEURON PLAYGROUND        -->
+    <!-- ================================================================ -->
+    <section id="panel-ai" class="tab-panel" role="tabpanel" aria-labelledby="tab-ai">
+      <div class="section-intro">
+        <div>
+          <h2>AI Gradient Descent &amp; Artificial Neuron Playground</h2>
+          <p>See the two core engines behind Machine Learning and Deep Learning live: rolling down a loss hill and firing an artificial neuron!</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="../labs/05_classical_ml_from_scratch.py">View Lab 05 Code &rarr;</a>
+      </div>
+
+      <div class="two-col-grid ai-grid">
+        <!-- Gradient Descent Playground -->
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>1. Gradient Descent Hill-Roller</h3>
+              <p class="muted-text">Goal: find the lowest point of <code>Loss(w) = (w &minus; 3)&sup2; + 1</code> where <strong>w = 3.0</strong>.</p>
+            </div>
+            <span id="gd-status-badge" class="pill pill-accent">Ready</span>
+          </div>
+
+          <div class="svg-chart-wrap">
+            <svg id="gd-svg" class="viz-svg" viewBox="0 0 560 280" role="img" aria-label="Gradient descent parabola loss landscape"></svg>
+          </div>
+
+          <div class="gd-stats-grid">
+            <div class="readout-box readout-compact">
+              <span class="readout-label">Step</span>
+              <span class="readout-val mono" id="gd-stat-step">0</span>
+            </div>
+            <div class="readout-box readout-compact">
+              <span class="readout-label">Weight (w)</span>
+              <span class="readout-val mono" id="gd-stat-w">-2.00</span>
+            </div>
+            <div class="readout-box readout-compact">
+              <span class="readout-label">Loss L(w)</span>
+              <span class="readout-val mono" id="gd-stat-loss">26.00</span>
+            </div>
+            <div class="readout-box readout-compact">
+              <span class="readout-label">Slope (dL/dw)</span>
+              <span class="readout-val mono" id="gd-stat-grad">-10.00</span>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="gd-lr-slider">Learning Rate (&eta;): <strong id="gd-lr-value" class="mono">0.20</strong></label>
+                <span id="gd-lr-hint" class="muted-text small-text">Smooth descent</span>
+              </div>
+              <input id="gd-lr-slider" type="range" min="0.05" max="1.15" step="0.01" value="0.20" class="slider">
+            </div>
+
+            <div class="preset-row">
+              <button class="btn btn-ghost btn-xs" data-gd-lr="0.05" type="button">Too Slow (0.05)</button>
+              <button class="btn btn-ghost btn-xs" data-gd-lr="0.20" type="button">Just Right (0.20)</button>
+              <button class="btn btn-ghost btn-xs" data-gd-lr="0.88" type="button">Bouncy (0.88)</button>
+              <button class="btn btn-ghost btn-xs" data-gd-lr="1.08" type="button">Overshoot! (1.08)</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="gd-start-slider">Starting Weight (w&#8320;): <strong id="gd-start-value" class="mono">-2.0</strong></label>
+              </div>
+              <input id="gd-start-slider" type="range" min="-2.5" max="8.5" step="0.5" value="-2.0" class="slider">
+            </div>
+
+            <div class="action-btn-row">
+              <button id="gd-step-btn" class="btn btn-primary" type="button">Step Once</button>
+              <button id="gd-auto-btn" class="btn btn-secondary" type="button">Auto-Train</button>
+              <button id="gd-reset-btn" class="btn btn-outline" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Input Artificial Neuron Playground -->
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>2. Interactive Artificial Neuron</h3>
+              <p class="muted-text">Tune inputs, weights, and bias to see how one neuron fires!</p>
+            </div>
+            <div class="filter-pills" id="neuron-act-toggle">
+              <button class="pill-btn active" data-act="relu" type="button">ReLU</button>
+              <button class="pill-btn" data-act="sigmoid" type="button">Sigmoid</button>
+            </div>
+          </div>
+
+          <div class="svg-chart-wrap">
+            <svg id="neuron-svg" class="viz-svg" viewBox="0 0 520 215" role="img" aria-label="2-input artificial neuron diagram"></svg>
+          </div>
+
+          <div class="neuron-formula-box mono" id="neuron-formula"></div>
+
+          <div class="neuron-sliders-grid">
+            <div class="slider-group">
+              <label for="n-x1">Input x&#8321;: <strong id="n-x1-val" class="mono">1.0</strong></label>
+              <input id="n-x1" type="range" min="-2" max="2" step="0.1" value="1.0" class="slider">
+            </div>
+            <div class="slider-group">
+              <label for="n-w1">Weight w&#8321;: <strong id="n-w1-val" class="mono">1.5</strong></label>
+              <input id="n-w1" type="range" min="-3" max="3" step="0.1" value="1.5" class="slider">
+            </div>
+            <div class="slider-group">
+              <label for="n-x2">Input x&#8322;: <strong id="n-x2-val" class="mono">1.0</strong></label>
+              <input id="n-x2" type="range" min="-2" max="2" step="0.1" value="1.0" class="slider">
+            </div>
+            <div class="slider-group">
+              <label for="n-w2">Weight w&#8322;: <strong id="n-w2-val" class="mono">1.5</strong></label>
+              <input id="n-w2" type="range" min="-3" max="3" step="0.1" value="1.5" class="slider">
+            </div>
+            <div class="slider-group slider-span-2">
+              <label for="n-bias">Bias (b): <strong id="n-bias-val" class="mono">-2.0</strong></label>
+              <input id="n-bias" type="range" min="-3" max="3" step="0.1" value="-2.0" class="slider">
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <span class="muted-text small-text">Try presets:</span>
+            <button class="btn btn-ghost btn-xs" data-neuron-preset="and" type="button">Act like AND</button>
+            <button class="btn btn-ghost btn-xs" data-neuron-preset="or" type="button">Act like OR</button>
+            <button class="btn btn-ghost btn-xs" data-neuron-preset="invert" type="button">Flip x&#8321;</button>
+            <button class="btn btn-ghost btn-xs" data-neuron-preset="reset" type="button">Default</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 6: TRANSFORMER SELF-ATTENTION EXPLORER + 15-QUESTION QUIZ    -->
+    <!-- ================================================================ -->
+    <section id="panel-attention" class="tab-panel" role="tabpanel" aria-labelledby="tab-attention">
+      <div class="section-intro">
+        <div>
+          <h2>Transformer Self-Attention Explorer &amp; Field Guide Quiz</h2>
+          <p>Click words to watch how Transformers connect pronouns to meaning, then test your skills across all tracks!</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="../labs/06_neural_net_and_attention.py">View Lab 06 Code &rarr;</a>
+      </div>
+
+      <!-- Self-Attention Explorer -->
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>1. Transformer Self-Attention Explorer</h3>
+            <p class="muted-text">Pick a sentence, then <strong>click any word</strong> (try clicking <code>"it"</code>!) to see which words it pays attention to most.</p>
+          </div>
+          <div id="attention-sentence-tabs" class="filter-pills">
+            <button class="pill-btn active" data-sentence="0" type="button">Trophy &hellip; too big</button>
+            <button class="pill-btn" data-sentence="1" type="button">Trophy &hellip; too small</button>
+            <button class="pill-btn" data-sentence="2" type="button">Animal &hellip; tired</button>
+          </div>
+        </div>
+
+        <div class="attention-stage">
+          <svg id="attention-arcs-svg" class="attention-arcs-svg" viewBox="0 0 840 130" preserveAspectRatio="none" role="img" aria-label="Attention connection arcs"></svg>
+          <div id="attention-tokens" class="attention-tokens" role="group" aria-label="Clickable sentence words"></div>
+        </div>
+
+        <div class="attention-explain-box" id="attention-explanation"></div>
+
+        <div class="attention-bars-wrap">
+          <div class="mini-title">Attention Weight Distribution (Softmax &mdash; sums to 100%)</div>
+          <div id="attention-bars" class="attention-bars"></div>
+        </div>
+      </div>
+
+      <!-- 15-Question Interactive Quiz -->
+      <div class="card quiz-card">
+        <div class="card-header-row">
+          <div>
+            <h3>2. 15-Question Multi-Track Challenge Quiz</h3>
+            <p class="muted-text">No stress, no grades -- every answer unlocks a friendly explanation and chapter link!</p>
+          </div>
+          <div class="quiz-header-meta">
+            <span class="pill pill-accent" id="quiz-score-pill">Score: 0 / 0</span>
+            <button id="quiz-restart-btn" class="btn btn-outline btn-xs" type="button">Restart Quiz</button>
+          </div>
+        </div>
+
+        <div id="quiz-filter-pills" class="filter-pills quiz-filters">
+          <button class="pill-btn active" data-quiz-track="all" type="button">All Tracks (15)</button>
+          <button class="pill-btn" data-quiz-track="1" type="button">Track 1: Computing (5)</button>
+          <button class="pill-btn" data-quiz-track="2" type="button">Track 2: Software Eng (4)</button>
+          <button class="pill-btn" data-quiz-track="3" type="button">Track 3: AI &amp; ML (6)</button>
+        </div>
+
+        <div id="quiz-dots" class="quiz-dots" aria-label="Quiz question numbers"></div>
+
+        <div id="quiz-question-area" class="quiz-question-area">
+          <div class="quiz-q-meta">
+            <span id="quiz-q-counter" class="pill pill-muted">Question 1 of 15</span>
+            <span id="quiz-q-track-tag" class="pill pill-muted">Track 1</span>
+          </div>
+          <h4 id="quiz-q-prompt" class="quiz-q-prompt"></h4>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-feedback" class="quiz-feedback hidden" aria-live="polite"></div>
+          <div class="quiz-nav-row">
+            <button id="quiz-prev-btn" class="btn btn-outline btn-sm" type="button">&larr; Previous</button>
+            <button id="quiz-next-btn" class="btn btn-primary btn-sm" type="button">Next Question &rarr;</button>
+          </div>
+        </div>
+
+        <div id="quiz-complete-banner" class="quiz-complete-banner hidden"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>Ryan's Complete Field Guide to Applied Computing, Software Engineering &amp; AI/ML</strong>
+      &bull; 100% Offline Interactive Portal &bull;
+      <a href="../README.md">Handbook Home</a> &bull;
+      <a href="../labs/README.md">Run the 6 Python Labs</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="applied-computing-ai"></script>
+</body>
+</html>

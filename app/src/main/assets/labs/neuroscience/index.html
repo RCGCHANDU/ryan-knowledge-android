@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-scale="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Neuroscience for Ryan — Interactive Atlas &amp; Learning Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d7377'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23fbbf24'/%3E%3Cpath d='M32 10v12M32 42v12M10 32h12M42 32h12M17 17l8 8M39 39l8 8M47 17l-8 8M25 39l-8 8' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout" id="appLayout">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Course Navigation">
+      <div class="sidebar-header">
+        <button class="brand-btn" data-nav="home" type="button">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="28" height="28">
+              <circle cx="18" cy="18" r="6" fill="currentColor" opacity="0.95"/>
+              <path d="M18 4v7M18 25v7M4 18h7M25 18h7M8 8l5 5M23 23l5 5M28 8l-5 5M13 23l-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Neuroscience for Ryan</strong>
+            <small>Interactive Atlas &amp; Lab</small>
+          </span>
+        </button>
+        <button class="icon-btn mobile-close-btn" id="sidebarCloseBtn" type="button" aria-label="Close sidebar">&times;</button>
+      </div>
+
+      <div class="sidebar-mastery">
+        <div class="mastery-row">
+          <span class="mastery-label">Overall Mastery</span>
+          <strong id="sidebarMasteryPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebarMasteryBar" style="width: 0%"></div>
+        </div>
+        <div class="mastery-sub" id="sidebarMasterySub">0 of 8 Parts complete</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <button class="nav-item active" data-nav="home" type="button">
+            <span class="nav-dot dot-home"></span>
+            <span>Guided Map (Home)</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">The 8-Part Journey</div>
+          <div id="sidebarChapterList" class="chapter-nav-list"></div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Interactive Labs</div>
+          <button class="nav-item" data-nav="lab1" type="button">
+            <span class="nav-badge lab-badge">L1</span>
+            <span>Action Potential Lab</span>
+          </button>
+          <button class="nav-item" data-nav="lab2" type="button">
+            <span class="nav-badge lab-badge">L2</span>
+            <span>Clickable Brain Atlas</span>
+          </button>
+          <button class="nav-item" data-nav="lab3" type="button">
+            <span class="nav-badge lab-badge">L3</span>
+            <span>Synapse &amp; Chemical Mixer</span>
+          </button>
+          <button class="nav-item" data-nav="lab4" type="button">
+            <span class="nav-badge lab-badge">L4</span>
+            <span>Flashcards, Quiz &amp; Glossary</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Quick Reference</div>
+          <button class="nav-item" data-nav="cheatsheet" type="button">
+            <span class="nav-badge ref-badge">CS</span>
+            <span>One-Page Cheat Sheet</span>
+          </button>
+          <button class="nav-item" data-nav="glossary" type="button">
+            <span class="nav-badge ref-badge">AZ</span>
+            <span>Searchable Glossary</span>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="main-column">
+      <!-- TOP BAR -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="sidebarToggleBtn" type="button" title="Toggle navigation menu" aria-label="Toggle navigation menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb" id="topbarBreadcrumb">Guided Map</div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="font-control-group" role="group" aria-label="Reading text size">
+            <button class="pill-btn" id="fontDecBtn" type="button" title="Smaller text">A&minus;</button>
+            <span class="font-scale-label" id="fontSizeLabel">100%</span>
+            <button class="pill-btn" id="fontIncBtn" type="button" title="Larger text">A+</button>
+          </div>
+          <button class="pill-btn" id="focusModeBtn" type="button" title="Hide sidebar for calm distraction-free reading">
+            <span id="focusModeLabel">Focus Mode</span>
+          </button>
+          <button class="pill-btn" id="themeToggleBtn" type="button" title="Switch Light or Midnight Studio theme">
+            <span id="themeToggleLabel">Midnight</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN VIEWS -->
+      <main class="main-content" id="mainContent">
+
+        <!-- ======================================================= -->
+        <!-- VIEW 1: HOME / GUIDED MAP                               -->
+        <!-- ======================================================= -->
+        <section class="view active" id="view-home" aria-label="Guided Map">
+          <div class="home-hero card">
+            <div class="hero-content">
+              <span class="eyebrow-pill">100% Offline Interactive Studio</span>
+              <h1>Welcome, Ryan! Let&rsquo;s Explore Your Brain.</h1>
+              <p class="hero-lead">
+                Everything from a single electrical spark to sleep, memory, and consciousness &mdash; broken into 8 calm, zero-overwhelm parts plus 4 hands-on labs. Go in order or jump straight to whatever sparks your curiosity.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" id="homePrimaryCta" type="button">Start Part 1: Cells &amp; Blueprint</button>
+                <button class="btn btn-secondary" id="homeLabsCta" type="button">Jump to Interactive Labs</button>
+                <button class="btn btn-ghost" data-nav="cheatsheet" type="button">One-Page Cheat Sheet</button>
+              </div>
+            </div>
+            <div class="hero-progress-card">
+              <div class="hero-progress-header">
+                <span>Your Mastery Journey</span>
+                <strong id="homeMasteryPct">0%</strong>
+              </div>
+              <div class="progress-track progress-track-lg">
+                <div class="progress-fill" id="homeMasteryBar" style="width: 0%"></div>
+              </div>
+              <div class="hero-stats-grid">
+                <div class="mini-stat">
+                  <strong id="statPartsDone">0 / 8</strong>
+                  <span>Parts Read</span>
+                </div>
+                <div class="mini-stat">
+                  <strong id="statQuizMastery">0%</strong>
+                  <span>Quiz Avg</span>
+                </div>
+                <div class="mini-stat">
+                  <strong id="statCardsDone">0</strong>
+                  <span>Cards Got It</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading-row" id="homeLabsAnchor">
+            <div>
+              <h2>4 Hands-On Neuroscience Labs</h2>
+              <p class="muted">Play with real brain mechanics &mdash; fire neurons, inspect anatomy, mix chemicals, and test your mastery.</p>
+            </div>
+          </div>
+
+          <div class="labs-grid">
+            <button class="lab-card card" data-nav="lab1" type="button">
+              <div class="lab-card-top">
+                <span class="lab-chip chip-amber">Lab 1</span>
+                <span class="lab-tag">Part 2</span>
+              </div>
+              <h3>Neuron &amp; Action Potential Simulator</h3>
+              <p>Dial up stimulus strength, toggle Myelin ON/OFF, watch Na<sup>+</sup> &amp; K<sup>+</sup> channels open live, and test the refractory lock.</p>
+              <span class="card-cta">Launch Simulator &rarr;</span>
+            </button>
+
+            <button class="lab-card card" data-nav="lab2" type="button">
+              <div class="lab-card-top">
+                <span class="lab-chip chip-teal">Lab 2</span>
+                <span class="lab-tag">Parts 3&ndash;7</span>
+              </div>
+              <h3>Clickable Brain Atlas</h3>
+              <p>Switch between outer cortex and inner cross-section views to explore 14 key brain regions, nicknames, real-life jobs, and challenge mode.</p>
+              <span class="card-cta">Open Brain Atlas &rarr;</span>
+            </button>
+
+            <button class="lab-card card" data-nav="lab3" type="button">
+              <div class="lab-card-top">
+                <span class="lab-chip chip-violet">Lab 3</span>
+                <span class="lab-tag">Part 2</span>
+              </div>
+              <h3>Synapse &amp; Neurotransmitter Mixer</h3>
+              <p>Release Glutamate, GABA, Dopamine, Serotonin, and ACh across a live synaptic cleft and watch EPSPs battle IPSPs to cross &minus;55 mV.</p>
+              <span class="card-cta">Mix Signals &rarr;</span>
+            </button>
+
+            <button class="lab-card card" data-nav="lab4" type="button">
+              <div class="lab-card-top">
+                <span class="lab-chip chip-emerald">Lab 4</span>
+                <span class="lab-tag">All 8 Parts</span>
+              </div>
+              <h3>Flashcards, Quiz Arena &amp; Glossary</h3>
+              <p>Flip 3D flashcards with Got-It tracking, take per-part or full-course mastery quizzes, and search every neuroscience term instantly.</p>
+              <span class="card-cta">Start Practicing &rarr;</span>
+            </button>
+          </div>
+
+          <div class="section-heading-row">
+            <div>
+              <h2>The 8-Part Learning Path</h2>
+              <p class="muted">Read calmly at your own pace. Optional &ldquo;Zoom In&rdquo; boxes stay neatly folded until you want to dive deeper.</p>
+            </div>
+          </div>
+
+          <div class="chapters-grid" id="homeChapterGrid"></div>
+
+          <div class="home-ref-row">
+            <div class="card ref-promo-card">
+              <div>
+                <h3>One-Page Visual Cheat Sheet</h3>
+                <p class="muted">Every key number (&minus;70 mV, &minus;55 mV, +35 mV), neurotransmitter, brain lobe, memory type, and busted myth in one printable overview.</p>
+              </div>
+              <button class="btn btn-secondary" data-nav="cheatsheet" type="button">Open Cheat Sheet</button>
+            </div>
+            <div class="card ref-promo-card">
+              <div>
+                <h3>Plain-English A&ndash;Z Glossary</h3>
+                <p class="muted">Instant live search for every scientific term unlocked across all 8 chapters, with clear analogies and chapter links.</p>
+              </div>
+              <button class="btn btn-secondary" data-nav="glossary" type="button">Search Glossary</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 2: CHAPTER READER                                  -->
+        <!-- ======================================================= -->
+        <section class="view" id="view-chapter" aria-label="Chapter Reader">
+          <div class="chapter-toolbar card">
+            <div class="chapter-toolbar-left">
+              <span class="part-pill" id="chPartBadge">Part 1</span>
+              <span class="muted small-meta" id="chMetaStats">~12 min read</span>
+            </div>
+            <div class="chapter-toolbar-right">
+              <button class="pill-btn" id="toggleAllZoomInsBtn" type="button">Expand All Zoom-Ins</button>
+              <button class="pill-btn pill-accent" id="chRelatedLabBtn" type="button">Open Related Lab</button>
+            </div>
+          </div>
+
+          <div class="section-pills-wrap" id="chSectionPills" aria-label="Jump to section"></div>
+
+          <article class="card chapter-article-card">
+            <div id="chArticleBody" class="prose-article"></div>
+          </article>
+
+          <section class="card chapter-quiz-card" id="chQuizSection" aria-label="End of Chapter Quiz">
+            <div class="chapter-quiz-header">
+              <div>
+                <span class="eyebrow-pill">Interactive Check-Yourself</span>
+                <h2 id="chQuizTitle">Part 1 Mastery Check</h2>
+                <p class="muted">Test what just clicked &mdash; instant explanations for every answer, zero pressure.</p>
+              </div>
+              <div class="quiz-mini-score" id="chQuizScorePill">0 / 0</div>
+            </div>
+            <div id="chQuizContainer"></div>
+          </section>
+
+          <div class="chapter-footer-nav card">
+            <button class="btn btn-ghost" id="chPrevBtn" type="button">&larr; Previous Part</button>
+            <button class="btn btn-complete" id="chCompleteBtn" type="button">Mark Part Complete</button>
+            <button class="btn btn-primary" id="chNextBtn" type="button">Next Part &rarr;</button>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 3: LAB 1 — NEURON & ACTION POTENTIAL SIMULATOR     -->
+        <!-- ======================================================= -->
+        <section class="view" id="view-lab1" aria-label="Neuron and Action Potential Simulator">
+          <div class="lab-header-bar">
+            <div>
+              <span class="eyebrow-pill">Interactive Lab 1</span>
+              <h1>Neuron &amp; Action Potential Simulator</h1>
+              <p class="muted">Adjust stimulus strength and myelin insulation to watch how an all-or-none electrical impulse fires and races down an axon.</p>
+            </div>
+            <button class="btn btn-ghost" id="lab1BackChapterBtn" type="button">Read Part 2 &rarr;</button>
+          </div>
+
+          <div class="lab1-grid">
+            <!-- Visual Stage -->
+            <div class="lab1-stage-col">
+              <!-- Drawn Neuron SVG -->
+              <div class="card neuron-stage-card">
+                <div class="stage-top-row">
+                  <span class="stage-title">Live Neuron &amp; Axon Conduction</span>
+                  <div class="stage-badges">
+                    <span class="status-chip" id="apMyelinBadge">Myelin: ON (Saltatory)</span>
+                    <span class="status-chip chip-teal" id="apSpeedBadge">~100 m/s</span>
+                  </div>
+                </div>
+                <svg id="apNeuronSvg" class="ap-neuron-svg" viewBox="0 0 820 190" role="img" aria-label="Animated multipolar neuron showing impulse conduction along the axon">
+                  <!-- Dendrites -->
+                  <g class="neuron-dendrites" stroke="var(--accent)" stroke-width="3.5" fill="none" stroke-linecap="round">
+                    <path d="M98 95 C72 88, 56 66, 32 52"/>
+                    <path d="M62 68 C52 54, 48 42, 46 28"/>
+                    <path d="M98 95 C68 95, 48 95, 22 95"/>
+                    <path d="M52 95 C40 84, 34 78, 22 72"/>
+                    <path d="M98 95 C72 104, 56 124, 30 142"/>
+                    <path d="M62 122 C54 138, 48 150, 44 162"/>
+                    <path d="M106 80 C94 60, 92 42, 84 26"/>
+                    <path d="M106 110 C94 130, 90 148, 82 164"/>
+                  </g>
+                  <!-- Soma (Cell Body) -->
+                  <ellipse cx="122" cy="95" rx="34" ry="30" class="neuron-soma" id="apSomaShape"/>
+                  <circle cx="120" cy="95" r="12" class="neuron-nucleus"/>
+                  <!-- Axon Hillock -->
+                  <path d="M152 80 Q176 90 196 90 L196 100 Q176 100 152 110 Z" class="neuron-hillock" id="apHillockShape"/>
+                  <!-- Main Axon Core -->
+                  <rect x="194" y="89" width="516" height="12" rx="6" class="neuron-axon-core"/>
+
+                  <!-- Myelin Sheath Segments (toggled on/off) -->
+                  <g id="apMyelinGroup">
+                    <rect x="210" y="79" width="84" height="32" rx="14" class="myelin-segment" data-seg="0"/>
+                    <rect x="312" y="79" width="84" height="32" rx="14" class="myelin-segment" data-seg="1"/>
+                    <rect x="414" y="79" width="84" height="32" rx="14" class="myelin-segment" data-seg="2"/>
+                    <rect x="516" y="79" width="84" height="32" rx="14" class="myelin-segment" data-seg="3"/>
+                    <rect x="618" y="79" width="76" height="32" rx="14" class="myelin-segment" data-seg="4"/>
+                  </g>
+
+                  <!-- Nodes of Ranvier glow rings -->
+                  <g id="apNodesGroup">
+                    <circle cx="303" cy="95" r="9" class="node-ring" data-node="0"/>
+                    <circle cx="405" cy="95" r="9" class="node-ring" data-node="1"/>
+                    <circle cx="507" cy="95" r="9" class="node-ring" data-node="2"/>
+                    <circle cx="609" cy="95" r="9" class="node-ring" data-node="3"/>
+                  </g>
+
+                  <!-- Saltatory jump arc indicator -->
+                  <path id="apJumpArc" class="jump-arc" d="M200 74 Q251 34 303 74" fill="none"/>
+
+                  <!-- Axon Terminals -->
+                  <g class="neuron-terminals" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round">
+                    <path d="M708 95 C736 92, 754 68, 778 52"/>
+                    <path d="M708 95 C740 95, 760 95, 786 95"/>
+                    <path d="M708 95 C736 98, 754 122, 778 138"/>
+                    <circle cx="782" cy="50" r="7" class="terminal-bulb" id="apTerm1"/>
+                    <circle cx="790" cy="95" r="7" class="terminal-bulb" id="apTerm2"/>
+                    <circle cx="782" cy="140" r="7" class="terminal-bulb" id="apTerm3"/>
+                  </g>
+
+                  <!-- Traveling Action Potential Spark -->
+                  <g id="apSparkGroup" opacity="0">
+                    <circle id="apSparkOuter" cx="176" cy="95" r="22" class="spark-outer"/>
+                    <circle id="apSparkInner" cx="176" cy="95" r="10" class="spark-inner"/>
+                  </g>
+
+                  <!-- Ion arrows (Na+ in / K+ out) -->
+                  <g id="apIonNaArrows" opacity="0">
+                    <text x="176" y="42" text-anchor="middle" class="ion-label ion-na">Na+ IN &#8595;</text>
+                  </g>
+                  <g id="apIonKArrows" opacity="0">
+                    <text x="176" y="156" text-anchor="middle" class="ion-label ion-k">K+ OUT &#8595;</text>
+                  </g>
+
+                  <!-- Clean Anatomy Labels -->
+                  <text x="48" y="182" text-anchor="middle" class="svg-caption">Dendrites</text>
+                  <text x="122" y="182" text-anchor="middle" class="svg-caption">Soma</text>
+                  <text x="180" y="182" text-anchor="middle" class="svg-caption">Hillock</text>
+                  <text x="455" y="182" text-anchor="middle" class="svg-caption" id="apAxonCaption">Myelin Sheaths &amp; Nodes of Ranvier</text>
+                  <text x="774" y="182" text-anchor="middle" class="svg-caption">Terminals</text>
+                </svg>
+              </div>
+
+              <!-- Live Oscilloscope Canvas -->
+              <div class="card oscilloscope-card">
+                <div class="stage-top-row">
+                  <span class="stage-title">Membrane Potential Graph (mV over Time)</span>
+                  <div class="stage-badges">
+                    <span class="mono-readout" id="apVoltageReadout">&minus;70.0 mV</span>
+                    <span class="status-chip" id="apPhaseBadge">Resting State</span>
+                  </div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="apCanvas" width="840" height="310"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls & Live Narrator -->
+            <div class="lab1-control-col">
+              <div class="card control-card">
+                <h3>Experiment Controls</h3>
+
+                <div class="control-block">
+                  <div class="control-label-row">
+                    <label for="apStimSlider"><strong>Stimulus Strength</strong></label>
+                    <span class="mono-pill" id="apStimValue">+20 mV (Suprathreshold)</span>
+                  </div>
+                  <input type="range" id="apStimSlider" min="4" max="45" value="20" step="1">
+                  <div class="slider-scale">
+                    <span>Weak (+4 mV)</span>
+                    <span class="threshold-mark">Threshold (+15 mV &rarr; &minus;55 mV)</span>
+                    <span>Strong (+45 mV)</span>
+                  </div>
+                  <p class="small-hint" id="apStimHint">Strong enough to cross &minus;55 mV and trigger a full +35 mV spike!</p>
+                </div>
+
+                <div class="primary-lab-actions">
+                  <button class="btn btn-primary btn-lg" id="apFireBtn" type="button">Deliver Stimulus (Zap!)</button>
+                  <button class="btn btn-ghost" id="apResetBtn" type="button">Reset</button>
+                </div>
+
+                <div class="toggle-list">
+                  <label class="toggle-row" for="apMyelinToggle">
+                    <span>
+                      <strong>Myelin Sheath</strong>
+                      <small>ON = fast saltatory jumps; OFF = slow continuous creep</small>
+                    </span>
+                    <input type="checkbox" id="apMyelinToggle" checked>
+                  </label>
+                  <label class="toggle-row" for="apSlowMoToggle">
+                    <span>
+                      <strong>Slow-Motion Study Mode (0.4&times;)</strong>
+                      <small>Watch every ion channel phase step-by-step</small>
+                    </span>
+                    <input type="checkbox" id="apSlowMoToggle">
+                  </label>
+                </div>
+
+                <div class="presets-block">
+                  <div class="preset-title">Quick Experiments</div>
+                  <div class="preset-btns">
+                    <button class="pill-btn" id="apPresetWeak" type="button">1. Weak Tap (Fizzles)</button>
+                    <button class="pill-btn" id="apPresetNormal" type="button">2. Normal Spark</button>
+                    <button class="pill-btn" id="apPresetStrong" type="button">3. Mega Stimulus (All-or-None!)</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Narrator -->
+              <div class="card narrator-card">
+                <div class="eyebrow-pill">Live Ion Narrator</div>
+                <h3 id="apNarratorTitle">At Rest (&minus;70 mV)</h3>
+                <p id="apNarratorText">The neuron is charged like a tiny salty battery. Inside is &minus;70 mV compared to outside thanks to K<sup>+</sup> leak channels and the Na<sup>+</sup>/K<sup>+</sup> pump.</p>
+
+                <div class="channel-status-grid">
+                  <div class="channel-box">
+                    <span class="ch-label">Voltage-Gated Na<sup>+</sup></span>
+                    <strong id="apChannelNa" class="ch-state state-closed">Closed</strong>
+                  </div>
+                  <div class="channel-box">
+                    <span class="ch-label">Voltage-Gated K<sup>+</sup></span>
+                    <strong id="apChannelK" class="ch-state state-closed">Closed</strong>
+                  </div>
+                  <div class="channel-box">
+                    <span class="ch-label">Na<sup>+</sup>/K<sup>+</sup> ATPase Pump</span>
+                    <strong id="apPumpStatus" class="ch-state state-active">3 Na<sup>+</sup> out / 2 K<sup>+</sup> in</strong>
+                  </div>
+                  <div class="channel-box">
+                    <span class="ch-label">Refractory Lock</span>
+                    <strong id="apRefractoryStatus" class="ch-state state-ready">Ready to Fire</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 4: LAB 2 — CLICKABLE BRAIN ATLAS                   -->
+        <!-- ======================================================= -->
+        <section class="view" id="view-lab2" aria-label="Clickable Brain Atlas">
+          <div class="lab-header-bar">
+            <div>
+              <span class="eyebrow-pill">Interactive Lab 2</span>
+              <h1>Clickable Brain Atlas</h1>
+              <p class="muted">Click any region on the outer cortex or inner cross-section to uncover its nickname, job, real-life example, and chapter link.</p>
+            </div>
+            <div class="atlas-mode-actions">
+              <div class="segmented-control" role="tablist" aria-label="Brain View">
+                <button class="seg-btn active" id="atlasViewLateralBtn" type="button">Outer View (Lateral)</button>
+                <button class="seg-btn" id="atlasViewSagittalBtn" type="button">Inner Cross-Section</button>
+              </div>
+              <button class="btn btn-secondary" id="atlasChallengeBtn" type="button">Find-It Challenge</button>
+            </div>
+          </div>
+
+          <div class="card challenge-banner hidden" id="atlasChallengeBar">
+            <div class="challenge-info">
+              <span class="lab-chip chip-amber">Atlas Challenge</span>
+              <strong id="atlasChallengePrompt">Click the region that packs more than 50% of all brain neurons!</strong>
+              <span class="muted" id="atlasChallengeFeedback"></span>
+            </div>
+            <div class="challenge-right">
+              <span class="mono-pill" id="atlasChallengeScore">Score: 0 / 0</span>
+              <button class="pill-btn" id="atlasChallengeNextBtn" type="button">Skip &rarr;</button>
+            </div>
+          </div>
+
+          <div class="atlas-grid">
+            <div class="card atlas-svg-card" id="atlasSvgContainer">
+              <div class="atlas-view-hint">
+                <span id="atlasViewHintText">Left side = Front (Forehead) &bull; Right side = Back of Head</span>
+              </div>
+
+              <!-- OUTER / LATERAL BRAIN SVG (Front on Left, Back on Right) -->
+              <svg id="brainSvgLateral" class="brain-svg" viewBox="0 0 640 430" role="img" aria-label="Interactive lateral outer brain diagram">
+                <defs>
+                  <filter id="regionGlow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#0d7377" flood-opacity="0.55"/>
+                  </filter>
+                </defs>
+                <!-- Subtle head silhouette backdrop -->
+                <path d="M55 260 C46 155, 118 46, 290 42 C462 38, 578 122, 574 234 C570 308, 520 356, 444 374 L416 410 L316 410 L306 346 C220 342, 128 314, 55 260 Z" fill="var(--bg-subtle)" opacity="0.55"/>
+
+                <!-- Prefrontal Cortex (anterior frontal lobe) -->
+                <path class="brain-region" data-region="prefrontal-cortex" tabindex="0" role="button" aria-label="Prefrontal Cortex"
+                  d="M78 232 C68 164, 112 94, 194 68 C222 59, 250 56, 274 58 L252 172 C214 190, 186 218, 174 246 C132 252, 92 250, 78 232 Z"
+                  fill="#38bdf8"/>
+
+                <!-- Motor Cortex (precentral gyrus strip) -->
+                <path class="brain-region" data-region="motor-cortex" tabindex="0" role="button" aria-label="Motor Cortex"
+                  d="M274 58 C294 57, 314 58, 330 62 L302 186 C284 180, 268 176, 252 172 Z"
+                  fill="#10b981"/>
+
+                <!-- Somatosensory Cortex (postcentral gyrus strip) -->
+                <path class="brain-region" data-region="somatosensory-cortex" tabindex="0" role="button" aria-label="Somatosensory Cortex"
+                  d="M330 62 C348 66, 366 72, 382 80 L346 196 C332 192, 316 189, 302 186 Z"
+                  fill="#f59e0b"/>
+
+                <!-- Parietal Lobe -->
+                <path class="brain-region" data-region="parietal-lobe" tabindex="0" role="button" aria-label="Parietal Lobe"
+                  d="M382 80 C442 96, 492 128, 518 172 L456 226 C418 214, 380 204, 346 196 Z"
+                  fill="#a78bfa"/>
+
+                <!-- Occipital Lobe -->
+                <path class="brain-region" data-region="occipital-lobe" tabindex="0" role="button" aria-label="Occipital Lobe"
+                  d="M518 172 C552 208, 558 258, 530 296 C502 308, 466 306, 434 292 L456 226 Z"
+                  fill="#f472b6"/>
+
+                <!-- Temporal Lobe -->
+                <path class="brain-region" data-region="temporal-lobe" tabindex="0" role="button" aria-label="Temporal Lobe"
+                  d="M174 246 C188 216, 224 188, 286 184 C346 186, 404 202, 456 226 L434 292 C382 308, 294 316, 226 296 C188 284, 170 266, 174 246 Z"
+                  fill="#fb923c"/>
+
+                <!-- Cerebellum -->
+                <path class="brain-region" data-region="cerebellum" tabindex="0" role="button" aria-label="Cerebellum"
+                  d="M398 302 C436 294, 488 298, 514 314 C528 338, 506 376, 458 382 C416 386, 386 364, 384 336 C384 320, 388 310, 398 302 Z"
+                  fill="#14b8a6"/>
+
+                <!-- Brainstem (Midbrain / Pons / Medulla) -->
+                <path class="brain-region" data-region="brainstem" tabindex="0" role="button" aria-label="Brainstem"
+                  d="M326 298 L384 302 C384 334, 388 362, 398 408 L340 408 C338 374, 330 356, 318 334 C314 322, 318 308, 326 298 Z"
+                  fill="#64748b"/>
+
+                <!-- Decorative subtle gyri & cerebellum folia lines (non-interactive) -->
+                <g class="brain-folds" pointer-events="none" fill="none" stroke="rgba(15,23,42,0.22)" stroke-width="2" stroke-linecap="round">
+                  <path d="M118 176 C144 156, 174 166, 198 144"/>
+                  <path d="M126 124 C156 108, 190 116, 218 96"/>
+                  <path d="M396 128 C428 134, 452 152, 474 148"/>
+                  <path d="M224 234 C272 224, 328 232, 388 250"/>
+                  <path d="M254 270 C306 268, 358 272, 404 276"/>
+                  <path d="M472 238 C496 244, 514 256, 526 266"/>
+                  <!-- Cerebellum folia -->
+                  <path d="M402 322 C438 318, 476 322, 504 330"/>
+                  <path d="M398 340 C436 338, 476 342, 502 348"/>
+                  <path d="M404 358 C436 358, 468 360, 488 364"/>
+                </g>
+
+                <!-- Clean SVG Labels -->
+                <g class="brain-labels" pointer-events="none">
+                  <text x="158" y="168" text-anchor="middle">Prefrontal</text>
+                  <text x="158" y="184" text-anchor="middle">Cortex</text>
+                  <text x="289" y="122" text-anchor="middle" transform="rotate(-77 289 122)">Motor</text>
+                  <text x="342" y="128" text-anchor="middle" transform="rotate(-73 342 128)">Somatosensory</text>
+                  <text x="436" y="160" text-anchor="middle">Parietal</text>
+                  <text x="436" y="176" text-anchor="middle">Lobe</text>
+                  <text x="498" y="254" text-anchor="middle">Occipital</text>
+                  <text x="314" y="256" text-anchor="middle">Temporal Lobe</text>
+                  <text x="454" y="348" text-anchor="middle">Cerebellum</text>
+                  <text x="357" y="366" text-anchor="middle">Brainstem</text>
+                </g>
+              </svg>
+
+              <!-- INNER / MID-SAGITTAL CROSS-SECTION SVG -->
+              <svg id="brainSvgSagittal" class="brain-svg hidden" viewBox="0 0 640 430" role="img" aria-label="Interactive mid-sagittal inner brain cross-section diagram">
+                <!-- Outer Medial Cortex Shell -->
+                <path class="brain-region" data-region="prefrontal-cortex" tabindex="0" role="button" aria-label="Prefrontal Cortex"
+                  d="M78 232 C68 158, 118 82, 224 58 C258 50, 294 50, 322 54 L308 118 C234 114, 174 148, 152 212 L144 252 C108 252, 84 246, 78 232 Z"
+                  fill="#38bdf8" opacity="0.82"/>
+
+                <path class="brain-region" data-region="parietal-lobe" tabindex="0" role="button" aria-label="Parietal Lobe"
+                  d="M322 54 C402 58, 478 96, 518 164 L452 204 C422 146, 370 120, 308 118 Z"
+                  fill="#a78bfa" opacity="0.82"/>
+
+                <path class="brain-region" data-region="occipital-lobe" tabindex="0" role="button" aria-label="Occipital Lobe"
+                  d="M518 164 C554 210, 558 264, 526 298 C492 310, 450 304, 420 284 L452 204 Z"
+                  fill="#f472b6" opacity="0.82"/>
+
+                <!-- Inner Medial Cavern Background -->
+                <path d="M144 252 C158 148, 240 112, 316 118 C392 124, 442 162, 452 204 L420 284 C382 306, 250 314, 144 252 Z"
+                  fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="2"/>
+
+                <!-- Corpus Callosum (iconic arched white-matter bridge) -->
+                <path class="brain-region" data-region="corpus-callosum" tabindex="0" role="button" aria-label="Corpus Callosum"
+                  d="M192 206 C192 156, 256 130, 336 136 C388 140, 422 164, 430 194 C416 202, 400 200, 392 184 C378 166, 344 160, 302 162 C256 164, 226 182, 224 212 C210 218, 194 216, 192 206 Z"
+                  fill="#fef08a"/>
+
+                <!-- Basal Ganglia (deep cutaway cluster anterior-superior to thalamus) -->
+                <path class="brain-region" data-region="basal-ganglia" tabindex="0" role="button" aria-label="Basal Ganglia"
+                  d="M230 198 C242 172, 286 166, 326 176 C334 190, 322 206, 294 210 C264 214, 238 212, 230 198 Z"
+                  fill="#6366f1"/>
+
+                <!-- Thalamus (egg-shaped relay center) -->
+                <ellipse class="brain-region" data-region="thalamus" tabindex="0" role="button" aria-label="Thalamus"
+                  cx="336" cy="214" rx="44" ry="26" fill="#0ea5e9"/>
+
+                <!-- Hypothalamus (right below front of thalamus) -->
+                <path class="brain-region" data-region="hypothalamus" tabindex="0" role="button" aria-label="Hypothalamus"
+                  d="M262 224 C282 218, 304 224, 314 242 C304 260, 286 270, 272 276 C264 266, 258 248, 262 224 Z"
+                  fill="#f97316"/>
+
+                <!-- Hippocampus (seahorse curve curving back-to-bottom) -->
+                <path class="brain-region" data-region="hippocampus" tabindex="0" role="button" aria-label="Hippocampus"
+                  d="M388 198 C414 214, 418 254, 392 274 C362 292, 314 294, 282 280 C276 272, 282 262, 294 264 C324 274, 358 270, 376 254 C392 240, 388 218, 376 206 Z"
+                  fill="#22c55e"/>
+
+                <!-- Amygdala (almond right at the tip of hippocampus) -->
+                <ellipse class="brain-region" data-region="amygdala" tabindex="0" role="button" aria-label="Amygdala"
+                  cx="266" cy="274" rx="20" ry="15" fill="#ef4444"/>
+
+                <!-- Cerebellum (with internal tree-of-life arbor vitae) -->
+                <path class="brain-region" data-region="cerebellum" tabindex="0" role="button" aria-label="Cerebellum"
+                  d="M402 294 C444 286, 492 294, 518 318 C528 346, 502 380, 456 384 C416 386, 388 362, 388 330 C388 314, 392 302, 402 294 Z"
+                  fill="#14b8a6"/>
+                <path pointer-events="none" d="M402 336 C426 334, 444 326, 464 316 M428 334 C448 338, 472 344, 492 340 M424 338 C442 352, 458 364, 472 368"
+                  fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Brainstem (Midbrain -> Pons belly -> Medulla) -->
+                <path class="brain-region" data-region="brainstem" tabindex="0" role="button" aria-label="Brainstem"
+                  d="M326 244 L366 248 C374 276, 386 308, 396 410 L342 410 C338 378, 332 360, 326 346 C302 334, 298 298, 322 282 C320 268, 322 254, 326 244 Z"
+                  fill="#64748b"/>
+
+                <!-- Clean Labels -->
+                <g class="brain-labels" pointer-events="none">
+                  <text x="148" y="138" text-anchor="middle">Prefrontal</text>
+                  <text x="412" y="114" text-anchor="middle">Parietal</text>
+                  <text x="498" y="252" text-anchor="middle">Occipital</text>
+                  <text x="316" y="153" text-anchor="middle" class="label-dark">Corpus Callosum</text>
+                  <text x="278" y="194" text-anchor="middle" class="label-sm">Basal Ganglia</text>
+                  <text x="336" y="218" text-anchor="middle">Thalamus</text>
+                  <text x="218" y="242" text-anchor="end" class="label-callout">Hypothalamus</text>
+                  <line x1="224" y1="239" x2="264" y2="246" stroke="var(--text-muted)" stroke-width="1.4"/>
+                  <text x="214" y="286" text-anchor="end" class="label-callout">Amygdala</text>
+                  <line x1="220" y1="282" x2="248" y2="276" stroke="var(--text-muted)" stroke-width="1.4"/>
+                  <text x="358" y="286" text-anchor="middle" class="label-sm">Hippocampus</text>
+                  <text x="456" y="352" text-anchor="middle">Cerebellum</text>
+                  <text x="356" y="340" text-anchor="middle" class="label-sm">Pons</text>
+                  <text x="364" y="388" text-anchor="middle" class="label-sm">Medulla</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Region Inspector Panel -->
+            <div class="card atlas-inspector" id="atlasInspector">
+              <div class="inspector-header">
+                <span class="part-pill" id="atlasRegionBadge">Outer Cortex</span>
+                <h2 id="atlasRegionName">Prefrontal Cortex</h2>
+                <div class="region-nickname" id="atlasRegionNickname">&ldquo;The CEO &amp; Future Planner&rdquo;</div>
+              </div>
+
+              <div class="inspector-section">
+                <h4>Core Job</h4>
+                <p id="atlasRegionJob"></p>
+              </div>
+              <div class="inspector-section">
+                <h4>Real-Life Example for Ryan</h4>
+                <p id="atlasRegionExample"></p>
+              </div>
+              <div class="inspector-section inspector-callout">
+                <h4>What Happens If It&rsquo;s Damaged?</h4>
+                <p id="atlasRegionDamage"></p>
+              </div>
+              <div class="inspector-section inspector-fact">
+                <h4>Mind-Blowing Fact</h4>
+                <p id="atlasRegionFact"></p>
+              </div>
+
+              <div class="inspector-footer">
+                <button class="btn btn-primary" id="atlasJumpChapterBtn" type="button">Explore in Chapter &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card atlas-directory-card">
+            <div class="directory-header">
+              <h3>All 14 Brain Regions (Quick Directory)</h3>
+              <span class="muted small-meta">Clicking any deep inner region automatically switches to the Cross-Section view!</span>
+            </div>
+            <div class="region-chips" id="atlasRegionChips"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 5: LAB 3 — SYNAPSE & NEUROTRANSMITTER MIXER        -->
+        <!-- ======================================================= -->
+        <section class="view" id="view-lab3" aria-label="Synapse and Neurotransmitter Mixer">
+          <div class="lab-header-bar">
+            <div>
+              <span class="eyebrow-pill">Interactive Lab 3</span>
+              <h1>Synapse &amp; Neurotransmitter Mixer</h1>
+              <p class="muted">Release chemical messengers across the synaptic cleft. When excitatory votes (EPSPs) outnumber inhibitory brakes (IPSPs) enough to hit &minus;55 mV, the receiving neuron FIRES!</p>
+            </div>
+            <button class="btn btn-ghost" id="lab3BackChapterBtn" type="button">Read Part 2 &rarr;</button>
+          </div>
+
+          <div class="lab3-grid">
+            <!-- Left: Animated Synaptic Cleft Canvas -->
+            <div class="card syn-canvas-card">
+              <div class="stage-top-row">
+                <span class="stage-title">Live Synaptic Cleft (~20&ndash;40 nm Gap)</span>
+                <span class="status-chip" id="synGainBadge">Receptor Sensitivity: 1.0&times;</span>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="synCanvas" width="760" height="400"></canvas>
+              </div>
+              <div class="syn-release-bar">
+                <button class="nt-btn nt-glutamate" id="synBtnGlutamate" type="button">
+                  <strong>Glutamate</strong>
+                  <span>Excitatory +6 mV</span>
+                </button>
+                <button class="nt-btn nt-gaba" id="synBtnGaba" type="button">
+                  <strong>GABA</strong>
+                  <span>Inhibitory &minus;6 mV</span>
+                </button>
+                <button class="nt-btn nt-dopamine" id="synBtnDopamine" type="button">
+                  <strong>Dopamine</strong>
+                  <span>Modulator (Boosts Gain)</span>
+                </button>
+                <button class="nt-btn nt-serotonin" id="synBtnSerotonin" type="button">
+                  <strong>Serotonin</strong>
+                  <span>Modulator (Stabilizes)</span>
+                </button>
+                <button class="nt-btn nt-ach" id="synBtnAch" type="button">
+                  <strong>Acetylcholine</strong>
+                  <span>Excitatory +5 mV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Postsynaptic Summation Meter & Live Explanation -->
+            <div class="lab3-side-col">
+              <div class="card syn-meter-card">
+                <div class="stage-top-row">
+                  <span class="stage-title">Postsynaptic Summation Meter</span>
+                  <span class="mono-readout" id="synVoltageValue">&minus;70.0 mV</span>
+                </div>
+
+                <div class="syn-meter-bar-wrap">
+                  <div class="syn-meter-scale">
+                    <span>&minus;85 mV (Inhibited)</span>
+                    <span>&minus;70 mV (Rest)</span>
+                    <span class="threshold-mark">&minus;55 mV FIRE!</span>
+                    <span>&minus;45 mV</span>
+                  </div>
+                  <div class="syn-meter-track">
+                    <div class="syn-meter-threshold-line" title="Threshold -55 mV"></div>
+                    <div class="syn-meter-rest-line" title="Resting -70 mV"></div>
+                    <div class="syn-meter-fill" id="synMeterFill" style="width: 37.5%"></div>
+                  </div>
+                </div>
+
+                <div class="syn-status-banner" id="synStatusBanner">
+                  Listening at rest (&minus;70 mV). Release Glutamate or ACh to build an EPSP!
+                </div>
+
+                <div class="syn-counters-grid">
+                  <div class="mini-stat">
+                    <strong id="synEpspCount" class="text-emerald">0</strong>
+                    <span>EPSP Votes (+)</span>
+                  </div>
+                  <div class="mini-stat">
+                    <strong id="synIpspCount" class="text-coral">0</strong>
+                    <span>IPSP Votes (&minus;)</span>
+                  </div>
+                  <div class="mini-stat">
+                    <strong id="synFireCount" class="text-amber">0</strong>
+                    <span>Times Fired!</span>
+                  </div>
+                </div>
+
+                <div class="syn-action-row">
+                  <button class="btn btn-secondary" id="synReuptakeBtn" type="button">Trigger Reuptake Cleanup</button>
+                  <button class="btn btn-ghost" id="synResetBtn" type="button">Reset</button>
+                </div>
+
+                <div class="presets-block">
+                  <div class="preset-title">Try a Guided Demo</div>
+                  <div class="preset-btns">
+                    <button class="pill-btn" id="synPresetTug" type="button">Tug-of-War (Gas vs Brake)</button>
+                    <button class="pill-btn" id="synPresetBurst" type="button">Temporal Summation Sprint</button>
+                    <button class="pill-btn" id="synPresetDopamine" type="button">Dopamine Gain Boost</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card narrator-card">
+                <div class="eyebrow-pill">What&rsquo;s Happening Right Now</div>
+                <h3 id="synExplainTitle">Synaptic Cleft Ready</h3>
+                <p id="synExplainText">Click any neurotransmitter below the synapse. Watch vesicles fuse at the axon terminal, molecules drift across the tiny gap, and keys fit ONLY their matching lock-and-key receptors!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-strip">
+            <div class="card concept-mini">
+              <h4>EPSP (Gas Pedal)</h4>
+              <p>Excitatory Postsynaptic Potential. Positive Na<sup>+</sup> ions enter, nudging voltage closer to &minus;55 mV.</p>
+            </div>
+            <div class="card concept-mini">
+              <h4>IPSP (Brake Pedal)</h4>
+              <p>Inhibitory Postsynaptic Potential. Negative Cl<sup>&minus;</sup> ions enter, pulling voltage further from &minus;55 mV.</p>
+            </div>
+            <div class="card concept-mini">
+              <h4>Lock &amp; Key Receptors</h4>
+              <p>Ionotropic receptors open gates instantly; metabotropic receptors (like dopamine/serotonin) tune sensitivity.</p>
+            </div>
+            <div class="card concept-mini">
+              <h4>Reuptake Cleanup</h4>
+              <p>Transporter pumps vacuum neurotransmitters back up so the synapse resets in milliseconds for the next message.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 6: LAB 4 — FLASHCARDS, MASTERY QUIZ & GLOSSARY     -->
+        <!-- ======================================================= -->
+        <section class="view" id="view-lab4" aria-label="Flashcards, Mastery Quiz and Glossary">
+          <div class="lab-header-bar">
+            <div>
+              <span class="eyebrow-pill">Interactive Lab 4</span>
+              <h1>Study Arena: Flashcards, Quiz &amp; Glossary</h1>
+              <p class="muted">Active recall + spaced practice is the #1 brain-backed way to lock neuroscience into long-term memory.</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Study Arena Mode">
+              <button class="seg-btn active" id="lab4TabFlashcards" type="button">Flashcards</button>
+              <button class="seg-btn" id="lab4TabQuiz" type="button">Mastery Quiz</button>
+              <button class="seg-btn" id="lab4TabGlossary" type="button">Searchable Glossary</button>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL A: FLASHCARDS -->
+          <div class="lab4-panel active" id="lab4PanelFlashcards">
+            <div class="card filter-toolbar">
+              <div class="filter-group">
+                <label for="fcPartFilter">Part:</label>
+                <select id="fcPartFilter" class="select-input">
+                  <option value="all">All 8 Parts</option>
+                </select>
+                <label for="fcStatusFilter">Show:</label>
+                <select id="fcStatusFilter" class="select-input">
+                  <option value="all">All Cards</option>
+                  <option value="review">Need Review</option>
+                  <option value="mastered">Got It!</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <button class="pill-btn" id="fcShuffleBtn" type="button">Shuffle Deck</button>
+                <button class="pill-btn" id="fcResetBtn" type="button">Reset Deck Progress</button>
+              </div>
+            </div>
+
+            <div class="fc-progress-row">
+              <span id="fcProgressText">Card 1 of 48 &bull; 0 Got It</span>
+              <div class="progress-track fc-track">
+                <div class="progress-fill" id="fcProgressBar" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="flashcard-stage">
+              <div class="flashcard-3d" id="fcCard" tabindex="0" role="button" aria-label="Flip flashcard">
+                <div class="flashcard-inner" id="fcCardInner">
+                  <div class="flashcard-face flashcard-front card">
+                    <div class="fc-face-top">
+                      <span class="part-pill" id="fcFrontPart">Part 1</span>
+                      <span class="status-chip" id="fcFrontCat">Concept</span>
+                    </div>
+                    <div class="fc-front-body">
+                      <h2 id="fcFrontTerm">Loading Flashcards...</h2>
+                      <p class="muted fc-hint">Click card or press <kbd>Space</kbd> to flip</p>
+                    </div>
+                    <div class="fc-face-bottom">
+                      <span id="fcCardStatusBadge" class="status-chip">Unreviewed</span>
+                    </div>
+                  </div>
+                  <div class="flashcard-face flashcard-back card">
+                    <div class="fc-face-top">
+                      <span class="part-pill" id="fcBackPart">Plain English</span>
+                      <span class="status-chip chip-teal">Definition &amp; Hook</span>
+                    </div>
+                    <div class="fc-back-body">
+                      <p class="fc-simple" id="fcBackSimple"></p>
+                      <div class="fc-detail-box">
+                        <strong>Deeper Detail:</strong>
+                        <p id="fcBackDetail"></p>
+                      </div>
+                    </div>
+                    <div class="fc-face-bottom">
+                      <span class="muted small-meta">Click card to flip back</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fc-controls-row">
+                <button class="btn btn-ghost" id="fcPrevBtn" type="button">&larr; Previous</button>
+                <button class="btn btn-review" id="fcReviewBtn" type="button">Review Again</button>
+                <button class="btn btn-complete" id="fcGotItBtn" type="button">Got It! &#10003;</button>
+                <button class="btn btn-ghost" id="fcNextBtn" type="button">Next &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL B: MASTERY QUIZ ARENA -->
+          <div class="lab4-panel" id="lab4PanelQuiz">
+            <div class="card filter-toolbar">
+              <div class="filter-group">
+                <label for="quizModeSelect"><strong>Quiz Mode:</strong></label>
+                <select id="quizModeSelect" class="select-input">
+                  <option value="challenge12">Complete Neuroscience Challenge (12 Random Mix)</option>
+                  <option value="challengeAll">Full Mastery Marathon (All 8 Parts)</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="quizStartBtn" type="button">Start Fresh Quiz</button>
+            </div>
+
+            <div class="card quiz-arena-card" id="quizStage">
+              <div class="quiz-stage-top">
+                <span class="part-pill" id="quizPartTag">Part 1</span>
+                <span class="muted" id="quizProgressText">Question 1 of 12</span>
+                <span class="mono-pill" id="quizScoreText">Score: 0</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="quizProgressBar" style="width: 0%"></div>
+              </div>
+
+              <h2 class="quiz-question-text" id="quizQuestionText">Select a quiz mode above to begin!</h2>
+              <div class="quiz-options-list" id="quizOptions"></div>
+              <div class="quiz-feedback hidden" id="quizFeedback"></div>
+              <div class="quiz-stage-footer">
+                <button class="btn btn-primary hidden" id="quizNextBtn" type="button">Next Question &rarr;</button>
+              </div>
+            </div>
+
+            <div class="card quiz-summary-card hidden" id="quizSummary">
+              <div class="eyebrow-pill">Quiz Complete!</div>
+              <h2 id="quizSummaryHeadline">Awesome work, Ryan!</h2>
+              <p class="muted" id="quizSummaryText"></p>
+              <div class="quiz-breakdown-grid" id="quizBreakdownGrid"></div>
+              <div class="hero-actions">
+                <button class="btn btn-primary" id="quizRetryBtn" type="button">Try Again</button>
+                <button class="btn btn-secondary" data-nav="home" type="button">Back to Guided Map</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL C: SEARCHABLE GLOSSARY -->
+          <div class="lab4-panel" id="lab4PanelGlossary">
+            <div class="card glossary-controls">
+              <div class="search-input-wrap">
+                <input type="search" id="glossarySearchInput" class="search-input" placeholder="Search any term, e.g. myelin, hippocampus, dopamine, LTP..." autocomplete="off">
+                <button class="pill-btn hidden" id="glossaryClearBtn" type="button">Clear</button>
+              </div>
+              <div class="filter-group">
+                <select id="glossaryPartFilter" class="select-input">
+                  <option value="all">All Parts</option>
+                </select>
+                <span class="mono-pill" id="glossaryCount">0 terms</span>
+              </div>
+            </div>
+            <div class="alpha-strip" id="glossaryAlphaBar" aria-label="Jump by letter"></div>
+            <div class="glossary-grid" id="glossaryList"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 7: ONE-PAGE CHEAT SHEET                            -->
+        <!-- ======================================================= -->
+        <section class="view" id="view-cheatsheet" aria-label="One-Page Cheat Sheet">
+          <div class="lab-header-bar">
+            <div>
+              <span class="eyebrow-pill">Quick Reference</span>
+              <h1>Whole Neuroscience on One Reference Sheet</h1>
+              <p class="muted">Every key number, pathway, neurotransmitter, and myth busted &mdash; cleanly organized and printer-friendly.</p>
+            </div>
+            <button class="btn btn-secondary" id="cheatsheetPrintBtn" type="button">Print / Save PDF</button>
+          </div>
+          <div class="section-pills-wrap" id="cheatsheetPills"></div>
+          <article class="card chapter-article-card">
+            <div id="cheatsheetBody" class="prose-article"></div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Offline data bundle generated by build_site.py -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="neuroscience"></script>
+</body>
+</html>

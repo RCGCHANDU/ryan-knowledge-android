@@ -1,0 +1,205 @@
+:root {
+  --bg: #faf8f5;
+  --bg-elev: #ffffff;
+  --bg-subtle: #f2efe9;
+  --ink: #1c1917;
+  --ink-muted: #57534e;
+  --border: #e4dfd5;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --code-bg: #f3f0ea;
+  --reader-size: 17px;
+}
+
+html[data-theme="sepia"] {
+  --bg: #f4ecd8;
+  --bg-elev: #fbf6ea;
+  --bg-subtle: #ebe0ca;
+  --ink: #2b2118;
+  --ink-muted: #6b5947;
+  --border: #dfd2ba;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.10);
+  --code-bg: #efe4ce;
+}
+
+html[data-theme="amoled"],
+html[data-theme="dark"] {
+  --bg: #000000;
+  --bg-elev: #0d0f14;
+  --bg-subtle: #161a22;
+  --ink: #eceef2;
+  --ink-muted: #9ca3af;
+  --border: #242936;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --code-bg: #10131a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--reader-size);
+  line-height: 1.70;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.reader-root {
+  padding: 12px 16px 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  word-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink);
+  line-height: 1.32;
+  margin: 1.15em 0 0.45em;
+}
+h1:first-child, h2:first-child, h3:first-child { margin-top: 0.1em; }
+h1 { font-size: 1.38em; }
+h2 { font-size: 1.22em; }
+h3 { font-size: 1.08em; }
+h4 { font-size: 1.0em; }
+
+p { margin: 0.55em 0; }
+ul, ol { padding-left: 1.35em; margin: 0.5em 0; }
+li { margin: 0.25em 0; }
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+blockquote {
+  margin: 0.8em 0;
+  padding: 0.5em 0.9em;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+}
+
+code {
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+}
+
+.code-block {
+  margin: 0.85em 0;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.code-header {
+  padding: 4px 10px;
+  font-size: 0.72em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.code-block pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+.code-block pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.table-wrap {
+  margin: 0.85em 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+th, td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+tr:last-child td { border-bottom: none; }
+
+.callout {
+  margin: 0.85em 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout-title {
+  font-weight: 700;
+  font-size: 0.84em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.callout-warning, .callout-caution { border-left-color: #d97706; background: rgba(217, 119, 6, 0.12); }
+.callout-tip { border-left-color: #0f766e; background: rgba(15, 118, 110, 0.12); }
+
+details.study-details {
+  margin: 0.8em 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  padding: 8px 12px;
+}
+details.study-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.math-display {
+  margin: 0.85em 0;
+  overflow-x: auto;
+  text-align: center;
+  padding: 4px 0;
+}
+.katex-display {
+  margin: 0.2em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.mermaid-block {
+  margin: 0.9em 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  overflow-x: auto;
+  text-align: center;
+}
+.mermaid-block svg {
+  max-width: 100%;
+  height: auto;
+}

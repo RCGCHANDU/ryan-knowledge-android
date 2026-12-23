@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan's Thinking Engine — Probability, Causality &amp; Decision Theory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile overlay -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Curriculum Navigation">
+      <div class="sidebar-header">
+        <button id="brand-home-btn" class="brand-btn" type="button">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <circle cx="9" cy="10" r="5" stroke="currentColor" stroke-width="2.2"/>
+              <circle cx="19" cy="10" r="5" stroke="currentColor" stroke-width="2.2" opacity="0.8"/>
+              <circle cx="14" cy="18.5" r="5" stroke="currentColor" stroke-width="2.2" opacity="0.65"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Thinking Engine</strong>
+            <span>Ryan's Interactive Guide</span>
+          </span>
+        </button>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <div class="sidebar-progress-card">
+        <div class="progress-row">
+          <span class="progress-label">Curriculum Progress</span>
+          <span id="sidebar-progress-text" class="progress-value">0 / 15 ch</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebar-progress-bar-wrap">
+          <div id="sidebar-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-label">Explore</div>
+          <button class="nav-item active" data-view="home" type="button">
+            <span class="nav-dot dot-synthesis"></span>
+            <span>Home &amp; Roadmap</span>
+          </button>
+          <button class="nav-item" data-view="labs" type="button">
+            <span class="nav-dot dot-prob"></span>
+            <span>Interactive Labs</span>
+            <span class="nav-pill">8</span>
+          </button>
+          <button class="nav-item" data-view="quiz" type="button">
+            <span class="nav-dot dot-decision"></span>
+            <span>Mastery Quiz</span>
+            <span class="nav-pill" id="sidebar-quiz-pill">0/24</span>
+          </button>
+          <button class="nav-item" data-view="cheatsheet" type="button">
+            <span class="nav-dot dot-causal"></span>
+            <span>Quick Cheat Sheet</span>
+          </button>
+        </div>
+
+        <div class="nav-section" id="sidebar-chapters-nav">
+          <!-- Populated dynamically from CURRICULUM_CHAPTERS -->
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div id="topbar-breadcrumb" class="topbar-breadcrumb">Home &amp; Roadmap</div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="mode-toggle" role="group" aria-label="Reading depth mode">
+            <button id="mode-intuition-btn" class="mode-btn" type="button" title="Hide optional university-level Level-Up Math boxes to stay focused on core intuition">
+              Intuition Mode
+            </button>
+            <button id="mode-full-btn" class="mode-btn active" type="button" title="Show all Level-Up Math optional deep-dive boxes">
+              Show Level-Up Math
+            </button>
+          </div>
+
+          <button id="theme-toggle-btn" class="theme-btn" type="button" aria-label="Toggle light or dark theme" title="Switch light / dark theme">
+            <span id="theme-icon" aria-hidden="true">&#9790;</span>
+            <span id="theme-label" class="hide-sm">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Views rendered dynamically here -->
+        <noscript>
+          <div class="card" style="margin: 2rem;">
+            <h2>JavaScript is needed for interactive labs</h2>
+            <p>Please enable JavaScript in your browser to use the interactive labs, chapter reader, and mastery quiz. Everything runs 100% locally offline.</p>
+          </div>
+        </noscript>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded in order for 100% offline file:// compatibility (no ES module CORS issues) -->
+  <script src="chapters-data.js"></script>
+  <script src="labs-probability.js"></script>
+  <script src="labs-causality.js"></script>
+  <script src="labs-decisions.js"></script>
+  <script src="app.js"></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="probability-causality-decisions"></script>
+</body>
+</html>

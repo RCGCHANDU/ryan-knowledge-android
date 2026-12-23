@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryan's Interactive Genetics Lab</title>
+  <link rel="stylesheet" href="./tailwind-offline.css" />
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #475569;
+      --content: #f1f5f9;
+      --link: #2563eb;
+      --code-foreground: #0f172a;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #16a34a;
+      --chart-6: #db2777;
+    }
+    /* Semantic token helpers (no :root fallbacks, no hardcoded colors) */
+    .surface-tint-1 {
+      background-color: color-mix(in srgb, var(--chart-1) 15%, transparent);
+      border-color: color-mix(in srgb, var(--chart-1) 45%, transparent);
+    }
+    .surface-tint-2 {
+      background-color: color-mix(in srgb, var(--chart-2) 15%, transparent);
+      border-color: color-mix(in srgb, var(--chart-2) 45%, transparent);
+    }
+    .surface-tint-3 {
+      background-color: color-mix(in srgb, var(--chart-3) 15%, transparent);
+      border-color: color-mix(in srgb, var(--chart-3) 45%, transparent);
+    }
+    .surface-tint-4 {
+      background-color: color-mix(in srgb, var(--chart-4) 15%, transparent);
+      border-color: color-mix(in srgb, var(--chart-4) 45%, transparent);
+    }
+    .surface-tint-5 {
+      background-color: color-mix(in srgb, var(--chart-5) 18%, transparent);
+      border-color: color-mix(in srgb, var(--chart-5) 55%, transparent);
+    }
+    .surface-tint-6 {
+      background-color: color-mix(in srgb, var(--chart-6) 15%, transparent);
+      border-color: color-mix(in srgb, var(--chart-6) 45%, transparent);
+    }
+    .surface-success {
+      background-color: color-mix(in srgb, var(--success) 14%, transparent);
+      border-color: color-mix(in srgb, var(--success) 48%, transparent);
+    }
+    .surface-warning {
+      background-color: color-mix(in srgb, var(--warning) 14%, transparent);
+      border-color: color-mix(in srgb, var(--warning) 48%, transparent);
+    }
+    .surface-error {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      border-color: color-mix(in srgb, var(--error) 48%, transparent);
+    }
+    .surface-primary {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+    .ring-mutated {
+      box-shadow: 0 0 0 2px var(--warning);
+    }
+    .ring-stop {
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .base-btn {
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    .base-btn:hover {
+      transform: translateY(-2px);
+    }
+    .base-btn:active {
+      transform: translateY(0);
+    }
+    .flashcard-stage {
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      transition: transform 240ms ease;
+    }
+    .tab-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+    .tab-strip::-webkit-scrollbar-thumb {
+      background-color: var(--border);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 text-sm">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold surface-primary border text-[var(--foreground)]">
+              Interactive Companion
+            </span>
+            <span class="text-xs text-[var(--muted-foreground)]">Complete Genetics Without Getting Overwhelmed</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] mt-1">
+            Ryan's Interactive Genetics Lab
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Mutate real hemoglobin DNA, predict inheritance with Punnett squares, simulate 50 generations of evolution, and test your mastery.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M7 3C7 7 17 9 17 12C17 15 7 17 7 21" stroke="var(--chart-1)" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M17 3C17 7 7 9 7 12C7 15 17 17 17 21" stroke="var(--chart-4)" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="8.5" y1="6.5" x2="15.5" y2="6.5" stroke="var(--chart-2)" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="8.5" y1="17.5" x2="15.5" y2="17.5" stroke="var(--chart-3)" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="font-semibold text-[var(--foreground)]">4 Hands-On Labs</div>
+            <div>Zero overwhelm &bull; Live math</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Navigation Tabs -->
+      <nav aria-label="Genetics Lab Modules" class="mt-4 pt-3 border-t border-[var(--card-border)]">
+        <div role="tablist" class="tab-strip flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
+          <button
+            id="tab-btn-dna"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-dna"
+            data-tab="dna"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 cursor-pointer"
+          >
+            1. DNA &rarr; Protein Lab
+          </button>
+          <button
+            id="tab-btn-punnett"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-punnett"
+            data-tab="punnett"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 cursor-pointer"
+          >
+            2. Punnett &amp; Inheritance Lab
+          </button>
+          <button
+            id="tab-btn-evolution"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-evolution"
+            data-tab="evolution"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 cursor-pointer"
+          >
+            3. Evolution &amp; Drift Lab
+          </button>
+          <button
+            id="tab-btn-mastery"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-mastery"
+            data-tab="mastery"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 cursor-pointer"
+          >
+            4. Mastery Quiz &amp; Flashcards
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: DNA -> PROTEIN LAB                                           -->
+    <!-- =================================================================== -->
+    <section id="panel-dna" role="tabpanel" aria-labelledby="tab-btn-dna" class="space-y-4 min-w-0">
+
+      <!-- Presets & Controls Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">
+              Molecular Genetics &amp; Mutations Sandbox
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+              Start with a real snippet of the human beta-globin (<span class="font-mono text-[var(--code-foreground)]">HBB</span>) gene that carries oxygen in red blood cells. Click any DNA base or pick a mutation preset to watch transcription and translation update live.
+            </p>
+          </div>
+          <button
+            id="dna-reset-btn"
+            type="button"
+            class="self-start md:self-center shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer"
+          >
+            Reset to Normal HbA
+          </button>
+        </div>
+
+        <!-- Mutation Presets -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+            Quick Mutation Presets
+          </div>
+          <div id="dna-presets" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Click Tool Mode & Direct Input -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[var(--card-border)]">
+          <div class="space-y-2 min-w-0">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">Click-a-Base Tool Mode</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="dna-mode-cycle" type="button" data-dna-mode="cycle" class="dna-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">
+                Cycle Base (A/T/C/G)
+              </button>
+              <button id="dna-mode-insert" type="button" data-dna-mode="insert" class="dna-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">
+                + Insert Base
+              </button>
+              <button id="dna-mode-delete" type="button" data-dna-mode="delete" class="dna-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">
+                &minus; Delete Base
+              </button>
+            </div>
+            <div id="dna-insert-picker" class="hidden flex flex-wrap items-center gap-2 pt-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">Base to insert before clicked tile:</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-insert-base="A" class="insert-base-opt px-2.5 py-1 rounded font-mono font-bold text-xs border cursor-pointer">A</button>
+                <button type="button" data-insert-base="T" class="insert-base-opt px-2.5 py-1 rounded font-mono font-bold text-xs border cursor-pointer">T</button>
+                <button type="button" data-insert-base="C" class="insert-base-opt px-2.5 py-1 rounded font-mono font-bold text-xs border cursor-pointer">C</button>
+                <button type="button" data-insert-base="G" class="insert-base-opt px-2.5 py-1 rounded font-mono font-bold text-xs border cursor-pointer">G</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 min-w-0">
+            <label for="dna-text-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">
+              Direct DNA Coding Strand Input (5' &rarr; 3', 6–36 bases A/T/C/G)
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                id="dna-text-input"
+                type="text"
+                maxlength="36"
+                spellcheck="false"
+                autocomplete="off"
+                class="w-full min-w-0 font-mono text-xs sm:text-sm uppercase tracking-wider px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"
+                value="ATGGTGCACCTGACTCCTGAGGAG"
+              />
+              <span id="dna-length-badge" class="shrink-0 text-xs font-mono px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">
+                24 nt
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What Just Happened Diff Box -->
+      <div id="dna-diff-box" class="rounded-xl border p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">What Just Happened?</span>
+            <span id="dna-mutation-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold border">No Change (Normal HbA)</span>
+          </div>
+          <span id="dna-protein-count" class="text-xs font-mono text-[var(--muted-foreground)]">8 amino acids</span>
+        </div>
+        <p id="dna-diff-summary" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+        <div id="dna-diff-detail" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+      </div>
+
+      <!-- Live Central Dogma Visualizer -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-5">
+        <!-- Base Color Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div class="text-xs font-semibold text-[var(--foreground)]">
+            Live Central Dogma Trace: DNA &rarr; mRNA &rarr; Protein
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border surface-tint-1 font-mono font-semibold">A <span class="font-sans font-normal text-[var(--muted-foreground)]">Adenine</span></span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border surface-tint-2 font-mono font-semibold">T <span class="font-sans font-normal text-[var(--muted-foreground)]">Thymine</span></span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border surface-tint-3 font-mono font-semibold">C <span class="font-sans font-normal text-[var(--muted-foreground)]">Cytosine</span></span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border surface-tint-4 font-mono font-semibold">G <span class="font-sans font-normal text-[var(--muted-foreground)]">Guanine</span></span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border surface-tint-5 font-mono font-semibold">U <span class="font-sans font-normal text-[var(--muted-foreground)]">Uracil (RNA)</span></span>
+          </div>
+        </div>
+
+        <!-- Step 1: Double-Stranded DNA -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-bold text-[var(--foreground)]">
+              Step 1: DNA Double Helix <span class="font-normal text-[var(--muted-foreground)]">(click any Coding Strand base below to edit)</span>
+            </h3>
+            <span id="dna-mode-hint" class="text-xs text-[var(--muted-foreground)]">Click a tile to cycle A &rarr; T &rarr; C &rarr; G</span>
+          </div>
+          <div class="overflow-x-auto pb-2">
+            <div id="dna-strands-track" class="inline-block min-w-full"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: mRNA Codons -->
+        <div class="space-y-2 pt-3 border-t border-[var(--card-border)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-bold text-[var(--foreground)]">
+              Step 2: Transcribed mRNA (5' &rarr; 3', grouped into 3-base Codons)
+            </h3>
+            <span class="text-xs text-[var(--muted-foreground)]">RNA Polymerase reads Template (3'&rarr;5') and swaps <strong class="text-[var(--foreground)]">U</strong> for T</span>
+          </div>
+          <div class="overflow-x-auto pb-2">
+            <div id="mrna-codons-track" class="flex items-stretch gap-2 min-w-max"></div>
+          </div>
+        </div>
+
+        <!-- Step 3: Amino Acid Polypeptide Chain -->
+        <div class="space-y-2 pt-3 border-t border-[var(--card-border)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-bold text-[var(--foreground)]">
+              Step 3: Translated Amino Acid Chain (Protein)
+            </h3>
+            <span class="text-xs text-[var(--muted-foreground)]">64-codon standard genetic code &bull; Translation halts at UAA / UAG / UGA</span>
+          </div>
+          <div class="overflow-x-auto pb-2">
+            <div id="protein-chain-track" class="flex items-center gap-2 min-w-max py-1"></div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            <strong>Real-world biology note:</strong> In living human red blood cells, the very first Methionine (codon 1) is clipped off after translation—so codon 7 (<span class="font-mono text-[var(--code-foreground)]">GAG &rarr; Glu</span>) becomes amino acid position 6 of mature hemoglobin, the exact site mutated in Sickle Cell Disease!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PUNNETT & INHERITANCE LAB                                    -->
+    <!-- =================================================================== -->
+    <section id="panel-punnett" role="tabpanel" aria-labelledby="tab-btn-punnett" class="hidden space-y-4 min-w-0">
+
+      <!-- Mode Switcher & Parent Selectors -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">
+            Punnett Square &amp; Real-World Inheritance Lab
+          </h2>
+          <p id="punnett-mode-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5"></p>
+        </div>
+
+        <!-- 5 Mode Switcher Buttons -->
+        <div class="tab-strip flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
+          <button type="button" data-punnett-mode="mendelian" class="punnett-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 cursor-pointer">
+            1. Simple Dominant (Peas)
+          </button>
+          <button type="button" data-punnett-mode="incomplete" class="punnett-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 cursor-pointer">
+            2. Incomplete Dominance (Snapdragons)
+          </button>
+          <button type="button" data-punnett-mode="abo" class="punnett-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 cursor-pointer">
+            3. Codominance (ABO Blood)
+          </button>
+          <button type="button" data-punnett-mode="xlinked" class="punnett-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 cursor-pointer">
+            4. X-Linked (Colorblindness)
+          </button>
+          <button type="button" data-punnett-mode="dihybrid" class="punnett-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 cursor-pointer">
+            5. Dihybrid Cross (4&times;4 Peas)
+          </button>
+        </div>
+
+        <!-- Parent Selectors -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[var(--card-border)]">
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">
+            <label id="parent1-label" for="parent1-select" class="block text-xs font-semibold text-[var(--foreground)]">Parent 1 Genotype</label>
+            <select id="parent1-select" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></select>
+            <div id="parent1-dihybrid-wrap" class="hidden grid grid-cols-2 gap-2">
+              <select id="p1-trait1-select" aria-label="Parent 1 Seed Shape" class="w-full px-2.5 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"></select>
+              <select id="p1-trait2-select" aria-label="Parent 1 Seed Color" class="w-full px-2.5 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"></select>
+            </div>
+            <div id="parent1-pheno-note" class="text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">
+            <label id="parent2-label" for="parent2-select" class="block text-xs font-semibold text-[var(--foreground)]">Parent 2 Genotype</label>
+            <select id="parent2-select" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></select>
+            <div id="parent2-dihybrid-wrap" class="hidden grid grid-cols-2 gap-2">
+              <select id="p2-trait1-select" aria-label="Parent 2 Seed Shape" class="w-full px-2.5 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"></select>
+              <select id="p2-trait2-select" aria-label="Parent 2 Seed Color" class="w-full px-2.5 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"></select>
+            </div>
+            <div id="parent2-pheno-note" class="text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+        </div>
+
+        <!-- Dihybrid Quick Presets (shown only in dihybrid mode) -->
+        <div id="dihybrid-presets-row" class="hidden flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-[var(--muted-foreground)]">Classic Dihybrid Crosses:</span>
+          <button type="button" data-dihybrid-preset="RrYy|RrYy" class="dihybrid-preset-btn px-2.5 py-1 rounded-lg border bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+            RrYy &times; RrYy (Classic 9:3:3:1)
+          </button>
+          <button type="button" data-dihybrid-preset="RrYy|rryy" class="dihybrid-preset-btn px-2.5 py-1 rounded-lg border bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+            RrYy &times; rryy (1:1:1:1 Test Cross)
+          </button>
+          <button type="button" data-dihybrid-preset="RRyy|rrYY" class="dihybrid-preset-btn px-2.5 py-1 rounded-lg border bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+            RRyy &times; rrYY (100% Round Yellow F1)
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Grid + Probability Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
+        <!-- Punnett Grid Card -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">Live Punnett Square</h3>
+            <span id="punnett-grid-subtitle" class="text-xs text-[var(--muted-foreground)]"></span>
+          </div>
+          <div class="overflow-x-auto pb-1">
+            <div id="punnett-grid-container" class="inline-block min-w-full"></div>
+          </div>
+          <div id="punnett-extra-callout" class="hidden rounded-lg border p-3 text-xs leading-relaxed"></div>
+        </div>
+
+        <!-- Genotype, Phenotype & 100-Offspring Simulator -->
+        <div class="lg:col-span-5 space-y-4 min-w-0">
+          <!-- Phenotype Summary -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Phenotype Predictions</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">What you observe</span>
+            </div>
+            <div id="punnett-pheno-bars" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Genotype Summary -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Genotype Predictions</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Exact allele pairs</span>
+            </div>
+            <div id="punnett-geno-bars" class="space-y-2"></div>
+          </div>
+
+          <!-- Simulate 100 Offspring -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-[var(--foreground)]">Probability vs. Random Chance</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Draw real random gametes to see how nature fluctuates around expectations.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="punnett-sim-btn"
+                type="button"
+                class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer"
+              >
+                Simulate 100 Offspring
+              </button>
+              <button
+                id="punnett-sim-more-btn"
+                type="button"
+                class="hidden px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer"
+              >
+                +100 More
+              </button>
+              <button
+                id="punnett-sim-reset-btn"
+                type="button"
+                class="hidden px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)] hover:opacity-90 cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+            <div id="punnett-sim-results" class="text-xs text-[var(--muted-foreground)]">
+              Click <strong>Simulate 100 Offspring</strong> to roll 100 random Mendelian crosses and compare observed results against theoretical percentages!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: EVOLUTION & DRIFT LAB                                        -->
+    <!-- =================================================================== -->
+    <section id="panel-evolution" role="tabpanel" aria-labelledby="tab-btn-evolution" class="hidden space-y-4 min-w-0">
+
+      <!-- Scenarios & Controls -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">
+              Population Genetics: Hardy-Weinberg, Drift &amp; Selection
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+              Watch how a single allele's frequency (<strong class="text-[var(--foreground)]">p</strong> for allele A, <strong class="text-[var(--foreground)]">q = 1 &minus; p</strong> for allele a) evolves across 50 generations under random genetic drift and natural selection.
+            </p>
+          </div>
+          <button
+            id="evo-rerun-btn"
+            type="button"
+            class="self-start md:self-center shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer"
+          >
+            Re-run / New Roll
+          </button>
+        </div>
+
+        <!-- 1-Click Evolution Scenarios -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+            1-Click Evolution Scenarios
+          </div>
+          <div id="evo-scenarios" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Sliders Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[var(--card-border)]">
+          <!-- Left: Initial p, Population Size N, Bottleneck -->
+          <div class="space-y-3 bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <label for="evo-p-slider" class="font-semibold text-[var(--foreground)]">Initial Allele A Frequency (p)</label>
+                <span id="evo-pq-readout" class="font-mono font-semibold text-[var(--foreground)]">p = 0.50 &nbsp;|&nbsp; q = 0.50</span>
+              </div>
+              <input id="evo-p-slider" type="range" min="0.05" max="0.95" step="0.05" value="0.50" class="w-full accent-[var(--primary)] cursor-pointer" />
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-[var(--card-border)]">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-[var(--foreground)]">Population Size (N individuals)</span>
+                <span id="evo-n-readout" class="font-mono font-semibold text-[var(--foreground)]">N = 100</span>
+              </div>
+              <div id="evo-n-buttons" class="flex flex-wrap gap-1.5"></div>
+              <p class="text-xs text-[var(--muted-foreground)]">Smaller N = stronger random Genetic Drift; larger N = steadier allele frequencies.</p>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+              <label for="evo-bottleneck-toggle" class="text-xs font-semibold text-[var(--foreground)] cursor-pointer">
+                Bottleneck Crash at Gen 15–19 (drops to N = 10)
+              </label>
+              <input id="evo-bottleneck-toggle" type="checkbox" class="w-4 h-4 accent-[var(--primary)] cursor-pointer" />
+            </div>
+          </div>
+
+          <!-- Right: Relative Fitness Sliders -->
+          <div class="space-y-3 bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3.5">
+            <div class="text-xs font-semibold text-[var(--foreground)]">
+              Relative Fitness (Survival &amp; Reproduction: 0.50 to 1.00)
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <label for="evo-waa-dom" class="text-[var(--muted-foreground)]">Fitness of <strong class="text-[var(--foreground)] font-mono">AA</strong> (w<sub>AA</sub>)</label>
+                <span id="evo-waa-dom-val" class="font-mono font-semibold text-[var(--foreground)]">1.00</span>
+              </div>
+              <input id="evo-waa-dom" type="range" min="0.50" max="1.00" step="0.05" value="1.00" class="w-full accent-[var(--primary)] cursor-pointer" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <label for="evo-waa-het" class="text-[var(--muted-foreground)]">Fitness of <strong class="text-[var(--foreground)] font-mono">Aa</strong> (w<sub>Aa</sub>)</label>
+                <span id="evo-waa-het-val" class="font-mono font-semibold text-[var(--foreground)]">1.00</span>
+              </div>
+              <input id="evo-waa-het" type="range" min="0.50" max="1.00" step="0.05" value="1.00" class="w-full accent-[var(--primary)] cursor-pointer" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <label for="evo-waa-rec" class="text-[var(--muted-foreground)]">Fitness of <strong class="text-[var(--foreground)] font-mono">aa</strong> (w<sub>aa</sub>)</label>
+                <span id="evo-waa-rec-val" class="font-mono font-semibold text-[var(--foreground)]">1.00</span>
+              </div>
+              <input id="evo-waa-rec" type="range" min="0.50" max="1.00" step="0.05" value="1.00" class="w-full accent-[var(--primary)] cursor-pointer" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hardy-Weinberg Starting Expectations Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Starting HW Expected <span class="font-mono font-semibold text-[var(--foreground)]">AA</span> (p&sup2;)</div>
+            <div id="hw-p2" class="text-lg font-bold font-mono text-[var(--foreground)] mt-0.5">25.0%</div>
+          </div>
+          <span class="w-3 h-3 rounded-full shrink-0" style="background-color: var(--chart-2);"></span>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Starting HW Expected <span class="font-mono font-semibold text-[var(--foreground)]">Aa</span> (2pq)</div>
+            <div id="hw-2pq" class="text-lg font-bold font-mono text-[var(--foreground)] mt-0.5">50.0%</div>
+          </div>
+          <span class="w-3 h-3 rounded-full shrink-0" style="background-color: var(--chart-3);"></span>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Starting HW Expected <span class="font-mono font-semibold text-[var(--foreground)]">aa</span> (q&sup2;)</div>
+            <div id="hw-q2" class="text-lg font-bold font-mono text-[var(--foreground)] mt-0.5">25.0%</div>
+          </div>
+          <span class="w-3 h-3 rounded-full shrink-0" style="background-color: var(--chart-4);"></span>
+        </div>
+      </div>
+
+      <!-- SVG Line Chart Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">50-Generation Simulation Trajectory</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Allele A frequency (p) and genotype frequencies across Generations 0 to 50</p>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer select-none">
+            <input id="evo-show-genotypes" type="checkbox" checked class="w-4 h-4 accent-[var(--primary)] cursor-pointer" />
+            Show AA / Aa / aa curves
+          </label>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+            <span class="inline-block w-5 h-1 rounded" style="background-color: var(--chart-1);"></span>
+            Allele A (p)
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            <span class="inline-block w-4 h-0.5 rounded" style="background-color: var(--chart-2);"></span>
+            AA frequency
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            <span class="inline-block w-4 h-0.5 rounded" style="background-color: var(--chart-3);"></span>
+            Aa frequency
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            <span class="inline-block w-4 h-0.5 rounded" style="background-color: var(--chart-4);"></span>
+            aa frequency
+          </span>
+        </div>
+
+        <!-- Responsive SVG Wrapper -->
+        <div class="w-full overflow-x-auto">
+          <div id="evo-chart-container" class="min-w-[680px]"></div>
+        </div>
+
+        <!-- Dynamic Takeaway -->
+        <div id="evo-takeaway-box" class="rounded-lg border p-3.5 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="evo-outcome-badge" class="text-xs font-bold uppercase tracking-wide">Simulation Takeaway</span>
+            <span id="evo-final-stats" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
+          </div>
+          <p id="evo-takeaway-text" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: MASTERY QUIZ & FLASHCARDS                                    -->
+    <!-- =================================================================== -->
+    <section id="panel-mastery" role="tabpanel" aria-labelledby="tab-btn-mastery" class="hidden space-y-4 min-w-0">
+
+      <!-- Sub-Toggle Header -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">Mastery Quiz &amp; Concept Flashcards</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            Lock in all 7 chapters with misconception-busting questions and 24 interactive flip-cards.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="subtab-quiz-btn" type="button" data-mastery-view="quiz" class="mastery-subtab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer">
+            16-Question Mastery Quiz
+          </button>
+          <button id="subtab-cards-btn" type="button" data-mastery-view="cards" class="mastery-subtab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer">
+            24 Concept Flashcards
+          </button>
+        </div>
+      </div>
+
+      <!-- QUIZ VIEW -->
+      <div id="mastery-quiz-view" class="space-y-4">
+        <!-- Progress & Question Dots -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="quiz-progress-label" class="font-semibold text-[var(--foreground)]">Question 1 of 16</span>
+            <span id="quiz-score-label" class="font-mono font-semibold text-[var(--foreground)]">Score: 0 / 0 answered</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
+            <div id="quiz-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 6.25%; background-color: var(--primary);"></div>
+          </div>
+          <div id="quiz-dots" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="quiz-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="quiz-topic-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold surface-primary border text-[var(--foreground)]"></span>
+            <button id="quiz-hint-btn" type="button" class="text-xs font-semibold text-[var(--link)] hover:underline cursor-pointer">
+              Need a Hint?
+            </button>
+          </div>
+
+          <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-[var(--foreground)] leading-snug"></h3>
+
+          <div id="quiz-hint-box" class="hidden rounded-lg border surface-warning p-3 text-xs text-[var(--foreground)]"></div>
+
+          <div id="quiz-options" class="space-y-2.5"></div>
+
+          <div id="quiz-feedback-box" class="hidden rounded-lg border p-3.5 space-y-1">
+            <div id="quiz-feedback-title" class="text-xs sm:text-sm font-bold"></div>
+            <p id="quiz-feedback-explanation" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
+            <button id="quiz-prev-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] disabled:opacity-40 cursor-pointer">
+              &larr; Previous
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="quiz-summary-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+                Topic Tracker
+              </button>
+              <button id="quiz-next-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                Next &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topic Mastery Tracker / Final Summary -->
+        <div id="quiz-topic-tracker" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">Topic Mastery Tracker</h3>
+              <p id="quiz-summary-banner" class="text-xs text-[var(--muted-foreground)] mt-0.5">Answer questions to see which chapters you have mastered and where to review.</p>
+            </div>
+            <button id="quiz-restart-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+              Restart Quiz
+            </button>
+          </div>
+          <div id="quiz-topic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- FLASHCARDS VIEW -->
+      <div id="mastery-cards-view" class="hidden space-y-4">
+        <!-- Category Filters & Controls -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="fc-category-filters" class="flex flex-wrap gap-2"></div>
+            <div class="flex items-center gap-2 text-xs">
+              <span id="fc-known-count" class="font-mono text-[var(--muted-foreground)]">Mastered: 0 / 24</span>
+              <button id="fc-shuffle-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+                Shuffle Deck
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Flip Card -->
+        <div class="flashcard-stage">
+          <div
+            id="fc-card"
+            role="button"
+            tabindex="0"
+            aria-label="Flip flashcard"
+            class="flashcard-inner bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-6 sm:p-8 min-h-[260px] flex flex-col justify-between cursor-pointer select-none hover:border-[var(--primary)]"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-cat-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold surface-primary border text-[var(--foreground)]"></span>
+              <span id="fc-side-badge" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Term (Front)</span>
+            </div>
+
+            <div id="fc-body" class="py-6 text-center space-y-3"></div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+              <span id="fc-counter" class="font-mono">Card 1 of 24</span>
+              <span id="fc-flip-cue">Click card or press Flip to reveal definition</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <button id="fc-prev-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+            &larr; Prev Card
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="fc-flip-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              Flip Card
+            </button>
+            <button id="fc-known-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer">
+              Mark Mastered
+            </button>
+          </div>
+          <button id="fc-next-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+            Next Card &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. COMPLETE 64-CODON STANDARD GENETIC CODE & MOLECULAR ENGINE
+      // =======================================================================
+      const GENETIC_CODE = {
+        // Uxx
+        UUU: { code: 'Phe', name: 'Phenylalanine', stop: false },
+        UUC: { code: 'Phe', name: 'Phenylalanine', stop: false },
+        UUA: { code: 'Leu', name: 'Leucine', stop: false },
+        UUG: { code: 'Leu', name: 'Leucine', stop: false },
+        UCU: { code: 'Ser', name: 'Serine', stop: false },
+        UCC: { code: 'Ser', name: 'Serine', stop: false },
+        UCA: { code: 'Ser', name: 'Serine', stop: false },
+        UCG: { code: 'Ser', name: 'Serine', stop: false },
+        UAU: { code: 'Tyr', name: 'Tyrosine', stop: false },
+        UAC: { code: 'Tyr', name: 'Tyrosine', stop: false },
+        UAA: { code: 'STOP', name: 'Stop (Ochre)', stop: true },
+        UAG: { code: 'STOP', name: 'Stop (Amber)', stop: true },
+        UGU: { code: 'Cys', name: 'Cysteine', stop: false },
+        UGC: { code: 'Cys', name: 'Cysteine', stop: false },
+        UGA: { code: 'STOP', name: 'Stop (Opal)', stop: true },
+        UGG: { code: 'Trp', name: 'Tryptophan', stop: false },
+        // Cxx
+        CUU: { code: 'Leu', name: 'Leucine', stop: false },
+        CUC: { code: 'Leu', name: 'Leucine', stop: false },
+        CUA: { code: 'Leu', name: 'Leucine', stop: false },
+        CUG: { code: 'Leu', name: 'Leucine', stop: false },
+        CCU: { code: 'Pro', name: 'Proline', stop: false },
+        CCC: { code: 'Pro', name: 'Proline', stop: false },
+        CCA: { code: 'Pro', name: 'Proline', stop: false },
+        CCG: { code: 'Pro', name: 'Proline', stop: false },
+        CAU: { code: 'His', name: 'Histidine', stop: false },
+        CAC: { code: 'His', name: 'Histidine', stop: false },
+        CAA: { code: 'Gln', name: 'Glutamine', stop: false },
+        CAG: { code: 'Gln', name: 'Glutamine', stop: false },
+        CGU: { code: 'Arg', name: 'Arginine', stop: false },
+        CGC: { code: 'Arg', name: 'Arginine', stop: false },
+        CGA: { code: 'Arg', name: 'Arginine', stop: false },
+        CGG: { code: 'Arg', name: 'Arginine', stop: false },
+        // Axx
+        AUU: { code: 'Ile', name: 'Isoleucine', stop: false },
+        AUC: { code: 'Ile', name: 'Isoleucine', stop: false },
+        AUA: { code: 'Ile', name: 'Isoleucine', stop: false },
+        AUG: { code: 'Met', name: 'Methionine (Start)', stop: false },
+        ACU: { code: 'Thr', name: 'Threonine', stop: false },
+        ACC: { code: 'Thr', name: 'Threonine', stop: false },
+        ACA: { code: 'Thr', name: 'Threonine', stop: false },
+        ACG: { code: 'Thr', name: 'Threonine', stop: false },
+        AAU: { code: 'Asn', name: 'Asparagine', stop: false },
+        AAC: { code: 'Asn', name: 'Asparagine', stop: false },
+        AAA: { code: 'Lys', name: 'Lysine', stop: false },
+        AAG: { code: 'Lys', name: 'Lysine', stop: false },
+        AGU: { code: 'Ser', name: 'Serine', stop: false },
+        AGC: { code: 'Ser', name: 'Serine', stop: false },
+        AGA: { code: 'Arg', name: 'Arginine', stop: false },
+        AGG: { code: 'Arg', name: 'Arginine', stop: false },
+        // Gxx
+        GUU: { code: 'Val', name: 'Valine', stop: false },
+        GUC: { code: 'Val', name: 'Valine', stop: false },
+        GUA: { code: 'Val', name: 'Valine', stop: false },
+        GUG: { code: 'Val', name: 'Valine', stop: false },
+        GCU: { code: 'Ala', name: 'Alanine', stop: false },
+        GCC: { code: 'Ala', name: 'Alanine', stop: false },
+        GCA: { code: 'Ala', name: 'Alanine', stop: false },
+        GCG: { code: 'Ala', name: 'Alanine', stop: false },
+        GAU: { code: 'Asp', name: 'Aspartic acid', stop: false },
+        GAC: { code: 'Asp', name: 'Aspartic acid', stop: false },
+        GAA: { code: 'Glu', name: 'Glutamic acid', stop: false },
+        GAG: { code: 'Glu', name: 'Glutamic acid', stop: false },
+        GGU: { code: 'Gly', name: 'Glycine', stop: false },
+        GGC: { code: 'Gly', name: 'Glycine', stop: false },
+        GGA: { code: 'Gly', name: 'Glycine', stop: false },
+        GGG: { code: 'Gly', name: 'Glycine', stop: false }
+      };
+
+      const BASELINE_DNA = 'ATGGTGCACCTGACTCCTGAGGAG';
+
+      const DNA_PRESETS = [
+        {
+          id: 'normal',
+          label: 'Normal Hemoglobin (HbA)',
+          dna: 'ATGGTGCACCTGACTCCTGAGGAG'
+        },
+        {
+          id: 'silent',
+          label: 'Silent Mutation (same protein!)',
+          dna: 'ATGGTGCACCTGACTCCTGAAGAG'
+        },
+        {
+          id: 'sickle',
+          label: 'Missense: Sickle Cell (GAG\u2192GTG: Glu\u2192Val)',
+          dna: 'ATGGTGCACCTGACTCCTGTGGAG'
+        },
+        {
+          id: 'nonsense',
+          label: 'Nonsense (Early STOP)',
+          dna: 'ATGGTGCACCTGACTCCTTAGGAG'
+        },
+        {
+          id: 'frameshift-ins',
+          label: 'Frameshift (+1 Insertion)',
+          dna: 'ATGGTGCACACTGACTCCTGAGGAG'
+        },
+        {
+          id: 'frameshift-del',
+          label: 'Frameshift (-1 Deletion)',
+          dna: 'ATGGTGCACCGACTCCTGAGGAG'
+        }
+      ];
+
+      const COMPLEMENT_MAP = { A: 'T', T: 'A', C: 'G', G: 'C' };
+      const NEXT_BASE = { A: 'T', T: 'C', C: 'G', G: 'A' };
+      const BASE_STYLE_CLASS = {
+        A: 'surface-tint-1',
+        T: 'surface-tint-2',
+        C: 'surface-tint-3',
+        G: 'surface-tint-4',
+        U: 'surface-tint-5'
+      };
+
+      function sanitizeDna(raw) {
+        return String(raw || '').toUpperCase().replace(/[^ATCG]/g, '').slice(0, 36);
+      }
+
+      function dnaToTemplate(coding) {
+        return coding.split('').map(function (b) { return COMPLEMENT_MAP[b] || 'A'; }).join('');
+      }
+
+      function dnaToMrna(coding) {
+        return coding.replace(/T/g, 'U');
+      }
+
+      function translateMrna(mrna) {
+        const codons = [];
+        const protein = [];
+        let halted = false;
+        let stopCodonIndex = -1;
+        const fullCount = Math.floor(mrna.length / 3);
+
+        for (let i = 0; i < fullCount; i++) {
+          const triplet = mrna.slice(i * 3, i * 3 + 3);
+          const entry = GENETIC_CODE[triplet];
+          const translated = !halted;
+          codons.push({
+            index: i,
+            codon: triplet,
+            aa: entry,
+            translated: translated,
+            isStopTrigger: translated && entry.stop
+          });
+          if (translated) {
+            if (entry.stop) {
+              halted = true;
+              stopCodonIndex = i;
+            } else {
+              protein.push({
+                index: i,
+                codon: triplet,
+                code: entry.code,
+                name: entry.name
+              });
+            }
+          }
+        }
+
+        const leftover = mrna.slice(fullCount * 3);
+        const startCodonIntact = codons.length > 0 && codons[0].codon === 'AUG';
+
+        return {
+          codons: codons,
+          protein: protein,
+          halted: halted,
+          stopCodonIndex: stopCodonIndex,
+          leftover: leftover,
+          startCodonIntact: startCodonIntact
+        };
+      }
+
+      function analyzeMutation(currentDna, baselineDna) {
+        const baseRes = translateMrna(dnaToMrna(baselineDna));
+        const curRes = translateMrna(dnaToMrna(currentDna));
+        const lenDiff = currentDna.length - baselineDna.length;
+
+        if (currentDna === baselineDna) {
+          return {
+            type: 'No Change',
+            badge: 'No Change (Normal HbA)',
+            tone: 'surface-success',
+            summary: 'This is the normal human beta-globin (HBB) sequence. All 8 codons match the reference baseline and build the expected amino acid chain: Met-Val-His-Leu-Thr-Pro-Glu-Glu.',
+            detail: 'Try clicking any base on the Coding Strand or choosing a mutation preset above to see how DNA typos ripple through mRNA and protein.'
+          };
+        }
+
+        if (lenDiff !== 0 && Math.abs(lenDiff) % 3 !== 0) {
+          const action = lenDiff > 0
+            ? ('+' + lenDiff + ' base insertion')
+            : (lenDiff + ' base deletion');
+          const aaWord = curRes.protein.length === 1 ? ' amino acid' : ' amino acids';
+          const stopNote = curRes.halted
+            ? (' Worse yet, the shifted frame accidentally created an early STOP codon (' + curRes.codons[curRes.stopCodonIndex].codon + ') at codon #' + (curRes.stopCodonIndex + 1) + ', cutting the protein to just ' + curRes.protein.length + aaWord + '!')
+            : (' Every codon downstream of the edit is now misread, producing ' + curRes.protein.length + aaWord + (curRes.leftover ? (' plus ' + curRes.leftover.length + ' leftover base(s) ("' + curRes.leftover + '") that cannot form a complete codon.') : '.'));
+          return {
+            type: 'Frameshift',
+            badge: 'Frameshift Mutation (' + action + ')',
+            tone: 'surface-error',
+            summary: 'Because the ribosome reads mRNA in strict 3-base codons, a ' + action + ' (not a multiple of 3) shifts the entire reading frame downstream!',
+            detail: 'Normal chain: ' + baseRes.protein.map(function (p) { return p.code; }).join('-') + '. New chain: ' + (curRes.protein.length ? curRes.protein.map(function (p) { return p.code; }).join('-') : '(none)') + (curRes.halted ? '-[STOP]' : '') + '.' + stopNote
+          };
+        }
+
+        if (lenDiff !== 0 && Math.abs(lenDiff) % 3 === 0) {
+          const codonsDelta = Math.abs(lenDiff) / 3;
+          const dir = lenDiff > 0 ? 'inserted' : 'deleted';
+          const gainOrLoss = lenDiff > 0 ? 'gained' : 'lost';
+          const curAaWord = curRes.protein.length === 1 ? ' amino acid' : ' amino acids';
+          return {
+            type: 'In-Frame Indel',
+            badge: 'In-Frame ' + (lenDiff > 0 ? 'Insertion' : 'Deletion'),
+            tone: 'surface-warning',
+            summary: 'Exactly ' + Math.abs(lenDiff) + ' bases (' + codonsDelta + ' full codon' + (codonsDelta > 1 ? 's' : '') + ') were ' + dir + ', so the downstream 3-letter reading frame stayed intact—though the sequence ' + gainOrLoss + ' ' + codonsDelta + ' codon position' + (codonsDelta > 1 ? 's' : '') + '.',
+            detail: 'Normal length: ' + baseRes.protein.length + ' amino acids. New length: ' + curRes.protein.length + curAaWord + (curRes.halted ? ' (stopped early at codon #' + (curRes.stopCodonIndex + 1) + ').' : '.')
+          };
+        }
+
+        // Same length substitutions
+        const changedBasePositions = [];
+        for (let i = 0; i < currentDna.length; i++) {
+          if (currentDna[i] !== baselineDna[i]) {
+            changedBasePositions.push('#' + (i + 1) + ' (' + baselineDna[i] + '\u2192' + currentDna[i] + ')');
+          }
+        }
+
+        if (!curRes.startCodonIntact) {
+          return {
+            type: 'Start-Loss',
+            badge: 'Start-Loss Mutation',
+            tone: 'surface-error',
+            summary: 'Codon #1 changed from AUG (Start/Met) to ' + curRes.codons[0].codon + ' (' + curRes.codons[0].aa.code + '). In a real cell, the ribosome needs AUG to know where to begin translation!',
+            detail: 'DNA changes at base ' + changedBasePositions.join(', ') + '. Without a proper Start signal, the cell may fail to build the protein at all.'
+          };
+        }
+
+        if (curRes.halted) {
+          const stopIdx = curRes.stopCodonIndex;
+          const oldAa = baseRes.protein[stopIdx] ? baseRes.protein[stopIdx].code : 'amino acid';
+          const curAaWord = curRes.protein.length === 1 ? ' amino acid' : ' amino acids';
+          return {
+            type: 'Nonsense',
+            badge: 'Nonsense Mutation (Early STOP)',
+            tone: 'surface-error',
+            summary: 'A DNA substitution turned codon #' + (stopIdx + 1) + ' (normally ' + oldAa + ') into a premature STOP codon (' + curRes.codons[stopIdx].codon + '), forcing the ribosome to halt early!',
+            detail: 'DNA changes at base ' + changedBasePositions.join(', ') + '. The shortened protein stops after just ' + curRes.protein.length + curAaWord + ' (normal is ' + baseRes.protein.length + '), leaving downstream codons untranslated.'
+          };
+        }
+
+        const aaChanges = [];
+        const minLen = Math.min(baseRes.protein.length, curRes.protein.length);
+        for (let j = 0; j < minLen; j++) {
+          if (baseRes.protein[j].code !== curRes.protein[j].code) {
+            aaChanges.push({
+              codonNum: j + 1,
+              oldCode: baseRes.protein[j].code,
+              oldName: baseRes.protein[j].name,
+              newCode: curRes.protein[j].code,
+              newName: curRes.protein[j].name,
+              oldCodon: baseRes.codons[j].codon,
+              newCodon: curRes.codons[j].codon
+            });
+          }
+        }
+
+        if (aaChanges.length === 0) {
+          return {
+            type: 'Silent',
+            badge: 'Silent Mutation (Same Protein!)',
+            tone: 'surface-success',
+            summary: 'The DNA sequence changed at base ' + changedBasePositions.join(', ') + ', yet the final amino acid chain stayed 100% identical!',
+            detail: 'Why? The genetic code has built-in typo protection (redundancy): 64 codons code for only 20 amino acids, so several different codons spell the exact same amino acid (for example, both GAG and GAA code for Glutamic acid).'
+          };
+        }
+
+        const isExactSickle = changedBasePositions.length === 1 && aaChanges.length === 1 && aaChanges[0].codonNum === 7 && aaChanges[0].oldCode === 'Glu' && aaChanges[0].newCodon === 'GUG';
+        const isSickleVal = aaChanges.length === 1 && aaChanges[0].codonNum === 7 && aaChanges[0].oldCode === 'Glu' && aaChanges[0].newCode === 'Val';
+        const changeText = aaChanges.map(function (c) {
+          return 'Codon #' + c.codonNum + ': ' + c.oldCodon + ' (' + c.oldCode + ') \u2192 ' + c.newCodon + ' (' + c.newCode + ')';
+        }).join('; ');
+
+        return {
+          type: 'Missense',
+          badge: isExactSickle ? 'Missense Mutation (Sickle Cell HbS)' : (isSickleVal ? 'Missense Mutation (HbS Glu\u2192Val Swap)' : 'Missense Mutation'),
+          tone: 'surface-warning',
+          summary: isExactSickle
+            ? 'Classic Sickle Cell mutation! Changing one single base (#20 A\u2192T) turned codon #7 from GAG (Glutamic acid, water-loving) into GUG (Valine, water-avoiding).'
+            : (isSickleVal
+              ? ('DNA change(s) at base ' + changedBasePositions.join(', ') + ' turned codon #7 from GAG (Glutamic acid, water-loving) into ' + aaChanges[0].newCodon + ' (Valine, water-avoiding)\u2014producing the same Glu\u2192Val protein swap seen in Sickle Cell HbS!')
+              : ('DNA change(s) swapped ' + aaChanges.length + ' amino acid' + (aaChanges.length > 1 ? 's' : '') + ' in the protein without shifting the reading frame or stopping early.')),
+          detail: isSickleVal
+            ? (changeText + '. Replacing water-loving Glu with water-avoiding Val at this position makes low-oxygen hemoglobin molecules clump into stiff rods, bending red blood cells into crescent "sickle" shapes.')
+            : ('DNA base changes: ' + changedBasePositions.join(', ') + '. Protein changes: ' + changeText + '.')
+        };
+      }
+
+      // =======================================================================
+      // 2. PUNNETT SQUARE & INHERITANCE ENGINE (5 REAL GENETICS MODES)
+      // =======================================================================
+      const PUNNETT_MODES = {
+        mendelian: {
+          title: 'Simple Dominant / Recessive — Pea Flower Color',
+          desc: 'Purple (P) is completely dominant over White (p). One copy of P produces enough purple pigment to mask p.',
+          parent1Label: 'Parent 1 (Pea Plant)',
+          parent2Label: 'Parent 2 (Pea Plant)',
+          defaultP1: 'Pp',
+          defaultP2: 'Pp',
+          p1Options: [
+            { value: 'PP', label: 'PP — Purple (Homozygous Dominant)' },
+            { value: 'Pp', label: 'Pp — Purple (Heterozygous)' },
+            { value: 'pp', label: 'pp — White (Homozygous Recessive)' }
+          ],
+          p2Options: [
+            { value: 'PP', label: 'PP — Purple (Homozygous Dominant)' },
+            { value: 'Pp', label: 'Pp — Purple (Heterozygous)' },
+            { value: 'pp', label: 'pp — White (Homozygous Recessive)' }
+          ],
+          gametes: function (g) { return [g[0], g[1]]; },
+          combine: function (a, b) {
+            return [a, b].sort(function (x, y) { return (x === 'P' ? 0 : 1) - (y === 'P' ? 0 : 1); }).join('');
+          },
+          formatAllele: function (a) { return a; },
+          formatGeno: function (g) { return g; },
+          phenotype: function (g) {
+            if (g.indexOf('P') !== -1) return { label: 'Purple Flowers', tint: 'surface-tint-1', colorVar: '--chart-1' };
+            return { label: 'White Flowers', tint: 'surface-tint-4', colorVar: '--chart-4' };
+          }
+        },
+        incomplete: {
+          title: 'Incomplete Dominance — Snapdragon Flower Color',
+          desc: 'Neither allele completely masks the other: Red (CᴿCᴿ) and White (CᵂCᵂ) cross to make Pink (CᴿCᵂ) heterozygotes.',
+          parent1Label: 'Parent 1 (Snapdragon)',
+          parent2Label: 'Parent 2 (Snapdragon)',
+          defaultP1: 'CRCW',
+          defaultP2: 'CRCW',
+          p1Options: [
+            { value: 'CRCR', label: 'CᴿCᴿ — Red Flowers' },
+            { value: 'CRCW', label: 'CᴿCᵂ — Pink Flowers (Intermediate)' },
+            { value: 'CWCW', label: 'CᵂCᵂ — White Flowers' }
+          ],
+          p2Options: [
+            { value: 'CRCR', label: 'CᴿCᴿ — Red Flowers' },
+            { value: 'CRCW', label: 'CᴿCᵂ — Pink Flowers (Intermediate)' },
+            { value: 'CWCW', label: 'CᵂCᵂ — White Flowers' }
+          ],
+          gametes: function (g) { return [g.slice(0, 2), g.slice(2, 4)]; },
+          combine: function (a, b) {
+            return [a, b].sort(function (x, y) { return (x === 'CR' ? 0 : 1) - (y === 'CR' ? 0 : 1); }).join('');
+          },
+          formatAllele: function (a) { return a === 'CR' ? 'C<sup>R</sup>' : 'C<sup>W</sup>'; },
+          formatGeno: function (g) {
+            return PUNNETT_MODES.incomplete.formatAllele(g.slice(0, 2)) + PUNNETT_MODES.incomplete.formatAllele(g.slice(2, 4));
+          },
+          phenotype: function (g) {
+            if (g === 'CRCR') return { label: 'Red Flowers', tint: 'surface-tint-2', colorVar: '--chart-2' };
+            if (g === 'CRCW') return { label: 'Pink Flowers', tint: 'surface-tint-5', colorVar: '--chart-5' };
+            return { label: 'White Flowers', tint: 'surface-tint-4', colorVar: '--chart-4' };
+          }
+        },
+        abo: {
+          title: 'Codominance & Multiple Alleles — Human ABO Blood Types',
+          desc: 'Three alleles exist in the human population (Iᴬ, Iᴮ, and i). Iᴬ and Iᴮ are codominant (both show up in Type AB), and both are dominant over recessive i (Type O).',
+          parent1Label: 'Parent 1 Blood Genotype',
+          parent2Label: 'Parent 2 Blood Genotype',
+          defaultP1: 'IAi',
+          defaultP2: 'IBi',
+          p1Options: [
+            { value: 'IAIA', label: 'IᴬIᴬ — Type A (Homozygous)' },
+            { value: 'IAi', label: 'Iᴬi — Type A (Heterozygous)' },
+            { value: 'IBIB', label: 'IᴮIᴮ — Type B (Homozygous)' },
+            { value: 'IBi', label: 'Iᴮi — Type B (Heterozygous)' },
+            { value: 'IAIB', label: 'IᴬIᴮ — Type AB (Codominant)' },
+            { value: 'ii', label: 'ii — Type O (Recessive)' }
+          ],
+          p2Options: [
+            { value: 'IAIA', label: 'IᴬIᴬ — Type A (Homozygous)' },
+            { value: 'IAi', label: 'Iᴬi — Type A (Heterozygous)' },
+            { value: 'IBIB', label: 'IᴮIᴮ — Type B (Homozygous)' },
+            { value: 'IBi', label: 'Iᴮi — Type B (Heterozygous)' },
+            { value: 'IAIB', label: 'IᴬIᴮ — Type AB (Codominant)' },
+            { value: 'ii', label: 'ii — Type O (Recessive)' }
+          ],
+          gametes: function (g) {
+            const map = {
+              IAIA: ['IA', 'IA'],
+              IAi: ['IA', 'i'],
+              IBIB: ['IB', 'IB'],
+              IBi: ['IB', 'i'],
+              IAIB: ['IA', 'IB'],
+              ii: ['i', 'i']
+            };
+            return map[g];
+          },
+          combine: function (a, b) {
+            const rank = { IA: 0, IB: 1, i: 2 };
+            return [a, b].sort(function (x, y) { return rank[x] - rank[y]; }).join('');
+          },
+          formatAllele: function (a) {
+            if (a === 'IA') return 'I<sup>A</sup>';
+            if (a === 'IB') return 'I<sup>B</sup>';
+            return 'i';
+          },
+          formatGeno: function (g) {
+            const alleles = PUNNETT_MODES.abo.gametes(g);
+            return PUNNETT_MODES.abo.formatAllele(alleles[0]) + PUNNETT_MODES.abo.formatAllele(alleles[1]);
+          },
+          phenotype: function (g) {
+            if (g === 'IAIB') return { label: 'Type AB Blood', tint: 'surface-tint-5', colorVar: '--chart-5' };
+            if (g === 'IAIA' || g === 'IAi') return { label: 'Type A Blood', tint: 'surface-tint-1', colorVar: '--chart-1' };
+            if (g === 'IBIB' || g === 'IBi') return { label: 'Type B Blood', tint: 'surface-tint-3', colorVar: '--chart-3' };
+            return { label: 'Type O Blood', tint: 'surface-tint-4', colorVar: '--chart-4' };
+          }
+        },
+        xlinked: {
+          title: 'X-Linked Recessive Inheritance — Red-Green Colorblindness',
+          desc: 'The color-vision gene sits on the X chromosome. XX females need two recessive copies (XᵇXᵇ) to be colorblind, while XY males have only one X—so a single Xᵇ causes colorblindness.',
+          parent1Label: 'Mother (XX)',
+          parent2Label: 'Father (XY)',
+          defaultP1: 'XBXb',
+          defaultP2: 'XBY',
+          p1Options: [
+            { value: 'XBXB', label: 'XᴮXᴮ — Normal Vision (Non-Carrier)' },
+            { value: 'XBXb', label: 'XᴮXᵇ — Normal Vision (Carrier)' },
+            { value: 'XbXb', label: 'XᵇXᵇ — Colorblind' }
+          ],
+          p2Options: [
+            { value: 'XBY', label: 'XᴮY — Normal Vision' },
+            { value: 'XbY', label: 'XᵇY — Colorblind' }
+          ],
+          gametes: function (g) {
+            const map = {
+              XBXB: ['XB', 'XB'],
+              XBXb: ['XB', 'Xb'],
+              XbXb: ['Xb', 'Xb'],
+              XBY: ['XB', 'Y'],
+              XbY: ['Xb', 'Y']
+            };
+            return map[g];
+          },
+          combine: function (a, b) {
+            const rank = { XB: 0, Xb: 1, Y: 2 };
+            return [a, b].sort(function (x, y) { return rank[x] - rank[y]; }).join('');
+          },
+          formatAllele: function (a) {
+            if (a === 'XB') return 'X<sup>B</sup>';
+            if (a === 'Xb') return 'X<sup>b</sup>';
+            return 'Y';
+          },
+          formatGeno: function (g) {
+            const alleles = PUNNETT_MODES.xlinked.gametes(g);
+            return PUNNETT_MODES.xlinked.formatAllele(alleles[0]) + PUNNETT_MODES.xlinked.formatAllele(alleles[1]);
+          },
+          phenotype: function (g) {
+            if (g === 'XBXB') return { label: 'Female — Normal Vision', tint: 'surface-tint-3', colorVar: '--chart-3' };
+            if (g === 'XBXb') return { label: 'Female — Carrier (Normal Vision)', tint: 'surface-tint-1', colorVar: '--chart-1' };
+            if (g === 'XbXb') return { label: 'Female — Colorblind', tint: 'surface-tint-2', colorVar: '--chart-2' };
+            if (g === 'XBY') return { label: 'Male — Normal Vision', tint: 'surface-tint-4', colorVar: '--chart-4' };
+            return { label: 'Male — Colorblind', tint: 'surface-error', colorVar: '--error' };
+          }
+        },
+        dihybrid: {
+          title: 'Dihybrid Cross — Two Pea Traits (Shape & Color)',
+          desc: 'Two unlinked genes assort independently during meiosis: Round (R) is dominant over Wrinkled (r), and Yellow (Y) is dominant over Green (y).',
+          parent1Label: 'Parent 1 (Shape + Color)',
+          parent2Label: 'Parent 2 (Shape + Color)',
+          defaultP1: 'RrYy',
+          defaultP2: 'RrYy',
+          gametes: function (g) {
+            const r1 = g[0], r2 = g[1], y1 = g[2], y2 = g[3];
+            return [r1 + y1, r1 + y2, r2 + y1, r2 + y2];
+          },
+          combine: function (a, b) {
+            const rPart = [a[0], b[0]].sort(function (x, y) { return (x === 'R' ? 0 : 1) - (y === 'R' ? 0 : 1); }).join('');
+            const yPart = [a[1], b[1]].sort(function (x, y) { return (x === 'Y' ? 0 : 1) - (y === 'Y' ? 0 : 1); }).join('');
+            return rPart + yPart;
+          },
+          formatAllele: function (a) { return a; },
+          formatGeno: function (g) { return g; },
+          phenotype: function (g) {
+            const round = g.indexOf('R') !== -1;
+            const yellow = g.indexOf('Y') !== -1;
+            if (round && yellow) return { label: 'Round & Yellow', tint: 'surface-tint-1', colorVar: '--chart-1' };
+            if (round && !yellow) return { label: 'Round & Green', tint: 'surface-tint-3', colorVar: '--chart-3' };
+            if (!round && yellow) return { label: 'Wrinkled & Yellow', tint: 'surface-tint-2', colorVar: '--chart-2' };
+            return { label: 'Wrinkled & Green', tint: 'surface-tint-4', colorVar: '--chart-4' };
+          }
+        }
+      };
+
+      function computePunnett(modeKey, p1, p2) {
+        const mode = PUNNETT_MODES[modeKey];
+        const g1 = mode.gametes(p1);
+        const g2 = mode.gametes(p2);
+        const grid = [];
+        const cells = [];
+        const genoCounts = {};
+        const phenoCounts = {};
+
+        for (let r = 0; r < g1.length; r++) {
+          const row = [];
+          for (let c = 0; c < g2.length; c++) {
+            const geno = mode.combine(g1[r], g2[c]);
+            const pheno = mode.phenotype(geno);
+            const cell = { geno: geno, pheno: pheno };
+            row.push(cell);
+            cells.push(cell);
+            genoCounts[geno] = (genoCounts[geno] || 0) + 1;
+            if (!phenoCounts[pheno.label]) {
+              phenoCounts[pheno.label] = { count: 0, colorVar: pheno.colorVar, tint: pheno.tint };
+            }
+            phenoCounts[pheno.label].count += 1;
+          }
+          grid.push(row);
+        }
+
+        const total = cells.length;
+        const genotypes = Object.keys(genoCounts).map(function (k) {
+          return {
+            geno: k,
+            formatted: mode.formatGeno(k),
+            count: genoCounts[k],
+            pct: (genoCounts[k] / total) * 100
+          };
+        }).sort(function (a, b) { return b.count - a.count; });
+
+        const phenotypes = Object.keys(phenoCounts).map(function (label) {
+          return {
+            label: label,
+            count: phenoCounts[label].count,
+            pct: (phenoCounts[label].count / total) * 100,
+            colorVar: phenoCounts[label].colorVar,
+            tint: phenoCounts[label].tint
+          };
+        }).sort(function (a, b) { return b.count - a.count; });
+
+        return {
+          modeKey: modeKey,
+          g1: g1,
+          g2: g2,
+          grid: grid,
+          cells: cells,
+          total: total,
+          genotypes: genotypes,
+          phenotypes: phenotypes
+        };
+      }
+
+      // =======================================================================
+      // 3. POPULATION GENETICS & EVOLUTION ENGINE (50-GEN WRIGHT-FISHER)
+      // =======================================================================
+      const EVO_N_VALUES = [20, 50, 100, 500, 2000];
+
+      const EVO_SCENARIOS = [
+        {
+          id: 'hw',
+          label: 'Hardy-Weinberg Equilibrium (No Evolution)',
+          p0: 0.60, N: 2000, wAA: 1.00, wAa: 1.00, waa: 1.00, bottleneck: false
+        },
+        {
+          id: 'drift',
+          label: 'Small Island Genetic Drift (N=20)',
+          p0: 0.50, N: 20, wAA: 1.00, wAa: 1.00, waa: 1.00, bottleneck: false
+        },
+        {
+          id: 'selection',
+          label: 'Natural Selection Favors A',
+          p0: 0.20, N: 500, wAA: 1.00, wAa: 0.90, waa: 0.70, bottleneck: false
+        },
+        {
+          id: 'het-adv',
+          label: 'Heterozygote Advantage (Sickle Cell & Malaria!)',
+          p0: 0.20, N: 500, wAA: 0.80, wAa: 1.00, waa: 0.60, bottleneck: false
+        },
+        {
+          id: 'bottleneck',
+          label: 'Bottleneck Crash at Gen 15!',
+          p0: 0.50, N: 500, wAA: 1.00, wAa: 1.00, waa: 1.00, bottleneck: true
+        }
+      ];
+
+      function runEvolutionSim(params) {
+        const generations = 50;
+        let p = Math.min(1, Math.max(0, params.p0));
+        const q0 = 1 - p;
+        const history = [
+          {
+            gen: 0,
+            p: p,
+            AA: p * p,
+            Aa: 2 * p * q0,
+            aa: q0 * q0,
+            N: params.N
+          }
+        ];
+
+        let fixedAt = null;
+        let lostAt = null;
+
+        for (let gen = 1; gen <= generations; gen++) {
+          const Nt = (params.bottleneck && gen >= 15 && gen <= 19) ? 10 : params.N;
+          const q = 1 - p;
+          const fAA = p * p;
+          const fAa = 2 * p * q;
+          const faa = q * q;
+
+          const wBar = fAA * params.wAA + fAa * params.wAa + faa * params.waa;
+          const pAA = wBar > 0 ? (fAA * params.wAA) / wBar : fAA;
+          const pAa = wBar > 0 ? (fAa * params.wAa) / wBar : fAa;
+
+          let nAA = 0;
+          let nAa = 0;
+          let naa = 0;
+          const cut1 = pAA;
+          const cut2 = pAA + pAa;
+
+          for (let i = 0; i < Nt; i++) {
+            const r = Math.random();
+            if (r < cut1) {
+              nAA++;
+            } else if (r < cut2) {
+              nAa++;
+            } else {
+              naa++;
+            }
+          }
+
+          const gAA = nAA / Nt;
+          const gAa = nAa / Nt;
+          const gaa = naa / Nt;
+          p = (2 * nAA + nAa) / (2 * Nt);
+          p = Math.min(1, Math.max(0, p));
+
+          if (p === 1 && fixedAt === null) fixedAt = gen;
+          if (p === 0 && lostAt === null) lostAt = gen;
+
+          history.push({
+            gen: gen,
+            p: p,
+            AA: gAA,
+            Aa: gAa,
+            aa: gaa,
+            N: Nt
+          });
+        }
+
+        return {
+          history: history,
+          fixedAt: fixedAt,
+          lostAt: lostAt,
+          finalPoint: history[history.length - 1]
+        };
+      }
+
+      // =======================================================================
+      // 4. MASTERY QUIZ (16 QUESTIONS) & CONCEPT FLASHCARDS (24 CARDS)
+      // =======================================================================
+      const QUIZ_QUESTIONS = [
+        {
+          topic: 'Ch. 1: DNA Structure',
+          question: 'If a double-stranded DNA molecule is 20% Adenine (A), what percentage of its bases must be Cytosine (C)?',
+          options: ['20%', '30%', '40%', '80%'],
+          answer: 1,
+          hint: 'Remember Chargaff\u2019s rule: A always pairs with T (equal amounts), and the remaining percentage is split equally between C and G.',
+          explanation: 'Because A pairs with T, 20% A means 20% T (40% together). The remaining 60% is split equally between C and G, giving 30% C and 30% G!'
+        },
+        {
+          topic: 'Ch. 1: Chromosomes',
+          question: 'Human body cells contain 46 chromosomes organized into 23 pairs. Why do chromosomes come in pairs?',
+          options: [
+            '23 are made of DNA and 23 are made of RNA',
+            'You inherit one chromosome of each pair from your mother and one from your father',
+            'Cells keep an extra spare copy only during mitosis',
+            'Only skin and muscle cells have pairs'
+          ],
+          answer: 1,
+          hint: 'Think about where your genetic library comes from when an egg (23) and sperm (23) unite.',
+          explanation: 'Humans are diploid (2n = 46): 22 pairs of autosomes plus 1 pair of sex chromosomes (XX or XY), with one copy of each chromosome coming from each parent.'
+        },
+        {
+          topic: 'Ch. 2: Replication',
+          question: 'DNA replication is described as "semi-conservative." What does that mean?',
+          options: [
+            'Only half of a cell\u2019s genes are copied before division',
+            'Each new DNA double helix keeps one original parent strand paired with one newly built strand',
+            'DNA polymerase copies DNA without checking for mistakes',
+            'Half of the DNA stays in the nucleus and half moves to ribosomes'
+          ],
+          answer: 1,
+          hint: '"Semi" means half, and "conserve" means keep or save.',
+          explanation: 'When helicase unzips DNA, each original strand serves as a template for a brand-new partner strand\u2014so each resulting double helix conserves one old strand and builds one new strand.'
+        },
+        {
+          topic: 'Ch. 2: Meiosis',
+          question: 'Which two events during meiosis are the main engines behind why biological siblings (other than identical twins) inherit different combinations of traits?',
+          options: [
+            'DNA methylation and telomere shortening',
+            'Crossing over and independent assortment',
+            'Transcription and RNA splicing',
+            'Mitosis and cytokinesis'
+          ],
+          answer: 1,
+          hint: 'One swaps pieces between paired chromosomes; the other shuffles which chromosome of each pair goes into an egg or sperm.',
+          explanation: 'Crossing over exchanges segments between homologous chromosomes, and independent assortment randomly shuffles maternal and paternal chromosomes\u2014producing millions of unique gamete combinations!'
+        },
+        {
+          topic: 'Ch. 2: Central Dogma',
+          question: 'A DNA template strand reads 3\u2032-TAC-GGC-5\u2032. What mRNA sequence (5\u2032\u21923\u2032) does RNA polymerase transcribe from it?',
+          options: ['5\u2032-ATG-CCG-3\u2032', '5\u2032-AUG-CCG-3\u2032', '5\u2032-UAC-GGC-3\u2032', '5\u2032-AUG-GGC-3\u2032'],
+          answer: 1,
+          hint: 'Match each template base to its RNA partner: T\u2192A, A\u2192U (Uracil!), C\u2192G, G\u2192C.',
+          explanation: 'Reading 3\u2032-T-A-C-G-G-C-5\u2032 gives 5\u2032-A-U-G-C-C-G-3\u2032 (AUG is the Start codon for Methionine, followed by CCG for Proline).'
+        },
+        {
+          topic: 'Ch. 2: Epigenetics',
+          question: 'Your brain neurons and your skin cells carry virtually identical DNA sequences, yet they look and work totally differently. How is that possible?',
+          options: [
+            'Skin cells delete brain genes early in childhood',
+            'Different cell types turn different subsets of genes ON or OFF using transcription factors and epigenetic marks',
+            'Neurons contain 46 chromosomes while skin cells contain 23',
+            'Skin cells do not have ribosomes'
+          ],
+          answer: 1,
+          hint: 'Think of two chefs holding the exact same cookbook\u2014do they have to cook the exact same recipes?',
+          explanation: 'Differential gene regulation (transcription factors, enhancers, and epigenetic bookmarks like DNA methylation and histone acetylation) controls which recipes each cell reads without changing the DNA letters.'
+        },
+        {
+          topic: 'Ch. 3: Mendel Myths',
+          question: 'Polydactyly (having an extra finger) is caused by a dominant allele yet is very rare, whereas Type O blood is recessive yet very common. What does this prove?',
+          options: [
+            'Dominant alleles always take over a population over time',
+            'Recessive alleles are usually stronger than dominant ones',
+            '"Dominant" only describes how one allele masks another in a heterozygote\u2014not how common or beneficial it is',
+            'Human traits never follow Mendelian inheritance'
+          ],
+          answer: 2,
+          hint: 'Separate what happens inside ONE person (Aa) from how many copies exist across the whole human population.',
+          explanation: 'Dominance only means one copy is enough to show up in a heterozygote\u2019s phenotype. An allele\u2019s frequency in a population depends on evolutionary history, not whether it is dominant or recessive!'
+        },
+        {
+          topic: 'Ch. 3: Pedigrees',
+          question: 'Two parents who do NOT have cystic fibrosis have a child who DOES have cystic fibrosis (an autosomal recessive condition). What must both parents\u2019 genotypes be?',
+          options: [
+            'Both homozygous dominant (CC)',
+            'One CC and one Cc',
+            'Both heterozygous carriers (Cc)',
+            'Both homozygous recessive (cc)'
+          ],
+          answer: 2,
+          hint: 'To have the recessive condition (cc), the child had to inherit one recessive c allele from EACH parent.',
+          explanation: 'Because the child is cc, each parent must carry at least one c allele. Since neither parent has cystic fibrosis, each also has a normal C allele\u2014making both parents Cc carriers.'
+        },
+        {
+          topic: 'Ch. 4: ABO Blood',
+          question: 'One parent has Type A blood (I\u1d2ci) and the other has Type B blood (I\u1d2ei). Which blood types are genetically possible for their child?',
+          options: [
+            'Only Type AB',
+            'Only Type A or Type B',
+            'Type A, Type B, or Type AB (never Type O)',
+            'All four blood types: A, B, AB, and O'
+          ],
+          answer: 3,
+          hint: 'Check what happens if the child inherits the hidden recessive i allele from both parents (try it in Tab 2!).',
+          explanation: 'An I\u1d2ci \u00d7 I\u1d2ei cross produces 25% I\u1d2cI\u1d2e (AB), 25% I\u1d2ci (A), 25% I\u1d2ei (B), and 25% ii (O)\u2014all four human blood types!'
+        },
+        {
+          topic: 'Ch. 4: X-Linked Traits',
+          question: 'Why are X-linked recessive traits like red-green colorblindness far more common in XY males than in XX females?',
+          options: [
+            'The gene for red-green color vision sits on the Y chromosome',
+            'XY males have only one X chromosome, so a single recessive allele is not masked by a second X',
+            'XX females never inherit an X chromosome from their father',
+            'X chromosomes mutate faster in males'
+          ],
+          answer: 1,
+          hint: 'Compare how many backup X chromosomes an XX female has versus an XY male.',
+          explanation: 'An XX female with one recessive allele (X\u1d2eX\u1d47) is an unaffected carrier because her second X provides a normal copy. An XY male (X\u1d47Y) has no second X backup.'
+        },
+        {
+          topic: 'Ch. 4: Polygenic Traits',
+          question: 'Why do human traits like height, skin color, and eye color span a smooth spectrum instead of falling into just two neat boxes?',
+          options: [
+            'They are controlled by a single simple dominant/recessive gene',
+            'They are polygenic traits shaped by many genes acting together plus environmental factors',
+            'They are inherited exclusively through mitochondrial DNA',
+            'They are caused by random mutations in every cell'
+          ],
+          answer: 1,
+          hint: '"Poly" means many\u2014think about what happens when dozens of genes each add a tiny nudge.',
+          explanation: 'Polygenic (multifactorial) traits combine small additive effects from many genes alongside environment (such as nutrition or sunlight), producing continuous bell-curve variation.'
+        },
+        {
+          topic: 'Ch. 5: Mutations',
+          question: 'Why is inserting a single DNA base near the start of a gene usually much more disruptive than substituting one base for another?',
+          options: [
+            'It causes a frameshift, shifting every downstream 3-base codon into a scrambled reading frame (and often an early STOP)',
+            'Substitutions can never change an amino acid',
+            'Insertions shatter the chromosome in half',
+            'Ribosomes cannot bind to mRNA with an odd number of bases'
+          ],
+          answer: 0,
+          hint: 'Imagine deleting or adding one letter in "THE CAT ATE THE RAT" while keeping 3-letter words!',
+          explanation: 'Because mRNA is read in strict triplets (codons), inserting or deleting 1 or 2 bases shifts every single downstream codon out of frame\u2014scrambling the rest of the protein.'
+        },
+        {
+          topic: 'Ch. 5: Somatic vs Germline',
+          question: 'UV sunlight causes a DNA mutation inside a single skin cell on a person\u2019s shoulder. Can that specific mutation be inherited by their future children?',
+          options: [
+            'Yes, because blood carries skin DNA to egg and sperm cells',
+            'Yes, if the mutation happens to be dominant',
+            'No\u2014it is a somatic (body cell) mutation; only germline mutations in egg/sperm lineages are passed to children',
+            'No, because UV light cannot alter DNA'
+          ],
+          answer: 2,
+          hint: 'Which cells actually unite to form a baby?',
+          explanation: 'Somatic mutations stay limited to the dividing descendants of that body cell (which matters for cancer risk, not inheritance). Only germline mutations in gametes can pass to offspring.'
+        },
+        {
+          topic: 'Ch. 6: Hardy-Weinberg',
+          question: 'In a moth population in Hardy-Weinberg equilibrium, 16% (0.16) have the recessive pale-wing genotype (aa). What percentage are expected to be heterozygous carriers (Aa)?',
+          options: ['16%', '32%', '48%', '64%'],
+          answer: 2,
+          hint: 'Start with q\u00b2 = 0.16 to find q, use p + q = 1 to find p, and then compute 2pq!',
+          explanation: 'Since q\u00b2 = 0.16, taking the square root gives q = 0.4. Therefore p = 1 \u2212 0.4 = 0.6. Heterozygotes equal 2pq = 2 \u00d7 0.6 \u00d7 0.4 = 0.48, or 48%!'
+        },
+        {
+          topic: 'Ch. 6: Evolution & Drift',
+          question: 'A volcanic eruption randomly wipes out 95% of an island\u2019s lizard population, leaving 15 lucky survivors with very different allele frequencies than before. What evolutionary force happened?',
+          options: [
+            'Directional natural selection',
+            'A population bottleneck (genetic drift)',
+            'Gene flow from another continent',
+            'Alternative RNA splicing'
+          ],
+          answer: 1,
+          hint: 'Notice the key word "randomly"\u2014survival was luck, not adaptation.',
+          explanation: 'A sudden random crash in population size is a bottleneck effect\u2014a dramatic form of genetic drift that alters allele frequencies and lowers genetic diversity by pure chance.'
+        },
+        {
+          topic: 'Ch. 7: Biotech & CRISPR',
+          question: 'In CRISPR-Cas9 gene editing, how does the Cas9 "molecular scissors" enzyme find one exact target site out of 3 billion base pairs?',
+          options: [
+            'Cas9 always cuts the longest chromosome in half',
+            'A customizable guide RNA (gRNA) base-pairs with the matching target DNA sequence like a molecular GPS',
+            'PCR heats the living cell to 95\u00b0C so only one gene unzips',
+            'Ribosomes carry Cas9 to the most active gene'
+          ],
+          answer: 1,
+          hint: 'Scientists program a ~20-letter RNA "address label" to pair with the exact DNA sequence they want to reach.',
+          explanation: 'Guide RNA acts as a programmable GPS, base-pairing with the complementary DNA target (next to a short PAM marker) so Cas9 cuts only at that chosen location!'
+        }
+      ];
+
+      const FLASHCARDS = [
+        // Molecular (5)
+        {
+          category: 'Molecular',
+          term: 'Nucleotide',
+          definition: 'The single building-block "brick" of DNA and RNA, made of three parts: a sugar, a phosphate group, and a nitrogenous base (A, T/U, C, or G).',
+          example: 'Analogy: Each nucleotide is one Lego brick along a DNA strand; the sugar-phosphate side forms the sturdy railing while the base forms the ladder rung.'
+        },
+        {
+          category: 'Molecular',
+          term: 'Complementary Base Pairing',
+          definition: 'The strict pairing rule holding DNA\u2019s two antiparallel strands together: Adenine (A) pairs with Thymine (T) via 2 H-bonds, and Cytosine (C) pairs with Guanine (G) via 3 H-bonds.',
+          example: 'Because each base has only one partner, knowing one strand lets a cell reconstruct the other strand with near-perfect accuracy.'
+        },
+        {
+          category: 'Molecular',
+          term: 'Central Dogma (Transcription & Translation)',
+          definition: 'The flow of genetic information: DNA is transcribed into messenger RNA (mRNA) in the nucleus, and ribosomes translate mRNA into a chain of amino acids that folds into a protein.',
+          example: 'Analogy: DNA is the master cookbook locked in the kitchen office, mRNA is a handwritten copy of one recipe, and the ribosome is the chef cooking the dish.'
+        },
+        {
+          category: 'Molecular',
+          term: 'Codon',
+          definition: 'A 3-letter sequence of mRNA bases read by a ribosome. Of the 64 possible codons, 61 specify 20 amino acids (including Start AUG) and 3 signal STOP (UAA, UAG, UGA).',
+          example: 'Example: GAG and GAA both code for Glutamic acid\u2014this built-in redundancy protects proteins against many silent typos.'
+        },
+        {
+          category: 'Molecular',
+          term: 'Epigenetics',
+          definition: 'Reversible chemical tags (like DNA methylation and histone acetylation) attached to DNA or its packaging spools that turn genes louder or quieter without altering the DNA letters.',
+          example: 'Analogy: Sticky notes and paperclips placed in a cookbook\u2014the printed words never change, but different cells read different recipes.'
+        },
+        // Inheritance (6)
+        {
+          category: 'Inheritance',
+          term: 'Meiosis & Crossing Over',
+          definition: 'A two-round cell division that halves chromosome number (diploid 2n \u2192 haploid n) to form 4 genetically unique gametes; crossing over swaps chromosome segments to shuffle alleles.',
+          example: 'Human eggs and sperm each carry 23 chromosomes so that fertilization restores the full 46.'
+        },
+        {
+          category: 'Inheritance',
+          term: 'Genotype vs. Phenotype',
+          definition: 'Genotype is an organism\u2019s exact allele combination (e.g., Pp); Phenotype is the observable trait produced by those alleles interacting with the environment (e.g., purple flowers).',
+          example: 'Both PP and Pp pea plants have different genotypes yet share the exact same purple-flower phenotype!'
+        },
+        {
+          category: 'Inheritance',
+          term: 'Dominant vs. Recessive',
+          definition: 'A dominant allele shows up in the phenotype when just one copy is present (Pp), whereas a recessive allele is expressed only when two copies are present (pp).',
+          example: 'Myth-buster: Dominant does NOT mean common or superior\u2014polydactyly is dominant yet rare, while Type O blood is recessive yet the most common blood type.'
+        },
+        {
+          category: 'Inheritance',
+          term: 'Incomplete Dominance vs. Codominance',
+          definition: 'In incomplete dominance, heterozygotes show an intermediate blend (red + white snapdragons \u2192 pink). In codominance, BOTH alleles are fully expressed side-by-side.',
+          example: 'Human Type AB blood (I\u1d2cI\u1d2e) is codominant: red blood cells display BOTH A markers and B markers at the same time.'
+        },
+        {
+          category: 'Inheritance',
+          term: 'X-Linked Inheritance',
+          definition: 'Inheritance of genes carried on the X chromosome. Recessive X-linked traits appear far more often in XY males because they have only one X chromosome and no backup copy.',
+          example: 'Red-green colorblindness affects roughly 1 in 12 males compared to about 1 in 200 females.'
+        },
+        {
+          category: 'Inheritance',
+          term: 'Polygenic Trait',
+          definition: 'A trait influenced by many genes acting together (often alongside environment), producing a smooth bell-curve range rather than two sharp categories.',
+          example: 'Human height, skin tone, and eye color are polygenic\u2014not controlled by a single simple Punnett square!'
+        },
+        // Mutations (4)
+        {
+          category: 'Mutations',
+          term: 'Silent vs. Missense Mutation',
+          definition: 'A silent substitution changes a DNA base but produces the exact same amino acid; a missense substitution swaps one amino acid for a different one.',
+          example: 'Sickle Cell Disease is a single missense change (GAG \u2192 GUG) replacing Glutamic acid with Valine in beta-globin.'
+        },
+        {
+          category: 'Mutations',
+          term: 'Nonsense Mutation',
+          definition: 'A point mutation that converts an amino-acid codon into a premature STOP codon (UAA, UAG, or UGA), halting translation early and creating a truncated protein.',
+          example: 'Analogy: Accidentally typing a period right in the middle of a recipe step so the chef quits halfway through.'
+        },
+        {
+          category: 'Mutations',
+          term: 'Frameshift Mutation',
+          definition: 'Inserting or deleting a number of DNA bases NOT divisible by 3, shifting the 3-letter codon reading frame for every downstream base.',
+          example: 'Like turning "THE CAT ATE" into "THE ACA TAT E"\u2014every word after the typo turns to gibberish and often hits an early STOP.'
+        },
+        {
+          category: 'Mutations',
+          term: 'Nondisjunction & Aneuploidy',
+          definition: 'When chromosomes fail to separate properly during meiosis, creating gametes with an extra or missing chromosome (aneuploidy).',
+          example: 'Trisomy 21 (Down syndrome) occurs when an embryo receives three copies of chromosome 21 instead of two.'
+        },
+        // Evolution (5)
+        {
+          category: 'Evolution',
+          term: 'Gene Pool & Allele Frequency',
+          definition: 'The gene pool is the total collection of all alleles in a population; allele frequency (p or q) is the fraction of all allele copies that are a particular version.',
+          example: 'Analogy: A giant jar of marbles where p is the fraction of blue marbles and q = 1 \u2212 p is the fraction of yellow marbles.'
+        },
+        {
+          category: 'Evolution',
+          term: 'Hardy-Weinberg Equilibrium',
+          definition: 'The mathematical "no-evolution baseline" (p + q = 1 and p\u00b2 + 2pq + q\u00b2 = 1): allele frequencies stay constant unless mutation, selection, drift, gene flow, or non-random mating acts.',
+          example: 'If 16% of a population is aa (q\u00b2 = 0.16), then q = 0.4, p = 0.6, and 2pq = 48% are heterozygous carriers!'
+        },
+        {
+          category: 'Evolution',
+          term: 'Natural Selection',
+          definition: 'The non-random process by which inherited traits that boost survival and reproduction become more common in a population across generations.',
+          example: 'In regions where adults drank milk historically, alleles keeping the lactase enzyme switched ON spread rapidly via natural selection.'
+        },
+        {
+          category: 'Evolution',
+          term: 'Heterozygote Advantage',
+          definition: 'Balancing selection in which heterozygotes (Aa) have higher survival than either homozygote (AA or aa), maintaining both alleles in the gene pool.',
+          example: 'In malaria-prone regions, carriers of one sickle-cell allele (HbAS) gain strong protection against severe malaria without having sickle-cell disease.'
+        },
+        {
+          category: 'Evolution',
+          term: 'Genetic Drift (Bottleneck & Founder)',
+          definition: 'Random fluctuations in allele frequencies caused purely by chance sampling\u2014strongest in small populations, population crashes (bottlenecks), or tiny colonizing groups (founder effect).',
+          example: 'Modern cheetahs have remarkably low genetic diversity because their ancestors survived ancient population bottlenecks.'
+        },
+        // Biotech (4)
+        {
+          category: 'Biotech',
+          term: 'PCR (Polymerase Chain Reaction)',
+          definition: 'A molecular photocopier that repeats Denature (heat to unzip) \u2192 Anneal (bind primers) \u2192 Extend (copy with heat-tolerant Taq polymerase) to amplify tiny DNA samples.',
+          example: 'Just 30 PCR cycles can turn a single target DNA segment into over 1 billion copies in under two hours!'
+        },
+        {
+          category: 'Biotech',
+          term: 'Gel Electrophoresis',
+          definition: 'A lab technique that separates DNA fragments by length using an electric field through a porous gel: negatively charged DNA moves toward the positive pole, and shorter pieces travel faster.',
+          example: 'Used in DNA fingerprinting (STR analysis) to compare DNA band patterns in forensics and family genetics.'
+        },
+        {
+          category: 'Biotech',
+          term: 'CRISPR-Cas9',
+          definition: 'A programmable genome-editing toolkit adapted from bacterial immunity: a Guide RNA locates the exact target DNA sequence and directs the Cas9 enzyme to make a precise cut.',
+          example: 'Approved CRISPR therapy (Casgevy) edits blood stem cells to treat sickle cell disease and beta-thalassemia.'
+        },
+        {
+          category: 'Biotech',
+          term: 'Somatic vs. Germline Editing',
+          definition: 'Somatic gene editing alters body cells in one consenting patient (changes are NOT inherited). Germline editing alters eggs, sperm, or early embryos so edits pass to all future generations.',
+          example: 'Medical therapies today focus on somatic editing, while germline editing remains heavily restricted worldwide due to deep bioethical concerns.'
+        }
+      ];
+
+      // =======================================================================
+      // 5. APPLICATION STATE
+      // =======================================================================
+      const state = {
+        activeTab: 'dna',
+        // Tab 1
+        dna: BASELINE_DNA,
+        dnaMode: 'cycle',
+        insertBase: 'A',
+        // Tab 2
+        punnettMode: 'mendelian',
+        p1: 'Pp',
+        p2: 'Pp',
+        simTotal: 0,
+        simCounts: {},
+        // Tab 3
+        evo: {
+          scenarioId: 'hw',
+          p0: 0.60,
+          N: 2000,
+          wAA: 1.00,
+          wAa: 1.00,
+          waa: 1.00,
+          bottleneck: false,
+          showGenotypes: true
+        },
+        evoRun: null,
+        // Tab 4
+        masteryView: 'quiz',
+        quizIndex: 0,
+        quizAnswers: new Array(QUIZ_QUESTIONS.length).fill(null),
+        quizHintOpen: false,
+        fcCategory: 'All',
+        fcOrder: FLASHCARDS.map(function (_, i) { return i; }),
+        fcIndex: 0,
+        fcFlipped: false,
+        fcKnown: {}
+      };
+
+      // =======================================================================
+      // 6. TAB NAVIGATION
+      // =======================================================================
+      const TAB_IDS = ['dna', 'punnett', 'evolution', 'mastery'];
+
+      function setActiveTab(tabKey) {
+        state.activeTab = tabKey;
+        TAB_IDS.forEach(function (id) {
+          const btn = document.getElementById('tab-btn-' + id);
+          const panel = document.getElementById('panel-' + id);
+          const active = id === tabKey;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) {
+            btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]';
+            panel.classList.remove('hidden');
+          } else {
+            btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors shrink-0 cursor-pointer bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+            panel.classList.add('hidden');
+          }
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // =======================================================================
+      // 7. TAB 1 RENDERING & HANDLERS (DNA -> PROTEIN)
+      // =======================================================================
+      function renderDnaPresets() {
+        const container = document.getElementById('dna-presets');
+        container.innerHTML = '';
+        DNA_PRESETS.forEach(function (preset) {
+          const isMatch = state.dna === preset.dna;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = preset.label;
+          btn.className = isMatch
+            ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+          btn.addEventListener('click', function () {
+            state.dna = preset.dna;
+            renderDnaLab();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderDnaModeControls() {
+        document.querySelectorAll('.dna-mode-btn').forEach(function (btn) {
+          const m = btn.getAttribute('data-dna-mode');
+          const active = m === state.dnaMode;
+          btn.className = active
+            ? 'dna-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'dna-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+        });
+
+        const picker = document.getElementById('dna-insert-picker');
+        const hint = document.getElementById('dna-mode-hint');
+        if (state.dnaMode === 'insert') {
+          picker.classList.remove('hidden');
+          hint.textContent = 'Click any tile to insert "' + state.insertBase + '" right before it (max 36 bases)';
+        } else if (state.dnaMode === 'delete') {
+          picker.classList.add('hidden');
+          hint.textContent = 'Click any tile to delete that base (min 6 bases)';
+        } else {
+          picker.classList.add('hidden');
+          hint.textContent = 'Click any Coding Strand tile to cycle A \u2192 T \u2192 C \u2192 G';
+        }
+
+        document.querySelectorAll('.insert-base-opt').forEach(function (btn) {
+          const b = btn.getAttribute('data-insert-base');
+          const active = b === state.insertBase;
+          btn.className = active
+            ? 'insert-base-opt px-2.5 py-1 rounded font-mono font-bold text-xs border cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'insert-base-opt px-2.5 py-1 rounded font-mono font-bold text-xs border cursor-pointer ' + BASE_STYLE_CLASS[b] + ' text-[var(--foreground)]';
+        });
+      }
+
+      function handleBaseClick(idx) {
+        if (state.dnaMode === 'cycle') {
+          const arr = state.dna.split('');
+          arr[idx] = NEXT_BASE[arr[idx]] || 'A';
+          state.dna = arr.join('');
+        } else if (state.dnaMode === 'insert') {
+          if (state.dna.length >= 36) return;
+          state.dna = state.dna.slice(0, idx) + state.insertBase + state.dna.slice(idx);
+        } else if (state.dnaMode === 'delete') {
+          if (state.dna.length <= 6) return;
+          state.dna = state.dna.slice(0, idx) + state.dna.slice(idx + 1);
+        }
+        renderDnaLab();
+      }
+
+      function renderDnaLab() {
+        const dna = state.dna;
+        const template = dnaToTemplate(dna);
+        const mrna = dnaToMrna(dna);
+        const baseTrans = translateMrna(dnaToMrna(BASELINE_DNA));
+        const curTrans = translateMrna(mrna);
+        const analysis = analyzeMutation(dna, BASELINE_DNA);
+
+        renderDnaPresets();
+        renderDnaModeControls();
+
+        const inputEl = document.getElementById('dna-text-input');
+        if (inputEl.value !== dna) inputEl.value = dna;
+        document.getElementById('dna-length-badge').textContent = dna.length + ' nt';
+
+        // Diff box
+        const diffBox = document.getElementById('dna-diff-box');
+        diffBox.className = 'rounded-xl border p-4 space-y-2 ' + analysis.tone;
+        const badge = document.getElementById('dna-mutation-badge');
+        badge.textContent = analysis.badge;
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold border bg-[var(--card)] border-[var(--border)] text-[var(--foreground)]';
+        document.getElementById('dna-protein-count').textContent = curTrans.protein.length + ' amino acid' + (curTrans.protein.length === 1 ? '' : 's') + (curTrans.halted ? ' (early STOP)' : '');
+        document.getElementById('dna-diff-summary').textContent = analysis.summary;
+        document.getElementById('dna-diff-detail').textContent = analysis.detail;
+
+        // Step 1: Coding & Template DNA strands
+        const strandTrack = document.getElementById('dna-strands-track');
+        strandTrack.innerHTML = '';
+
+        const gridWrap = document.createElement('div');
+        gridWrap.className = 'space-y-1.5';
+
+        // Position ruler + Coding Strand row
+        const numRow = document.createElement('div');
+        numRow.className = 'flex items-center gap-1';
+        const numLabel = document.createElement('div');
+        numLabel.className = 'w-32 shrink-0 text-xs text-[var(--muted-foreground)] pr-2';
+        numLabel.textContent = 'Base #';
+        numRow.appendChild(numLabel);
+
+        const codingRow = document.createElement('div');
+        codingRow.className = 'flex items-center gap-1';
+        const codingLabel = document.createElement('div');
+        codingLabel.className = 'w-32 shrink-0 text-xs font-semibold text-[var(--foreground)] pr-2';
+        codingLabel.textContent = 'Coding 5\u2032\u21923\u2032';
+        codingRow.appendChild(codingLabel);
+
+        const bondRow = document.createElement('div');
+        bondRow.className = 'flex items-center gap-1';
+        const bondSpacer = document.createElement('div');
+        bondSpacer.className = 'w-32 shrink-0 text-xs text-[var(--muted-foreground)] pr-2';
+        bondSpacer.textContent = 'H-bonds';
+        bondRow.appendChild(bondSpacer);
+
+        const templateRow = document.createElement('div');
+        templateRow.className = 'flex items-center gap-1';
+        const templateLabel = document.createElement('div');
+        templateLabel.className = 'w-32 shrink-0 text-xs font-semibold text-[var(--muted-foreground)] pr-2';
+        templateLabel.textContent = 'Template 3\u2032\u21925\u2032';
+        templateRow.appendChild(templateLabel);
+
+        for (let i = 0; i < dna.length; i++) {
+          const b = dna[i];
+          const tb = template[i];
+          const isDiff = dna.length === BASELINE_DNA.length && b !== BASELINE_DNA[i];
+          const codonGap = i > 0 && i % 3 === 0 ? ' ml-2' : '';
+
+          // Base position index
+          const numCell = document.createElement('div');
+          numCell.className = 'w-8 text-center text-xs font-mono shrink-0 ' + (isDiff ? 'font-bold text-[var(--warning)]' : 'text-[var(--muted-foreground)]') + codonGap;
+          numCell.textContent = String(i + 1);
+          numRow.appendChild(numCell);
+
+          // Coding base clickable button
+          const tileBtn = document.createElement('button');
+          tileBtn.type = 'button';
+          tileBtn.setAttribute('aria-label', 'DNA base ' + (i + 1) + ': ' + b);
+          tileBtn.title = 'Base #' + (i + 1) + ' (Codon ' + (Math.floor(i / 3) + 1) + ')';
+          tileBtn.className = 'base-btn w-8 h-9 rounded-md border font-mono font-bold text-xs flex flex-col items-center justify-center shrink-0 cursor-pointer text-[var(--foreground)] ' + BASE_STYLE_CLASS[b] + (isDiff ? ' ring-mutated' : '') + codonGap;
+          tileBtn.innerHTML = '<span>' + b + '</span>';
+          tileBtn.addEventListener('click', (function (index) {
+            return function () { handleBaseClick(index); };
+          })(i));
+          codingRow.appendChild(tileBtn);
+
+          // Bond indicator (2 for A-T, 3 for C-G)
+          const bondCell = document.createElement('div');
+          bondCell.className = 'w-8 h-4 flex items-center justify-center text-xs font-mono text-[var(--muted-foreground)] shrink-0' + codonGap;
+          bondCell.textContent = (b === 'A' || b === 'T') ? '\u2016' : '\u2261';
+          bondRow.appendChild(bondCell);
+
+          // Template base tile
+          const tTile = document.createElement('div');
+          tTile.className = 'w-8 h-8 rounded-md border font-mono font-semibold text-xs flex items-center justify-center shrink-0 text-[var(--foreground)] opacity-90 ' + BASE_STYLE_CLASS[tb] + codonGap;
+          tTile.textContent = tb;
+          templateRow.appendChild(tTile);
+        }
+
+        gridWrap.appendChild(numRow);
+        gridWrap.appendChild(codingRow);
+        gridWrap.appendChild(bondRow);
+        gridWrap.appendChild(templateRow);
+        strandTrack.appendChild(gridWrap);
+
+        // Step 2: mRNA Codons
+        const mrnaTrack = document.getElementById('mrna-codons-track');
+        mrnaTrack.innerHTML = '';
+
+        curTrans.codons.forEach(function (cObj, idx) {
+          const baseCodon = baseTrans.codons[idx] ? baseTrans.codons[idx].codon : null;
+          const codonChanged = baseCodon !== cObj.codon;
+          const card = document.createElement('div');
+          card.className = 'rounded-lg border p-2 min-w-[92px] flex flex-col items-center gap-1.5 bg-[var(--content)] border-[var(--card-border)]' +
+            (!cObj.translated ? ' opacity-45' : '') +
+            (cObj.isStopTrigger ? ' ring-stop surface-error' : (codonChanged && cObj.translated ? ' ring-mutated' : ''));
+
+          const head = document.createElement('div');
+          head.className = 'text-xs font-mono text-[var(--muted-foreground)]';
+          head.textContent = 'Codon ' + (idx + 1);
+          card.appendChild(head);
+
+          const basesWrap = document.createElement('div');
+          basesWrap.className = 'flex items-center gap-1';
+          cObj.codon.split('').forEach(function (rb) {
+            const chip = document.createElement('span');
+            chip.className = 'w-6 h-7 rounded border font-mono font-bold text-xs flex items-center justify-center text-[var(--foreground)] ' + BASE_STYLE_CLASS[rb];
+            chip.textContent = rb;
+            basesWrap.appendChild(chip);
+          });
+          card.appendChild(basesWrap);
+
+          const foot = document.createElement('div');
+          foot.className = 'text-xs font-semibold text-center ' + (cObj.isStopTrigger ? 'text-[var(--error)]' : 'text-[var(--foreground)]');
+          if (!cObj.translated) {
+            foot.textContent = 'Skipped';
+          } else if (cObj.isStopTrigger) {
+            foot.textContent = 'STOP!';
+          } else if (idx === 0 && cObj.codon === 'AUG') {
+            foot.textContent = 'START (Met)';
+          } else {
+            foot.textContent = cObj.aa.code;
+          }
+          card.appendChild(foot);
+          mrnaTrack.appendChild(card);
+        });
+
+        if (curTrans.leftover) {
+          const remCard = document.createElement('div');
+          remCard.className = 'rounded-lg border border-dashed border-[var(--warning)] p-2 min-w-[92px] flex flex-col items-center justify-center gap-1 surface-warning';
+          remCard.innerHTML = '<div class="text-xs font-semibold text-[var(--foreground)]">Leftover</div>' +
+            '<div class="font-mono font-bold text-xs text-[var(--foreground)]">' + curTrans.leftover + '</div>' +
+            '<div class="text-xs text-[var(--muted-foreground)]">Incomplete</div>';
+          mrnaTrack.appendChild(remCard);
+        }
+
+        // Step 3: Protein Chain
+        const proteinTrack = document.getElementById('protein-chain-track');
+        proteinTrack.innerHTML = '';
+
+        curTrans.protein.forEach(function (aa, idx) {
+          if (idx > 0) {
+            const arrow = document.createElement('span');
+            arrow.className = 'text-xs font-bold text-[var(--muted-foreground)]';
+            arrow.textContent = '\u2192';
+            proteinTrack.appendChild(arrow);
+          }
+          const baseAa = baseTrans.protein[idx] ? baseTrans.protein[idx].code : null;
+          const aaChanged = baseAa !== aa.code;
+          const bead = document.createElement('div');
+          bead.className = 'rounded-xl border px-3 py-2 text-center min-w-[84px] ' +
+            (aaChanged ? 'surface-warning ring-mutated' : (idx === 0 && curTrans.startCodonIntact ? 'surface-primary' : 'bg-[var(--content)] border-[var(--border)]'));
+          bead.innerHTML =
+            '<div class="text-xs font-mono text-[var(--muted-foreground)]">#' + (idx + 1) + '</div>' +
+            '<div class="text-sm font-bold text-[var(--foreground)]">' + aa.code + '</div>' +
+            '<div class="text-xs text-[var(--muted-foreground)]">' + aa.name.replace(' (Start)', '') + '</div>';
+          proteinTrack.appendChild(bead);
+        });
+
+        if (curTrans.halted) {
+          if (curTrans.protein.length > 0) {
+            const arrow = document.createElement('span');
+            arrow.className = 'text-xs font-bold text-[var(--error)]';
+            arrow.textContent = '\u2192';
+            proteinTrack.appendChild(arrow);
+          }
+          const stopBead = document.createElement('div');
+          stopBead.className = 'rounded-xl border px-3 py-2 text-center min-w-[92px] surface-error ring-stop';
+          stopBead.innerHTML =
+            '<div class="text-xs font-mono text-[var(--error)]">' + curTrans.codons[curTrans.stopCodonIndex].codon + '</div>' +
+            '<div class="text-sm font-bold text-[var(--error)]">STOP</div>' +
+            '<div class="text-xs text-[var(--foreground)]">Chain Halted</div>';
+          proteinTrack.appendChild(stopBead);
+        }
+      }
+
+      document.getElementById('dna-reset-btn').addEventListener('click', function () {
+        state.dna = BASELINE_DNA;
+        renderDnaLab();
+      });
+
+      document.querySelectorAll('.dna-mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.dnaMode = btn.getAttribute('data-dna-mode');
+          renderDnaModeControls();
+        });
+      });
+
+      document.querySelectorAll('.insert-base-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.insertBase = btn.getAttribute('data-insert-base');
+          renderDnaModeControls();
+        });
+      });
+
+      document.getElementById('dna-text-input').addEventListener('input', function (e) {
+        const clean = sanitizeDna(e.target.value);
+        if (clean.length >= 6) {
+          state.dna = clean;
+          renderDnaLab();
+        }
+      });
+      document.getElementById('dna-text-input').addEventListener('blur', function (e) {
+        e.target.value = state.dna;
+      });
+
+      // =======================================================================
+      // 8. TAB 2 RENDERING & HANDLERS (PUNNETT & INHERITANCE)
+      // =======================================================================
+      function populatePunnettSelectors() {
+        const mode = PUNNETT_MODES[state.punnettMode];
+        document.getElementById('punnett-mode-desc').textContent = mode.desc;
+        document.getElementById('parent1-label').textContent = mode.parent1Label;
+        document.getElementById('parent2-label').textContent = mode.parent2Label;
+
+        const p1Sel = document.getElementById('parent1-select');
+        const p2Sel = document.getElementById('parent2-select');
+        const p1Di = document.getElementById('parent1-dihybrid-wrap');
+        const p2Di = document.getElementById('parent2-dihybrid-wrap');
+        const diPresets = document.getElementById('dihybrid-presets-row');
+
+        if (state.punnettMode === 'dihybrid') {
+          p1Sel.classList.add('hidden');
+          p2Sel.classList.add('hidden');
+          p1Di.classList.remove('hidden');
+          p2Di.classList.remove('hidden');
+          diPresets.classList.remove('hidden');
+
+          const shapeOpts = [
+            { value: 'RR', label: 'RR (Round)' },
+            { value: 'Rr', label: 'Rr (Round)' },
+            { value: 'rr', label: 'rr (Wrinkled)' }
+          ];
+          const colorOpts = [
+            { value: 'YY', label: 'YY (Yellow)' },
+            { value: 'Yy', label: 'Yy (Yellow)' },
+            { value: 'yy', label: 'yy (Green)' }
+          ];
+
+          fillSelect('p1-trait1-select', shapeOpts, state.p1.slice(0, 2));
+          fillSelect('p1-trait2-select', colorOpts, state.p1.slice(2, 4));
+          fillSelect('p2-trait1-select', shapeOpts, state.p2.slice(0, 2));
+          fillSelect('p2-trait2-select', colorOpts, state.p2.slice(2, 4));
+        } else {
+          p1Sel.classList.remove('hidden');
+          p2Sel.classList.remove('hidden');
+          p1Di.classList.add('hidden');
+          p2Di.classList.add('hidden');
+          diPresets.classList.add('hidden');
+
+          fillSelect('parent1-select', mode.p1Options, state.p1);
+          fillSelect('parent2-select', mode.p2Options, state.p2);
+        }
+      }
+
+      function fillSelect(id, options, selectedVal) {
+        const el = document.getElementById(id);
+        el.innerHTML = '';
+        options.forEach(function (opt) {
+          const o = document.createElement('option');
+          o.value = opt.value;
+          o.textContent = opt.label;
+          if (opt.value === selectedVal) o.selected = true;
+          el.appendChild(o);
+        });
+      }
+
+      function resetPunnettSim() {
+        state.simTotal = 0;
+        state.simCounts = {};
+      }
+
+      function renderPunnettLab() {
+        const mode = PUNNETT_MODES[state.punnettMode];
+        const result = computePunnett(state.punnettMode, state.p1, state.p2);
+
+        // Mode buttons active state
+        document.querySelectorAll('.punnett-mode-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-punnett-mode') === state.punnettMode;
+          btn.className = active
+            ? 'punnett-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'punnett-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 cursor-pointer bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+        });
+
+        // Parent phenotype notes
+        const p1Pheno = mode.phenotype(state.p1);
+        const p2Pheno = mode.phenotype(state.p2);
+        document.getElementById('parent1-pheno-note').innerHTML = 'Phenotype: <strong class="text-[var(--foreground)]">' + p1Pheno.label + '</strong> &bull; Gametes: <span class="font-mono">' + result.g1.map(mode.formatAllele).join(', ') + '</span>';
+        document.getElementById('parent2-pheno-note').innerHTML = 'Phenotype: <strong class="text-[var(--foreground)]">' + p2Pheno.label + '</strong> &bull; Gametes: <span class="font-mono">' + result.g2.map(mode.formatAllele).join(', ') + '</span>';
+
+        // Subtitle
+        document.getElementById('punnett-grid-subtitle').textContent = result.g1.length + '\u00d7' + result.g2.length + ' Grid (' + result.total + ' equal probability boxes)';
+
+        // Render Grid Table
+        const gridWrap = document.getElementById('punnett-grid-container');
+        const isBig = result.g1.length === 4;
+        let html = '<table class="w-full border-separate border-spacing-1.5 text-center">';
+        html += '<thead><tr>';
+        html += '<th class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold text-[var(--muted-foreground)]">P1 \\ P2</th>';
+        result.g2.forEach(function (gam) {
+          html += '<th class="p-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm font-mono font-bold text-[var(--foreground)]">' + mode.formatAllele(gam) + '</th>';
+        });
+        html += '</tr></thead><tbody>';
+
+        result.grid.forEach(function (row, rIdx) {
+          html += '<tr>';
+          html += '<th class="p-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm font-mono font-bold text-[var(--foreground)]">' + mode.formatAllele(result.g1[rIdx]) + '</th>';
+          row.forEach(function (cell) {
+            html += '<td class="' + (isBig ? 'p-2 min-w-[92px]' : 'p-3 sm:p-4 min-w-[110px]') + ' rounded-lg border ' + cell.pheno.tint + '">' +
+              '<div class="font-mono font-bold ' + (isBig ? 'text-xs sm:text-sm' : 'text-sm sm:text-base') + ' text-[var(--foreground)]">' + mode.formatGeno(cell.geno) + '</div>' +
+              '<div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-tight">' + cell.pheno.label + '</div>' +
+              '</td>';
+          });
+          html += '</tr>';
+        });
+        html += '</tbody></table>';
+        gridWrap.innerHTML = html;
+
+        // Extra X-linked by-sex insight callout
+        const extraBox = document.getElementById('punnett-extra-callout');
+        if (state.punnettMode === 'xlinked') {
+          let daughters = 0, daughtersCarrier = 0, daughtersAffected = 0;
+          let sons = 0, sonsAffected = 0;
+          result.cells.forEach(function (c) {
+            if (c.geno.indexOf('Y') !== -1) {
+              sons++;
+              if (c.geno === 'XbY') sonsAffected++;
+            } else {
+              daughters++;
+              if (c.geno === 'XBXb') daughtersCarrier++;
+              if (c.geno === 'XbXb') daughtersAffected++;
+            }
+          });
+          extraBox.className = 'rounded-lg border surface-primary p-3 text-xs leading-relaxed text-[var(--foreground)]';
+          extraBox.innerHTML =
+            '<strong>Sex-Specific Breakdown:</strong> ' +
+            'Among <strong>daughters (XX)</strong>: ' + Math.round((daughtersAffected / daughters) * 100) + '% colorblind, ' +
+            Math.round((daughtersCarrier / daughters) * 100) + '% carriers (normal vision). ' +
+            'Among <strong>sons (XY)</strong>: ' + Math.round((sonsAffected / sons) * 100) + '% colorblind (sons always get their single X from Mom!).';
+        } else if (state.punnettMode === 'dihybrid' && state.p1 === 'RrYy' && state.p2 === 'RrYy') {
+          extraBox.className = 'rounded-lg border surface-primary p-3 text-xs leading-relaxed text-[var(--foreground)]';
+          extraBox.innerHTML =
+            '<strong>Multiplication Shortcut:</strong> Instead of memorizing 16 boxes, multiply the two independent 3:1 monohybrid ratios! ' +
+            'Round &amp; Yellow = (3/4) &times; (3/4) = <strong>9/16</strong> &bull; Round &amp; Green = (3/4) &times; (1/4) = <strong>3/16</strong> &bull; ' +
+            'Wrinkled &amp; Yellow = (1/4) &times; (3/4) = <strong>3/16</strong> &bull; Wrinkled &amp; Green = (1/4) &times; (1/4) = <strong>1/16</strong>.';
+        } else {
+          extraBox.className = 'hidden';
+        }
+
+        // Phenotype bars
+        const phenoWrap = document.getElementById('punnett-pheno-bars');
+        phenoWrap.innerHTML = '';
+        result.phenotypes.forEach(function (ph) {
+          const item = document.createElement('div');
+          item.className = 'space-y-1';
+          item.innerHTML =
+            '<div class="flex items-center justify-between gap-2 text-xs">' +
+            '<span class="font-semibold text-[var(--foreground)]">' + ph.label + '</span>' +
+            '<span class="font-mono text-[var(--muted-foreground)]">' + ph.count + '/' + result.total + ' (' + ph.pct.toFixed(ph.pct % 1 === 0 ? 0 : 2) + '%)</span>' +
+            '</div>' +
+            '<div class="w-full h-2.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] overflow-hidden">' +
+            '<div class="h-full rounded-full" style="width:' + ph.pct + '%; background-color: var(' + ph.colorVar + ');"></div>' +
+            '</div>';
+          phenoWrap.appendChild(item);
+        });
+
+        // Genotype bars
+        const genoWrap = document.getElementById('punnett-geno-bars');
+        genoWrap.innerHTML = '';
+        result.genotypes.forEach(function (gn) {
+          const item = document.createElement('div');
+          item.className = 'space-y-1';
+          item.innerHTML =
+            '<div class="flex items-center justify-between gap-2 text-xs">' +
+            '<span class="font-mono font-semibold text-[var(--foreground)]">' + gn.formatted + '</span>' +
+            '<span class="font-mono text-[var(--muted-foreground)]">' + gn.count + '/' + result.total + ' (' + gn.pct.toFixed(gn.pct % 1 === 0 ? 0 : 2) + '%)</span>' +
+            '</div>' +
+            '<div class="w-full h-2 rounded-full bg-[var(--content)] border border-[var(--card-border)] overflow-hidden">' +
+            '<div class="h-full rounded-full" style="width:' + gn.pct + '%; background-color: var(--primary);"></div>' +
+            '</div>';
+          genoWrap.appendChild(item);
+        });
+
+        renderPunnettSimResults(result);
+      }
+
+      function renderPunnettSimResults(result) {
+        const wrap = document.getElementById('punnett-sim-results');
+        const moreBtn = document.getElementById('punnett-sim-more-btn');
+        const resetBtn = document.getElementById('punnett-sim-reset-btn');
+
+        if (state.simTotal === 0) {
+          moreBtn.classList.add('hidden');
+          resetBtn.classList.add('hidden');
+          wrap.innerHTML = 'Click <strong>Simulate 100 Offspring</strong> to draw 100 random Mendelian crosses and compare observed results against theoretical predictions!';
+          return;
+        }
+
+        moreBtn.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+
+        let html = '<div class="space-y-2">';
+        html += '<div class="text-xs font-semibold text-[var(--foreground)]">Simulated Sample: <span class="font-mono">' + state.simTotal + '</span> random offspring</div>';
+        result.phenotypes.forEach(function (ph) {
+          const obs = state.simCounts[ph.label] || 0;
+          const obsPct = (obs / state.simTotal) * 100;
+          const diff = obsPct - ph.pct;
+          const sign = diff >= 0 ? '+' : '';
+          html +=
+            '<div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] px-2.5 py-2 flex flex-wrap items-center justify-between gap-1 text-xs">' +
+            '<span class="font-semibold text-[var(--foreground)]">' + ph.label + '</span>' +
+            '<span class="font-mono text-[var(--foreground)]">' + obs + ' / ' + state.simTotal + ' (' + obsPct.toFixed(1) + '%) ' +
+            '<span class="text-[var(--muted-foreground)]">vs ' + ph.pct.toFixed(1) + '% (' + sign + diff.toFixed(1) + '%)</span></span>' +
+            '</div>';
+        });
+        html += '<p class="text-xs text-[var(--muted-foreground)] pt-1">Notice how individual batches wiggle around the theoretical % by chance—click <strong>+100 More</strong> to watch larger samples converge closer to Mendel\u2019s prediction!</p>';
+        html += '</div>';
+        wrap.innerHTML = html;
+      }
+
+      function runOffspringDraws(count) {
+        const result = computePunnett(state.punnettMode, state.p1, state.p2);
+        for (let i = 0; i < count; i++) {
+          const pick = result.cells[Math.floor(Math.random() * result.cells.length)];
+          state.simCounts[pick.pheno.label] = (state.simCounts[pick.pheno.label] || 0) + 1;
+        }
+        state.simTotal += count;
+        renderPunnettSimResults(result);
+      }
+
+      document.querySelectorAll('.punnett-mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.punnettMode = btn.getAttribute('data-punnett-mode');
+          const mode = PUNNETT_MODES[state.punnettMode];
+          state.p1 = mode.defaultP1;
+          state.p2 = mode.defaultP2;
+          resetPunnettSim();
+          populatePunnettSelectors();
+          renderPunnettLab();
+        });
+      });
+
+      document.getElementById('parent1-select').addEventListener('change', function (e) {
+        state.p1 = e.target.value;
+        resetPunnettSim();
+        renderPunnettLab();
+      });
+
+      document.getElementById('parent2-select').addEventListener('change', function (e) {
+        state.p2 = e.target.value;
+        resetPunnettSim();
+        renderPunnettLab();
+      });
+
+      function syncDihybridParents() {
+        state.p1 = document.getElementById('p1-trait1-select').value + document.getElementById('p1-trait2-select').value;
+        state.p2 = document.getElementById('p2-trait1-select').value + document.getElementById('p2-trait2-select').value;
+        resetPunnettSim();
+        renderPunnettLab();
+      }
+
+      ['p1-trait1-select', 'p1-trait2-select', 'p2-trait1-select', 'p2-trait2-select'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', syncDihybridParents);
+      });
+
+      document.querySelectorAll('.dihybrid-preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const pair = btn.getAttribute('data-dihybrid-preset').split('|');
+          state.p1 = pair[0];
+          state.p2 = pair[1];
+          resetPunnettSim();
+          populatePunnettSelectors();
+          renderPunnettLab();
+        });
+      });
+
+      document.getElementById('punnett-sim-btn').addEventListener('click', function () {
+        resetPunnettSim();
+        runOffspringDraws(100);
+      });
+
+      document.getElementById('punnett-sim-more-btn').addEventListener('click', function () {
+        runOffspringDraws(100);
+      });
+
+      document.getElementById('punnett-sim-reset-btn').addEventListener('click', function () {
+        resetPunnettSim();
+        renderPunnettLab();
+      });
+
+      // =======================================================================
+      // 9. TAB 3 RENDERING & HANDLERS (EVOLUTION & DRIFT)
+      // =======================================================================
+      function renderEvoControls() {
+        // Scenarios
+        const scenWrap = document.getElementById('evo-scenarios');
+        scenWrap.innerHTML = '';
+        EVO_SCENARIOS.forEach(function (sc) {
+          const active = state.evo.scenarioId === sc.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = sc.label;
+          btn.className = active
+            ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+          btn.addEventListener('click', function () {
+            state.evo.scenarioId = sc.id;
+            state.evo.p0 = sc.p0;
+            state.evo.N = sc.N;
+            state.evo.wAA = sc.wAA;
+            state.evo.wAa = sc.wAa;
+            state.evo.waa = sc.waa;
+            state.evo.bottleneck = sc.bottleneck;
+            runAndRenderEvo();
+          });
+          scenWrap.appendChild(btn);
+        });
+
+        // N buttons
+        const nWrap = document.getElementById('evo-n-buttons');
+        nWrap.innerHTML = '';
+        EVO_N_VALUES.forEach(function (nVal) {
+          const active = state.evo.N === nVal;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'N = ' + nVal;
+          btn.className = active
+            ? 'px-2.5 py-1 rounded-md text-xs font-mono font-semibold border cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'px-2.5 py-1 rounded-md text-xs font-mono font-semibold border cursor-pointer bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+          btn.addEventListener('click', function () {
+            state.evo.scenarioId = 'custom';
+            state.evo.N = nVal;
+            runAndRenderEvo();
+          });
+          nWrap.appendChild(btn);
+        });
+
+        // Sync inputs & readouts
+        const p = state.evo.p0;
+        const q = 1 - p;
+        document.getElementById('evo-p-slider').value = p.toFixed(2);
+        document.getElementById('evo-pq-readout').textContent = 'p = ' + p.toFixed(2) + '  |  q = ' + q.toFixed(2);
+        document.getElementById('evo-n-readout').textContent = 'N = ' + state.evo.N;
+        document.getElementById('evo-bottleneck-toggle').checked = state.evo.bottleneck;
+
+        document.getElementById('evo-waa-dom').value = state.evo.wAA.toFixed(2);
+        document.getElementById('evo-waa-dom-val').textContent = state.evo.wAA.toFixed(2);
+        document.getElementById('evo-waa-het').value = state.evo.wAa.toFixed(2);
+        document.getElementById('evo-waa-het-val').textContent = state.evo.wAa.toFixed(2);
+        document.getElementById('evo-waa-rec').value = state.evo.waa.toFixed(2);
+        document.getElementById('evo-waa-rec-val').textContent = state.evo.waa.toFixed(2);
+        document.getElementById('evo-show-genotypes').checked = state.evo.showGenotypes;
+
+        // Starting Hardy-Weinberg cards
+        document.getElementById('hw-p2').textContent = (p * p * 100).toFixed(1) + '%';
+        document.getElementById('hw-2pq').textContent = (2 * p * q * 100).toFixed(1) + '%';
+        document.getElementById('hw-q2').textContent = (q * q * 100).toFixed(1) + '%';
+      }
+
+      function renderEvoChart() {
+        const run = state.evoRun;
+        if (!run) return;
+        const history = run.history;
+
+        const W = 680;
+        const H = 310;
+        const padL = 62;
+        const padR = 24;
+        const padT = 22;
+        const padB = 50;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        function xOf(gen) { return padL + (gen / 50) * plotW; }
+        function yOf(val) { return padT + (1 - val) * plotH; }
+
+        function buildPath(key) {
+          return history.map(function (pt, idx) {
+            return (idx === 0 ? 'M' : 'L') + xOf(pt.gen).toFixed(1) + ',' + yOf(pt[key]).toFixed(1);
+          }).join(' ');
+        }
+
+        let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto block" role="img" aria-label="Allele and genotype frequencies over 50 generations">';
+
+        // Bottleneck shaded band
+        if (state.evo.bottleneck) {
+          const bx1 = xOf(15);
+          const bx2 = xOf(19);
+          svg += '<rect x="' + bx1.toFixed(1) + '" y="' + padT + '" width="' + (bx2 - bx1).toFixed(1) + '" height="' + plotH + '" fill="var(--warning)" fill-opacity="0.16" />';
+          svg += '<text x="' + ((bx1 + bx2) / 2).toFixed(1) + '" y="' + (padT + 16) + '" text-anchor="middle" font-size="13" font-weight="600" fill="var(--warning)">Bottleneck (N=10)</text>';
+        }
+
+        // Horizontal gridlines & Y ticks
+        [0, 0.25, 0.5, 0.75, 1.0].forEach(function (tick) {
+          const y = yOf(tick);
+          svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-width="1" stroke-dasharray="' + (tick === 0 || tick === 1 ? '0' : '4 4') + '" opacity="0.65" />';
+          svg += '<text x="' + (padL - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="13" fill="var(--muted-foreground)">' + tick.toFixed(2) + '</text>';
+        });
+
+        // Vertical X ticks
+        [0, 10, 20, 30, 40, 50].forEach(function (gen) {
+          const x = xOf(gen);
+          svg += '<line x1="' + x.toFixed(1) + '" y1="' + padT + '" x2="' + x.toFixed(1) + '" y2="' + (H - padB) + '" stroke="var(--border)" stroke-width="1" opacity="0.35" />';
+          svg += '<text x="' + x.toFixed(1) + '" y="' + (H - padB + 21) + '" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">' + gen + '</text>';
+        });
+
+        // Axes border
+        svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="var(--border)" stroke-width="1.5" />';
+        svg += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="var(--border)" stroke-width="1.5" />';
+
+        // Starting p0 reference line
+        const yP0 = yOf(state.evo.p0);
+        svg += '<line x1="' + padL + '" y1="' + yP0.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yP0.toFixed(1) + '" stroke="var(--chart-1)" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.5" />';
+
+        // Heterozygote advantage equilibrium p* reference line (if overdominance)
+        const s1 = 1 - state.evo.wAA;
+        const s2 = 1 - state.evo.waa;
+        const isHetAdv = state.evo.wAa > state.evo.wAA && state.evo.wAa > state.evo.waa && (s1 + s2) > 0;
+        if (isHetAdv) {
+          const pStar = (state.evo.wAa - state.evo.waa) / ((state.evo.wAa - state.evo.wAA) + (state.evo.wAa - state.evo.waa));
+          const yStar = yOf(pStar);
+          svg += '<line x1="' + padL + '" y1="' + yStar.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yStar.toFixed(1) + '" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8" />';
+          svg += '<text x="' + (W - padR - 4) + '" y="' + (yStar - 6).toFixed(1) + '" text-anchor="end" font-size="13" font-weight="600" fill="var(--success)">Balance p* = ' + pStar.toFixed(2) + '</text>';
+        }
+
+        // Genotype curves
+        if (state.evo.showGenotypes) {
+          svg += '<path d="' + buildPath('AA') + '" fill="none" stroke="var(--chart-2)" stroke-width="1.9" opacity="0.85" />';
+          svg += '<path d="' + buildPath('Aa') + '" fill="none" stroke="var(--chart-3)" stroke-width="1.9" opacity="0.85" />';
+          svg += '<path d="' + buildPath('aa') + '" fill="none" stroke="var(--chart-4)" stroke-width="1.9" opacity="0.85" />';
+        }
+
+        // Allele A frequency curve (highlighted)
+        svg += '<path d="' + buildPath('p') + '" fill="none" stroke="var(--chart-1)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />';
+
+        // End dot for p
+        const last = run.finalPoint;
+        svg += '<circle cx="' + xOf(last.gen).toFixed(1) + '" cy="' + yOf(last.p).toFixed(1) + '" r="4.5" fill="var(--chart-1)" stroke="var(--card)" stroke-width="2" />';
+
+        // Axis labels (>= 12px)
+        svg += '<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="14" font-weight="600" fill="var(--foreground)">Generation (0 to 50)</text>';
+        svg += '<text x="18" y="' + (padT + plotH / 2).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="600" fill="var(--foreground)" transform="rotate(-90 18 ' + (padT + plotH / 2).toFixed(1) + ')">Frequency (0.0 to 1.0)</text>';
+        svg += '</svg>';
+
+        document.getElementById('evo-chart-container').innerHTML = svg;
+
+        // Plain-English takeaway
+        const box = document.getElementById('evo-takeaway-box');
+        const badge = document.getElementById('evo-outcome-badge');
+        const stats = document.getElementById('evo-final-stats');
+        const text = document.getElementById('evo-takeaway-text');
+
+        const pStart = state.evo.p0;
+        const pEnd = last.p;
+        const delta = pEnd - pStart;
+        const isNeutral = state.evo.wAA === state.evo.wAa && state.evo.wAa === state.evo.waa;
+
+        stats.textContent = 'Gen 50: p = ' + pEnd.toFixed(2) + ' | AA ' + (last.AA * 100).toFixed(0) + '% | Aa ' + (last.Aa * 100).toFixed(0) + '% | aa ' + (last.aa * 100).toFixed(0) + '%';
+
+        const selectionFavoredA = state.evo.wAA >= state.evo.wAa && state.evo.wAA > state.evo.waa;
+        const eqFitStr = state.evo.wAA.toFixed(2);
+
+        if (run.fixedAt !== null) {
+          box.className = 'rounded-lg border p-3.5 space-y-1 surface-tint-1';
+          badge.textContent = 'Allele A Fixed at Generation ' + run.fixedAt;
+          let fixReason;
+          if (isNeutral) {
+            fixReason = 'Even with equal fitness (' + eqFitStr + '), random genetic drift in a finite population can completely eliminate an allele.';
+          } else if (selectionFavoredA) {
+            fixReason = 'Natural selection favored allele A strongly enough to drive it to fixation.';
+          } else {
+            fixReason = 'Random genetic drift drove allele A to fixation even though selection did not purely favor AA (wAA = ' + state.evo.wAA.toFixed(2) + ', wAa = ' + state.evo.wAa.toFixed(2) + ', waa = ' + state.evo.waa.toFixed(2) + ')!';
+          }
+          text.textContent = 'Allele A reached 100% (p = 1.00) by Generation ' + run.fixedAt + ', permanently pushing allele a out of the gene pool! ' + fixReason;
+        } else if (run.lostAt !== null) {
+          box.className = 'rounded-lg border p-3.5 space-y-1 surface-error';
+          badge.textContent = 'Allele A Lost at Generation ' + run.lostAt;
+          text.textContent = 'Allele A vanished (p = 0.00) by Generation ' + run.lostAt + '! Once an allele is lost, only new mutations or migration (gene flow) can ever bring it back.';
+        } else if (isHetAdv) {
+          const pStar = (state.evo.wAa - state.evo.waa) / ((state.evo.wAa - state.evo.wAA) + (state.evo.wAa - state.evo.waa));
+          box.className = 'rounded-lg border p-3.5 space-y-1 surface-success';
+          badge.textContent = 'Balancing Selection (Heterozygote Advantage)';
+          text.textContent = 'Because heterozygotes (Aa) have the highest fitness (wAa = ' + state.evo.wAa.toFixed(2) + '), natural selection pulls allele A toward a stable balance near p* \u2248 ' + pStar.toFixed(2) + ' (currently ' + pEnd.toFixed(2) + '). That is how the sickle-cell allele stays common in malaria zones!';
+        } else if (!isNeutral) {
+          box.className = 'rounded-lg border p-3.5 space-y-1 surface-primary';
+          badge.textContent = 'Natural Selection at Work';
+          text.textContent = 'Unequal fitness shifted allele A from p = ' + pStart.toFixed(2) + ' to p = ' + pEnd.toFixed(2) + ' (' + (delta >= 0 ? '+' : '') + delta.toFixed(2) + ') over 50 generations. Click "Re-run / New Roll" to see how directional selection consistently pushes in the same direction!';
+        } else if (state.evo.bottleneck) {
+          box.className = 'rounded-lg border p-3.5 space-y-1 surface-warning';
+          badge.textContent = 'Bottleneck Effect (Chance Shift)';
+          text.textContent = 'Notice the sharp wobble during Generations 15\u201319 when the population crashed to N = 10! Even after rebounding to N = ' + state.evo.N + ', the gene pool stays near its new post-crash frequency (p = ' + pEnd.toFixed(2) + ').';
+        } else if (state.evo.N >= 500 && Math.abs(delta) < 0.08) {
+          box.className = 'rounded-lg border p-3.5 space-y-1 surface-success';
+          badge.textContent = 'Near Hardy-Weinberg Equilibrium';
+          text.textContent = 'With a large population (N = ' + state.evo.N + ') and equal fitness (' + eqFitStr + '), allele A stayed steady from p = ' + pStart.toFixed(2) + ' to p = ' + pEnd.toFixed(2) + '. Dominant alleles do NOT automatically take over without an evolutionary force!';
+        } else {
+          box.className = 'rounded-lg border p-3.5 space-y-1 surface-warning';
+          badge.textContent = 'Genetic Drift in Action';
+          text.textContent = 'All three genotypes had identical fitness (' + eqFitStr + '), yet pure sampling chance drifted allele A from p = ' + pStart.toFixed(2) + ' to p = ' + pEnd.toFixed(2) + '. Try lowering N to 20 and clicking "Re-run / New Roll" to watch drift swing wildly!';
+        }
+      }
+
+      function runAndRenderEvo() {
+        renderEvoControls();
+        state.evoRun = runEvolutionSim(state.evo);
+        renderEvoChart();
+      }
+
+      document.getElementById('evo-rerun-btn').addEventListener('click', runAndRenderEvo);
+
+      document.getElementById('evo-p-slider').addEventListener('input', function (e) {
+        state.evo.scenarioId = 'custom';
+        state.evo.p0 = parseFloat(e.target.value);
+        runAndRenderEvo();
+      });
+
+      document.getElementById('evo-waa-dom').addEventListener('input', function (e) {
+        state.evo.scenarioId = 'custom';
+        state.evo.wAA = parseFloat(e.target.value);
+        runAndRenderEvo();
+      });
+
+      document.getElementById('evo-waa-het').addEventListener('input', function (e) {
+        state.evo.scenarioId = 'custom';
+        state.evo.wAa = parseFloat(e.target.value);
+        runAndRenderEvo();
+      });
+
+      document.getElementById('evo-waa-rec').addEventListener('input', function (e) {
+        state.evo.scenarioId = 'custom';
+        state.evo.waa = parseFloat(e.target.value);
+        runAndRenderEvo();
+      });
+
+      document.getElementById('evo-bottleneck-toggle').addEventListener('change', function (e) {
+        state.evo.scenarioId = 'custom';
+        state.evo.bottleneck = e.target.checked;
+        runAndRenderEvo();
+      });
+
+      document.getElementById('evo-show-genotypes').addEventListener('change', function (e) {
+        state.evo.showGenotypes = e.target.checked;
+        renderEvoChart();
+      });
+
+      // =======================================================================
+      // 10. TAB 4 RENDERING & HANDLERS (MASTERY QUIZ & FLASHCARDS)
+      // =======================================================================
+      function setMasteryView(view) {
+        state.masteryView = view;
+        document.querySelectorAll('.mastery-subtab-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-mastery-view') === view;
+          btn.className = active
+            ? 'mastery-subtab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'mastery-subtab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+        });
+        document.getElementById('mastery-quiz-view').classList.toggle('hidden', view !== 'quiz');
+        document.getElementById('mastery-cards-view').classList.toggle('hidden', view !== 'cards');
+      }
+
+      document.querySelectorAll('.mastery-subtab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMasteryView(btn.getAttribute('data-mastery-view'));
+        });
+      });
+
+      function renderQuiz() {
+        const idx = state.quizIndex;
+        const q = QUIZ_QUESTIONS[idx];
+        const chosen = state.quizAnswers[idx];
+
+        let answeredCount = 0;
+        let correctCount = 0;
+        state.quizAnswers.forEach(function (ans, i) {
+          if (ans !== null) {
+            answeredCount++;
+            if (ans === QUIZ_QUESTIONS[i].answer) correctCount++;
+          }
+        });
+
+        document.getElementById('quiz-progress-label').textContent = 'Question ' + (idx + 1) + ' of ' + QUIZ_QUESTIONS.length;
+        document.getElementById('quiz-score-label').textContent = 'Score: ' + correctCount + ' / ' + answeredCount + ' answered';
+        document.getElementById('quiz-progress-bar').style.width = (((idx + 1) / QUIZ_QUESTIONS.length) * 100) + '%';
+
+        // Question dots
+        const dotsWrap = document.getElementById('quiz-dots');
+        dotsWrap.innerHTML = '';
+        QUIZ_QUESTIONS.forEach(function (item, i) {
+          const ans = state.quizAnswers[i];
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.textContent = String(i + 1);
+          let cls = 'w-7 h-7 rounded-md text-xs font-mono font-semibold border cursor-pointer ';
+          if (ans === null) {
+            cls += (i === idx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--card-border)]');
+          } else if (ans === item.answer) {
+            cls += 'surface-success text-[var(--foreground)]' + (i === idx ? ' ring-mutated' : '');
+          } else {
+            cls += 'surface-error text-[var(--foreground)]' + (i === idx ? ' ring-mutated' : '');
+          }
+          dot.className = cls;
+          dot.addEventListener('click', function () {
+            state.quizIndex = i;
+            state.quizHintOpen = false;
+            renderQuiz();
+          });
+          dotsWrap.appendChild(dot);
+        });
+
+        // Question details
+        document.getElementById('quiz-topic-badge').textContent = q.topic;
+        document.getElementById('quiz-question-text').textContent = q.question;
+
+        const hintBox = document.getElementById('quiz-hint-box');
+        const hintBtn = document.getElementById('quiz-hint-btn');
+        if (state.quizHintOpen) {
+          hintBox.classList.remove('hidden');
+          hintBox.innerHTML = '<strong>Hint:</strong> ' + q.hint;
+          hintBtn.textContent = 'Hide Hint';
+        } else {
+          hintBox.classList.add('hidden');
+          hintBtn.textContent = 'Need a Hint?';
+        }
+
+        // Options
+        const optWrap = document.getElementById('quiz-options');
+        optWrap.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'w-full text-left px-3.5 py-3 rounded-xl border text-xs sm:text-sm flex items-start gap-3 transition-colors ';
+          if (chosen === null) {
+            cls += 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer';
+          } else if (optIdx === q.answer) {
+            cls += 'surface-success text-[var(--foreground)] font-semibold';
+          } else if (optIdx === chosen) {
+            cls += 'surface-error text-[var(--foreground)]';
+          } else {
+            cls += 'bg-[var(--content)] border-[var(--card-border)] text-[var(--muted-foreground)] opacity-75';
+          }
+          btn.className = cls;
+          btn.disabled = chosen !== null;
+          btn.innerHTML =
+            '<span class="w-6 h-6 rounded-md bg-[var(--card)] border border-[var(--border)] flex items-center justify-center font-mono text-xs font-bold shrink-0 text-[var(--foreground)]">' + letters[optIdx] + '</span>' +
+            '<span class="leading-snug pt-0.5">' + optText + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.quizAnswers[idx] !== null) return;
+            state.quizAnswers[idx] = optIdx;
+            renderQuiz();
+          });
+          optWrap.appendChild(btn);
+        });
+
+        // Feedback box
+        const fbBox = document.getElementById('quiz-feedback-box');
+        const fbTitle = document.getElementById('quiz-feedback-title');
+        const fbExp = document.getElementById('quiz-feedback-explanation');
+        if (chosen !== null) {
+          const isRight = chosen === q.answer;
+          fbBox.className = 'rounded-lg border p-3.5 space-y-1 ' + (isRight ? 'surface-success' : 'surface-error');
+          fbTitle.className = 'text-xs sm:text-sm font-bold ' + (isRight ? 'text-[var(--success)]' : 'text-[var(--error)]');
+          fbTitle.textContent = isRight ? 'Spot on! Why this works:' : 'Good try! The right answer is ' + letters[q.answer] + ':';
+          fbExp.textContent = q.explanation;
+        } else {
+          fbBox.className = 'hidden';
+        }
+
+        // Prev / Next buttons
+        document.getElementById('quiz-prev-btn').disabled = idx === 0;
+        const nextBtn = document.getElementById('quiz-next-btn');
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? 'Finish & Review' : 'Next \u2192';
+
+        // Topic Mastery Tracker
+        const chapterGroups = [
+          { key: 'Ch. 1', label: 'Ch. 1: DNA & Chromosomes' },
+          { key: 'Ch. 2', label: 'Ch. 2: Copying & Reading DNA' },
+          { key: 'Ch. 3', label: 'Ch. 3: Mendelian Inheritance' },
+          { key: 'Ch. 4', label: 'Ch. 4: Beyond Mendel' },
+          { key: 'Ch. 5', label: 'Ch. 5: Mutations & Variation' },
+          { key: 'Ch. 6', label: 'Ch. 6: Population & Evolution' },
+          { key: 'Ch. 7', label: 'Ch. 7: Biotech & CRISPR' }
+        ];
+        const topicGrid = document.getElementById('quiz-topic-grid');
+        topicGrid.innerHTML = '';
+        chapterGroups.forEach(function (grp) {
+          let total = 0, ans = 0, ok = 0;
+          QUIZ_QUESTIONS.forEach(function (item, i) {
+            if (item.topic.indexOf(grp.key) === 0) {
+              total++;
+              if (state.quizAnswers[i] !== null) {
+                ans++;
+                if (state.quizAnswers[i] === item.answer) ok++;
+              }
+            }
+          });
+          const card = document.createElement('div');
+          const statusClass = ans === 0 ? 'bg-[var(--content)] border-[var(--card-border)]' : (ok === total ? 'surface-success' : 'surface-warning');
+          card.className = 'rounded-lg border p-2.5 space-y-1 ' + statusClass;
+          card.innerHTML =
+            '<div class="text-xs font-semibold text-[var(--foreground)]">' + grp.label + '</div>' +
+            '<div class="text-xs font-mono text-[var(--muted-foreground)]">' + ok + ' / ' + total + ' mastered (' + ans + ' answered)</div>';
+          topicGrid.appendChild(card);
+        });
+
+        const banner = document.getElementById('quiz-summary-banner');
+        if (answeredCount === QUIZ_QUESTIONS.length) {
+          const pct = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+          banner.textContent = 'Quiz complete! You scored ' + correctCount + ' / ' + QUIZ_QUESTIONS.length + ' (' + pct + '%). ' +
+            (pct >= 85 ? 'Outstanding genetics mastery, Ryan!' : 'Awesome progress—review any highlighted chapters above and try again!');
+        } else {
+          banner.textContent = answeredCount + ' of ' + QUIZ_QUESTIONS.length + ' questions answered so far. Jump to any question using the numbered buttons above.';
+        }
+      }
+
+      document.getElementById('quiz-hint-btn').addEventListener('click', function () {
+        state.quizHintOpen = !state.quizHintOpen;
+        renderQuiz();
+      });
+
+      document.getElementById('quiz-prev-btn').addEventListener('click', function () {
+        if (state.quizIndex > 0) {
+          state.quizIndex--;
+          state.quizHintOpen = false;
+          renderQuiz();
+        }
+      });
+
+      document.getElementById('quiz-next-btn').addEventListener('click', function () {
+        if (state.quizIndex < QUIZ_QUESTIONS.length - 1) {
+          state.quizIndex++;
+          state.quizHintOpen = false;
+          renderQuiz();
+        } else {
+          document.getElementById('quiz-topic-tracker').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      document.getElementById('quiz-summary-btn').addEventListener('click', function () {
+        document.getElementById('quiz-topic-tracker').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      document.getElementById('quiz-restart-btn').addEventListener('click', function () {
+        state.quizIndex = 0;
+        state.quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+        state.quizHintOpen = false;
+        renderQuiz();
+      });
+
+      // Flashcards Logic
+      const FC_CATEGORIES = ['All', 'Molecular', 'Inheritance', 'Mutations', 'Evolution', 'Biotech'];
+
+      function getFilteredFlashcardIndices() {
+        return state.fcOrder.filter(function (origIdx) {
+          return state.fcCategory === 'All' || FLASHCARDS[origIdx].category === state.fcCategory;
+        });
+      }
+
+      function renderFlashcards() {
+        // Category filter buttons
+        const catWrap = document.getElementById('fc-category-filters');
+        catWrap.innerHTML = '';
+        FC_CATEGORIES.forEach(function (cat) {
+          const count = cat === 'All'
+            ? FLASHCARDS.length
+            : FLASHCARDS.filter(function (c) { return c.category === cat; }).length;
+          const active = state.fcCategory === cat;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = cat + ' (' + count + ')';
+          btn.className = active
+            ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+          btn.addEventListener('click', function () {
+            state.fcCategory = cat;
+            state.fcIndex = 0;
+            state.fcFlipped = false;
+            renderFlashcards();
+          });
+          catWrap.appendChild(btn);
+        });
+
+        const filtered = getFilteredFlashcardIndices();
+        if (state.fcIndex >= filtered.length) state.fcIndex = 0;
+        const origIdx = filtered[state.fcIndex];
+        const card = FLASHCARDS[origIdx];
+        const isKnown = !!state.fcKnown[origIdx];
+
+        const knownTotal = Object.keys(state.fcKnown).filter(function (k) { return state.fcKnown[k]; }).length;
+        document.getElementById('fc-known-count').textContent = 'Mastered: ' + knownTotal + ' / ' + FLASHCARDS.length;
+        document.getElementById('fc-cat-badge').textContent = card.category + (isKnown ? ' \u2022 Mastered' : '');
+        document.getElementById('fc-side-badge').textContent = state.fcFlipped ? 'Definition & Example (Back)' : 'Key Term (Front)';
+        document.getElementById('fc-counter').textContent = 'Card ' + (state.fcIndex + 1) + ' of ' + filtered.length;
+        document.getElementById('fc-flip-cue').textContent = state.fcFlipped ? 'Click card to flip back to term' : 'Click card or press Flip to reveal definition';
+
+        const cardEl = document.getElementById('fc-card');
+        cardEl.className = 'flashcard-inner rounded-2xl p-6 sm:p-8 min-h-[260px] flex flex-col justify-between cursor-pointer select-none border-2 ' +
+          (state.fcFlipped ? 'bg-[var(--content)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]');
+
+        const body = document.getElementById('fc-body');
+        if (!state.fcFlipped) {
+          body.innerHTML =
+            '<div class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">' + card.term + '</div>' +
+            '<p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md mx-auto">Test yourself first: try explaining this concept out loud in your own words, then flip to check!</p>';
+        } else {
+          body.innerHTML =
+            '<div class="text-sm sm:text-base font-semibold text-[var(--foreground)] max-w-2xl mx-auto leading-relaxed">' + card.definition + '</div>' +
+            '<div class="rounded-lg border surface-primary p-3 text-xs sm:text-sm text-[var(--foreground)] max-w-2xl mx-auto text-left leading-relaxed">' + card.example + '</div>';
+        }
+
+        const knownBtn = document.getElementById('fc-known-btn');
+        knownBtn.textContent = isKnown ? 'Mastered \u2713' : 'Mark Mastered';
+        knownBtn.className = isKnown
+          ? 'px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer surface-success text-[var(--foreground)]'
+          : 'px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+      }
+
+      function flipCard() {
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcards();
+      }
+
+      document.getElementById('fc-card').addEventListener('click', flipCard);
+      document.getElementById('fc-card').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+      document.getElementById('fc-flip-btn').addEventListener('click', flipCard);
+
+      document.getElementById('fc-prev-btn').addEventListener('click', function () {
+        const filtered = getFilteredFlashcardIndices();
+        state.fcIndex = (state.fcIndex - 1 + filtered.length) % filtered.length;
+        state.fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById('fc-next-btn').addEventListener('click', function () {
+        const filtered = getFilteredFlashcardIndices();
+        state.fcIndex = (state.fcIndex + 1) % filtered.length;
+        state.fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById('fc-shuffle-btn').addEventListener('click', function () {
+        for (let i = state.fcOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = state.fcOrder[i];
+          state.fcOrder[i] = state.fcOrder[j];
+          state.fcOrder[j] = tmp;
+        }
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById('fc-known-btn').addEventListener('click', function () {
+        const filtered = getFilteredFlashcardIndices();
+        const origIdx = filtered[state.fcIndex];
+        state.fcKnown[origIdx] = !state.fcKnown[origIdx];
+        renderFlashcards();
+      });
+
+      // =======================================================================
+      // 11. INITIALIZE ALL 4 MODULES
+      // =======================================================================
+      setActiveTab('dna');
+      renderDnaLab();
+      populatePunnettSelectors();
+      renderPunnettLab();
+      runAndRenderEvo();
+      setMasteryView('quiz');
+      renderQuiz();
+      renderFlashcards();
+    })();
+  </script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="genetics"></script>
+</body>
+</html>

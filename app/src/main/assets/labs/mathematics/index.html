@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Mathematics Atlas — for Ryan</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Local offline KaTeX -->
+  <link
+    rel="stylesheet"
+    href="../../site/vendor/katex/katex.min.css"
+  />
+  <script
+    src="../../site/vendor/katex/katex.min.js"
+    onload="window.onKatexLoaded && window.onKatexLoaded()"
+  ></script>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHomeBtn" type="button" title="Back to Grand Map">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-text">
+          <span class="brand-title">Mathematics Atlas</span>
+          <span class="brand-sub">for Ryan</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary Views">
+        <button class="nav-tab active" data-view="map" type="button">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>Grand Map</span>
+        </button>
+        <button class="nav-tab" data-view="reader" type="button">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Reader</span>
+        </button>
+        <button class="nav-tab" data-view="labs" type="button">
+          <span class="nav-icon" aria-hidden="true">⌬</span>
+          <span>Math Labs</span>
+        </button>
+        <button class="nav-tab" data-view="search" type="button">
+          <span class="nav-icon" aria-hidden="true">⌕</span>
+          <span>Symbols &amp; Search</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" id="headerProgressPill" title="Mastered chapters">
+          <span class="progress-pill-dot"></span>
+          <span id="headerProgressText">0 / 0 mastered</span>
+        </div>
+        <button
+          class="icon-btn"
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Switch between Warm Paper and Calm Dark theme"
+        >
+          <span id="themeIcon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="appMain">
+    <!-- ==================== VIEW 1: GRAND MAP ==================== -->
+    <section class="view active" id="view-map" aria-label="Grand Map Overview">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="eyebrow">All of Mathematics, Calmly Connected</div>
+            <h1>Welcome to Your Mathematics Atlas, Ryan</h1>
+            <p class="hero-lead">
+              Every advanced branch of mathematics grows out of simpler foundations.
+              Take it one chapter at a time, explore the live visual labs whenever a concept feels abstract,
+              and follow the map below at your own rhythm.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="continueBtn" type="button">Start Volume 01</button>
+              <button class="btn btn-secondary" id="openLabsHeroBtn" type="button">Open Interactive Labs</button>
+              <button class="btn btn-ghost" id="openGlossaryHeroBtn" type="button">Symbol Decoder</button>
+            </div>
+          </div>
+
+          <div class="hero-progress-panel">
+            <div class="progress-header">
+              <span class="progress-label">Overall Mastery</span>
+              <span class="progress-pct" id="mapProgressPct">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mapProgressTrack">
+              <div class="progress-fill" id="mapProgressFill" style="width: 0%"></div>
+            </div>
+            <p class="progress-caption" id="mapProgressCaption">0 of 0 chapters mastered · Progress saves automatically on this device.</p>
+
+            <div class="pillar-legend">
+              <div class="legend-item"><span class="swatch pillar-foundations"></span>Foundations &amp; Algebra</div>
+              <div class="legend-item"><span class="swatch pillar-geometry"></span>Geometry &amp; Space</div>
+              <div class="legend-item"><span class="swatch pillar-analysis"></span>Change &amp; Analysis</div>
+              <div class="legend-item"><span class="swatch pillar-logic"></span>Logic, Uncertainty &amp; Frontiers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Path Selector -->
+        <div class="section-bar">
+          <div>
+            <h2>Interactive Dependency Map</h2>
+            <p class="section-sub">Hover any volume to highlight its prerequisites and what it unlocks. Click any node to open it.</p>
+          </div>
+          <div class="path-selector" id="studyPathSelector" role="group" aria-label="Study Path Filter">
+            <button class="pill-btn active" data-path="all" type="button">All 10 Volumes</button>
+            <button class="pill-btn" data-path="junior-high" type="button">Junior High</button>
+            <button class="pill-btn" data-path="high-school" type="button">High School</button>
+            <button class="pill-btn" data-path="university" type="button">University</button>
+            <button class="pill-btn" data-path="explorer" type="button">Explorer</button>
+          </div>
+        </div>
+
+        <div class="path-note" id="studyPathNote">
+          <strong>Complete Atlas:</strong> All 10 volumes from arithmetic to the modern frontiers of mathematics.
+        </div>
+
+        <div class="map-canvas-card">
+          <div class="map-svg-wrap" id="dependencyMapContainer">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Volume Grid -->
+        <div class="section-bar" style="margin-top: 2rem;">
+          <div>
+            <h2>All 10 Volumes</h2>
+            <p class="section-sub">Each volume breaks down into short, self-contained chapters with hints, solutions, and linked labs.</p>
+          </div>
+          <div class="pillar-filter" id="pillarFilter" role="group" aria-label="Filter by Pillar">
+            <button class="pill-btn active" data-pillar="all" type="button">All Pillars</button>
+            <button class="pill-btn" data-pillar="foundations" type="button">Foundations</button>
+            <button class="pill-btn" data-pillar="geometry" type="button">Geometry</button>
+            <button class="pill-btn" data-pillar="analysis" type="button">Change</button>
+            <button class="pill-btn" data-pillar="logic" type="button">Logic &amp; Frontiers</button>
+          </div>
+        </div>
+
+        <div class="volume-grid" id="volumeGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: BITE-SIZED READER ==================== -->
+    <section class="view" id="view-reader" aria-label="Bite-Sized Curriculum Reader">
+      <div class="reader-layout" id="readerLayout">
+        <aside class="reader-sidebar" id="readerSidebar" aria-label="Volumes and Chapters">
+          <div class="sidebar-header">
+            <span class="sidebar-title">Curriculum</span>
+            <button class="icon-btn small" id="closeSidebarBtn" type="button" title="Collapse sidebar" aria-label="Collapse sidebar">✕</button>
+          </div>
+          <div class="sidebar-scroll" id="sidebarContent">
+            <!-- Populated by app.js -->
+          </div>
+        </aside>
+
+        <div class="reader-stage">
+          <div class="reader-toolbar">
+            <div class="reader-toolbar-left">
+              <button class="btn btn-ghost small" id="toggleSidebarBtn" type="button" title="Toggle volume list">
+                ☰ Contents
+              </button>
+              <span class="reader-breadcrumb" id="readerBreadcrumb">Volume 01</span>
+            </div>
+
+            <div class="reader-toolbar-right">
+              <div class="stepper-toggle-wrap" title="Step through one section card at a time to avoid long pages">
+                <label class="switch-label">
+                  <input type="checkbox" id="stepperModeToggle" />
+                  <span class="switch-track"></span>
+                  <span class="switch-text">Bite-Size Stepper</span>
+                </label>
+              </div>
+              <div class="font-size-controls" aria-label="Text size">
+                <button class="icon-btn small" id="fontSmallerBtn" type="button" title="Smaller text">A−</button>
+                <button class="icon-btn small" id="fontLargerBtn" type="button" title="Larger text">A+</button>
+              </div>
+            </div>
+          </div>
+
+          <article class="reader-article" id="readerArticle">
+            <!-- Rendered dynamically by app.js -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: INTERACTIVE MATH LABS ==================== -->
+    <section class="view" id="view-labs" aria-label="Interactive Math Labs">
+      <div class="container">
+        <div class="labs-header">
+          <div>
+            <div class="eyebrow">Play Before You Memorize</div>
+            <h1>Interactive Mathematics Labs</h1>
+            <p class="section-sub">Drag points, change sliders, and watch abstract equations behave in real time.</p>
+          </div>
+        </div>
+
+        <div class="lab-tabs" id="labTabs" role="tablist" aria-label="Select Interactive Lab">
+          <button class="lab-tab active" data-lab="lab1" role="tab" type="button">
+            <span class="lab-num">Lab 1</span>
+            <span class="lab-name">Prime Sieve &amp; Mod Clock</span>
+            <span class="lab-vol">Vol 01 · 09</span>
+          </button>
+          <button class="lab-tab" data-lab="lab2" role="tab" type="button">
+            <span class="lab-num">Lab 2</span>
+            <span class="lab-name">Derivative &amp; Integral</span>
+            <span class="lab-vol">Vol 02 · 05</span>
+          </button>
+          <button class="lab-tab" data-lab="lab3" role="tab" type="button">
+            <span class="lab-num">Lab 3</span>
+            <span class="lab-name">Unit Circle &amp; Fourier</span>
+            <span class="lab-vol">Vol 03 · 08</span>
+          </button>
+          <button class="lab-tab" data-lab="lab4" role="tab" type="button">
+            <span class="lab-num">Lab 4</span>
+            <span class="lab-name">2D Matrix Transformer</span>
+            <span class="lab-vol">Vol 06</span>
+          </button>
+          <button class="lab-tab" data-lab="lab5" role="tab" type="button">
+            <span class="lab-num">Lab 5</span>
+            <span class="lab-name">CLT Dice Simulator</span>
+            <span class="lab-vol">Vol 07</span>
+          </button>
+          <button class="lab-tab" data-lab="lab6" role="tab" type="button">
+            <span class="lab-num">Lab 6</span>
+            <span class="lab-name">Chaos &amp; Euler Graphs</span>
+            <span class="lab-vol">Vol 04 · 08 · 09</span>
+          </button>
+        </div>
+
+        <div class="lab-stage" id="labStage">
+          <!-- Rendered dynamically by labs.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SYMBOLS & SEARCH ==================== -->
+    <section class="view" id="view-search" aria-label="Symbol Decoder and Instant Search">
+      <div class="container">
+        <div class="search-hero">
+          <div class="eyebrow">Never Get Stuck on a Strange Symbol</div>
+          <h1>Symbol Decoder &amp; Instant Search</h1>
+          <p class="section-sub">Search across all 10 volumes, every chapter, glossary definitions, and mathematical symbols.</p>
+
+          <div class="search-box-wrap">
+            <span class="search-box-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="globalSearchInput"
+              class="search-input"
+              placeholder="Try 'eigenvalue', 'integral', 'Bayes', 'prime', '∀', '∑', 'Euler'..."
+              autocomplete="off"
+            />
+            <button class="btn btn-ghost small" id="clearSearchBtn" type="button" hidden>Clear</button>
+          </div>
+
+          <div class="search-filters" id="searchFilters">
+            <button class="pill-btn active" data-scope="all" type="button">All Results</button>
+            <button class="pill-btn" data-scope="symbols" type="button">Symbols</button>
+            <button class="pill-btn" data-scope="terms" type="button">Glossary Terms</button>
+            <button class="pill-btn" data-scope="chapters" type="button">Chapters</button>
+            <button class="pill-btn" data-scope="cheatsheet" type="button">Full Glossary &amp; Cheatsheet</button>
+          </div>
+        </div>
+
+        <div id="searchResultsArea">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <span>Complete Mathematics for Ryan · Self-paced, offline-ready learning portal</span>
+      <span class="footer-status" id="mathEngineStatus">Math engine: Ready</span>
+    </div>
+  </footer>
+
+  <!-- Local scripts (no fetch / no ES modules -> 100% file:// compatible) -->
+  <script src="content-data.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="mathematics"></script>
+</body>
+</html>

@@ -1,0 +1,3685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systems Dynamics Playground — Ryan's Interactive Lab</title>
+  <link rel="stylesheet" href="./tailwind-offline.css" />
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    canvas { display: block; }
+    input[type="range"] { cursor: pointer; }
+    button { cursor: pointer; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+  </style>
+</head>
+<body class="bg-[var(--background,#f8fafc)] text-[var(--foreground,#0f172a)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 min-w-0">
+
+    <!-- Compact Friendly Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border,#e2e8f0)]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="9" width="16" height="8" rx="2"></rect>
+            <path d="M12 3v6"></path>
+            <path d="M9 6l3 3 3-3"></path>
+            <path d="M12 17v4"></path>
+            <path d="M9 19l3 2 3-2"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground,#0f172a)] truncate">
+            Systems Dynamics Playground
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">
+            Ryan's Interactive Lab &mdash; Play with stocks, flows, delays, loops, models &amp; math
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] text-[var(--muted-foreground,#475569)]">
+        <span class="w-2 h-2 rounded-full bg-[var(--success,#10b981)] inline-block"></span>
+        <span>6 Hands-On Labs</span>
+      </div>
+    </header>
+
+    <!-- Horizontally Scrollable Navigation Tabs -->
+    <nav aria-label="Lab Modules" class="overflow-x-auto whitespace-nowrap no-scrollbar -mx-1 px-1 pb-1">
+      <div class="inline-flex gap-2 min-w-full sm:min-w-0" role="tablist">
+        <button id="tab-btn-bathtub" role="tab" aria-selected="true" aria-controls="panel-bathtub" data-tab="bathtub"
+          class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors flex items-center gap-1.5 shrink-0">
+          <span>1. Bathtub Lab</span>
+        </button>
+        <button id="tab-btn-loops" role="tab" aria-selected="false" aria-controls="panel-loops" data-tab="loops"
+          class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors flex items-center gap-1.5 shrink-0">
+          <span>2. Loops &amp; Shower</span>
+        </button>
+        <button id="tab-btn-ecosystems" role="tab" aria-selected="false" aria-controls="panel-ecosystems" data-tab="ecosystems"
+          class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors flex items-center gap-1.5 shrink-0">
+          <span>3. Ecosystems</span>
+        </button>
+        <button id="tab-btn-viral" role="tab" aria-selected="false" aria-controls="panel-viral" data-tab="viral"
+          class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors flex items-center gap-1.5 shrink-0">
+          <span>4. Viral &amp; SIR</span>
+        </button>
+        <button id="tab-btn-euler" role="tab" aria-selected="false" aria-controls="panel-euler" data-tab="euler"
+          class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors flex items-center gap-1.5 shrink-0">
+          <span>5. Euler Math</span>
+        </button>
+        <button id="tab-btn-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" data-tab="quiz"
+          class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors flex items-center gap-1.5 shrink-0">
+          <span>6. Detective Quiz</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: BATHTUB LAB (STOCKS & FLOWS)                                   -->
+    <!-- ===================================================================== -->
+    <section id="panel-bathtub" role="tabpanel" aria-labelledby="tab-btn-bathtub" class="tab-panel active space-y-4">
+      <div class="rounded-xl px-4 py-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span class="font-bold text-[var(--primary,#2563eb)] uppercase tracking-wide text-xs">What to notice:</span>
+        <span class="text-[var(--foreground,#0f172a)]">
+          Try the <strong>Pulse Test</strong> &mdash; even while the faucet is turning <em>down</em>, the water keeps <em>rising</em> and peaks at the exact moment Inflow = Outflow!
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Controls Column -->
+        <div class="lg:col-span-4 space-y-4 min-w-0">
+          <!-- Presets & Playback Card -->
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-[var(--foreground,#0f172a)]">Controls &amp; Presets</h2>
+              <span id="bt-mode-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--secondary,#f1f5f9)] text-[var(--secondary-foreground,#1e293b)]">Manual</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button id="bt-play-btn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]">
+                Pause
+              </button>
+              <button id="bt-step-btn" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary,#f1f5f9)] text-[var(--secondary-foreground,#1e293b)] border border-[var(--border,#cbd5e1)]">
+                Step +0.5m
+              </button>
+              <button id="bt-reset-btn" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary,#f1f5f9)] text-[var(--secondary-foreground,#1e293b)] border border-[var(--border,#cbd5e1)]">
+                Reset
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border,#e2e8f0)] space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Quick Experiments</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+                <button id="bt-preset-pulse" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)] hover:border-[var(--primary,#2563eb)] transition-colors">
+                  Pulse Test (Classic Bathtub Trap!)
+                </button>
+                <button id="bt-preset-gravity" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)] hover:border-[var(--primary,#2563eb)] transition-colors">
+                  Gravity Balance (Self-Correcting Tub)
+                </button>
+                <button id="bt-preset-manual" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)] hover:border-[var(--primary,#2563eb)] transition-colors">
+                  Steady Fill (Manual Sandbox)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sliders Card -->
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-4">
+            <!-- Faucet Inflow -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-center text-xs">
+                <label for="bt-inflow" class="font-semibold text-[var(--foreground,#0f172a)]">Faucet Inflow</label>
+                <span id="bt-inflow-val" class="font-mono tabular-nums font-bold text-[var(--primary,#2563eb)]">10.0 L/min</span>
+              </div>
+              <input id="bt-inflow" type="range" min="0" max="20" step="0.5" value="10" class="w-full accent-[var(--primary,#2563eb)]" />
+              <p id="bt-pulse-hint" class="text-xs text-[var(--muted-foreground,#475569)] hidden">
+                Auto-controlled by Pulse Test (drag slider anytime to take manual control).
+              </p>
+            </div>
+
+            <!-- Drain Mode Switch -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--foreground,#0f172a)]">Drain Mode</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="bt-drain-const-btn" class="px-2.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
+                  Constant Flow
+                </button>
+                <button id="bt-drain-grav-btn" class="px-2.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
+                  Gravity Drain
+                </button>
+              </div>
+            </div>
+
+            <!-- Constant Drain Rate -->
+            <div id="bt-const-drain-wrap" class="space-y-1">
+              <div class="flex justify-between items-center text-xs">
+                <label for="bt-outflow" class="font-semibold text-[var(--foreground,#0f172a)]">Constant Drain Outflow</label>
+                <span id="bt-outflow-val" class="font-mono tabular-nums font-bold text-[var(--error,#ef4444)]">8.0 L/min</span>
+              </div>
+              <input id="bt-outflow" type="range" min="0" max="20" step="0.5" value="8" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+
+            <!-- Gravity Drain Factor -->
+            <div id="bt-grav-drain-wrap" class="space-y-1 hidden">
+              <div class="flex justify-between items-center text-xs">
+                <label for="bt-grav-k" class="font-semibold text-[var(--foreground,#0f172a)]">Drain Openness (Gravity)</label>
+                <span id="bt-grav-k-val" class="font-mono tabular-nums font-bold text-[var(--error,#ef4444)]">0.20 /min</span>
+              </div>
+              <input id="bt-grav-k" type="range" min="0.05" max="0.40" step="0.01" value="0.20" class="w-full accent-[var(--primary,#2563eb)]" />
+              <p class="text-xs text-[var(--muted-foreground,#475569)]">
+                Outflow = Openness &times; Water Level (deeper water pushes out faster!)
+              </p>
+            </div>
+
+            <!-- Initial Water -->
+            <div class="space-y-1 pt-2 border-t border-[var(--border,#e2e8f0)]">
+              <div class="flex justify-between items-center text-xs">
+                <label for="bt-initial" class="font-semibold text-[var(--foreground,#0f172a)]">Initial Water (resets tub)</label>
+                <span id="bt-initial-val" class="font-mono tabular-nums font-bold text-[var(--foreground,#0f172a)]">30 L</span>
+              </div>
+              <input id="bt-initial" type="range" min="0" max="100" step="5" value="30" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+          </div>
+
+          <!-- Live Readouts Grid -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div class="text-xs text-[var(--muted-foreground,#475569)]">Water Stock</div>
+              <div id="bt-read-stock" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">30.0 L</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div class="text-xs text-[var(--muted-foreground,#475569)]">Net Flow (In &minus; Out)</div>
+              <div id="bt-read-net" class="text-lg font-bold font-mono tabular-nums text-[var(--success,#10b981)]">+2.0 L/m</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div class="text-xs text-[var(--muted-foreground,#475569)]">Time Elapsed</div>
+              <div id="bt-read-time" class="text-base font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">0.0 min</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div class="text-xs text-[var(--muted-foreground,#475569)]">Status</div>
+              <div id="bt-read-status" class="text-xs sm:text-sm font-bold text-[var(--foreground,#0f172a)] mt-0.5">Rising</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visuals Column -->
+        <div class="lg:col-span-8 space-y-4 min-w-0">
+          <!-- Animated Bathtub Canvas -->
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm font-bold text-[var(--foreground,#0f172a)]">Live Bathtub View</h3>
+              <span id="bt-flow-summary" class="text-xs font-mono tabular-nums text-[var(--muted-foreground,#475569)]">In: 10.0 | Out: 8.0 L/min</span>
+            </div>
+            <div id="bt-tub-wrap" class="w-full min-w-0">
+              <canvas id="bt-tub-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Synchronized Flows + Stock Time-Series Canvas -->
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm font-bold text-[var(--foreground,#0f172a)]">Synchronized Flows &amp; Water Level Graph</h3>
+              <span class="text-xs text-[var(--muted-foreground,#475569)]">Top: Flows (L/min) &bull; Bottom: Stock (L)</span>
+            </div>
+            <div id="bt-chart-wrap" class="w-full min-w-0">
+              <canvas id="bt-chart-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: LOOPS & THE SCALDING SHOWER (FEEDBACK & DELAYS)                -->
+    <!-- ===================================================================== -->
+    <section id="panel-loops" role="tabpanel" aria-labelledby="tab-btn-loops" class="tab-panel space-y-4">
+      <div class="rounded-xl px-4 py-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span class="font-bold text-[var(--primary,#2563eb)] uppercase tracking-wide text-xs">What to notice:</span>
+        <span id="lp-mission-text" class="text-[var(--foreground,#0f172a)]">
+          In <strong>Hotel Shower</strong> mode, crank up <strong>Pipe Delay</strong> or <strong>Reaction Speed</strong> &mdash; watch a balancing loop turn from smooth comfort into wild hot-and-cold waves!
+        </span>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="flex flex-wrap gap-2">
+        <button id="lp-mode-snowball" data-lpmode="snowball" class="lp-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors">
+          (A) Reinforcing Snowball
+        </button>
+        <button id="lp-mode-thermostat" data-lpmode="thermostat" class="lp-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors">
+          (B) Cozy Thermostat
+        </button>
+        <button id="lp-mode-shower" data-lpmode="shower" class="lp-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors">
+          (C) Hotel Shower (Delay!)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Controls Column -->
+        <div class="lg:col-span-4 space-y-4 min-w-0">
+          <!-- Shower / Thermostat Controls -->
+          <div id="lp-temp-controls" class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="lp-ctrl-title" class="text-sm font-bold text-[var(--foreground,#0f172a)]">Shower Controls</h2>
+              <span id="lp-regime-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">Damped Wave</span>
+            </div>
+
+            <!-- Shower Presets -->
+            <div id="lp-shower-presets" class="grid grid-cols-3 gap-1.5">
+              <button id="lp-pre-smooth" class="px-2 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Smooth
+              </button>
+              <button id="lp-pre-damped" class="px-2 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Damped
+              </button>
+              <button id="lp-pre-wild" class="px-2 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Wild!
+              </button>
+            </div>
+
+            <!-- Target Temp -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="lp-target" class="font-semibold text-[var(--foreground,#0f172a)]">Target Temperature</label>
+                <span id="lp-target-val" class="font-mono tabular-nums font-bold text-[var(--success,#10b981)]">38&deg;C</span>
+              </div>
+              <input id="lp-target" type="range" min="20" max="48" step="1" value="38" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+
+            <!-- Reaction Aggressiveness (Gain) -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="lp-gain" class="font-semibold text-[var(--foreground,#0f172a)]">Reaction Aggressiveness (Gain)</label>
+                <span id="lp-gain-val" class="font-mono tabular-nums font-bold text-[var(--primary,#2563eb)]">0.28</span>
+              </div>
+              <input id="lp-gain" type="range" min="0.05" max="0.90" step="0.01" value="0.28" class="w-full accent-[var(--primary,#2563eb)]" />
+              <p class="text-xs text-[var(--muted-foreground,#475569)]">How hard you crank the knob when water feels off-target.</p>
+            </div>
+
+            <!-- Pipe Delay -->
+            <div id="lp-delay-wrap" class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="lp-delay" class="font-semibold text-[var(--foreground,#0f172a)]">Pipe Delay (seconds)</label>
+                <span id="lp-delay-val" class="font-mono tabular-nums font-bold text-[var(--warning,#f59e0b)]">4.0 s</span>
+              </div>
+              <input id="lp-delay" type="range" min="0" max="10" step="0.5" value="4.0" class="w-full accent-[var(--primary,#2563eb)]" />
+              <p class="text-xs text-[var(--muted-foreground,#475569)]">Seconds it takes water to travel from valve to shower head.</p>
+            </div>
+
+            <!-- Time Scrubber for Thermometer -->
+            <div class="pt-3 border-t border-[var(--border,#e2e8f0)] space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <label for="lp-time-scrub" class="font-semibold text-[var(--foreground,#0f172a)]">Inspect Moment in Time</label>
+                <span id="lp-time-val" class="font-mono tabular-nums font-bold">t = 12.0 s</span>
+              </div>
+              <input id="lp-time-scrub" type="range" min="0" max="60" step="0.5" value="12" class="w-full accent-[var(--primary,#2563eb)]" />
+              <div class="flex gap-2">
+                <button id="lp-anim-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]">
+                  Play Replay
+                </button>
+                <button id="lp-replay-reset" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary,#f1f5f9)] text-[var(--secondary-foreground,#1e293b)] border border-[var(--border,#cbd5e1)]">
+                  Back to t = 0
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Snowball Controls (Shown only in Mode A) -->
+          <div id="lp-snow-controls" class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-4 hidden">
+            <h2 class="text-sm font-bold text-[var(--foreground,#0f172a)]">Reinforcing Snowball Controls</h2>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="lp-snow-start" class="font-semibold text-[var(--foreground,#0f172a)]">Starting Value</label>
+                <span id="lp-snow-start-val" class="font-mono tabular-nums font-bold text-[var(--primary,#2563eb)]">10</span>
+              </div>
+              <input id="lp-snow-start" type="range" min="1" max="50" step="1" value="10" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="lp-snow-rate" class="font-semibold text-[var(--foreground,#0f172a)]">Growth Rate per Step</label>
+                <span id="lp-snow-rate-val" class="font-mono tabular-nums font-bold text-[var(--success,#10b981)]">15%</span>
+              </div>
+              <input id="lp-snow-rate" type="range" min="2" max="35" step="1" value="15" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)]">
+              More leads to even more! Notice how small differences in growth rate explode over 20 steps.
+            </p>
+          </div>
+
+          <!-- Key Readouts -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div id="lp-stat1-lbl" class="text-xs text-[var(--muted-foreground,#475569)]">Gain &times; Delay</div>
+              <div id="lp-stat1-val" class="text-base font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">1.12</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div id="lp-stat2-lbl" class="text-xs text-[var(--muted-foreground,#475569)]">Max Overshoot</div>
+              <div id="lp-stat2-val" class="text-base font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">+7.4&deg;C</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visuals Column -->
+        <div class="lg:col-span-8 space-y-4 min-w-0">
+          <!-- Thermometer / Snowball Visual Indicator -->
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 id="lp-gauge-title" class="text-sm font-bold text-[var(--foreground,#0f172a)]">Live Shower Thermometer</h3>
+              <span id="lp-gauge-status" class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Checking temperature...</span>
+            </div>
+            <div id="lp-gauge-wrap" class="w-full min-w-0">
+              <canvas id="lp-gauge-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Main Curve Canvas -->
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 id="lp-chart-title" class="text-sm font-bold text-[var(--foreground,#0f172a)]">Temperature Over Time (0 &ndash; 60 s)</h3>
+              <span id="lp-chart-sub" class="text-xs text-[var(--muted-foreground,#475569)]">Solid = Water You Feel &bull; Dashed = Valve Setting</span>
+            </div>
+            <div id="lp-chart-wrap" class="w-full min-w-0">
+              <canvas id="lp-chart-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: ECOSYSTEMS & COLLAPSE (S-CURVE, OVERSHOOT & PREDATOR-PREY)     -->
+    <!-- ===================================================================== -->
+    <section id="panel-ecosystems" role="tabpanel" aria-labelledby="tab-btn-ecosystems" class="tab-panel space-y-4">
+      <div class="rounded-xl px-4 py-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span class="font-bold text-[var(--primary,#2563eb)] uppercase tracking-wide text-xs">What to notice:</span>
+        <span id="eco-mission-text" class="text-[var(--foreground,#0f172a)]">
+          Add a <strong>Feedback Delay</strong> and slow <strong>Resource Regrowth</strong> to watch an island herd boom past its food supply and crash &mdash; then switch to <strong>Rabbits vs Foxes</strong> to see nature's endless chase!
+        </span>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="flex flex-wrap gap-2">
+        <button id="eco-mode-overshoot" data-ecomode="overshoot" class="eco-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors">
+          (A) Carrying Capacity &amp; Overshoot
+        </button>
+        <button id="eco-mode-predprey" data-ecomode="predprey" class="eco-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors">
+          (B) Rabbits vs Foxes (Lotka-Volterra)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Controls Column -->
+        <div class="lg:col-span-4 space-y-4 min-w-0">
+          <!-- Mode A Controls -->
+          <div id="eco-over-controls" class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-[var(--foreground,#0f172a)]">Island Population Controls</h2>
+              <span id="eco-over-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">S-Curve</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Classic Scenarios</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <button id="eco-pre-scurve" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                  Smooth S-Curve (Zero Delay)
+                </button>
+                <button id="eco-pre-wobble" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                  Delayed Overshoot &amp; Wobble
+                </button>
+                <button id="eco-pre-reindeer" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                  St. Matthew Island Reindeer Crash!
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="eco-growth" class="font-semibold text-[var(--foreground,#0f172a)]">Population Growth Rate (r)</label>
+                <span id="eco-growth-val" class="font-mono tabular-nums font-bold text-[var(--primary,#2563eb)]">0.35 /yr</span>
+              </div>
+              <input id="eco-growth" type="range" min="0.05" max="0.60" step="0.01" value="0.35" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="eco-delay" class="font-semibold text-[var(--foreground,#0f172a)]">Crowding Perception Delay</label>
+                <span id="eco-delay-val" class="font-mono tabular-nums font-bold text-[var(--warning,#f59e0b)]">3.5 yrs</span>
+              </div>
+              <input id="eco-delay" type="range" min="0" max="8" step="0.5" value="3.5" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="eco-regen" class="font-semibold text-[var(--foreground,#0f172a)]">Resource Regrowth Rate</label>
+                <span id="eco-regen-val" class="font-mono tabular-nums font-bold text-[var(--success,#10b981)]">0.08 (Slow Lichen)</span>
+              </div>
+              <input id="eco-regen" type="range" min="0.02" max="1.00" step="0.02" value="0.08" class="w-full accent-[var(--primary,#2563eb)]" />
+              <p class="text-xs text-[var(--muted-foreground,#475569)]">At 1.00, food regenerates instantly. Near 0.05, overgrazing destroys the island's food!</p>
+            </div>
+          </div>
+
+          <!-- Mode B Controls (Predator-Prey) -->
+          <div id="eco-pp-controls" class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-4 hidden">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-[var(--foreground,#0f172a)]">Rabbits &amp; Foxes (RK4)</h2>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--secondary,#f1f5f9)] text-[var(--muted-foreground,#475569)]">Stable RK4</span>
+            </div>
+
+            <!-- View Toggle -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Graph View</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="eco-pp-view-ts" class="px-2.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
+                  Time Series
+                </button>
+                <button id="eco-pp-view-phase" class="px-2.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
+                  Phase Portrait
+                </button>
+              </div>
+            </div>
+
+            <!-- Presets -->
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="eco-pp-pre-classic" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Classic Cycle
+              </button>
+              <button id="eco-pp-pre-boom" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Rabbit Boom
+              </button>
+              <button id="eco-pp-pre-hungry" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Hungry Foxes
+              </button>
+              <button id="eco-pp-pre-eq" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Exact Balance
+              </button>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="eco-pp-birth" class="font-semibold text-[var(--foreground,#0f172a)]">Rabbit Birth Rate (&alpha;)</label>
+                <span id="eco-pp-birth-val" class="font-mono tabular-nums font-bold text-[var(--success,#10b981)]">0.80</span>
+              </div>
+              <input id="eco-pp-birth" type="range" min="0.20" max="1.40" step="0.05" value="0.80" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="eco-pp-pred" class="font-semibold text-[var(--foreground,#0f172a)]">Predation Rate (&beta;)</label>
+                <span id="eco-pp-pred-val" class="font-mono tabular-nums font-bold text-[var(--warning,#f59e0b)]">0.020</span>
+              </div>
+              <input id="eco-pp-pred" type="range" min="0.005" max="0.045" step="0.001" value="0.020" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="eco-pp-death" class="font-semibold text-[var(--foreground,#0f172a)]">Fox Death Rate (&gamma;)</label>
+                <span id="eco-pp-death-val" class="font-mono tabular-nums font-bold text-[var(--error,#ef4444)]">0.50</span>
+              </div>
+              <input id="eco-pp-death" type="range" min="0.15" max="1.10" step="0.05" value="0.50" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+          </div>
+
+          <!-- Ecosystem Stats -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div id="eco-stat1-lbl" class="text-xs text-[var(--muted-foreground,#475569)]">Peak Population</div>
+              <div id="eco-stat1-val" class="text-base font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">&mdash;</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div id="eco-stat2-lbl" class="text-xs text-[var(--muted-foreground,#475569)]">Final Carrying Cap.</div>
+              <div id="eco-stat2-val" class="text-base font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">&mdash;</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Column -->
+        <div class="lg:col-span-8 min-w-0">
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="eco-chart-title" class="text-sm font-bold text-[var(--foreground,#0f172a)]">Population &amp; Carrying Capacity Over 80 Years</h3>
+              <span id="eco-chart-sub" class="text-xs text-[var(--muted-foreground,#475569)]">Initial herd: 30 animals &bull; Initial food capacity: 1,000</span>
+            </div>
+            <div id="eco-chart-wrap" class="w-full min-w-0">
+              <canvas id="eco-chart-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: VIRAL SPREAD & EPIDEMICS (SIR & BASS DIFFUSION)                -->
+    <!-- ===================================================================== -->
+    <section id="panel-viral" role="tabpanel" aria-labelledby="tab-btn-viral" class="tab-panel space-y-4">
+      <div class="rounded-xl px-4 py-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span class="font-bold text-[var(--primary,#2563eb)] uppercase tracking-wide text-xs">What to notice:</span>
+        <span id="vir-mission-text" class="text-[var(--foreground,#0f172a)]">
+          Turn on <strong>Social Distancing</strong> early or lower the <strong>Infection Rate</strong> to "flatten the curve" and keep Peak Infected below the dashed <strong>Hospital Capacity (200)</strong> line!
+        </span>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="flex flex-wrap gap-2">
+        <button id="vir-mode-sir" data-virmode="sir" class="vir-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors">
+          (A) SIR Epidemic ("Flatten the Curve")
+        </button>
+        <button id="vir-mode-bass" data-virmode="bass" class="vir-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors">
+          (B) Viral Game Hype (Bass Diffusion)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Controls Column -->
+        <div class="lg:col-span-4 space-y-4 min-w-0">
+          <!-- SIR Controls -->
+          <div id="vir-sir-controls" class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-[var(--foreground,#0f172a)]">School Outbreak (N = 1,000)</h2>
+              <span id="vir-hosp-badge" class="text-xs font-bold px-2 py-0.5 rounded-full">Checking...</span>
+            </div>
+
+            <!-- Presets -->
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="vir-pre-unchecked" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Unchecked Flu
+              </button>
+              <button id="vir-pre-flatten" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Flatten Curve!
+              </button>
+              <button id="vir-pre-super" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Super-Spreader
+              </button>
+              <button id="vir-pre-fizzle" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Fizzles Out (R0&lt;1)
+              </button>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="vir-beta" class="font-semibold text-[var(--foreground,#0f172a)]">Contact / Infection Rate (&beta;)</label>
+                <span id="vir-beta-val" class="font-mono tabular-nums font-bold text-[var(--error,#ef4444)]">0.35 /day</span>
+              </div>
+              <input id="vir-beta" type="range" min="0.05" max="0.80" step="0.01" value="0.35" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="vir-recov" class="font-semibold text-[var(--foreground,#0f172a)]">Recovery Time (Days)</label>
+                <span id="vir-recov-val" class="font-mono tabular-nums font-bold text-[var(--success,#10b981)]">10 days</span>
+              </div>
+              <input id="vir-recov" type="range" min="2" max="21" step="1" value="10" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border,#e2e8f0)] space-y-2">
+              <label class="flex items-center gap-2 text-xs font-semibold text-[var(--foreground,#0f172a)] cursor-pointer">
+                <input id="vir-dist-on" type="checkbox" class="w-4 h-4 accent-[var(--primary,#2563eb)] rounded" />
+                <span>Enable Social Distancing (cuts contacts 55%)</span>
+              </label>
+              <div id="vir-dist-day-wrap" class="space-y-1 opacity-50">
+                <div class="flex justify-between text-xs">
+                  <label for="vir-dist-day" class="font-semibold text-[var(--foreground,#0f172a)]">Intervention Start Day</label>
+                  <span id="vir-dist-day-val" class="font-mono tabular-nums font-bold text-[var(--primary,#2563eb)]">Day 20</span>
+                </div>
+                <input id="vir-dist-day" type="range" min="5" max="75" step="1" value="20" class="w-full accent-[var(--primary,#2563eb)]" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Bass Controls -->
+          <div id="vir-bass-controls" class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-4 hidden">
+            <h2 class="text-sm font-bold text-[var(--foreground,#0f172a)]">New Video Game Launch (1,000 Kids)</h2>
+
+            <div class="grid grid-cols-1 gap-1.5">
+              <button id="vir-bass-pre-viral" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Viral Hit (Huge Word-of-Mouth!)
+              </button>
+              <button id="vir-bass-pre-ads" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Big Ad Blitz Only (Zero Buzz)
+              </button>
+              <button id="vir-bass-pre-sleeper" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border,#cbd5e1)] bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">
+                Slow Sleeper Hit
+              </button>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="vir-bass-p" class="font-semibold text-[var(--foreground,#0f172a)]">Ads / Early Adopter Rate (p)</label>
+                <span id="vir-bass-p-val" class="font-mono tabular-nums font-bold text-[var(--primary,#2563eb)]">0.015</span>
+              </div>
+              <input id="vir-bass-p" type="range" min="0.002" max="0.080" step="0.001" value="0.015" class="w-full accent-[var(--primary,#2563eb)]" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="vir-bass-q" class="font-semibold text-[var(--foreground,#0f172a)]">Word-of-Mouth Buzz (q)</label>
+                <span id="vir-bass-q-val" class="font-mono tabular-nums font-bold text-[var(--warning,#f59e0b)]">0.45</span>
+              </div>
+              <input id="vir-bass-q" type="range" min="0.00" max="0.85" step="0.01" value="0.45" class="w-full accent-[var(--primary,#2563eb)]" />
+              <p class="text-xs text-[var(--muted-foreground,#475569)]">
+                Watch Reinforcing hype hand off to Balancing saturation once half the school already plays!
+              </p>
+            </div>
+          </div>
+
+          <!-- Readout Cards (4 key numbers) -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div id="vir-k1-lbl" class="text-xs text-[var(--muted-foreground,#475569)]">Basic R&#8320;</div>
+              <div id="vir-k1-val" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">3.50</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div id="vir-k2-lbl" class="text-xs text-[var(--muted-foreground,#475569)]">Peak Infected</div>
+              <div id="vir-k2-val" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">354</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div id="vir-k3-lbl" class="text-xs text-[var(--muted-foreground,#475569)]">Herd Immunity</div>
+              <div id="vir-k3-val" class="text-base font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">71.4%</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)]">
+              <div id="vir-k4-lbl" class="text-xs text-[var(--muted-foreground,#475569)]">Total Infected</div>
+              <div id="vir-k4-val" class="text-base font-bold font-mono tabular-nums text-[var(--foreground,#0f172a)]">96.7%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Column -->
+        <div class="lg:col-span-8 min-w-0">
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="vir-chart-title" class="text-sm font-bold text-[var(--foreground,#0f172a)]">SIR Epidemic Curves (RK4 Simulation)</h3>
+              <span id="vir-chart-sub" class="text-xs text-[var(--muted-foreground,#475569)]">Starts with 5 infected out of 1,000 students</span>
+            </div>
+            <div id="vir-chart-wrap" class="w-full min-w-0">
+              <canvas id="vir-chart-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: PEEK INSIDE THE MATH (EULER STEP-BY-STEP LAB)                  -->
+    <!-- ===================================================================== -->
+    <section id="panel-euler" role="tabpanel" aria-labelledby="tab-btn-euler" class="tab-panel space-y-4">
+      <div class="rounded-xl px-4 py-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span class="font-bold text-[var(--primary,#2563eb)] uppercase tracking-wide text-xs">What to notice:</span>
+        <span class="text-[var(--foreground,#0f172a)]">
+          Click <strong>dt = 0.1 &rarr; 1.0 &rarr; 2.0 &rarr; 3.5</strong> and watch how giant time steps make Euler's method miss the smooth curve and invent <em>fake wobble</em> (even freezing hot cocoa below 0&deg;C)!
+        </span>
+      </div>
+
+      <!-- Model & dt Bar -->
+      <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-[var(--muted-foreground,#475569)] uppercase">Model:</span>
+          <button id="eu-model-cocoa" data-eumodel="cocoa" class="eu-model-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors">
+            Cooling Hot Cocoa
+          </button>
+          <button id="eu-model-savings" data-eumodel="savings" class="eu-model-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors">
+            Compounding Savings
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold text-[var(--muted-foreground,#475569)] uppercase mr-1">Time Step (dt):</span>
+          <button data-dt="0.1" class="eu-dt-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-colors">0.1</button>
+          <button data-dt="0.5" class="eu-dt-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-colors">0.5</button>
+          <button data-dt="1.0" class="eu-dt-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-colors">1.0</button>
+          <button data-dt="2.0" class="eu-dt-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-colors">2.0</button>
+          <button data-dt="3.5" class="eu-dt-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-colors">3.5</button>
+        </div>
+      </div>
+
+      <!-- Formula Spotlight Banner -->
+      <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="text-xs font-bold text-[var(--muted-foreground,#475569)] uppercase">Euler's One-Line Recipe</div>
+          <div id="eu-formula-live" class="text-xs sm:text-sm font-mono font-bold text-[var(--foreground,#0f172a)] break-words">
+            New = Old + (Inflow &minus; Outflow) &times; dt
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="eu-error-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">Max Error: 0.0</span>
+          <span id="eu-stab-badge" class="text-xs font-bold px-2.5 py-1 rounded-full">Accurate</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Euler Chart -->
+        <div class="lg:col-span-7 min-w-0">
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="eu-chart-title" class="text-sm font-bold text-[var(--foreground,#0f172a)]">Exact Smooth Curve vs. Euler Steps</h3>
+              <span class="text-xs text-[var(--muted-foreground,#475569)]">Click any table row to highlight that step!</span>
+            </div>
+            <div id="eu-chart-wrap" class="w-full min-w-0">
+              <canvas id="eu-chart-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Arithmetic Table -->
+        <div class="lg:col-span-5 min-w-0">
+          <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-[var(--foreground,#0f172a)]">Step-by-Step Arithmetic Table</h3>
+              <button id="eu-show-all-btn" class="text-xs font-semibold text-[var(--primary,#2563eb)] hidden">Show all rows</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs font-mono tabular-nums border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border,#e2e8f0)] text-[var(--muted-foreground,#475569)] text-right">
+                    <th class="py-2 px-1.5 text-left">t</th>
+                    <th class="py-2 px-1.5">Old</th>
+                    <th class="py-2 px-1.5">In</th>
+                    <th class="py-2 px-1.5">Out</th>
+                    <th class="py-2 px-1.5">Net&times;dt</th>
+                    <th class="py-2 px-1.5">New</th>
+                    <th class="py-2 px-1.5">Exact</th>
+                  </tr>
+                </thead>
+                <tbody id="eu-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: ARCHETYPE & LEVERAGE DETECTIVE (INTERACTIVE MINI-QUIZ)         -->
+    <!-- ===================================================================== -->
+    <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz" class="tab-panel space-y-4">
+      <div class="rounded-xl px-4 py-3 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span class="font-bold text-[var(--primary,#2563eb)] uppercase tracking-wide text-xs">What to notice:</span>
+        <span class="text-[var(--foreground,#0f172a)]">
+          Spot the hidden system structure in 8 real-world mysteries &mdash; once you see the loops and stocks, you can predict the surprise before it happens!
+        </span>
+      </div>
+
+      <!-- Score & Progress Bar -->
+      <div class="rounded-xl p-4 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="qz-progress-text" class="text-sm font-bold text-[var(--foreground,#0f172a)]">Mystery 1 of 8</span>
+            <span id="qz-score-pill" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)]">Score: 0 / 8</span>
+          </div>
+          <button id="qz-reset-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary,#f1f5f9)] text-[var(--secondary-foreground,#1e293b)] border border-[var(--border,#cbd5e1)]">
+            Try Again (Reset Quiz)
+          </button>
+        </div>
+
+        <!-- Question Pills 1..8 -->
+        <div id="qz-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Completion Banner (visible when all 8 answered) -->
+      <div id="qz-complete-banner" class="hidden rounded-xl p-4 bg-[var(--card,#ffffff)] border-2 border-[var(--primary,#2563eb)] flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div id="qz-rank-title" class="text-base font-bold text-[var(--foreground,#0f172a)]">Case Closed!</div>
+          <div id="qz-rank-desc" class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]"></div>
+        </div>
+        <button id="qz-play-again-btn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]">
+          Play Again
+        </button>
+      </div>
+
+      <!-- Active Question Card -->
+      <div class="rounded-xl p-5 bg-[var(--card,#ffffff)] border border-[var(--card-border,#cbd5e1)] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="qz-topic-tag" class="text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-[var(--secondary,#f1f5f9)] text-[var(--primary,#2563eb)]">Topic</span>
+          <span id="qz-case-num" class="text-xs font-mono text-[var(--muted-foreground,#475569)]">Case #1</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 id="qz-title" class="text-base sm:text-lg font-bold text-[var(--foreground,#0f172a)]">Scenario Title</h2>
+          <p id="qz-scenario" class="text-sm leading-relaxed text-[var(--foreground,#0f172a)]"></p>
+          <p id="qz-question" class="text-sm font-semibold text-[var(--primary,#2563eb)] pt-1"></p>
+        </div>
+
+        <div id="qz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <!-- Instant Feedback Box -->
+        <div id="qz-feedback" class="hidden rounded-xl p-4 border space-y-2">
+          <div id="qz-feedback-head" class="text-sm font-bold"></div>
+          <p id="qz-feedback-body" class="text-xs sm:text-sm leading-relaxed text-[var(--foreground,#0f172a)]"></p>
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+            <button id="qz-try-lab-btn" class="text-xs font-semibold text-[var(--primary,#2563eb)] underline">
+              Test this idea in the simulator &rarr;
+            </button>
+            <button id="qz-next-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]">
+              Next Mystery &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. PURE MATHEMATICAL SIMULATION MODELS (Exposed on window.SDModels)
+      // =========================================================================
+
+      function clamp(v, lo, hi) {
+        if (!Number.isFinite(v)) return lo;
+        return Math.min(hi, Math.max(lo, v));
+      }
+
+      // --- Tab 1: Bathtub Stock & Flow Model ---
+      function pulseInflowAt(t) {
+        if (t <= 0) return 4;
+        if (t <= 8) return 4 + 1.5 * t;
+        if (t <= 16) return 16 - 1.5 * (t - 8);
+        return 4;
+      }
+
+      function computeBathtubFlows(stock, t, opts) {
+        const safeStock = clamp(stock, 0, 100);
+        const inflow = opts.pulseMode ? pulseInflowAt(t) : clamp(opts.inflow, 0, 20);
+        const desiredOut = opts.drainMode === 'gravity'
+          ? clamp(opts.gravityK, 0.01, 1.0) * safeStock
+          : clamp(opts.constOutflow, 0, 20);
+        // Physically cannot drain more water than exists when tub is empty
+        const actualOut = (safeStock <= 0.0001 && desiredOut > inflow) ? inflow : desiredOut;
+        return {
+          inflow: inflow,
+          outflow: actualOut,
+          desiredOutflow: desiredOut,
+          net: inflow - actualOut
+        };
+      }
+
+      function stepBathtub(stock, t, dt, opts) {
+        const substeps = Math.max(1, Math.ceil(dt / 0.05));
+        const h = dt / substeps;
+        let s = clamp(stock, 0, 100);
+        let curT = t;
+        for (let i = 0; i < substeps; i++) {
+          const f1 = computeBathtubFlows(s, curT, opts);
+          const sMid = clamp(s + 0.5 * h * f1.net, 0, 100);
+          const f2 = computeBathtubFlows(sMid, curT + 0.5 * h, opts);
+          s = clamp(s + h * f2.net, 0, 100);
+          curT += h;
+        }
+        const finalFlows = computeBathtubFlows(s, curT, opts);
+        return {
+          t: curT,
+          stock: s,
+          inflow: finalFlows.inflow,
+          outflow: finalFlows.outflow,
+          net: finalFlows.net
+        };
+      }
+
+      // --- Tab 2: Feedback Loops & Hotel Shower (DDE + ODE) ---
+      function simulateSnowball(startVal, ratePct, steps) {
+        const s0 = clamp(startVal, 0.1, 1000);
+        const r = clamp(ratePct, 0, 100) / 100;
+        const T = steps || 20;
+        const dt = 0.2;
+        const ts = [];
+        const ys = [];
+        let y = s0;
+        for (let i = 0; i <= Math.round(T / dt); i++) {
+          const t = i * dt;
+          ts.push(t);
+          ys.push(y);
+          // RK4 for dy/dt = r * y
+          const k1 = r * y;
+          const k2 = r * (y + 0.5 * dt * k1);
+          const k3 = r * (y + 0.5 * dt * k2);
+          const k4 = r * (y + dt * k3);
+          y = clamp(y + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4), 0, 1e9);
+        }
+        const doublingExact = r > 1e-6 ? Math.LN2 / r : Infinity;
+        const doublingRule70 = ratePct > 1e-6 ? 70 / ratePct : Infinity;
+        return { ts, ys, doublingExact, doublingRule70, finalVal: ys[ys.length - 1] };
+      }
+
+      function simulateThermostat(targetTemp, gain, duration) {
+        const target = clamp(targetTemp, 10, 60);
+        const k = clamp(gain, 0.01, 2.0);
+        const T = duration || 60;
+        const dt = 0.25;
+        const ts = [];
+        const felt = [];
+        const valve = [];
+        let temp = 14;
+        for (let i = 0; i <= Math.round(T / dt); i++) {
+          const t = i * dt;
+          ts.push(t);
+          felt.push(temp);
+          valve.push(temp);
+          const k1 = k * (target - temp);
+          const k2 = k * (target - (temp + 0.5 * dt * k1));
+          const k3 = k * (target - (temp + 0.5 * dt * k2));
+          const k4 = k * (target - (temp + dt * k3));
+          temp = clamp(temp + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4), 5, 65);
+        }
+        return { ts, felt, valve, maxOvershoot: 0, product: 0, regime: 'Smooth Convergence' };
+      }
+
+      function simulateShower(targetTemp, gain, delaySec, duration) {
+        const target = clamp(targetTemp, 15, 55);
+        const k = clamp(gain, 0.01, 2.0);
+        const delay = clamp(delaySec, 0, 15);
+        const T = duration || 60;
+        const dt = 0.05;
+        const nSteps = Math.round(T / dt);
+        const delaySteps = Math.round(delay / dt);
+        const startTemp = 18;
+        const T_MIN = 10;
+        const T_MAX = 60;
+
+        // Ring/array history of valve temperatures; for t < 0, pipe holds cold 18C water
+        const valveHist = new Array(nSteps + 1);
+        const feltHist = new Array(nSteps + 1);
+        valveHist[0] = startTemp;
+        feltHist[0] = startTemp;
+
+        let maxOver = 0;
+        for (let i = 0; i < nSteps; i++) {
+          const tValve = valveHist[i];
+          const tFelt = i >= delaySteps ? valveHist[i - delaySteps] : startTemp;
+          feltHist[i] = tFelt;
+          if (tFelt > target) maxOver = Math.max(maxOver, tFelt - target);
+
+          // Midpoint step using delayed observation
+          const d1 = k * (target - tFelt);
+          const nextFeltIdx = Math.min(i, Math.max(0, i + 1 - delaySteps));
+          const tFeltNext = (i + 1) >= delaySteps ? valveHist[nextFeltIdx] : startTemp;
+          const d2 = k * (target - 0.5 * (tFelt + tFeltNext));
+          valveHist[i + 1] = clamp(tValve + dt * 0.5 * (d1 + d2), T_MIN, T_MAX);
+        }
+        feltHist[nSteps] = nSteps >= delaySteps ? valveHist[nSteps - delaySteps] : startTemp;
+        if (feltHist[nSteps] > target) maxOver = Math.max(maxOver, feltHist[nSteps] - target);
+
+        // Subsample every 0.25s (every 5 steps) for crisp fast rendering
+        const ts = [];
+        const felt = [];
+        const valve = [];
+        for (let i = 0; i <= nSteps; i += 5) {
+          ts.push(Number((i * dt).toFixed(2)));
+          felt.push(feltHist[i]);
+          valve.push(valveHist[i]);
+        }
+
+        const p = k * delay;
+        let regime = 'Smooth Convergence';
+        if (p >= 1.55) regime = 'Wild Oscillation!';
+        else if (p > 0.37) regime = 'Damped Oscillation';
+
+        return { ts, felt, valve, maxOvershoot: maxOver, product: p, regime: regime };
+      }
+
+      // --- Tab 3A: Carrying Capacity, Delayed Overshoot & Eroding Resource ---
+      function simulateOvershoot(growthRate, delayYrs, regenRate) {
+        const r = clamp(growthRate, 0.01, 1.0);
+        const delay = clamp(delayYrs, 0, 12);
+        const regen = clamp(regenRate, 0.01, 1.0);
+        const K_MAX = 1000;
+        const T = 80;
+        const dt = 0.05;
+        const nSteps = Math.round(T / dt);
+        const delaySteps = Math.round(delay / dt);
+
+        const popHist = new Array(nSteps + 1);
+        const capHist = new Array(nSteps + 1);
+        popHist[0] = 30;
+        capHist[0] = K_MAX;
+
+        // When regen >= 0.99, carrying capacity is effectively renewable/fixed at K_MAX
+        const erodeCoeff = regen >= 0.99 ? 0 : 0.42 * (1 - regen);
+        let peakPop = 30;
+
+        for (let i = 0; i < nSteps; i++) {
+          const P = popHist[i];
+          const R = capHist[i];
+          const dIdx = Math.max(0, i - delaySteps);
+          const Pdel = i >= delaySteps ? popHist[dIdx] : popHist[0];
+          const Rdel = i >= delaySteps ? capHist[dIdx] : capHist[0];
+
+          // Perceived crowding drives delayed birth/death response; severe immediate starvation also caps runaway
+          const delayedRatio = Pdel / Math.max(Rdel, 15);
+          const currentShortage = P > R ? (P - R) / Math.max(R, 15) : 0;
+          const growthFactor = clamp(1 - delayedRatio - 0.25 * currentShortage, -1.6, 1.0);
+          const dP = r * P * growthFactor;
+
+          const overgrazing = Math.max(0, P - 0.72 * R);
+          const dR = regen >= 0.99
+            ? 0
+            : (0.28 * regen * R * (1 - R / K_MAX) - erodeCoeff * overgrazing * (R / (R + 80)));
+
+          const nextP = clamp(P + dt * dP, 0, 4000);
+          const nextR = clamp(R + dt * dR, 10, K_MAX);
+          popHist[i + 1] = nextP;
+          capHist[i + 1] = nextR;
+          if (nextP > peakPop) peakPop = nextP;
+        }
+
+        // Subsample every 0.5 yr
+        const ts = [];
+        const pop = [];
+        const cap = [];
+        for (let i = 0; i <= nSteps; i += 10) {
+          ts.push(Number((i * dt).toFixed(2)));
+          pop.push(popHist[i]);
+          cap.push(capHist[i]);
+        }
+
+        const finalPop = pop[pop.length - 1];
+        const finalCap = cap[cap.length - 1];
+        let pattern = 'Smooth S-Curve';
+        if (finalCap < 650 && (peakPop > 950 || finalPop < peakPop * 0.6)) pattern = 'Overshoot & Collapse!';
+        else if (peakPop > 1080) pattern = 'Overshoot & Wobble';
+
+        return { ts, pop, cap, peakPop, finalPop, finalCap, pattern };
+      }
+
+      // --- Tab 3B: Predator-Prey Lotka-Volterra (RK4) ---
+      function simulatePredatorPrey(alpha, beta, gamma, r0, f0) {
+        const a = clamp(alpha, 0.05, 2.5);
+        const b = clamp(beta, 0.001, 0.2);
+        const g = clamp(gamma, 0.05, 2.5);
+        const delta = 0.5 * b; // Predator growth efficiency tied to predation success
+        const eqR = g / Math.max(delta, 1e-6);
+        const eqF = a / Math.max(b, 1e-6);
+
+        let R = Number.isFinite(r0) ? clamp(r0, 0, 2000) : 80;
+        let F = Number.isFinite(f0) ? clamp(f0, 0, 2000) : 20;
+
+        const T = 50;
+        const dt = 0.05;
+        const nSteps = Math.round(T / dt);
+        const ts = [];
+        const rabbits = [];
+        const foxes = [];
+
+        function deriv(rVal, fVal) {
+          const dr = a * rVal - b * rVal * fVal;
+          const df = delta * rVal * fVal - g * fVal;
+          return [dr, df];
+        }
+
+        let maxR = R;
+        let maxF = F;
+        for (let i = 0; i <= nSteps; i++) {
+          if (i % 2 === 0) {
+            ts.push(Number((i * dt).toFixed(2)));
+            rabbits.push(R);
+            foxes.push(F);
+          }
+          if (R > maxR) maxR = R;
+          if (F > maxF) maxF = F;
+
+          const [k1r, k1f] = deriv(R, F);
+          const [k2r, k2f] = deriv(Math.max(0, R + 0.5 * dt * k1r), Math.max(0, F + 0.5 * dt * k1f));
+          const [k3r, k3f] = deriv(Math.max(0, R + 0.5 * dt * k2r), Math.max(0, F + 0.5 * dt * k2f));
+          const [k4r, k4f] = deriv(Math.max(0, R + dt * k3r), Math.max(0, F + dt * k3f));
+
+          R = clamp(R + (dt / 6) * (k1r + 2 * k2r + 2 * k3r + k4r), 0, 5000);
+          F = clamp(F + (dt / 6) * (k1f + 2 * k2f + 2 * k3f + k4f), 0, 5000);
+        }
+        return { ts, rabbits, foxes, eqR, eqF, maxR, maxF };
+      }
+
+      // --- Tab 4A: SIR Epidemic Model (RK4) ---
+      function simulateSIR(beta, recoveryDays, distancingOn, distancingDay) {
+        const N = 1000;
+        const b0 = clamp(beta, 0.01, 2.0);
+        const recDays = clamp(recoveryDays, 1, 60);
+        const gamma = 1 / recDays;
+        const distDay = clamp(distancingDay, 0, 120);
+        const HOSPITAL_CAP = 200;
+
+        const T = 120;
+        const dt = 0.25;
+        const nSteps = Math.round(T / dt);
+
+        let S = 995;
+        let I = 5;
+        let R = 0;
+
+        const ts = [];
+        const Ss = [];
+        const Is = [];
+        const Rs = [];
+
+        function betaAt(t) {
+          if (distancingOn && t >= distDay) return b0 * 0.45; // 55% contact reduction
+          return b0;
+        }
+
+        function deriv(t, s, inf) {
+          const b = betaAt(t);
+          const infFlow = (b * s * inf) / N;
+          const recFlow = gamma * inf;
+          return [-infFlow, infFlow - recFlow, recFlow];
+        }
+
+        let peakI = I;
+        let peakDay = 0;
+
+        for (let i = 0; i <= nSteps; i++) {
+          const t = i * dt;
+          if (i % 2 === 0) {
+            ts.push(t);
+            Ss.push(S);
+            Is.push(I);
+            Rs.push(R);
+          }
+          if (I > peakI) {
+            peakI = I;
+            peakDay = t;
+          }
+          if (i < nSteps) {
+            const [k1s, k1i, k1r] = deriv(t, S, I);
+            const [k2s, k2i, k2r] = deriv(t + 0.5 * dt, Math.max(0, S + 0.5 * dt * k1s), Math.max(0, I + 0.5 * dt * k1i));
+            const [k3s, k3i, k3r] = deriv(t + 0.5 * dt, Math.max(0, S + 0.5 * dt * k2s), Math.max(0, I + 0.5 * dt * k2i));
+            const [k4s, k4i, k4r] = deriv(t + dt, Math.max(0, S + dt * k3s), Math.max(0, I + dt * k3i));
+
+            S = clamp(S + (dt / 6) * (k1s + 2 * k2s + 2 * k3s + k4s), 0, N);
+            I = clamp(I + (dt / 6) * (k1i + 2 * k2i + 2 * k3i + k4i), 0, N);
+            R = clamp(N - S - I, 0, N);
+          }
+        }
+
+        const r0 = b0 / gamma;
+        const rEff = distancingOn ? (b0 * 0.45) / gamma : r0;
+        const hitPct = r0 > 1 ? (1 - 1 / r0) * 100 : 0;
+        const totalInfectedPct = ((N - S) / N) * 100;
+
+        return {
+          ts, S: Ss, I: Is, R: Rs,
+          r0, rEff, hitPct, peakI, peakDay, totalInfectedPct,
+          hospitalCap: HOSPITAL_CAP,
+          overCapacity: peakI > HOSPITAL_CAP
+        };
+      }
+
+      // --- Tab 4B: Bass Diffusion Model (RK4) ---
+      function simulateBass(pRate, qRate) {
+        const M = 1000;
+        const p = clamp(pRate, 0.0005, 0.3);
+        const q = clamp(qRate, 0, 2.0);
+        const T = 30; // 30 weeks
+        const dt = 0.1;
+        const nSteps = Math.round(T / dt);
+
+        let A = 0;
+        const ts = [];
+        const adopters = [];
+        const newTotal = [];
+        const newAds = [];
+        const newWom = [];
+
+        function flow(aVal) {
+          const rem = Math.max(0, M - aVal);
+          const fAds = p * rem;
+          const fWom = q * (aVal / M) * rem;
+          return { total: fAds + fWom, ads: fAds, wom: fWom };
+        }
+
+        let peakFlow = 0;
+        let peakWeek = 0;
+        let cumAds = 0;
+        let cumWom = 0;
+        let halfWeek = null;
+
+        for (let i = 0; i <= nSteps; i++) {
+          const t = Number((i * dt).toFixed(2));
+          const fl = flow(A);
+          if (i % 2 === 0) {
+            ts.push(t);
+            adopters.push(A);
+            newTotal.push(fl.total);
+            newAds.push(fl.ads);
+            newWom.push(fl.wom);
+          }
+          if (fl.total > peakFlow) {
+            peakFlow = fl.total;
+            peakWeek = t;
+          }
+          if (halfWeek === null && A >= M * 0.5) halfWeek = t;
+
+          if (i < nSteps) {
+            const k1 = flow(A).total;
+            const k2 = flow(clamp(A + 0.5 * dt * k1, 0, M)).total;
+            const k3 = flow(clamp(A + 0.5 * dt * k2, 0, M)).total;
+            const k4 = flow(clamp(A + dt * k3, 0, M)).total;
+            const midFlow = flow(clamp(A + 0.5 * dt * k1, 0, M));
+            cumAds += midFlow.ads * dt;
+            cumWom += midFlow.wom * dt;
+            A = clamp(A + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4), 0, M);
+          }
+        }
+
+        const womSharePct = (cumAds + cumWom) > 1e-6 ? (cumWom / (cumAds + cumWom)) * 100 : 0;
+        return { ts, adopters, newTotal, newAds, newWom, peakFlow, peakWeek, halfWeek, womSharePct, finalAdopters: A };
+      }
+
+      // --- Tab 5: Euler Step-by-Step vs Exact Analytical Solution ---
+      function simulateEuler(modelType, dtVal) {
+        const dt = clamp(dtVal, 0.05, 5.0);
+        const T = 14.0;
+        const rows = [];
+        const exactTs = [];
+        const exactYs = [];
+
+        const isCocoa = modelType === 'cocoa';
+        const T_ROOM = 20;
+        const K_COOL = 0.5;
+        const R_SAVE = 0.25;
+
+        function exactFn(t) {
+          if (isCocoa) return T_ROOM + 70 * Math.exp(-K_COOL * t);
+          return 100 * Math.exp(R_SAVE * t);
+        }
+
+        for (let i = 0; i <= 200; i++) {
+          const t = (i / 200) * T;
+          exactTs.push(t);
+          exactYs.push(exactFn(t));
+        }
+
+        let oldVal = isCocoa ? 90 : 100;
+        let t = 0;
+        let stepIdx = 0;
+        let maxAbsErr = 0;
+        const maxIter = 500;
+
+        while (t < T - 1e-9 && stepIdx < maxIter) {
+          const curDt = Math.min(dt, T - t);
+          const inflow = isCocoa ? 0 : R_SAVE * oldVal;
+          const outflow = isCocoa ? K_COOL * (oldVal - T_ROOM) : 0;
+          const net = inflow - outflow;
+          const delta = net * curDt;
+          // Bound absurd overflow while intentionally preserving fake oscillation for large dt!
+          const newVal = clamp(oldVal + delta, -500, 50000);
+          const nextT = Number((t + curDt).toFixed(4));
+          const exactNext = exactFn(nextT);
+          const err = Math.abs(newVal - exactNext);
+          if (err > maxAbsErr) maxAbsErr = err;
+
+          rows.push({
+            step: stepIdx + 1,
+            tStart: Number(t.toFixed(2)),
+            tEnd: Number(nextT.toFixed(2)),
+            dtUsed: Number(curDt.toFixed(2)),
+            oldVal: oldVal,
+            inflow: inflow,
+            outflow: outflow,
+            netDt: delta,
+            newVal: newVal,
+            exactVal: exactNext,
+            error: err
+          });
+
+          oldVal = newVal;
+          t = nextT;
+          stepIdx++;
+        }
+
+        const eulerTs = [0];
+        const eulerYs = [isCocoa ? 90 : 100];
+        for (let i = 0; i < rows.length; i++) {
+          eulerTs.push(rows[i].tEnd);
+          eulerYs.push(rows[i].newVal);
+        }
+
+        let stability = 'Accurate';
+        if (isCocoa) {
+          if (K_COOL * dt > 1.0) stability = 'Fake Wobble!';
+          else if (K_COOL * dt >= 0.99) stability = 'Instant Flatline!';
+          else if (K_COOL * dt >= 0.45) stability = 'Noticeable Error';
+        } else {
+          if (dt >= 2.0) stability = 'Huge Underestimate';
+          else if (dt >= 1.0) stability = 'Noticeable Lag';
+        }
+
+        return {
+          modelType, dt, rows, exactTs, exactYs, eulerTs, eulerYs, maxAbsErr, stability,
+          unit: isCocoa ? '°C' : '$',
+          roomTemp: T_ROOM
+        };
+      }
+
+      // --- Tab 6: Archetype & Leverage Detective Quiz (8 Scenarios) ---
+      const QUIZ_QUESTIONS = [
+        {
+          id: 1,
+          topic: 'Feedback Loops',
+          title: 'The Exploding Hallway Dance Video',
+          scenario: 'Maya posts a hilarious 10-second robotics-club dance clip. Every hour, each person who sees it shares it with 3 friends, and those friends each share it with 3 more friends. At first only 5 kids see it, then 20, then 80, then half the school by lunchtime!',
+          question: 'Which feedback loop is powering this viral takeoff?',
+          options: [
+            'A Reinforcing (R) Loop — more viewers create even more sharing',
+            'A Balancing (B) Loop — the system is chasing a fixed goal',
+            'A Constant Drain — views leave at a fixed speed',
+            'A Zero-Delay Thermostat — views cool back to room temperature'
+          ],
+          correct: 0,
+          explanation: 'That is a classic Reinforcing (R) Loop! Each extra viewer creates more shares, which creates even more viewers — causing exponential snowball growth (until eventually it runs out of new people at school).',
+          labTab: 'loops',
+          labLabel: 'Try Reinforcing Snowball in Tab 2'
+        },
+        {
+          id: 2,
+          topic: 'Stock-Flow Trap',
+          title: 'The Lunch Cafeteria Line Puzzle',
+          scenario: 'At 12:05 PM, hungry students are joining the lunch line at 20 kids/minute while the cashier serves 10 kids/minute. Between 12:05 and 12:10, the rush slows down so arrivals DROP from 20/min down to 12/min, while the cashier keeps serving 10/min.',
+          question: 'Between 12:05 and 12:10, what happens to the number of kids standing in line?',
+          options: [
+            'The line gets shorter because arrivals are dropping',
+            'The line stays exactly the same length',
+            'The line KEEPS GETTING LONGER the entire time',
+            'The line empties completely at 12:08'
+          ],
+          correct: 2,
+          explanation: 'Stock-Flow Trap spotted! Even though Inflow is falling (20 -> 12 kids/min), it is STILL bigger than Outflow (10 kids/min). A stock keeps rising as long as Inflow > Outflow — just like CO2 in the atmosphere or water in the Pulse Test bathtub!',
+          labTab: 'bathtub',
+          labLabel: 'Test the Pulse Test in Tab 1'
+        },
+        {
+          id: 3,
+          topic: 'Time Delays',
+          title: 'The Freezing-Then-Scalding Hotel Shower',
+          scenario: 'You step into a hotel shower and the water is icy cold. You crank the knob way toward HOT. Two seconds later it is STILL cold, so you crank it all the way to MAX. Suddenly scalding water blasts out, so you slam it all the way to COLD — and get trapped bouncing between freezing and boiling!',
+          question: 'Why did your balancing loop (trying to reach comfy temp) turn into wild oscillations?',
+          options: [
+            'Because showers always contain a Reinforcing Snowball loop',
+            'Because a Time Delay in the pipes + aggressive knob-turning made you over-correct',
+            'Because the water heater ran out of carrying capacity',
+            'Because Euler time step dt was too small'
+          ],
+          correct: 1,
+          explanation: 'Bingo! A Balancing loop with a significant Time Delay and high reaction aggressiveness overshoots its target over and over. The fix? Make smaller adjustments and wait for the delayed feedback to arrive!',
+          labTab: 'loops',
+          labLabel: 'Play with Hotel Shower Delay in Tab 2'
+        },
+        {
+          id: 4,
+          topic: 'Limits to Growth',
+          title: 'The Booming After-School Esports Club',
+          scenario: 'Ryan starts an Esports Club that doubles in members every month thanks to excited friends inviting friends. Everything feels unstoppable — until membership hits 16 students and abruptly stalls flat, with new kids quitting because there are only 16 computers in the lab.',
+          question: 'Which System Archetype just kicked in?',
+          options: [
+            'Tragedy of the Commons',
+            'Escalation',
+            'Limits to Growth (Reinforcing growth hit a Balancing constraint)',
+            'Shifting the Burden'
+          ],
+          correct: 2,
+          explanation: 'Classic Limits to Growth! A Reinforcing growth engine (word-of-mouth) ran straight into a Balancing limiting factor (only 16 PCs). Pushing harder on recruitment posters won\'t help — removing or expanding the bottleneck (like running two shifts or adding laptops) is the real leverage!',
+          labTab: 'ecosystems',
+          labLabel: 'Explore Carrying Capacity in Tab 3'
+        },
+        {
+          id: 5,
+          topic: 'Shifting the Burden',
+          title: 'The Late-Night Energy Drink Trap',
+          scenario: 'Alex stays up scrolling until 1 AM and feels exhausted during homework. To power through, Alex drinks a strong caffeinated energy drink. It gives a quick boost today — but keeps Alex awake even later tonight, making Alex even MORE tired tomorrow and dependent on two energy drinks instead of fixing bedtime.',
+          question: 'Which System Archetype describes this cycle?',
+          options: [
+            'Shifting the Burden (a quick symptomatic fix weakens the real fundamental fix)',
+            'Success to the Successful',
+            'Smooth Goal-Seeking',
+            'Herd Immunity'
+          ],
+          correct: 0,
+          explanation: 'Nailed it! In Shifting the Burden, a fast band-aid fix relieves the symptom briefly but has a side effect that erodes the fundamental solution (healthy sleep), hooking the system deeper on the quick fix.',
+          labTab: 'ecosystems',
+          labLabel: 'Explore Ecosystem Loops in Tab 3'
+        },
+        {
+          id: 6,
+          topic: 'Fixes That Fail',
+          title: 'Widening the Highway to Cure Traffic',
+          scenario: 'A city has awful rush-hour traffic jams, so leaders spend millions adding two extra highway lanes. For 6 months, cars zoom smoothly! Seeing the empty lanes, thousands of train commuters switch to driving and builders construct new suburbs along the highway. Two years later, traffic is just as gridlocked as before.',
+          question: 'Which System Archetype explains why the traffic came right back?',
+          options: [
+            'Fixes That Fail (a quick fix triggers a delayed unintended consequence)',
+            'Drifting Goals',
+            'Reinforcing Savings',
+            'Predator-Prey Equilibrium'
+          ],
+          correct: 0,
+          explanation: 'Exactly right! Fixes That Fail happens when a quick solution works in the short run, but triggers a delayed Reinforcing side-effect (induced demand — more drivers!) that brings the original problem right back.',
+          labTab: 'viral',
+          labLabel: 'Explore Spread Dynamics in Tab 4'
+        },
+        {
+          id: 7,
+          topic: 'Tragedy of the Commons',
+          title: 'The Disappearing Classroom Marker Bin',
+          scenario: 'Science class shares a communal bin of 30 awesome neon dry-erase markers. Each student thinks, "If I keep just ONE marker in my pencil pouch or skip putting the cap back on tightly, there are still 29 others!" Two weeks later, every single marker is gone or dried out, and nobody has a marker.',
+          question: 'Which System Archetype is playing out here?',
+          options: [
+            'Limits to Growth',
+            'Tragedy of the Commons (individual gains quietly drain a shared stock)',
+            'Escalation',
+            'Goal-Seeking Balance'
+          ],
+          correct: 1,
+          explanation: 'Spot on! In Tragedy of the Commons, each person gets the full benefit of taking a little extra while the damage is split across everyone — until the shared stock collapses. Clear shared rules, accountability, or visible check-out boards solve it!',
+          labTab: 'ecosystems',
+          labLabel: 'Watch Resource Collapse in Tab 3'
+        },
+        {
+          id: 8,
+          topic: 'High-Leverage Points',
+          title: 'Cleaning Up a Polluted River Town',
+          scenario: 'A town wants factories to stop dumping waste into the river. Four ideas are proposed: (A) Paint the smokestacks green; (B) Raise the tiny pollution fee by 5%; (C) Stream live river-pollution sensors onto the town homepage AND tie executive bonuses to zero-waste goals; (D) Buy slightly thicker trash nets.',
+          question: 'According to Donella Meadows\' Leverage Points, which option uses the HIGHEST-leverage interventions?',
+          options: [
+            'Option A — cosmetic paint',
+            'Option B — tiny 5% parameter tweak',
+            'Option C — Information Flows + Rules & System Goals',
+            'Option D — slightly thicker nets (buffer tweak)'
+          ],
+          correct: 2,
+          explanation: 'Master-level thinking! Tweaking small numbers (like a 5% fee) sits near the bottom of Meadows\' list (#12 Parameters). Changing Information Flows (#6 — live public pollution data) and System Rules/Goals (#5 & #3 — rewarding zero waste) transforms the entire system\'s behavior!',
+          labTab: 'viral',
+          labLabel: 'Test Early Intervention in Tab 4'
+        }
+      ];
+
+      // Expose models cleanly for testing & inspection
+      window.SDModels = {
+        pulseInflowAt,
+        computeBathtubFlows,
+        stepBathtub,
+        simulateSnowball,
+        simulateThermostat,
+        simulateShower,
+        simulateOvershoot,
+        simulatePredatorPrey,
+        simulateSIR,
+        simulateBass,
+        simulateEuler,
+        QUIZ_QUESTIONS
+      };
+
+      // =========================================================================
+      // 2. THEME & HIGH-DPI CANVAS ENGINE
+      // =========================================================================
+
+      function parseCssColorLuminance(str) {
+        if (!str) return null;
+        const s = str.trim();
+        let r, g, b;
+        const hexMatch = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+        if (hexMatch) {
+          let h = hexMatch[1];
+          if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+          r = parseInt(h.slice(0, 2), 16);
+          g = parseInt(h.slice(2, 4), 16);
+          b = parseInt(h.slice(4, 6), 16);
+        } else {
+          const rgbMatch = s.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);
+          if (rgbMatch) {
+            r = Number(rgbMatch[1]);
+            g = Number(rgbMatch[2]);
+            b = Number(rgbMatch[3]);
+          }
+        }
+        if (r === undefined) return null;
+        return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      }
+
+      function getTheme() {
+        const cs = getComputedStyle(document.documentElement);
+        const read = (name) => cs.getPropertyValue(name).trim();
+        const rawBg = read('--background');
+        const rawCard = read('--card');
+        const lum = parseCssColorLuminance(rawCard || rawBg);
+        const isDark = document.documentElement.classList.contains('dark')
+          || (lum !== null && lum < 0.45);
+
+        return {
+          isDark: isDark,
+          bg: rawBg || (isDark ? '#0f172a' : '#f8fafc'),
+          card: rawCard || (isDark ? '#1e293b' : '#ffffff'),
+          fg: read('--foreground') || (isDark ? '#e5e7eb' : '#0f172a'),
+          muted: read('--muted-foreground') || (isDark ? '#9ca3af' : '#475569'),
+          border: read('--border') || (isDark ? '#334155' : '#cbd5e1'),
+          primary: read('--primary') || '#2563eb',
+          success: read('--success') || '#10b981',
+          warning: read('--warning') || '#f59e0b',
+          error: read('--error') || '#ef4444',
+          c1: read('--chart-1') || '#3b82f6',
+          c2: read('--chart-2') || '#10b981',
+          c3: read('--chart-3') || '#f59e0b',
+          c4: read('--chart-4') || '#ef4444',
+          c5: read('--chart-5') || '#8b5cf6'
+        };
+      }
+
+      function setupCanvas(canvas, cssHeight) {
+        const parent = canvas.parentElement;
+        const w = Math.max(260, Math.floor((parent && parent.clientWidth) ? parent.clientWidth : 600));
+        const h = cssHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetW = Math.round(w * dpr);
+        const targetH = Math.round(h * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        return { ctx, w, h };
+      }
+
+      function niceStep(range, targetTicks) {
+        if (!Number.isFinite(range) || range <= 0) return 1;
+        const rough = range / Math.max(2, targetTicks);
+        const pow10 = Math.pow(10, Math.floor(Math.log10(rough)));
+        const frac = rough / pow10;
+        let nice = 1;
+        if (frac <= 1.2) nice = 1;
+        else if (frac <= 2.5) nice = 2;
+        else if (frac <= 5.5) nice = 5;
+        else nice = 10;
+        return nice * pow10;
+      }
+
+      function formatTick(v) {
+        if (Math.abs(v) < 1e-9) return '0';
+        if (Math.abs(v) >= 10000) return (v / 1000).toFixed(v % 1000 === 0 ? 0 : 1) + 'k';
+        if (Math.abs(v) >= 1000) return Math.round(v).toLocaleString();
+        if (Number.isInteger(Number(v.toFixed(2)))) return String(Math.round(v));
+        if (Math.abs(v) < 1) return v.toFixed(2);
+        return v.toFixed(1);
+      }
+
+      function mapX(val, xMin, xMax, plot) {
+        const span = xMax - xMin || 1;
+        return plot.left + ((val - xMin) / span) * plot.width;
+      }
+
+      function mapY(val, yMin, yMax, plot) {
+        const span = yMax - yMin || 1;
+        return plot.top + plot.height - ((val - yMin) / span) * plot.height;
+      }
+
+      function drawAxesAndGrid(ctx, plot, xMin, xMax, yMin, yMax, theme, opts) {
+        const o = opts || {};
+        ctx.save();
+        ctx.font = '12px system-ui, -apple-system, sans-serif';
+
+        // Horizontal gridlines & Y ticks
+        const yTicksCount = o.yTicks || 4;
+        const yStep = niceStep(yMax - yMin, yTicksCount);
+        const yStart = Math.ceil(yMin / yStep) * yStep;
+        ctx.strokeStyle = theme.border;
+        ctx.lineWidth = 1;
+        ctx.fillStyle = theme.muted;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        for (let y = yStart; y <= yMax + yStep * 0.001; y += yStep) {
+          const py = mapY(y, yMin, yMax, plot);
+          if (py < plot.top - 1 || py > plot.top + plot.height + 1) continue;
+          ctx.beginPath();
+          ctx.setLineDash([3, 3]);
+          ctx.moveTo(plot.left, py);
+          ctx.lineTo(plot.left + plot.width, py);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillText(o.yFormatter ? o.yFormatter(y) : formatTick(y), plot.left - 8, py);
+        }
+
+        // Vertical gridlines & X ticks
+        const xTicksCount = Math.max(3, Math.min(7, Math.floor(plot.width / 75)));
+        const xStep = niceStep(xMax - xMin, xTicksCount);
+        const xStart = Math.ceil(xMin / xStep) * xStep;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+
+        for (let x = xStart; x <= xMax + xStep * 0.001; x += xStep) {
+          const px = mapX(x, xMin, xMax, plot);
+          if (px < plot.left - 1 || px > plot.left + plot.width + 1) continue;
+          ctx.beginPath();
+          ctx.setLineDash([3, 3]);
+          ctx.moveTo(px, plot.top);
+          ctx.lineTo(px, plot.top + plot.height);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          if (!o.hideXLabels) {
+            ctx.fillText(o.xFormatter ? o.xFormatter(x) : formatTick(x), px, plot.top + plot.height + 6);
+          }
+        }
+
+        // Solid axes lines
+        ctx.strokeStyle = theme.muted;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(plot.left, plot.top);
+        ctx.lineTo(plot.left, plot.top + plot.height);
+        ctx.lineTo(plot.left + plot.width, plot.top + plot.height);
+        ctx.stroke();
+
+        // Axis titles
+        ctx.fillStyle = theme.muted;
+        ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+        if (o.xLabel) {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(o.xLabel, plot.left + plot.width / 2, plot.top + plot.height + 36);
+        }
+        if (o.yLabel) {
+          ctx.save();
+          ctx.translate(6, plot.top + plot.height / 2);
+          ctx.rotate(-Math.PI / 2);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(o.yLabel, 0, 0);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function drawLineSeries(ctx, plot, xMin, xMax, yMin, yMax, xs, ys, opts) {
+        if (!xs.length) return;
+        const o = opts || {};
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(plot.left, plot.top - 4, plot.width + 2, plot.height + 8);
+        ctx.clip();
+
+        if (o.fillAlpha) {
+          ctx.beginPath();
+          let started = false;
+          let lastPx = plot.left;
+          const baseY = mapY(clamp(0, yMin, yMax), yMin, yMax, plot);
+          for (let i = 0; i < xs.length; i++) {
+            if (!Number.isFinite(xs[i]) || !Number.isFinite(ys[i])) continue;
+            const px = mapX(xs[i], xMin, xMax, plot);
+            const py = mapY(ys[i], yMin, yMax, plot);
+            if (!started) {
+              ctx.moveTo(px, baseY);
+              ctx.lineTo(px, py);
+              started = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+            lastPx = px;
+          }
+          if (started) {
+            ctx.lineTo(lastPx, baseY);
+            ctx.closePath();
+            ctx.fillStyle = o.color;
+            ctx.globalAlpha = o.fillAlpha;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        ctx.beginPath();
+        let moved = false;
+        for (let i = 0; i < xs.length; i++) {
+          if (!Number.isFinite(xs[i]) || !Number.isFinite(ys[i])) continue;
+          const px = mapX(xs[i], xMin, xMax, plot);
+          const py = mapY(ys[i], yMin, yMax, plot);
+          if (!moved) { ctx.moveTo(px, py); moved = true; }
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = o.color || '#3b82f6';
+        ctx.lineWidth = o.width || 2.5;
+        if (o.dash) ctx.setLineDash(o.dash);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (o.showDots) {
+          ctx.fillStyle = o.color || '#3b82f6';
+          for (let i = 0; i < xs.length; i++) {
+            if (!Number.isFinite(xs[i]) || !Number.isFinite(ys[i])) continue;
+            const px = mapX(xs[i], xMin, xMax, plot);
+            const py = mapY(ys[i], yMin, yMax, plot);
+            ctx.beginPath();
+            ctx.arc(px, py, o.dotRadius || 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawLegend(ctx, items, startX, startY, maxWidth, theme) {
+        ctx.save();
+        ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        let x = startX;
+        let y = startY;
+        const rowH = 18;
+        for (let i = 0; i < items.length; i++) {
+          const item = items[i];
+          const textW = ctx.measureText(item.label).width;
+          const itemW = 24 + textW + 14;
+          if (x > startX && x + itemW > startX + maxWidth) {
+            x = startX;
+            y += rowH;
+          }
+          ctx.strokeStyle = item.color;
+          ctx.lineWidth = 3;
+          if (item.dash) ctx.setLineDash(item.dash);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + 18, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          if (item.dot) {
+            ctx.fillStyle = item.color;
+            ctx.beginPath();
+            ctx.arc(x + 9, y, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = theme.fg;
+          ctx.fillText(item.label, x + 24, y);
+          x += itemW;
+        }
+        ctx.restore();
+        return y + rowH;
+      }
+
+      function drawPillLabel(ctx, x, y, text, bgColor, fgColor, bounds) {
+        ctx.save();
+        ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+        const padX = 7;
+        const h = 22;
+        const w = ctx.measureText(text).width + padX * 2;
+        let bx = x - w / 2;
+        let by = y - h / 2;
+        if (bounds) {
+          bx = clamp(bx, bounds.left + 2, bounds.left + bounds.width - w - 2);
+          by = clamp(by, bounds.top + 2, bounds.top + bounds.height - h - 2);
+        }
+        ctx.fillStyle = bgColor;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(bx, by, w, h, 6) : ctx.rect(bx, by, w, h);
+        ctx.fill();
+        ctx.fillStyle = fgColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, bx + w / 2, by + h / 2);
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 3. APPLICATION STATE
+      // =========================================================================
+
+      let activeTab = 'bathtub';
+
+      const btState = {
+        playing: true,
+        pulseMode: false,
+        drainMode: 'constant', // 'constant' | 'gravity'
+        inflow: 10,
+        constOutflow: 8,
+        gravityK: 0.20,
+        initialStock: 30,
+        t: 0,
+        maxT: 24,
+        stock: 30,
+        inflowNow: 10,
+        outflowNow: 8,
+        wavePhase: 0,
+        history: { t: [0], stock: [30], inflow: [10], outflow: [8] },
+        rafId: null,
+        lastTs: null
+      };
+
+      const lpState = {
+        mode: 'shower', // 'snowball' | 'thermostat' | 'shower'
+        target: 38,
+        gain: 0.28,
+        delay: 4.0,
+        snowStart: 10,
+        snowRate: 15,
+        inspectT: 12.0,
+        playing: false,
+        rafId: null,
+        lastTs: null,
+        lastSim: null
+      };
+
+      const ecoState = {
+        mode: 'overshoot', // 'overshoot' | 'predprey'
+        growth: 0.35,
+        delay: 3.5,
+        regen: 0.08,
+        ppView: 'ts', // 'ts' | 'phase'
+        ppBirth: 0.80,
+        ppPred: 0.020,
+        ppDeath: 0.50,
+        ppR0: 80,
+        ppF0: 20
+      };
+
+      const virState = {
+        mode: 'sir', // 'sir' | 'bass'
+        beta: 0.35,
+        recoveryDays: 10,
+        distOn: false,
+        distDay: 20,
+        bassP: 0.015,
+        bassQ: 0.45
+      };
+
+      const euState = {
+        model: 'cocoa', // 'cocoa' | 'savings'
+        dt: 1.0,
+        selectedStep: 1,
+        showAllRows: false
+      };
+
+      const qzState = {
+        currentIdx: 0,
+        answers: new Array(QUIZ_QUESTIONS.length).fill(null) // null or selected option index
+      };
+
+      // =========================================================================
+      // 4. HELPER FOR SEGMENTED BUTTON STYLING
+      // =========================================================================
+
+      function setToggleBtnStyle(btn, isActive) {
+        if (!btn) return;
+        if (isActive) {
+          btn.classList.add('bg-[var(--primary,#2563eb)]', 'text-[var(--primary-foreground,#ffffff)]', 'border-[var(--primary,#2563eb)]');
+          btn.classList.remove('bg-[var(--card,#ffffff)]', 'bg-[var(--secondary,#f1f5f9)]', 'text-[var(--muted-foreground,#475569)]', 'text-[var(--foreground,#0f172a)]', 'border-[var(--border,#cbd5e1)]');
+        } else {
+          btn.classList.remove('bg-[var(--primary,#2563eb)]', 'text-[var(--primary-foreground,#ffffff)]', 'border-[var(--primary,#2563eb)]');
+          btn.classList.add('bg-[var(--card,#ffffff)]', 'text-[var(--muted-foreground,#475569)]', 'border-[var(--border,#cbd5e1)]');
+        }
+      }
+
+      // =========================================================================
+      // 5. TAB 1: BATHTUB LAB RENDERING & LOGIC
+      // =========================================================================
+
+      function getBtOpts() {
+        return {
+          pulseMode: btState.pulseMode,
+          drainMode: btState.drainMode,
+          inflow: btState.inflow,
+          constOutflow: btState.constOutflow,
+          gravityK: btState.gravityK
+        };
+      }
+
+      function btReset(autoPlay) {
+        btState.t = 0;
+        btState.stock = btState.initialStock;
+        const f = computeBathtubFlows(btState.stock, 0, getBtOpts());
+        btState.inflowNow = f.inflow;
+        btState.outflowNow = f.outflow;
+        btState.history = {
+          t: [0],
+          stock: [btState.stock],
+          inflow: [f.inflow],
+          outflow: [f.outflow]
+        };
+        btState.playing = !!autoPlay;
+        btState.lastTs = null;
+        syncBathtubUI();
+        renderBathtub();
+        ensureBathtubLoop();
+      }
+
+      function btAdvance(dtSim) {
+        if (btState.t >= btState.maxT) {
+          btState.playing = false;
+          syncBathtubUI();
+          return;
+        }
+        const actualDt = Math.min(dtSim, btState.maxT - btState.t);
+        const res = stepBathtub(btState.stock, btState.t, actualDt, getBtOpts());
+        btState.t = res.t;
+        btState.stock = res.stock;
+        btState.inflowNow = res.inflow;
+        btState.outflowNow = res.outflow;
+
+        // Record history smoothly every ~0.1 min
+        const lastT = btState.history.t[btState.history.t.length - 1];
+        if (btState.t - lastT >= 0.08 || btState.t >= btState.maxT) {
+          btState.history.t.push(btState.t);
+          btState.history.stock.push(btState.stock);
+          btState.history.inflow.push(btState.inflowNow);
+          btState.history.outflow.push(btState.outflowNow);
+        }
+        if (btState.t >= btState.maxT) {
+          btState.playing = false;
+        }
+      }
+
+      function syncBathtubUI() {
+        const playBtn = document.getElementById('bt-play-btn');
+        playBtn.textContent = btState.playing ? 'Pause' : (btState.t >= btState.maxT ? 'Replay' : 'Play');
+
+        document.getElementById('bt-mode-badge').textContent = btState.pulseMode
+          ? 'Pulse Test'
+          : (btState.drainMode === 'gravity' ? 'Gravity Drain' : 'Manual');
+
+        document.getElementById('bt-inflow').value = btState.pulseMode ? btState.inflowNow.toFixed(1) : btState.inflow;
+        document.getElementById('bt-inflow-val').textContent = btState.inflowNow.toFixed(1) + ' L/min';
+        document.getElementById('bt-pulse-hint').classList.toggle('hidden', !btState.pulseMode);
+
+        setToggleBtnStyle(document.getElementById('bt-drain-const-btn'), btState.drainMode === 'constant');
+        setToggleBtnStyle(document.getElementById('bt-drain-grav-btn'), btState.drainMode === 'gravity');
+
+        document.getElementById('bt-const-drain-wrap').classList.toggle('hidden', btState.drainMode !== 'constant');
+        document.getElementById('bt-grav-drain-wrap').classList.toggle('hidden', btState.drainMode !== 'gravity');
+
+        document.getElementById('bt-outflow').value = btState.constOutflow;
+        document.getElementById('bt-outflow-val').textContent = btState.constOutflow.toFixed(1) + ' L/min';
+        document.getElementById('bt-grav-k').value = btState.gravityK;
+        document.getElementById('bt-grav-k-val').textContent = btState.gravityK.toFixed(2) + ' /min';
+        document.getElementById('bt-initial').value = btState.initialStock;
+        document.getElementById('bt-initial-val').textContent = Math.round(btState.initialStock) + ' L';
+
+        const curFlows = computeBathtubFlows(btState.stock, btState.t, getBtOpts());
+        const desiredOut = curFlows.desiredOutflow;
+        const net = btState.inflowNow - btState.outflowNow;
+        document.getElementById('bt-read-stock').textContent = btState.stock.toFixed(1) + ' L';
+        const netEl = document.getElementById('bt-read-net');
+        netEl.textContent = (net >= 0 ? '+' : '') + net.toFixed(1) + ' L/m';
+        netEl.className = 'text-lg font-bold font-mono tabular-nums ' +
+          (net < -0.15 ? 'text-[var(--error,#ef4444)]' : (net > 0.15 ? 'text-[var(--success,#10b981)]' : 'text-[var(--muted-foreground,#475569)]'));
+        document.getElementById('bt-read-time').textContent = btState.t.toFixed(1) + ' min';
+        document.getElementById('bt-flow-summary').textContent =
+          'In: ' + btState.inflowNow.toFixed(1) + ' | Out: ' + btState.outflowNow.toFixed(1) + ' L/min';
+
+        const statusEl = document.getElementById('bt-read-status');
+        if (btState.stock >= 99.9 && net > 0.05) statusEl.textContent = 'Full / Overflowing!';
+        else if (btState.stock <= 0.1 && (desiredOut > btState.inflowNow + 0.05 || btState.inflowNow < 0.05)) statusEl.textContent = 'Empty Tub';
+        else if (Math.abs(net) < 0.15) statusEl.textContent = 'Dynamic Balance (=)';
+        else if (net > 0) statusEl.textContent = 'Rising (In > Out)';
+        else statusEl.textContent = 'Falling (Out > In)';
+      }
+
+      function renderBathtubVisual() {
+        const canvas = document.getElementById('bt-tub-canvas');
+        const theme = getTheme();
+        const { ctx, w, h } = setupCanvas(canvas, 215);
+
+        const tubW = Math.min(340, w - 110);
+        const tubH = 112;
+        const tubX = Math.max(46, Math.floor((w - tubW) / 2) - 10);
+        const tubY = 58;
+        const fillFrac = clamp(btState.stock / 100, 0, 1);
+        const waterH = fillFrac * (tubH - 8);
+        const waterTop = tubY + tubH - 4 - waterH;
+
+        // Faucet pipe top-left
+        const spoutX = tubX + 34;
+        ctx.fillStyle = theme.muted;
+        ctx.fillRect(spoutX - 36, 16, 44, 12);
+        ctx.fillRect(spoutX - 4, 16, 12, 22);
+        ctx.beginPath();
+        ctx.arc(spoutX + 2, 22, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Inflow water stream
+        if (btState.inflowNow > 0.05) {
+          const streamW = clamp(2 + btState.inflowNow * 0.75, 2, 16);
+          ctx.fillStyle = theme.c1;
+          ctx.globalAlpha = 0.85;
+          ctx.fillRect(spoutX + 2 - streamW / 2, 38, streamW, Math.max(4, waterTop - 38));
+          // Animated droplets inside stream
+          ctx.fillStyle = theme.card;
+          ctx.globalAlpha = 0.45;
+          for (let d = 0; d < 4; d++) {
+            const dy = 42 + ((btState.wavePhase * 32 + d * 28) % Math.max(12, waterTop - 42));
+            ctx.fillRect(spoutX + 2 - streamW * 0.15, dy, Math.max(2, streamW * 0.3), 7);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Inflow label
+        ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+        ctx.fillStyle = theme.c1;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Inflow: ' + btState.inflowNow.toFixed(1) + ' L/m', spoutX + 18, 24);
+
+        // Drain pipe bottom-right
+        const drainX = tubX + tubW - 44;
+        ctx.fillStyle = theme.muted;
+        ctx.fillRect(drainX - 7, tubY + tubH - 2, 14, 14);
+
+        // Outflow stream
+        if (btState.outflowNow > 0.05) {
+          const outW = clamp(2 + btState.outflowNow * 0.75, 2, 16);
+          ctx.fillStyle = theme.c4;
+          ctx.globalAlpha = 0.85;
+          ctx.fillRect(drainX - outW / 2, tubY + tubH + 12, outW, h - (tubY + tubH + 16));
+          ctx.globalAlpha = 1;
+        }
+
+        // Outflow label
+        ctx.fillStyle = theme.c4;
+        ctx.textAlign = 'right';
+        ctx.fillText('Outflow: ' + btState.outflowNow.toFixed(1) + ' L/m', drainX - 16, tubY + tubH + 26);
+
+        // Water inside tub (clipped cleanly)
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(tubX + 3, tubY + 3, tubW - 6, tubH - 6, [0, 0, 14, 14]) : ctx.rect(tubX + 3, tubY + 3, tubW - 6, tubH - 6);
+        ctx.clip();
+
+        if (waterH > 0.5) {
+          ctx.beginPath();
+          ctx.moveTo(tubX, tubY + tubH);
+          const amp = (btState.inflowNow > 0.5 || btState.outflowNow > 0.5) ? 2.6 : 0.6;
+          for (let x = tubX; x <= tubX + tubW; x += 6) {
+            const wy = waterTop + Math.sin((x - tubX) * 0.05 + btState.wavePhase * 3.5) * amp;
+            ctx.lineTo(x, wy);
+          }
+          ctx.lineTo(tubX + tubW, tubY + tubH);
+          ctx.closePath();
+          ctx.fillStyle = theme.c1;
+          ctx.globalAlpha = 0.28;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = theme.c1;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          // Friendly little rubber ducky bobbing on the stock!
+          if (waterH > 14) {
+            const duckX = tubX + tubW * 0.62;
+            const duckY = waterTop + Math.sin((duckX - tubX) * 0.05 + btState.wavePhase * 3.5) * amp - 4;
+            ctx.fillStyle = theme.c3;
+            ctx.beginPath();
+            ctx.ellipse(duckX, duckY, 11, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(duckX + 7, duckY - 7, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = theme.c4;
+            ctx.beginPath();
+            ctx.moveTo(duckX + 12, duckY - 7);
+            ctx.lineTo(duckX + 17, duckY - 5.5);
+            ctx.lineTo(duckX + 12, duckY - 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(duckX + 9, duckY - 8.5, 1.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        // Bathtub walls (open top)
+        ctx.strokeStyle = theme.fg;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(tubX - 6, tubY);
+        ctx.lineTo(tubX, tubY);
+        ctx.lineTo(tubX, tubY + tubH - 14);
+        ctx.quadraticCurveTo(tubX, tubY + tubH, tubX + 14, tubY + tubH);
+        ctx.lineTo(tubX + tubW - 14, tubY + tubH);
+        ctx.quadraticCurveTo(tubX + tubW, tubY + tubH, tubX + tubW, tubY + tubH - 14);
+        ctx.lineTo(tubX + tubW, tubY);
+        ctx.lineTo(tubX + tubW + 6, tubY);
+        ctx.stroke();
+
+        // Scale markings on left of tub
+        ctx.font = '12px system-ui, -apple-system, sans-serif';
+        ctx.fillStyle = theme.muted;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        [0, 50, 100].forEach((lvl) => {
+          const ly = tubY + tubH - 4 - (lvl / 100) * (tubH - 8);
+          ctx.fillText(lvl + 'L', tubX - 10, ly);
+        });
+
+        // Net flow indicator on right side
+        const net = btState.inflowNow - btState.outflowNow;
+        const badgeX = tubX + tubW + 14;
+        if (w - badgeX >= 75) {
+          const midY = tubY + tubH / 2;
+          ctx.textAlign = 'left';
+          ctx.font = '700 13px system-ui, -apple-system, sans-serif';
+          ctx.fillStyle = Math.abs(net) < 0.15 ? theme.muted : (net > 0 ? theme.c2 : theme.c4);
+          const arrow = Math.abs(net) < 0.15 ? '= Steady' : (net > 0 ? '▲ Rising' : '▼ Falling');
+          ctx.fillText(arrow, badgeX, midY - 10);
+          ctx.font = '600 12px monospace';
+          ctx.fillText((net >= 0 ? '+' : '') + net.toFixed(1) + ' L/m', badgeX, midY + 10);
+        }
+
+        // Stock readout centered inside tub
+        ctx.font = '700 14px monospace';
+        ctx.fillStyle = theme.fg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(btState.stock.toFixed(1) + ' L', tubX + tubW * 0.35, tubY + tubH - 22);
+      }
+
+      function renderBathtubChart() {
+        const canvas = document.getElementById('bt-chart-canvas');
+        const theme = getTheme();
+        const { ctx, w, h } = setupCanvas(canvas, 320);
+
+        const legendBottom = drawLegend(ctx, [
+          { label: 'Inflow (L/m)', color: theme.c1 },
+          { label: 'Outflow (L/m)', color: theme.c4, dash: [6, 4] },
+          { label: 'Water Stock (L)', color: theme.c2 }
+        ], 54, 14, w - 64, theme);
+
+        const topPlot = {
+          left: 54,
+          top: legendBottom + 4,
+          width: Math.max(120, w - 72),
+          height: 102
+        };
+        const botPlot = {
+          left: 54,
+          top: topPlot.top + topPlot.height + 28,
+          width: topPlot.width,
+          height: Math.max(90, h - (topPlot.top + topPlot.height + 68))
+        };
+
+        // Top panel: Flows
+        drawAxesAndGrid(ctx, topPlot, 0, btState.maxT, 0, 22, theme, {
+          yTicks: 3,
+          yLabel: 'L/min',
+          hideXLabels: true
+        });
+        drawLineSeries(ctx, topPlot, 0, btState.maxT, 0, 22, btState.history.t, btState.history.inflow, {
+          color: theme.c1, width: 2.5
+        });
+        drawLineSeries(ctx, topPlot, 0, btState.maxT, 0, 22, btState.history.t, btState.history.outflow, {
+          color: theme.c4, width: 2.5, dash: [6, 4]
+        });
+
+        // Bottom panel: Water Stock
+        drawAxesAndGrid(ctx, botPlot, 0, btState.maxT, 0, 100, theme, {
+          yTicks: 4,
+          yLabel: 'Liters',
+          xLabel: 'Time (minutes)'
+        });
+        drawLineSeries(ctx, botPlot, 0, btState.maxT, 0, 100, btState.history.t, btState.history.stock, {
+          color: theme.c2, width: 3, fillAlpha: 0.18
+        });
+
+        // Special Pulse Test annotations (Inflow Peak at t=8, Stock Peak at t=13.33!)
+        if (btState.pulseMode) {
+          if (btState.t >= 8) {
+            const x8 = mapX(8, 0, btState.maxT, topPlot);
+            ctx.save();
+            ctx.strokeStyle = theme.c1;
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(x8, topPlot.top);
+            ctx.lineTo(x8, botPlot.top + botPlot.height);
+            ctx.stroke();
+            ctx.restore();
+            drawPillLabel(ctx, x8, topPlot.top + 14, 'Inflow Peaks (t=8)', theme.c1, '#ffffff', topPlot);
+          }
+          if (btState.drainMode === 'constant' && btState.constOutflow > 4 && btState.constOutflow < 16) {
+            const tPeak = 8 + (16 - btState.constOutflow) / 1.5;
+            if (btState.t >= tPeak) {
+              const xPeak = mapX(tPeak, 0, btState.maxT, botPlot);
+              ctx.save();
+              ctx.strokeStyle = theme.c2;
+              ctx.setLineDash([4, 4]);
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(xPeak, topPlot.top);
+              ctx.lineTo(xPeak, botPlot.top + botPlot.height);
+              ctx.stroke();
+              ctx.restore();
+              drawPillLabel(ctx, xPeak, botPlot.top + 14, 'Water Peaks (In = Out)', theme.c2, '#ffffff', botPlot);
+            }
+          }
+        }
+
+        // Current time marker
+        const curX = mapX(btState.t, 0, btState.maxT, topPlot);
+        ctx.save();
+        ctx.strokeStyle = theme.muted;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(curX, topPlot.top);
+        ctx.lineTo(curX, botPlot.top + botPlot.height);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderBathtub() {
+        syncBathtubUI();
+        renderBathtubVisual();
+        renderBathtubChart();
+      }
+
+      function ensureBathtubLoop() {
+        if (btState.rafId) {
+          cancelAnimationFrame(btState.rafId);
+          btState.rafId = null;
+        }
+        if (activeTab !== 'bathtub' || !btState.playing) return;
+        btState.lastTs = performance.now();
+        function tick(now) {
+          if (activeTab !== 'bathtub' || !btState.playing) {
+            btState.rafId = null;
+            return;
+          }
+          const dtReal = Math.min(0.08, (now - btState.lastTs) / 1000);
+          btState.lastTs = now;
+          btState.wavePhase += dtReal * 2.2;
+          btAdvance(dtReal * 2.4); // 2.4 sim-minutes per real second (~10s for full 24m run)
+          renderBathtub();
+          if (btState.playing) {
+            btState.rafId = requestAnimationFrame(tick);
+          } else {
+            btState.rafId = null;
+          }
+        }
+        btState.rafId = requestAnimationFrame(tick);
+      }
+
+      // =========================================================================
+      // 6. TAB 2: LOOPS & THE SCALDING SHOWER RENDERING & LOGIC
+      // =========================================================================
+
+      function updateLoopsSimulation() {
+        if (lpState.mode === 'snowball') {
+          lpState.lastSim = simulateSnowball(lpState.snowStart, lpState.snowRate, 20);
+        } else if (lpState.mode === 'thermostat') {
+          lpState.lastSim = simulateThermostat(lpState.target, lpState.gain, 60);
+        } else {
+          lpState.lastSim = simulateShower(lpState.target, lpState.gain, lpState.delay, 60);
+        }
+      }
+
+      function syncLoopsUI() {
+        document.querySelectorAll('.lp-mode-btn').forEach((btn) => {
+          setToggleBtnStyle(btn, btn.dataset.lpmode === lpState.mode);
+        });
+
+        const isSnow = lpState.mode === 'snowball';
+        const isShower = lpState.mode === 'shower';
+        document.getElementById('lp-temp-controls').classList.toggle('hidden', isSnow);
+        document.getElementById('lp-snow-controls').classList.toggle('hidden', !isSnow);
+        document.getElementById('lp-shower-presets').classList.toggle('hidden', !isShower);
+        document.getElementById('lp-delay-wrap').classList.toggle('hidden', !isShower);
+
+        const mission = document.getElementById('lp-mission-text');
+        if (isSnow) {
+          mission.innerHTML = 'In <strong>Reinforcing Snowball</strong> mode, nudge the growth rate up just 5% &mdash; watch how a flat-looking start suddenly rockets upward!';
+        } else if (lpState.mode === 'thermostat') {
+          mission.innerHTML = 'In <strong>Cozy Thermostat</strong> mode (0s delay), notice how a balancing loop glides smoothly to the target temperature without ever overshooting!';
+        } else {
+          mission.innerHTML = 'In <strong>Hotel Shower</strong> mode, crank up <strong>Pipe Delay</strong> or <strong>Reaction Speed</strong> &mdash; watch a balancing loop turn from smooth comfort into wild hot-and-cold waves!';
+        }
+
+        document.getElementById('lp-ctrl-title').textContent = isShower ? 'Hotel Shower Controls' : 'Thermostat Controls';
+        document.getElementById('lp-target').value = lpState.target;
+        document.getElementById('lp-target-val').textContent = lpState.target + '°C';
+        document.getElementById('lp-gain').value = lpState.gain;
+        document.getElementById('lp-gain-val').textContent = lpState.gain.toFixed(2);
+        document.getElementById('lp-delay').value = lpState.delay;
+        document.getElementById('lp-delay-val').textContent = lpState.delay.toFixed(1) + ' s';
+        document.getElementById('lp-time-scrub').value = lpState.inspectT;
+        document.getElementById('lp-time-val').textContent = 't = ' + lpState.inspectT.toFixed(1) + ' s';
+        document.getElementById('lp-anim-btn').textContent = lpState.playing ? 'Pause Replay' : 'Play Replay';
+
+        document.getElementById('lp-snow-start').value = lpState.snowStart;
+        document.getElementById('lp-snow-start-val').textContent = lpState.snowStart;
+        document.getElementById('lp-snow-rate').value = lpState.snowRate;
+        document.getElementById('lp-snow-rate-val').textContent = lpState.snowRate + '%';
+
+        const sim = lpState.lastSim;
+        if (isSnow) {
+          document.getElementById('lp-stat1-lbl').textContent = 'Doubling Time (Rule of 70)';
+          document.getElementById('lp-stat1-val').textContent = Number.isFinite(sim.doublingExact)
+            ? sim.doublingExact.toFixed(1) + ' steps'
+            : 'Never';
+          document.getElementById('lp-stat2-lbl').textContent = 'Value at Step 20';
+          document.getElementById('lp-stat2-val').textContent = sim.finalVal >= 1000
+            ? Math.round(sim.finalVal).toLocaleString()
+            : sim.finalVal.toFixed(1);
+          document.getElementById('lp-gauge-title').textContent = 'Snowball Growth Meter';
+          document.getElementById('lp-chart-title').textContent = 'Reinforcing Loop — Exponential Growth (Steps 0 – 20)';
+          document.getElementById('lp-chart-sub').textContent = 'Growth rate adds a bigger chunk every single step!';
+        } else {
+          const badge = document.getElementById('lp-regime-badge');
+          badge.textContent = sim.regime;
+          document.getElementById('lp-stat1-lbl').textContent = isShower ? 'Gain × Delay' : 'Delay';
+          document.getElementById('lp-stat1-val').textContent = isShower ? sim.product.toFixed(2) : '0.0 s';
+          document.getElementById('lp-stat2-lbl').textContent = 'Max Overshoot';
+          document.getElementById('lp-stat2-val').textContent = '+' + sim.maxOvershoot.toFixed(1) + '°C';
+          document.getElementById('lp-gauge-title').textContent = isShower ? 'Live Shower Thermometer' : 'Room Thermometer';
+          document.getElementById('lp-chart-title').textContent = isShower
+            ? 'Hotel Shower Temperature Over Time (0 – 60 s)'
+            : 'Room Thermostat Convergence (0 – 60 s)';
+          document.getElementById('lp-chart-sub').textContent = isShower
+            ? 'Solid = Water You Feel • Dashed = Valve Setting • Green = Target'
+            : 'Solid = Room Temp • Green Dashed = Target Temp';
+        }
+      }
+
+      function sampleAtTime(ts, vals, targetT) {
+        if (!ts.length) return 0;
+        if (targetT <= ts[0]) return vals[0];
+        if (targetT >= ts[ts.length - 1]) return vals[vals.length - 1];
+        for (let i = 0; i < ts.length - 1; i++) {
+          if (targetT >= ts[i] && targetT <= ts[i + 1]) {
+            const f = (targetT - ts[i]) / Math.max(1e-6, ts[i + 1] - ts[i]);
+            return vals[i] + f * (vals[i + 1] - vals[i]);
+          }
+        }
+        return vals[vals.length - 1];
+      }
+
+      function renderLoopsGauge() {
+        const canvas = document.getElementById('lp-gauge-canvas');
+        const theme = getTheme();
+        const { ctx, w, h } = setupCanvas(canvas, 118);
+        const sim = lpState.lastSim;
+
+        if (lpState.mode === 'snowball') {
+          const v0 = lpState.snowStart;
+          const vMid = sampleAtTime(sim.ts, sim.ys, 10);
+          const vEnd = sim.finalVal;
+          const maxR = 32;
+          const r0 = Math.max(8, maxR * Math.pow(v0 / Math.max(vEnd, 1), 0.35));
+          const rMid = Math.max(11, maxR * Math.pow(vMid / Math.max(vEnd, 1), 0.35));
+          const rEnd = maxR;
+
+          const spots = [
+            { x: w * 0.2, r: r0, label: 'Start (t=0)', val: v0.toFixed(0) },
+            { x: w * 0.5, r: rMid, label: 'Mid (t=10)', val: vMid >= 100 ? Math.round(vMid).toLocaleString() : vMid.toFixed(1) },
+            { x: w * 0.82, r: rEnd, label: 'End (t=20)', val: vEnd >= 100 ? Math.round(vEnd).toLocaleString() : vEnd.toFixed(1) }
+          ];
+
+          spots.forEach((s) => {
+            ctx.fillStyle = theme.c1;
+            ctx.globalAlpha = 0.22;
+            ctx.beginPath();
+            ctx.arc(s.x, 54, s.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = theme.c1;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.font = '700 12px monospace';
+            ctx.fillStyle = theme.fg;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(s.val, s.x, 54);
+
+            ctx.font = '600 12px system-ui, sans-serif';
+            ctx.fillStyle = theme.muted;
+            ctx.fillText(s.label, s.x, 102);
+          });
+          document.getElementById('lp-gauge-status').textContent =
+            'Multiplies by ' + (vEnd / Math.max(v0, 0.1)).toFixed(1) + 'x in 20 steps!';
+          return;
+        }
+
+        // Thermometer horizontal bar (10°C -> 60°C)
+        const feltNow = sampleAtTime(sim.ts, sim.felt, lpState.inspectT);
+        const valveNow = sampleAtTime(sim.ts, sim.valve, lpState.inspectT);
+        const minT = 10;
+        const maxT = 60;
+
+        const barX = 42;
+        const barW = Math.max(160, w - 84);
+        const barY = 48;
+        const barH = 22;
+
+        const posOf = (temp) => barX + clamp((temp - minT) / (maxT - minT), 0, 1) * barW;
+
+        // Color zone gradient track
+        const grad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+        grad.addColorStop(0, theme.c1);
+        grad.addColorStop(0.55, theme.c2);
+        grad.addColorStop(0.75, theme.c3);
+        grad.addColorStop(1, theme.c4);
+        ctx.fillStyle = grad;
+        ctx.globalAlpha = 0.25;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(barX, barY, barW, barH, 11) : ctx.rect(barX, barY, barW, barH);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Mercury fill up to feltNow
+        const feltPx = posOf(feltNow);
+        const mercuryColor = feltNow < lpState.target - 3 ? theme.c1 : (feltNow > lpState.target + 4 ? theme.c4 : theme.c2);
+        ctx.fillStyle = mercuryColor;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(barX, barY, Math.max(8, feltPx - barX), barH, 11) : ctx.rect(barX, barY, Math.max(8, feltPx - barX), barH);
+        ctx.fill();
+
+        // Track outline
+        ctx.strokeStyle = theme.border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(barX, barY, barW, barH, 11) : ctx.rect(barX, barY, barW, barH);
+        ctx.stroke();
+
+        // Target marker line
+        const targetPx = posOf(lpState.target);
+        ctx.strokeStyle = theme.c2;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(targetPx, barY - 8);
+        ctx.lineTo(targetPx, barY + barH + 8);
+        ctx.stroke();
+
+        ctx.font = '600 12px system-ui, sans-serif';
+        ctx.fillStyle = theme.c2;
+        ctx.textAlign = 'center';
+        ctx.fillText('Target ' + lpState.target + '°C', clamp(targetPx, barX + 42, barX + barW - 42), barY - 18);
+
+        // Valve marker triangle (in shower mode)
+        if (lpState.mode === 'shower') {
+          const valvePx = posOf(valveNow);
+          ctx.fillStyle = theme.c3;
+          ctx.beginPath();
+          ctx.moveTo(valvePx, barY + barH + 3);
+          ctx.lineTo(valvePx - 6, barY + barH + 13);
+          ctx.lineTo(valvePx + 6, barY + barH + 13);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Scale ticks
+        ctx.font = '12px system-ui, sans-serif';
+        ctx.fillStyle = theme.muted;
+        ctx.textAlign = 'left';
+        ctx.fillText('10°C Freezing', barX, barY + barH + 26);
+        ctx.textAlign = 'right';
+        ctx.fillText('60°C Scalding', barX + barW, barY + barH + 26);
+
+        // Status text
+        const diff = feltNow - lpState.target;
+        let feelLabel = 'Just Right!';
+        if (feltNow >= 50) feelLabel = 'SCALDING HOT!';
+        else if (diff > 3) feelLabel = 'Too Hot (+' + diff.toFixed(1) + '°C)';
+        else if (feltNow <= 16) feelLabel = 'FREEZING COLD!';
+        else if (diff < -3) feelLabel = 'Too Cold (' + diff.toFixed(1) + '°C)';
+
+        document.getElementById('lp-gauge-status').textContent =
+          'At t=' + lpState.inspectT.toFixed(1) + 's: Feeling ' + feltNow.toFixed(1) + '°C (' + feelLabel + ')' +
+          (lpState.mode === 'shower' ? ' • Valve: ' + valveNow.toFixed(1) + '°C' : '');
+      }
+
+      function renderLoopsChart() {
+        const canvas = document.getElementById('lp-chart-canvas');
+        const theme = getTheme();
+        const { ctx, w, h } = setupCanvas(canvas, 290);
+        const sim = lpState.lastSim;
+
+        if (lpState.mode === 'snowball') {
+          const legendBottom = drawLegend(ctx, [
+            { label: 'Snowball Stock (Reinforcing Loop)', color: theme.c1 }
+          ], 58, 14, w - 68, theme);
+
+          const plot = { left: 62, top: legendBottom + 6, width: Math.max(120, w - 80), height: h - legendBottom - 54 };
+          const yMax = Math.max(20, sim.finalVal * 1.1);
+          drawAxesAndGrid(ctx, plot, 0, 20, 0, yMax, theme, {
+            xLabel: 'Time Steps',
+            yLabel: 'Amount'
+          });
+          drawLineSeries(ctx, plot, 0, 20, 0, yMax, sim.ts, sim.ys, {
+            color: theme.c1, width: 3, fillAlpha: 0.16
+          });
+          return;
+        }
+
+        const isShower = lpState.mode === 'shower';
+        const items = isShower
+          ? [
+              { label: 'Water You Feel (°C)', color: theme.c1 },
+              { label: 'Valve Setting (°C)', color: theme.c3, dash: [6, 4] },
+              { label: 'Target (' + lpState.target + '°C)', color: theme.c2, dash: [4, 4] }
+            ]
+          : [
+              { label: 'Room Temp (°C)', color: theme.c1 },
+              { label: 'Target (' + lpState.target + '°C)', color: theme.c2, dash: [4, 4] }
+            ];
+        const legendBottom = drawLegend(ctx, items, 54, 14, w - 64, theme);
+        const plot = { left: 54, top: legendBottom + 6, width: Math.max(120, w - 72), height: h - legendBottom - 54 };
+
+        drawAxesAndGrid(ctx, plot, 0, 60, 10, 62, theme, {
+          xLabel: 'Time (seconds)',
+          yLabel: 'Temp (°C)'
+        });
+
+        // Target horizontal reference line
+        const targetY = mapY(lpState.target, 10, 62, plot);
+        ctx.save();
+        ctx.strokeStyle = theme.c2;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(plot.left, targetY);
+        ctx.lineTo(plot.left + plot.width, targetY);
+        ctx.stroke();
+        ctx.restore();
+
+        if (isShower) {
+          drawLineSeries(ctx, plot, 0, 60, 10, 62, sim.ts, sim.valve, {
+            color: theme.c3, width: 2, dash: [6, 4]
+          });
+        }
+        drawLineSeries(ctx, plot, 0, 60, 10, 62, sim.ts, sim.felt, {
+          color: theme.c1, width: 3
+        });
+
+        // Inspect time cursor
+        const cx = mapX(lpState.inspectT, 0, 60, plot);
+        const feltVal = sampleAtTime(sim.ts, sim.felt, lpState.inspectT);
+        const cy = mapY(feltVal, 10, 62, plot);
+        ctx.save();
+        ctx.strokeStyle = theme.muted;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(cx, plot.top);
+        ctx.lineTo(cx, plot.top + plot.height);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = theme.c1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = theme.card;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderLoops() {
+        updateLoopsSimulation();
+        syncLoopsUI();
+        renderLoopsGauge();
+        renderLoopsChart();
+      }
+
+      function ensureLoopsAnim() {
+        if (lpState.rafId) {
+          cancelAnimationFrame(lpState.rafId);
+          lpState.rafId = null;
+        }
+        if (activeTab !== 'loops' || !lpState.playing || lpState.mode === 'snowball') return;
+        lpState.lastTs = performance.now();
+        function tick(now) {
+          if (activeTab !== 'loops' || !lpState.playing) {
+            lpState.rafId = null;
+            return;
+          }
+          const dtReal = Math.min(0.08, (now - lpState.lastTs) / 1000);
+          lpState.lastTs = now;
+          lpState.inspectT += dtReal * 8.0; // 60s replay in ~7.5s
+          if (lpState.inspectT >= 60) {
+            lpState.inspectT = 60;
+            lpState.playing = false;
+          }
+          syncLoopsUI();
+          renderLoopsGauge();
+          renderLoopsChart();
+          if (lpState.playing) {
+            lpState.rafId = requestAnimationFrame(tick);
+          } else {
+            lpState.rafId = null;
+          }
+        }
+        lpState.rafId = requestAnimationFrame(tick);
+      }
+
+      // =========================================================================
+      // 7. TAB 3: ECOSYSTEMS & COLLAPSE RENDERING
+      // =========================================================================
+
+      function renderEcosystems() {
+        document.querySelectorAll('.eco-mode-btn').forEach((btn) => {
+          setToggleBtnStyle(btn, btn.dataset.ecomode === ecoState.mode);
+        });
+        const isOver = ecoState.mode === 'overshoot';
+        document.getElementById('eco-over-controls').classList.toggle('hidden', !isOver);
+        document.getElementById('eco-pp-controls').classList.toggle('hidden', isOver);
+
+        const canvas = document.getElementById('eco-chart-canvas');
+        const theme = getTheme();
+        const { ctx, w, h } = setupCanvas(canvas, 370);
+
+        if (isOver) {
+          const sim = simulateOvershoot(ecoState.growth, ecoState.delay, ecoState.regen);
+          document.getElementById('eco-growth').value = ecoState.growth;
+          document.getElementById('eco-growth-val').textContent = ecoState.growth.toFixed(2) + ' /yr';
+          document.getElementById('eco-delay').value = ecoState.delay;
+          document.getElementById('eco-delay-val').textContent = ecoState.delay.toFixed(1) + ' yrs';
+          document.getElementById('eco-regen').value = ecoState.regen;
+          const regenDesc = ecoState.regen >= 0.98 ? 'Fast / Fixed K' : (ecoState.regen <= 0.15 ? 'Fragile Lichen' : 'Medium');
+          document.getElementById('eco-regen-val').textContent = ecoState.regen.toFixed(2) + ' (' + regenDesc + ')';
+          document.getElementById('eco-over-badge').textContent = sim.pattern;
+
+          document.getElementById('eco-stat1-lbl').textContent = 'Peak Population';
+          document.getElementById('eco-stat1-val').textContent = Math.round(sim.peakPop).toLocaleString();
+          document.getElementById('eco-stat2-lbl').textContent = 'Final Carrying Cap.';
+          document.getElementById('eco-stat2-val').textContent = Math.round(sim.finalCap).toLocaleString();
+          document.getElementById('eco-chart-title').textContent = 'Population & Food Carrying Capacity (Years 0 – 80)';
+          document.getElementById('eco-chart-sub').textContent = 'Starts at 30 animals • Carrying Capacity starts at 1,000';
+
+          const legendBottom = drawLegend(ctx, [
+            { label: 'Population (Animals)', color: theme.c1 },
+            { label: 'Carrying Capacity / Food', color: theme.c2, dash: [6, 4] }
+          ], 58, 14, w - 68, theme);
+
+          const plot = { left: 60, top: legendBottom + 8, width: Math.max(120, w - 78), height: h - legendBottom - 56 };
+          const yMax = Math.max(1200, Math.ceil(sim.peakPop / 200) * 200 + 100);
+          drawAxesAndGrid(ctx, plot, 0, 80, 0, yMax, theme, {
+            xLabel: 'Time (Years)',
+            yLabel: 'Animals / Capacity'
+          });
+          drawLineSeries(ctx, plot, 0, 80, 0, yMax, sim.ts, sim.cap, {
+            color: theme.c2, width: 2.5, dash: [6, 4]
+          });
+          drawLineSeries(ctx, plot, 0, 80, 0, yMax, sim.ts, sim.pop, {
+            color: theme.c1, width: 3, fillAlpha: 0.15
+          });
+          return;
+        }
+
+        // Mode B: Predator-Prey (Lotka-Volterra RK4)
+        setToggleBtnStyle(document.getElementById('eco-pp-view-ts'), ecoState.ppView === 'ts');
+        setToggleBtnStyle(document.getElementById('eco-pp-view-phase'), ecoState.ppView === 'phase');
+        document.getElementById('eco-pp-birth').value = ecoState.ppBirth;
+        document.getElementById('eco-pp-birth-val').textContent = ecoState.ppBirth.toFixed(2);
+        document.getElementById('eco-pp-pred').value = ecoState.ppPred;
+        document.getElementById('eco-pp-pred-val').textContent = ecoState.ppPred.toFixed(3);
+        document.getElementById('eco-pp-death').value = ecoState.ppDeath;
+        document.getElementById('eco-pp-death-val').textContent = ecoState.ppDeath.toFixed(2);
+
+        const sim = simulatePredatorPrey(ecoState.ppBirth, ecoState.ppPred, ecoState.ppDeath, ecoState.ppR0, ecoState.ppF0);
+        document.getElementById('eco-stat1-lbl').textContent = 'Balance Point (R*, F*)';
+        document.getElementById('eco-stat1-val').textContent = Math.round(sim.eqR) + ', ' + Math.round(sim.eqF);
+        document.getElementById('eco-stat2-lbl').textContent = 'Peak Rabbits / Foxes';
+        document.getElementById('eco-stat2-val').textContent = Math.round(sim.maxR) + ' / ' + Math.round(sim.maxF);
+
+        if (ecoState.ppView === 'ts') {
+          document.getElementById('eco-chart-title').textContent = 'Rabbits vs. Foxes Over Time (RK4)';
+          document.getElementById('eco-chart-sub').textContent = 'Notice how the Fox peak ALWAYS chases slightly behind the Rabbit peak!';
+          const legendBottom = drawLegend(ctx, [
+            { label: 'Rabbits (Prey)', color: theme.c2 },
+            { label: 'Foxes (Predators)', color: theme.c4 }
+          ], 58, 14, w - 68, theme);
+
+          const plot = { left: 58, top: legendBottom + 8, width: Math.max(120, w - 76), height: h - legendBottom - 56 };
+          const yMax = Math.max(60, Math.ceil(Math.max(sim.maxR, sim.maxF) * 1.15 / 20) * 20);
+          drawAxesAndGrid(ctx, plot, 0, 50, 0, yMax, theme, {
+            xLabel: 'Time (Seasons)',
+            yLabel: 'Population'
+          });
+          drawLineSeries(ctx, plot, 0, 50, 0, yMax, sim.ts, sim.rabbits, {
+            color: theme.c2, width: 3
+          });
+          drawLineSeries(ctx, plot, 0, 50, 0, yMax, sim.ts, sim.foxes, {
+            color: theme.c4, width: 3
+          });
+        } else {
+          // Phase Portrait: Rabbits (X) vs Foxes (Y)
+          document.getElementById('eco-chart-title').textContent = 'Phase Portrait — Rabbits vs. Foxes Loop';
+          document.getElementById('eco-chart-sub').textContent = 'Each lap counter-clockwise is one boom-and-bust cycle around equilibrium!';
+          const legendBottom = drawLegend(ctx, [
+            { label: 'Ecosystem Orbit', color: theme.c5 },
+            { label: 'Start Point', color: theme.c2, dot: true },
+            { label: 'Equilibrium (R*, F*)', color: theme.c4, dot: true }
+          ], 58, 14, w - 68, theme);
+
+          const plot = { left: 58, top: legendBottom + 8, width: Math.max(120, w - 78), height: h - legendBottom - 56 };
+          const xMax = Math.max(40, Math.ceil(Math.max(sim.maxR, sim.eqR) * 1.15 / 20) * 20);
+          const yMax = Math.max(20, Math.ceil(Math.max(sim.maxF, sim.eqF) * 1.15 / 10) * 10);
+          drawAxesAndGrid(ctx, plot, 0, xMax, 0, yMax, theme, {
+            xLabel: 'Rabbits (Prey)',
+            yLabel: 'Foxes (Predators)'
+          });
+
+          // Draw closed phase orbit
+          ctx.save();
+          ctx.beginPath();
+          for (let i = 0; i < sim.rabbits.length; i++) {
+            const px = mapX(sim.rabbits[i], 0, xMax, plot);
+            const py = mapY(sim.foxes[i], 0, yMax, plot);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = theme.c5;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          // Direction arrows along orbit
+          const arrowIndices = [12, Math.floor(sim.rabbits.length * 0.25)];
+          arrowIndices.forEach((idx) => {
+            if (idx + 2 < sim.rabbits.length) {
+              const x1 = mapX(sim.rabbits[idx], 0, xMax, plot);
+              const y1 = mapY(sim.foxes[idx], 0, yMax, plot);
+              const x2 = mapX(sim.rabbits[idx + 2], 0, xMax, plot);
+              const y2 = mapY(sim.foxes[idx + 2], 0, yMax, plot);
+              if (Math.hypot(x2 - x1, y2 - y1) > 2) {
+                const ang = Math.atan2(y2 - y1, x2 - x1);
+                ctx.fillStyle = theme.c5;
+                ctx.beginPath();
+                ctx.moveTo(x2, y2);
+                ctx.lineTo(x2 - 10 * Math.cos(ang - 0.45), y2 - 10 * Math.sin(ang - 0.45));
+                ctx.lineTo(x2 - 10 * Math.cos(ang + 0.45), y2 - 10 * Math.sin(ang + 0.45));
+                ctx.closePath();
+                ctx.fill();
+              }
+            }
+          });
+
+          // Start dot
+          const sx = mapX(sim.rabbits[0], 0, xMax, plot);
+          const sy = mapY(sim.foxes[0], 0, yMax, plot);
+          ctx.fillStyle = theme.c2;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Equilibrium dot & crosshair
+          const ex = mapX(sim.eqR, 0, xMax, plot);
+          const ey = mapY(sim.eqF, 0, yMax, plot);
+          ctx.fillStyle = theme.c4;
+          ctx.beginPath();
+          ctx.arc(ex, ey, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // =========================================================================
+      // 8. TAB 4: VIRAL SPREAD & EPIDEMICS (SIR & BASS) RENDERING
+      // =========================================================================
+
+      function renderViral() {
+        document.querySelectorAll('.vir-mode-btn').forEach((btn) => {
+          setToggleBtnStyle(btn, btn.dataset.virmode === virState.mode);
+        });
+        const isSIR = virState.mode === 'sir';
+        document.getElementById('vir-sir-controls').classList.toggle('hidden', !isSIR);
+        document.getElementById('vir-bass-controls').classList.toggle('hidden', isSIR);
+
+        const mission = document.getElementById('vir-mission-text');
+        if (isSIR) {
+          mission.innerHTML = 'Turn on <strong>Social Distancing</strong> early or lower the <strong>Infection Rate</strong> to "flatten the curve" and keep Peak Infected below the dashed <strong>Hospital Capacity (200)</strong> line!';
+        } else {
+          mission.innerHTML = 'Compare <strong>Ads (p)</strong> vs. <strong>Word-of-Mouth (q)</strong> &mdash; watch how viral buzz launches an explosive S-curve until market saturation takes over!';
+        }
+
+        const canvas = document.getElementById('vir-chart-canvas');
+        const theme = getTheme();
+        const { ctx, w, h } = setupCanvas(canvas, 370);
+
+        if (isSIR) {
+          document.getElementById('vir-beta').value = virState.beta;
+          document.getElementById('vir-beta-val').textContent = virState.beta.toFixed(2) + ' /day';
+          document.getElementById('vir-recov').value = virState.recoveryDays;
+          document.getElementById('vir-recov-val').textContent = virState.recoveryDays + ' days';
+          document.getElementById('vir-dist-on').checked = virState.distOn;
+          document.getElementById('vir-dist-day').value = virState.distDay;
+          document.getElementById('vir-dist-day-val').textContent = 'Day ' + virState.distDay;
+          document.getElementById('vir-dist-day-wrap').classList.toggle('opacity-50', !virState.distOn);
+
+          const sim = simulateSIR(virState.beta, virState.recoveryDays, virState.distOn, virState.distDay);
+          const badge = document.getElementById('vir-hosp-badge');
+          if (sim.overCapacity) {
+            badge.textContent = 'Over Capacity!';
+            badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--error,#ef4444)] text-[var(--primary-foreground,#ffffff)]';
+          } else {
+            badge.textContent = 'Under Capacity';
+            badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--success,#10b981)] text-[var(--primary-foreground,#ffffff)]';
+          }
+
+          document.getElementById('vir-k1-lbl').textContent = virState.distOn ? 'R₀ (→ After Dist.)' : 'Basic R₀';
+          document.getElementById('vir-k1-val').textContent = virState.distOn
+            ? sim.r0.toFixed(2) + ' → ' + sim.rEff.toFixed(2)
+            : sim.r0.toFixed(2);
+          document.getElementById('vir-k2-lbl').textContent = 'Peak Infected';
+          document.getElementById('vir-k2-val').textContent = Math.round(sim.peakI) + ' (Day ' + Math.round(sim.peakDay) + ')';
+          document.getElementById('vir-k3-lbl').textContent = 'Herd Immunity (1-1/R₀)';
+          document.getElementById('vir-k3-val').textContent = sim.hitPct.toFixed(1) + '%';
+          document.getElementById('vir-k4-lbl').textContent = 'Total Ever Infected';
+          document.getElementById('vir-k4-val').textContent = sim.totalInfectedPct.toFixed(1) + '%';
+
+          document.getElementById('vir-chart-title').textContent = 'SIR Epidemic Curves (RK4 Simulation, N = 1,000)';
+          document.getElementById('vir-chart-sub').textContent = 'S + I + R = 1,000 students at every moment';
+
+          const legendBottom = drawLegend(ctx, [
+            { label: 'Susceptible (S)', color: theme.c1 },
+            { label: 'Infected (I)', color: theme.c4 },
+            { label: 'Recovered (R)', color: theme.c2 },
+            { label: 'Hospital Capacity (200)', color: theme.c3, dash: [6, 4] }
+          ], 58, 14, w - 68, theme);
+
+          const plot = { left: 58, top: legendBottom + 8, width: Math.max(120, w - 76), height: h - legendBottom - 56 };
+          drawAxesAndGrid(ctx, plot, 0, 120, 0, 1000, theme, {
+            xLabel: 'Time (Days)',
+            yLabel: 'People'
+          });
+
+          // Draw S, R, I curves
+          drawLineSeries(ctx, plot, 0, 120, 0, 1000, sim.ts, sim.S, { color: theme.c1, width: 2.5 });
+          drawLineSeries(ctx, plot, 0, 120, 0, 1000, sim.ts, sim.R, { color: theme.c2, width: 2.5 });
+          drawLineSeries(ctx, plot, 0, 120, 0, 1000, sim.ts, sim.I, { color: theme.c4, width: 3, fillAlpha: 0.22 });
+
+          // Hospital Capacity horizontal dashed line
+          const hospY = mapY(sim.hospitalCap, 0, 1000, plot);
+          ctx.save();
+          ctx.strokeStyle = theme.c3;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([7, 5]);
+          ctx.beginPath();
+          ctx.moveTo(plot.left, hospY);
+          ctx.lineTo(plot.left + plot.width, hospY);
+          ctx.stroke();
+          ctx.restore();
+          drawPillLabel(ctx, plot.left + plot.width - 78, hospY - 14, 'Hospital Cap: 200', theme.c3, '#0f172a', plot);
+
+          // Social Distancing vertical marker
+          if (virState.distOn) {
+            const dx = mapX(virState.distDay, 0, 120, plot);
+            ctx.save();
+            ctx.strokeStyle = theme.primary;
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(dx, plot.top);
+            ctx.lineTo(dx, plot.top + plot.height);
+            ctx.stroke();
+            ctx.restore();
+            drawPillLabel(ctx, dx, plot.top + 14, 'Distancing (Day ' + virState.distDay + ')', theme.primary, '#ffffff', plot);
+          }
+          return;
+        }
+
+        // Mode B: Bass Diffusion Model
+        document.getElementById('vir-bass-p').value = virState.bassP;
+        document.getElementById('vir-bass-p-val').textContent = virState.bassP.toFixed(3);
+        document.getElementById('vir-bass-q').value = virState.bassQ;
+        document.getElementById('vir-bass-q-val').textContent = virState.bassQ.toFixed(2);
+
+        const sim = simulateBass(virState.bassP, virState.bassQ);
+        document.getElementById('vir-k1-lbl').textContent = 'Peak Weekly Hype';
+        document.getElementById('vir-k1-val').textContent = Math.round(sim.peakFlow) + '/wk';
+        document.getElementById('vir-k2-lbl').textContent = 'Peak Hype Week';
+        document.getElementById('vir-k2-val').textContent = 'Week ' + sim.peakWeek.toFixed(1);
+        document.getElementById('vir-k3-lbl').textContent = 'From Word-of-Mouth';
+        document.getElementById('vir-k3-val').textContent = sim.womSharePct.toFixed(0) + '%';
+        document.getElementById('vir-k4-lbl').textContent = 'Time to 50% Players';
+        document.getElementById('vir-k4-val').textContent = sim.halfWeek !== null ? 'Week ' + sim.halfWeek.toFixed(1) : '> 30 wks';
+
+        document.getElementById('vir-chart-title').textContent = 'Viral Game Adoption — Bass Diffusion (30 Weeks)';
+        document.getElementById('vir-chart-sub').textContent = 'Top: Total Players S-Curve • Bottom: New Players per Week';
+
+        const legendBottom = drawLegend(ctx, [
+          { label: 'Total Players (Stock)', color: theme.c1 },
+          { label: 'New Players/Wk (Total)', color: theme.c3 },
+          { label: 'From Ads Only', color: theme.c5, dash: [5, 4] }
+        ], 58, 14, w - 68, theme);
+
+        const topPlot = { left: 58, top: legendBottom + 6, width: Math.max(120, w - 76), height: 120 };
+        const botPlot = { left: 58, top: topPlot.top + topPlot.height + 28, width: topPlot.width, height: Math.max(100, h - (topPlot.top + topPlot.height + 68)) };
+
+        // Top: Total Adopters S-curve
+        drawAxesAndGrid(ctx, topPlot, 0, 30, 0, 1000, theme, {
+          yTicks: 3,
+          yLabel: 'Players',
+          hideXLabels: true
+        });
+        drawLineSeries(ctx, topPlot, 0, 30, 0, 1000, sim.ts, sim.adopters, {
+          color: theme.c1, width: 3, fillAlpha: 0.16
+        });
+
+        // Bottom: Weekly Hype Flow
+        const flowMax = Math.max(40, Math.ceil(sim.peakFlow * 1.2 / 20) * 20);
+        drawAxesAndGrid(ctx, botPlot, 0, 30, 0, flowMax, theme, {
+          yTicks: 3,
+          yLabel: 'New / wk',
+          xLabel: 'Weeks Since Launch'
+        });
+        drawLineSeries(ctx, botPlot, 0, 30, 0, flowMax, sim.ts, sim.newTotal, {
+          color: theme.c3, width: 3, fillAlpha: 0.22
+        });
+        drawLineSeries(ctx, botPlot, 0, 30, 0, flowMax, sim.ts, sim.newAds, {
+          color: theme.c5, width: 2, dash: [5, 4]
+        });
+
+        // Handoff marker at Peak Hype
+        if (sim.peakWeek > 0.5 && sim.peakWeek < 29.5) {
+          const px = mapX(sim.peakWeek, 0, 30, topPlot);
+          ctx.save();
+          ctx.strokeStyle = theme.c3;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(px, topPlot.top);
+          ctx.lineTo(px, botPlot.top + botPlot.height);
+          ctx.stroke();
+          ctx.restore();
+          drawPillLabel(ctx, px, topPlot.top + 14, 'R → B Handoff (Wk ' + sim.peakWeek.toFixed(1) + ')', theme.c3, '#0f172a', topPlot);
+        }
+      }
+
+      // =========================================================================
+      // 9. TAB 5: EULER STEP-BY-STEP LAB RENDERING
+      // =========================================================================
+
+      function renderEuler() {
+        document.querySelectorAll('.eu-model-btn').forEach((btn) => {
+          setToggleBtnStyle(btn, btn.dataset.eumodel === euState.model);
+        });
+        document.querySelectorAll('.eu-dt-btn').forEach((btn) => {
+          setToggleBtnStyle(btn, Number(btn.dataset.dt) === euState.dt);
+        });
+
+        const sim = simulateEuler(euState.model, euState.dt);
+        if (euState.selectedStep < 1 || euState.selectedStep > sim.rows.length) {
+          euState.selectedStep = 1;
+        }
+        const activeRow = sim.rows[euState.selectedStep - 1];
+
+        // Formula spotlight
+        const u = sim.unit;
+        const fmtVal = (v) => (sim.modelType === 'savings' ? '$' + v.toFixed(1) : v.toFixed(1) + '°C');
+        document.getElementById('eu-formula-live').textContent =
+          'Step #' + activeRow.step + ' (t=' + activeRow.tStart + '→' + activeRow.tEnd + '):  ' +
+          'New = ' + activeRow.oldVal.toFixed(1) + ' + (' + activeRow.inflow.toFixed(1) + ' − ' + activeRow.outflow.toFixed(1) + ') × ' + activeRow.dtUsed +
+          ' = ' + fmtVal(activeRow.newVal) + '  (Exact: ' + fmtVal(activeRow.exactVal) + ')';
+
+        document.getElementById('eu-error-badge').textContent = 'Max Error: ' + (sim.modelType === 'savings' ? '$' : '') + sim.maxAbsErr.toFixed(1) + (sim.modelType === 'cocoa' ? '°C' : '');
+        const stabEl = document.getElementById('eu-stab-badge');
+        stabEl.textContent = sim.stability;
+        if (sim.stability === 'Accurate') {
+          stabEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--success,#10b981)] text-[var(--primary-foreground,#ffffff)]';
+        } else if (sim.stability.includes('Wobble') || sim.stability.includes('Huge') || sim.stability.includes('Flatline')) {
+          stabEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--error,#ef4444)] text-[var(--primary-foreground,#ffffff)]';
+        } else {
+          stabEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--warning,#f59e0b)] text-[#0f172a]';
+        }
+
+        document.getElementById('eu-chart-title').textContent = sim.modelType === 'cocoa'
+          ? 'Cooling Hot Cocoa: Exact Calculus vs. Euler (dt = ' + sim.dt + ' min)'
+          : 'Compounding Savings ($100 at 25%/yr): Exact vs. Euler (dt = ' + sim.dt + ' yr)';
+
+        // Render Chart
+        const canvas = document.getElementById('eu-chart-canvas');
+        const theme = getTheme();
+        const { ctx, w, h } = setupCanvas(canvas, 340);
+
+        const legendItems = [
+          { label: 'Exact Smooth Curve', color: theme.c2 },
+          { label: 'Euler Steps (dt=' + sim.dt + ')', color: theme.c1, dot: true }
+        ];
+        if (sim.modelType === 'cocoa') {
+          legendItems.push({ label: 'Room Temp (20°C)', color: theme.muted, dash: [5, 5] });
+        }
+        const legendBottom = drawLegend(ctx, legendItems, 58, 14, w - 68, theme);
+        const plot = { left: 60, top: legendBottom + 8, width: Math.max(120, w - 78), height: h - legendBottom - 56 };
+
+        const allY = sim.exactYs.concat(sim.eulerYs);
+        let yMin = Math.min.apply(null, allY);
+        let yMax = Math.max.apply(null, allY);
+        if (sim.modelType === 'cocoa') {
+          yMin = Math.min(0, Math.floor(yMin / 10) * 10 - 5);
+          yMax = Math.max(100, Math.ceil(yMax / 10) * 10 + 5);
+        } else {
+          yMin = 0;
+          yMax = Math.ceil(yMax * 1.08 / 100) * 100;
+        }
+
+        drawAxesAndGrid(ctx, plot, 0, 14, yMin, yMax, theme, {
+          xLabel: sim.modelType === 'cocoa' ? 'Time (minutes)' : 'Time (years)',
+          yLabel: sim.modelType === 'cocoa' ? 'Temp (°C)' : 'Dollars ($)'
+        });
+
+        // Room temp dashed line for cocoa
+        if (sim.modelType === 'cocoa') {
+          const roomY = mapY(sim.roomTemp, yMin, yMax, plot);
+          ctx.save();
+          ctx.strokeStyle = theme.muted;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.moveTo(plot.left, roomY);
+          ctx.lineTo(plot.left + plot.width, roomY);
+          ctx.stroke();
+          ctx.restore();
+
+          if (yMin < 0) {
+            const zeroY = mapY(0, yMin, yMax, plot);
+            ctx.save();
+            ctx.strokeStyle = theme.c4;
+            ctx.globalAlpha = 0.5;
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(plot.left, zeroY);
+            ctx.lineTo(plot.left + plot.width, zeroY);
+            ctx.stroke();
+            ctx.restore();
+            drawPillLabel(ctx, plot.left + 80, zeroY + 14, '0°C Freezing (Fake!)', theme.c4, '#ffffff', plot);
+          }
+        }
+
+        // Exact curve
+        drawLineSeries(ctx, plot, 0, 14, yMin, yMax, sim.exactTs, sim.exactYs, {
+          color: theme.c2, width: 3
+        });
+
+        // Euler polyline + dots
+        drawLineSeries(ctx, plot, 0, 14, yMin, yMax, sim.eulerTs, sim.eulerYs, {
+          color: theme.c1,
+          width: 2.2,
+          dash: sim.dt >= 1.0 ? [5, 3] : null,
+          showDots: sim.eulerTs.length <= 32,
+          dotRadius: 4.5
+        });
+
+        // Highlight selected step segment!
+        if (activeRow) {
+          const x1 = mapX(activeRow.tStart, 0, 14, plot);
+          const y1 = mapY(activeRow.oldVal, yMin, yMax, plot);
+          const x2 = mapX(activeRow.tEnd, 0, 14, plot);
+          const y2 = mapY(activeRow.newVal, yMin, yMax, plot);
+          ctx.save();
+          ctx.strokeStyle = theme.c3;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.fillStyle = theme.c3;
+          ctx.beginPath();
+          ctx.arc(x2, y2, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Populate Step-by-Step Arithmetic Table
+        const tbody = document.getElementById('eu-table-body');
+        const maxInitialRows = 16;
+        const limit = euState.showAllRows ? sim.rows.length : Math.min(sim.rows.length, maxInitialRows);
+        const showBtn = document.getElementById('eu-show-all-btn');
+        if (sim.rows.length > maxInitialRows) {
+          showBtn.classList.remove('hidden');
+          showBtn.textContent = euState.showAllRows ? 'Show fewer rows' : 'Show all ' + sim.rows.length + ' rows';
+        } else {
+          showBtn.classList.add('hidden');
+        }
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < limit; i++) {
+          const row = sim.rows[i];
+          const tr = document.createElement('tr');
+          const isSel = row.step === euState.selectedStep;
+          tr.className = 'border-b border-[var(--border,#e2e8f0)] cursor-pointer transition-colors ' +
+            (isSel ? 'bg-[var(--secondary,#f1f5f9)] font-bold' : 'hover:bg-[var(--secondary,#f1f5f9)]');
+          tr.dataset.step = String(row.step);
+
+          const cells = [
+            { text: row.tStart.toFixed(1) + '→' + row.tEnd.toFixed(1), cls: 'text-left' },
+            { text: row.oldVal.toFixed(1), cls: 'text-right' },
+            { text: row.inflow.toFixed(1), cls: 'text-right text-[var(--success,#10b981)]' },
+            { text: row.outflow.toFixed(1), cls: 'text-right text-[var(--error,#ef4444)]' },
+            { text: (row.netDt >= 0 ? '+' : '') + row.netDt.toFixed(1), cls: 'text-right' },
+            { text: row.newVal.toFixed(1), cls: 'text-right font-bold text-[var(--primary,#2563eb)]' },
+            { text: row.exactVal.toFixed(1), cls: 'text-right text-[var(--muted-foreground,#475569)]' }
+          ];
+          cells.forEach((c) => {
+            const td = document.createElement('td');
+            td.className = 'py-1.5 px-1.5 ' + c.cls;
+            td.textContent = c.text;
+            tr.appendChild(td);
+          });
+          tr.addEventListener('click', function () {
+            euState.selectedStep = row.step;
+            renderEuler();
+          });
+          frag.appendChild(tr);
+        }
+        tbody.innerHTML = '';
+        tbody.appendChild(frag);
+      }
+
+      // =========================================================================
+      // 10. TAB 6: ARCHETYPE & LEVERAGE DETECTIVE QUIZ RENDERING
+      // =========================================================================
+
+      function renderQuiz() {
+        const total = QUIZ_QUESTIONS.length;
+        const q = QUIZ_QUESTIONS[qzState.currentIdx];
+        const picked = qzState.answers[qzState.currentIdx];
+
+        let score = 0;
+        let answeredCount = 0;
+        for (let i = 0; i < total; i++) {
+          if (qzState.answers[i] !== null) {
+            answeredCount++;
+            if (qzState.answers[i] === QUIZ_QUESTIONS[i].correct) score++;
+          }
+        }
+
+        document.getElementById('qz-progress-text').textContent = 'Mystery ' + (qzState.currentIdx + 1) + ' of ' + total;
+        document.getElementById('qz-score-pill').textContent = 'Score: ' + score + ' / ' + total;
+
+        // Numbered navigation pills
+        const pillsEl = document.getElementById('qz-pills');
+        pillsEl.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const btn = document.createElement('button');
+          btn.textContent = String(i + 1);
+          const ans = qzState.answers[i];
+          const isCur = i === qzState.currentIdx;
+          let cls = 'w-9 h-9 rounded-lg text-xs font-mono font-bold border transition-colors ';
+          if (ans !== null) {
+            if (ans === QUIZ_QUESTIONS[i].correct) {
+              cls += 'bg-[var(--success,#10b981)] text-[var(--primary-foreground,#ffffff)] border-[var(--success,#10b981)] ';
+            } else {
+              cls += 'bg-[var(--error,#ef4444)] text-[var(--primary-foreground,#ffffff)] border-[var(--error,#ef4444)] ';
+            }
+          } else if (isCur) {
+            cls += 'bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] border-[var(--primary,#2563eb)] ';
+          } else {
+            cls += 'bg-[var(--secondary,#f1f5f9)] text-[var(--foreground,#0f172a)] border-[var(--border,#cbd5e1)] ';
+          }
+          if (isCur) cls += 'ring-2 ring-[var(--primary,#2563eb)] ring-offset-1 ring-offset-[var(--card,#ffffff)] ';
+          btn.className = cls;
+          btn.addEventListener('click', function () {
+            qzState.currentIdx = i;
+            renderQuiz();
+          });
+          pillsEl.appendChild(btn);
+        }
+
+        // Completion banner
+        const banner = document.getElementById('qz-complete-banner');
+        if (answeredCount === total) {
+          banner.classList.remove('hidden');
+          let rank = 'System Apprentice';
+          if (score === total) rank = 'Master Systems Detective (8/8 Perfect!)';
+          else if (score >= 6) rank = 'Senior Feedback Detective (' + score + '/8!)';
+          else if (score >= 4) rank = 'Loop Spotter (' + score + '/8)';
+          document.getElementById('qz-rank-title').textContent = rank;
+          document.getElementById('qz-rank-desc').textContent = score === total
+            ? 'Incredible work, Ryan! You spotted every stock-flow trap, delay, archetype, and leverage point!'
+            : 'Nice job investigating all 8 mysteries! Review any missed cases above or hit Play Again to go for 8/8.';
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        // Question details
+        document.getElementById('qz-topic-tag').textContent = q.topic;
+        document.getElementById('qz-case-num').textContent = 'Case #' + q.id;
+        document.getElementById('qz-title').textContent = q.title;
+        document.getElementById('qz-scenario').textContent = q.scenario;
+        document.getElementById('qz-question').textContent = q.question;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const optWrap = document.getElementById('qz-options');
+        optWrap.innerHTML = '';
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.disabled = picked !== null;
+          let cls = 'text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-colors flex items-start gap-2.5 ';
+          if (picked === null) {
+            cls += 'bg-[var(--secondary,#f1f5f9)] border-[var(--border,#cbd5e1)] text-[var(--foreground,#0f172a)] hover:border-[var(--primary,#2563eb)]';
+          } else if (idx === q.correct) {
+            cls += 'bg-[var(--success,#10b981)] border-[var(--success,#10b981)] text-[var(--primary-foreground,#ffffff)] font-semibold';
+          } else if (idx === picked) {
+            cls += 'bg-[var(--error,#ef4444)] border-[var(--error,#ef4444)] text-[var(--primary-foreground,#ffffff)] font-semibold';
+          } else {
+            cls += 'bg-[var(--card,#ffffff)] border-[var(--border,#e2e8f0)] text-[var(--muted-foreground,#475569)] opacity-70';
+          }
+          btn.className = cls;
+
+          const badge = document.createElement('span');
+          badge.className = 'w-6 h-6 rounded-md shrink-0 flex items-center justify-center text-xs font-mono font-bold border border-current opacity-85';
+          badge.textContent = letters[idx];
+          const span = document.createElement('span');
+          span.textContent = optText;
+          btn.appendChild(badge);
+          btn.appendChild(span);
+
+          btn.addEventListener('click', function () {
+            if (qzState.answers[qzState.currentIdx] !== null) return;
+            qzState.answers[qzState.currentIdx] = idx;
+            renderQuiz();
+          });
+          optWrap.appendChild(btn);
+        });
+
+        // Feedback Panel
+        const fb = document.getElementById('qz-feedback');
+        if (picked !== null) {
+          const isRight = picked === q.correct;
+          fb.classList.remove('hidden');
+          fb.className = 'rounded-xl p-4 border space-y-2 ' + (isRight
+            ? 'border-[var(--success,#10b981)] bg-[var(--secondary,#f1f5f9)]'
+            : 'border-[var(--error,#ef4444)] bg-[var(--secondary,#f1f5f9)]');
+          const head = document.getElementById('qz-feedback-head');
+          head.textContent = isRight ? 'Correct! Great Systems Thinking!' : 'Good guess — here is the hidden trap:';
+          head.className = 'text-sm font-bold ' + (isRight ? 'text-[var(--success,#10b981)]' : 'text-[var(--error,#ef4444)]');
+          document.getElementById('qz-feedback-body').textContent = q.explanation;
+
+          const labBtn = document.getElementById('qz-try-lab-btn');
+          labBtn.textContent = q.labLabel + ' →';
+          labBtn.onclick = function () { switchTab(q.labTab); };
+
+          const nextBtn = document.getElementById('qz-next-btn');
+          if (qzState.currentIdx < total - 1) {
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = 'Next Mystery →';
+          } else {
+            nextBtn.classList.add('hidden');
+          }
+        } else {
+          fb.classList.add('hidden');
+        }
+      }
+
+      // =========================================================================
+      // 11. TAB SWITCHING, RESIZE OBSERVER & LIVE THEME SYNC
+      // =========================================================================
+
+      function renderCurrentTab() {
+        if (activeTab === 'bathtub') renderBathtub();
+        else if (activeTab === 'loops') renderLoops();
+        else if (activeTab === 'ecosystems') renderEcosystems();
+        else if (activeTab === 'viral') renderViral();
+        else if (activeTab === 'euler') renderEuler();
+        else if (activeTab === 'quiz') renderQuiz();
+      }
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const isAct = btn.dataset.tab === tabName;
+          btn.setAttribute('aria-selected', String(isAct));
+          setToggleBtnStyle(btn, isAct);
+        });
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+        });
+
+        // Pause animations on inactive tabs cleanly
+        if (tabName !== 'bathtub' && btState.rafId) {
+          cancelAnimationFrame(btState.rafId);
+          btState.rafId = null;
+        }
+        if (tabName !== 'loops' && lpState.rafId) {
+          cancelAnimationFrame(lpState.rafId);
+          lpState.rafId = null;
+        }
+
+        renderCurrentTab();
+        if (tabName === 'bathtub') ensureBathtubLoop();
+        if (tabName === 'loops') ensureLoopsAnim();
+      }
+
+      // =========================================================================
+      // 12. EVENT WIRING
+      // =========================================================================
+
+      // Main Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      // Tab 1: Bathtub Events
+      document.getElementById('bt-play-btn').addEventListener('click', function () {
+        if (btState.t >= btState.maxT) {
+          btReset(true);
+          return;
+        }
+        btState.playing = !btState.playing;
+        syncBathtubUI();
+        ensureBathtubLoop();
+      });
+
+      document.getElementById('bt-step-btn').addEventListener('click', function () {
+        btState.playing = false;
+        btState.wavePhase += 0.6;
+        btAdvance(0.5);
+        renderBathtub();
+      });
+
+      document.getElementById('bt-reset-btn').addEventListener('click', function () {
+        btReset(false);
+      });
+
+      document.getElementById('bt-preset-pulse').addEventListener('click', function () {
+        btState.pulseMode = true;
+        btState.drainMode = 'constant';
+        btState.constOutflow = 8;
+        btState.initialStock = 20;
+        btReset(true);
+      });
+
+      document.getElementById('bt-preset-gravity').addEventListener('click', function () {
+        btState.pulseMode = false;
+        btState.drainMode = 'gravity';
+        btState.inflow = 10;
+        btState.gravityK = 0.20;
+        btState.initialStock = 10;
+        btReset(true);
+      });
+
+      document.getElementById('bt-preset-manual').addEventListener('click', function () {
+        btState.pulseMode = false;
+        btState.drainMode = 'constant';
+        btState.inflow = 10;
+        btState.constOutflow = 8;
+        btState.initialStock = 30;
+        btReset(true);
+      });
+
+      document.getElementById('bt-inflow').addEventListener('input', function (e) {
+        btState.pulseMode = false;
+        btState.inflow = parseFloat(e.target.value);
+        const f = computeBathtubFlows(btState.stock, btState.t, getBtOpts());
+        btState.inflowNow = f.inflow;
+        btState.outflowNow = f.outflow;
+        renderBathtub();
+      });
+
+      document.getElementById('bt-drain-const-btn').addEventListener('click', function () {
+        btState.drainMode = 'constant';
+        const f = computeBathtubFlows(btState.stock, btState.t, getBtOpts());
+        btState.outflowNow = f.outflow;
+        renderBathtub();
+      });
+
+      document.getElementById('bt-drain-grav-btn').addEventListener('click', function () {
+        btState.drainMode = 'gravity';
+        const f = computeBathtubFlows(btState.stock, btState.t, getBtOpts());
+        btState.outflowNow = f.outflow;
+        renderBathtub();
+      });
+
+      document.getElementById('bt-outflow').addEventListener('input', function (e) {
+        btState.constOutflow = parseFloat(e.target.value);
+        const f = computeBathtubFlows(btState.stock, btState.t, getBtOpts());
+        btState.outflowNow = f.outflow;
+        renderBathtub();
+      });
+
+      document.getElementById('bt-grav-k').addEventListener('input', function (e) {
+        btState.gravityK = parseFloat(e.target.value);
+        const f = computeBathtubFlows(btState.stock, btState.t, getBtOpts());
+        btState.outflowNow = f.outflow;
+        renderBathtub();
+      });
+
+      document.getElementById('bt-initial').addEventListener('input', function (e) {
+        btState.initialStock = parseFloat(e.target.value);
+        btReset(btState.playing);
+      });
+
+      // Tab 2: Loops & Shower Events
+      document.querySelectorAll('.lp-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          lpState.mode = btn.dataset.lpmode;
+          lpState.playing = false;
+          if (lpState.mode === 'thermostat') {
+            lpState.target = 24;
+            lpState.gain = 0.14;
+            lpState.inspectT = 10;
+          } else if (lpState.mode === 'shower') {
+            lpState.target = 38;
+            lpState.gain = 0.28;
+            lpState.delay = 4.0;
+            lpState.inspectT = 12;
+          }
+          renderLoops();
+        });
+      });
+
+      document.getElementById('lp-pre-smooth').addEventListener('click', function () {
+        lpState.target = 38; lpState.gain = 0.08; lpState.delay = 3.0; lpState.inspectT = 15;
+        renderLoops();
+      });
+      document.getElementById('lp-pre-damped').addEventListener('click', function () {
+        lpState.target = 38; lpState.gain = 0.25; lpState.delay = 4.0; lpState.inspectT = 12;
+        renderLoops();
+      });
+      document.getElementById('lp-pre-wild').addEventListener('click', function () {
+        lpState.target = 38; lpState.gain = 0.55; lpState.delay = 5.0; lpState.inspectT = 14;
+        renderLoops();
+      });
+
+      document.getElementById('lp-target').addEventListener('input', function (e) {
+        lpState.target = parseFloat(e.target.value); renderLoops();
+      });
+      document.getElementById('lp-gain').addEventListener('input', function (e) {
+        lpState.gain = parseFloat(e.target.value); renderLoops();
+      });
+      document.getElementById('lp-delay').addEventListener('input', function (e) {
+        lpState.delay = parseFloat(e.target.value); renderLoops();
+      });
+      document.getElementById('lp-time-scrub').addEventListener('input', function (e) {
+        lpState.playing = false;
+        lpState.inspectT = parseFloat(e.target.value);
+        syncLoopsUI();
+        renderLoopsGauge();
+        renderLoopsChart();
+      });
+      document.getElementById('lp-anim-btn').addEventListener('click', function () {
+        if (lpState.inspectT >= 60) lpState.inspectT = 0;
+        lpState.playing = !lpState.playing;
+        syncLoopsUI();
+        ensureLoopsAnim();
+      });
+      document.getElementById('lp-replay-reset').addEventListener('click', function () {
+        lpState.playing = false;
+        lpState.inspectT = 0;
+        syncLoopsUI();
+        renderLoopsGauge();
+        renderLoopsChart();
+      });
+      document.getElementById('lp-snow-start').addEventListener('input', function (e) {
+        lpState.snowStart = parseFloat(e.target.value); renderLoops();
+      });
+      document.getElementById('lp-snow-rate').addEventListener('input', function (e) {
+        lpState.snowRate = parseFloat(e.target.value); renderLoops();
+      });
+
+      // Tab 3: Ecosystems Events
+      document.querySelectorAll('.eco-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          ecoState.mode = btn.dataset.ecomode;
+          renderEcosystems();
+        });
+      });
+      document.getElementById('eco-pre-scurve').addEventListener('click', function () {
+        ecoState.growth = 0.28; ecoState.delay = 0.0; ecoState.regen = 1.00; renderEcosystems();
+      });
+      document.getElementById('eco-pre-wobble').addEventListener('click', function () {
+        ecoState.growth = 0.34; ecoState.delay = 5.0; ecoState.regen = 1.00; renderEcosystems();
+      });
+      document.getElementById('eco-pre-reindeer').addEventListener('click', function () {
+        ecoState.growth = 0.38; ecoState.delay = 3.5; ecoState.regen = 0.06; renderEcosystems();
+      });
+      document.getElementById('eco-growth').addEventListener('input', function (e) {
+        ecoState.growth = parseFloat(e.target.value); renderEcosystems();
+      });
+      document.getElementById('eco-delay').addEventListener('input', function (e) {
+        ecoState.delay = parseFloat(e.target.value); renderEcosystems();
+      });
+      document.getElementById('eco-regen').addEventListener('input', function (e) {
+        ecoState.regen = parseFloat(e.target.value); renderEcosystems();
+      });
+
+      document.getElementById('eco-pp-view-ts').addEventListener('click', function () {
+        ecoState.ppView = 'ts'; renderEcosystems();
+      });
+      document.getElementById('eco-pp-view-phase').addEventListener('click', function () {
+        ecoState.ppView = 'phase'; renderEcosystems();
+      });
+      document.getElementById('eco-pp-pre-classic').addEventListener('click', function () {
+        ecoState.ppBirth = 0.80; ecoState.ppPred = 0.020; ecoState.ppDeath = 0.50; ecoState.ppR0 = 80; ecoState.ppF0 = 20;
+        renderEcosystems();
+      });
+      document.getElementById('eco-pp-pre-boom').addEventListener('click', function () {
+        ecoState.ppBirth = 1.25; ecoState.ppPred = 0.015; ecoState.ppDeath = 0.65; ecoState.ppR0 = 120; ecoState.ppF0 = 15;
+        renderEcosystems();
+      });
+      document.getElementById('eco-pp-pre-hungry').addEventListener('click', function () {
+        ecoState.ppBirth = 0.65; ecoState.ppPred = 0.032; ecoState.ppDeath = 0.35; ecoState.ppR0 = 55; ecoState.ppF0 = 35;
+        renderEcosystems();
+      });
+      document.getElementById('eco-pp-pre-eq').addEventListener('click', function () {
+        ecoState.ppBirth = 0.80; ecoState.ppPred = 0.020; ecoState.ppDeath = 0.50; ecoState.ppR0 = 50; ecoState.ppF0 = 40;
+        renderEcosystems();
+      });
+      document.getElementById('eco-pp-birth').addEventListener('input', function (e) {
+        ecoState.ppBirth = parseFloat(e.target.value); ecoState.ppR0 = 80; ecoState.ppF0 = 20; renderEcosystems();
+      });
+      document.getElementById('eco-pp-pred').addEventListener('input', function (e) {
+        ecoState.ppPred = parseFloat(e.target.value); ecoState.ppR0 = 80; ecoState.ppF0 = 20; renderEcosystems();
+      });
+      document.getElementById('eco-pp-death').addEventListener('input', function (e) {
+        ecoState.ppDeath = parseFloat(e.target.value); ecoState.ppR0 = 80; ecoState.ppF0 = 20; renderEcosystems();
+      });
+
+      // Tab 4: Viral & SIR Events
+      document.querySelectorAll('.vir-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          virState.mode = btn.dataset.virmode;
+          renderViral();
+        });
+      });
+      document.getElementById('vir-pre-unchecked').addEventListener('click', function () {
+        virState.beta = 0.35; virState.recoveryDays = 10; virState.distOn = false; virState.distDay = 20; renderViral();
+      });
+      document.getElementById('vir-pre-flatten').addEventListener('click', function () {
+        virState.beta = 0.35; virState.recoveryDays = 10; virState.distOn = true; virState.distDay = 15; renderViral();
+      });
+      document.getElementById('vir-pre-super').addEventListener('click', function () {
+        virState.beta = 0.65; virState.recoveryDays = 12; virState.distOn = false; virState.distDay = 15; renderViral();
+      });
+      document.getElementById('vir-pre-fizzle').addEventListener('click', function () {
+        virState.beta = 0.08; virState.recoveryDays = 10; virState.distOn = false; virState.distDay = 20; renderViral();
+      });
+      document.getElementById('vir-beta').addEventListener('input', function (e) {
+        virState.beta = parseFloat(e.target.value); renderViral();
+      });
+      document.getElementById('vir-recov').addEventListener('input', function (e) {
+        virState.recoveryDays = parseInt(e.target.value, 10); renderViral();
+      });
+      document.getElementById('vir-dist-on').addEventListener('change', function (e) {
+        virState.distOn = e.target.checked; renderViral();
+      });
+      document.getElementById('vir-dist-day').addEventListener('input', function (e) {
+        virState.distDay = parseInt(e.target.value, 10); renderViral();
+      });
+
+      document.getElementById('vir-bass-pre-viral').addEventListener('click', function () {
+        virState.bassP = 0.012; virState.bassQ = 0.52; renderViral();
+      });
+      document.getElementById('vir-bass-pre-ads').addEventListener('click', function () {
+        virState.bassP = 0.075; virState.bassQ = 0.00; renderViral();
+      });
+      document.getElementById('vir-bass-pre-sleeper').addEventListener('click', function () {
+        virState.bassP = 0.004; virState.bassQ = 0.28; renderViral();
+      });
+      document.getElementById('vir-bass-p').addEventListener('input', function (e) {
+        virState.bassP = parseFloat(e.target.value); renderViral();
+      });
+      document.getElementById('vir-bass-q').addEventListener('input', function (e) {
+        virState.bassQ = parseFloat(e.target.value); renderViral();
+      });
+
+      // Tab 5: Euler Events
+      document.querySelectorAll('.eu-model-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          euState.model = btn.dataset.eumodel;
+          euState.selectedStep = 1;
+          euState.showAllRows = false;
+          renderEuler();
+        });
+      });
+      document.querySelectorAll('.eu-dt-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          euState.dt = parseFloat(btn.dataset.dt);
+          euState.selectedStep = 1;
+          euState.showAllRows = false;
+          renderEuler();
+        });
+      });
+      document.getElementById('eu-show-all-btn').addEventListener('click', function () {
+        euState.showAllRows = !euState.showAllRows;
+        renderEuler();
+      });
+
+      // Tab 6: Quiz Events
+      function resetQuiz() {
+        qzState.currentIdx = 0;
+        qzState.answers = new Array(QUIZ_QUESTIONS.length).fill(null);
+        renderQuiz();
+      }
+      document.getElementById('qz-reset-btn').addEventListener('click', resetQuiz);
+      document.getElementById('qz-play-again-btn').addEventListener('click', resetQuiz);
+      document.getElementById('qz-next-btn').addEventListener('click', function () {
+        if (qzState.currentIdx < QUIZ_QUESTIONS.length - 1) {
+          qzState.currentIdx++;
+          renderQuiz();
+        }
+      });
+
+      // Live Theme Sync + Responsive ResizeObserver
+      window.addEventListener('themechange', renderCurrentTab);
+
+      if (typeof MutationObserver !== 'undefined') {
+        const themeObs = new MutationObserver(function () {
+          renderCurrentTab();
+        });
+        themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const resizeObs = new ResizeObserver(function () {
+          renderCurrentTab();
+        });
+        ['bt-tub-wrap', 'bt-chart-wrap', 'lp-gauge-wrap', 'lp-chart-wrap', 'eco-chart-wrap', 'vir-chart-wrap', 'eu-chart-wrap'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) resizeObs.observe(el);
+        });
+      }
+      window.addEventListener('resize', renderCurrentTab);
+
+      // Initial Boot
+      switchTab('bathtub');
+      btReset(true);
+    })();
+  </script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="systems-dynamics"></script>
+</body>
+</html>

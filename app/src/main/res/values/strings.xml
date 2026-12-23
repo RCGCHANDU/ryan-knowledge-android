@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ryan Knowledge</string>
+    <string name="widget_description">Today\'s progress ring, next card teaser, and 1-tap Start or Listen actions.</string>
+    <string name="nudge_channel_name">Daily Learning Nudge</string>
+    <string name="nudge_channel_desc">Gentle daily reminder that skips itself if today\'s goal is already done.</string>
+</resources>

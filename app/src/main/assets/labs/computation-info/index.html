@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computation &amp; Information Theory — Ryan's Interactive Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn" id="btn-sidebar" aria-label="Toggle chapter sidebar" title="Toggle sidebar (B)">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="brand-btn" id="btn-home" title="Back to Home &amp; Journey Map">
+        <span class="brand-mark" aria-hidden="true">01</span>
+        <span class="brand-text">
+          <span class="brand-title">Computation &amp; Information Theory</span>
+          <span class="brand-sub">Ryan's Zero-Overwhelm Guide</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <span class="chapter-status-pill" id="topbar-progress-pill">Welcome</span>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="tool-btn" id="btn-search" title="Quick Search across all chapters (Ctrl+K / /)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="tool-label">Search</span>
+      </button>
+
+      <div class="font-control-group" role="group" aria-label="Reading text size">
+        <button type="button" class="tool-btn font-btn" id="btn-font-dec" title="Smaller reading text" aria-label="Decrease font size">A&minus;</button>
+        <button type="button" class="tool-btn font-btn" id="btn-font-inc" title="Larger reading text" aria-label="Increase font size">A+</button>
+      </div>
+
+      <button type="button" class="tool-btn" id="btn-focus" aria-pressed="false" title="Calm Focus Mode — hides sidebar for distraction-free reading">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span class="tool-label" id="focus-label">Focus</span>
+      </button>
+
+      <button type="button" class="tool-btn" id="btn-theme" aria-label="Switch color theme" title="Switch between Warm Paper and Midnight Study themes">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="tool-label" id="theme-label">Midnight</span>
+      </button>
+    </div>
+
+    <div class="read-progress-track" aria-hidden="true">
+      <div class="read-progress-bar" id="read-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Shell -->
+  <div class="app-shell" id="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Book navigation">
+      <div class="sidebar-inner">
+        <!-- Overall Progress Card -->
+        <div class="sidebar-progress-card">
+          <div class="sidebar-progress-top">
+            <span class="sidebar-progress-title">Your Progress</span>
+            <span class="sidebar-progress-pct" id="sidebar-pct">0%</span>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="sidebar-bar-fill"></div>
+          </div>
+          <div class="sidebar-progress-meta" id="sidebar-progress-meta">0 / 15 chapters &middot; 0 quiz stars</div>
+        </div>
+
+        <!-- Primary Navigation Links -->
+        <div class="sidebar-quick-links">
+          <button type="button" class="sidebar-link" id="nav-home-link">
+            <span class="sidebar-link-icon" aria-hidden="true">&#9737;</span>
+            <span>Journey Map (Home)</span>
+          </button>
+          <button type="button" class="sidebar-link" id="nav-labs-link">
+            <span class="sidebar-link-icon" aria-hidden="true">&#9881;</span>
+            <span>Interactive Labs (10)</span>
+          </button>
+        </div>
+
+        <!-- Fast Chapter Filter -->
+        <div class="sidebar-filter-wrap">
+          <input type="search" id="sidebar-filter" class="sidebar-filter-input" placeholder="Filter chapters..." aria-label="Filter chapters in sidebar" autocomplete="off">
+        </div>
+
+        <!-- Parts I-VII Chapter List -->
+        <nav class="sidebar-nav" id="sidebar-nav" aria-label="Textbook chapters"></nav>
+      </div>
+    </aside>
+
+    <!-- Main Reading & Interactive Area -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <noscript>
+        <div class="empty-state">
+          <h2>JavaScript is needed for the Interactive Hub</h2>
+          <p>Enable JavaScript to use the interactive labs and quizzes, or open <code>COMPLETE_TEXTBOOK.md</code> in any Markdown viewer.</p>
+        </div>
+      </noscript>
+      <div id="view-root" class="view-root"></div>
+    </main>
+  </div>
+
+  <!-- Quick Search Overlay Modal -->
+  <div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-card search-modal-card">
+      <div class="modal-header">
+        <h2 id="search-modal-title" class="modal-title">Quick Search</h2>
+        <button type="button" class="icon-btn" id="btn-search-close" aria-label="Close search">&times;</button>
+      </div>
+      <div class="search-input-row">
+        <input type="search" id="search-modal-input" class="search-modal-input" placeholder="Search concepts, theorems, chapters (e.g. entropy, Turing, NP, Hamming)..." autocomplete="off">
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Quick Lab Sandbox Overlay Modal -->
+  <div class="modal-backdrop" id="lab-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lab-modal-title">
+    <div class="modal-card lab-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="lab-modal-badge" id="lab-modal-badge">Interactive Lab</span>
+          <h2 id="lab-modal-title" class="modal-title">Lab Sandbox</h2>
+        </div>
+        <div class="lab-modal-actions">
+          <button type="button" class="tool-btn" id="btn-lab-open-chapter">Read Chapter &rarr;</button>
+          <button type="button" class="icon-btn" id="btn-lab-close" aria-label="Close lab sandbox">&times;</button>
+        </div>
+      </div>
+      <div class="lab-modal-body" id="lab-modal-mount"></div>
+    </div>
+  </div>
+
+  <!-- 100% Offline Classic Scripts (zero modules, zero fetch, zero CDNs) -->
+  <script src="book_data.js"></script>
+  <script src="labs/info_labs.js"></script>
+  <script src="labs/comp_labs.js"></script>
+  <script src="app.js"></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="computation-info"></script>
+</body>
+</html>

@@ -1,0 +1,2899 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryan's Game Theory Playground (Standalone)</title>
+  <!-- Clean Standalone Light & Dark Theme Tokens + Full Offline Fallback CSS -->
+  <style>
+    :root, [data-theme="light"] {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #64748b;
+      --code-foreground: #1e293b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #e11d48;
+      --chart-2: #2563eb;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #0891b2;
+      --chart-6: #16a34a;
+    }
+    [data-theme="dark"] {
+      --background: #0f172a;
+      --content: #1e293b;
+      --card: #1e293b;
+      --sidebar: #111827;
+      --border: #334155;
+      --card-border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #60a5fa;
+      --primary-foreground: #0f172a;
+      --secondary: #334155;
+      --secondary-foreground: #f8fafc;
+      --accent: #1e3a5f;
+      --link: #93c5fd;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #fb7185;
+      --chart-2: #60a5fa;
+      --chart-3: #a78bfa;
+      --chart-4: #fbbf24;
+      --chart-5: #22d3ee;
+      --chart-6: #4ade80;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px; line-height: 1.5;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    table { border-collapse: collapse; }
+    /* Offline-safe layout & utility fallback (if Tailwind CDN is unreachable offline) */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-0\.5 > * + * { margin-top: 0.125rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-full { width: 100%; }
+    .w-14 { width: 3.5rem; }
+    .w-16 { width: 4rem; }
+    .w-28 { width: 7rem; }
+    .w-32 { width: 8rem; }
+    .w-5 { width: 1.25rem; }
+    .w-3 { width: 0.75rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-28 { height: 7rem; }
+    .max-h-48 { max-height: 12rem; }
+    .min-w-0 { min-width: 0; }
+    .min-w-max { min-width: max-content; }
+    .min-h-\[22px\] { min-height: 22px; }
+    .min-w-\[140px\] { min-width: 140px; }
+    .min-w-\[330px\] { min-width: 330px; }
+    .min-w-\[440px\] { min-width: 440px; }
+    .min-w-\[460px\] { min-width: 460px; }
+    .min-w-\[600px\] { min-width: 600px; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mr-1\.5 { margin-right: 0.375rem; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-t-2 { border-top: 2px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-separate { border-collapse: separate; }
+    .border-spacing-2 { border-spacing: 0.5rem; }
+    .divide-y > * + * { border-top: 1px solid var(--border); }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-hidden { overflow: hidden; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .left-0 { left: 0; }
+    .right-0 { right: 0; }
+    .left-1\/2 { left: 50%; }
+    .top-12 { top: 3rem; }
+    .top-16 { top: 4rem; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .pointer-events-none { pointer-events: none; }
+    .select-none { user-select: none; }
+    .cursor-pointer { cursor: pointer; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-xs { font-size: 12px; line-height: 1.4; }
+    .text-sm { font-size: 14px; line-height: 1.45; }
+    .text-base { font-size: 16px; line-height: 1.45; }
+    .text-xl { font-size: 20px; line-height: 1.3; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: 0.04em; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .bg-\[var\(--error\)\] { background-color: var(--error); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--chart-1\)\] { color: var(--chart-1); }
+    .text-\[var\(--chart-2\)\] { color: var(--chart-2); }
+    .text-\[var\(--chart-3\)\] { color: var(--chart-3); }
+    .text-\[var\(--chart-4\)\] { color: var(--chart-4); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .outline { outline-style: solid; }
+    .outline-2 { outline-width: 2px; }
+    .outline-\[var\(--warning\)\] { outline-color: var(--warning); }
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:text-sm { font-size: 14px; }
+      .sm\:text-lg { font-size: 18px; }
+      .sm\:text-2xl { font-size: 24px; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+    /* Semantic visual helpers */
+    .no-scrollbar::-webkit-scrollbar { height: 6px; }
+    .no-scrollbar::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+      border-radius: 9999px;
+    }
+    .gt-surface-subtle { background: color-mix(in srgb, var(--secondary) 55%, var(--card)); }
+    .pill-primary {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+    .pill-success {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 38%, transparent);
+    }
+    .pill-warning {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    .pill-error {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 38%, transparent);
+    }
+    .pill-chart2 {
+      background: color-mix(in srgb, var(--chart-2) 14%, transparent);
+      color: var(--chart-2);
+      border: 1px solid color-mix(in srgb, var(--chart-2) 38%, transparent);
+    }
+    .cell-nash {
+      background: color-mix(in srgb, var(--success) 15%, var(--card)) !important;
+      border-color: var(--success) !important;
+    }
+    .cell-pareto {
+      box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--chart-2) 60%, transparent);
+    }
+    .tab-btn-active {
+      background: var(--primary) !important;
+      color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important;
+    }
+    .tab-btn-idle {
+      background: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .tab-btn-idle:hover { background: var(--secondary); }
+    input[type="range"] { accent-color: var(--primary); }
+    .payoff-input {
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+    }
+    .payoff-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-w-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 min-w-0">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="pill-primary text-xs font-semibold px-2.5 py-0.5 rounded-full">7 Interactive Labs</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Offline-Ready Browser Edition &bull; Levels 1 &ndash; 8</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1 text-[var(--foreground)]">Ryan's Game Theory Playground</h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-0.5">Test strategies, break empty threats, evolve Hawks &amp; Doves, run auctions, split loot fairly, and outsmart the crowd.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <div id="global-progress-pill" class="pill-success text-xs font-semibold px-3 py-1.5 rounded-lg tabular-nums">
+          Quiz: 0 / 12
+        </div>
+        <button type="button" id="theme-toggle-btn" class="tab-btn-idle px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">
+          Dark Mode
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Tab Strip -->
+    <nav role="tablist" aria-label="Game Theory Labs" class="flex gap-1.5 overflow-x-auto whitespace-nowrap pb-1.5 no-scrollbar min-w-0">
+      <button type="button" role="tab" data-tab="matrix" aria-selected="true" class="tab-btn tab-btn-active px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer shrink-0">1. 2&times;2 Matrix Lab</button>
+      <button type="button" role="tab" data-tab="repeated" aria-selected="false" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer shrink-0">2. Repeated PD</button>
+      <button type="button" role="tab" data-tab="trees" aria-selected="false" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer shrink-0">3. Trees &amp; Threats</button>
+      <button type="button" role="tab" data-tab="evolution" aria-selected="false" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer shrink-0">4. Evolution Lab</button>
+      <button type="button" role="tab" data-tab="mechanism" aria-selected="false" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer shrink-0">5. Auctions &amp; Matching</button>
+      <button type="button" role="tab" data-tab="shapley" aria-selected="false" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer shrink-0">6. Fair Split (Shapley)</button>
+      <button type="button" role="tab" data-tab="mind" aria-selected="false" class="tab-btn tab-btn-idle px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer shrink-0">7. Mind Games &amp; Quiz</button>
+    </nav>
+
+    <!-- ==================== TAB 1: 2x2 MATRIX LAB ==================== -->
+    <section id="panel-matrix" class="tab-panel space-y-4 min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">2&times;2 Matrix Lab <span class="text-xs font-medium text-[var(--muted-foreground)]">(Levels 1 &amp; 2)</span></h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Pick a classic game or edit any number! First number is <strong class="text-[var(--chart-1)]">Ryan (Row)</strong>, second is <strong class="text-[var(--chart-3)]">Rival (Column)</strong>.</p>
+          </div>
+          <span class="pill-primary text-xs font-medium px-2.5 py-1 rounded-full">Live Automated Solver</span>
+        </div>
+
+        <div id="matrix-presets" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1 min-w-0">
+          <!-- Interactive Matrix + Play vs Bot -->
+          <div class="lg:col-span-7 space-y-3 min-w-0">
+            <div class="overflow-x-auto w-full min-w-0">
+              <table class="w-full min-w-[330px] border-separate border-spacing-2 text-center">
+                <thead>
+                  <tr>
+                    <th class="p-2 text-xs text-[var(--muted-foreground)] font-semibold text-left">Ryan &darr; / Rival &rarr;</th>
+                    <th id="col-label-0" class="p-2 rounded-lg bg-[var(--secondary)] text-xs sm:text-sm font-bold text-[var(--chart-3)]">Cooperate</th>
+                    <th id="col-label-1" class="p-2 rounded-lg bg-[var(--secondary)] text-xs sm:text-sm font-bold text-[var(--chart-3)]">Defect</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th id="row-label-0" class="p-2 rounded-lg bg-[var(--secondary)] text-xs sm:text-sm font-bold text-[var(--chart-1)] text-left">Cooperate</th>
+                    <td id="cell-0-0" class="p-3 rounded-xl border-2 border-[var(--border)] bg-[var(--card)]">
+                      <div class="flex items-center justify-center gap-1.5">
+                        <input id="p-00-r" type="number" step="any" aria-label="Row payoff 0,0" class="payoff-input w-14 text-center rounded-md py-1 text-sm font-bold tabular-nums" />
+                        <span class="text-[var(--muted-foreground)] font-bold">,</span>
+                        <input id="p-00-c" type="number" step="any" aria-label="Col payoff 0,0" class="payoff-input w-14 text-center rounded-md py-1 text-sm font-bold tabular-nums" />
+                      </div>
+                      <div id="badges-0-0" class="flex flex-wrap justify-center gap-1 mt-2 min-h-[22px]"></div>
+                    </td>
+                    <td id="cell-0-1" class="p-3 rounded-xl border-2 border-[var(--border)] bg-[var(--card)]">
+                      <div class="flex items-center justify-center gap-1.5">
+                        <input id="p-01-r" type="number" step="any" aria-label="Row payoff 0,1" class="payoff-input w-14 text-center rounded-md py-1 text-sm font-bold tabular-nums" />
+                        <span class="text-[var(--muted-foreground)] font-bold">,</span>
+                        <input id="p-01-c" type="number" step="any" aria-label="Col payoff 0,1" class="payoff-input w-14 text-center rounded-md py-1 text-sm font-bold tabular-nums" />
+                      </div>
+                      <div id="badges-0-1" class="flex flex-wrap justify-center gap-1 mt-2 min-h-[22px]"></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th id="row-label-1" class="p-2 rounded-lg bg-[var(--secondary)] text-xs sm:text-sm font-bold text-[var(--chart-1)] text-left">Defect</th>
+                    <td id="cell-1-0" class="p-3 rounded-xl border-2 border-[var(--border)] bg-[var(--card)]">
+                      <div class="flex items-center justify-center gap-1.5">
+                        <input id="p-10-r" type="number" step="any" aria-label="Row payoff 1,0" class="payoff-input w-14 text-center rounded-md py-1 text-sm font-bold tabular-nums" />
+                        <span class="text-[var(--muted-foreground)] font-bold">,</span>
+                        <input id="p-10-c" type="number" step="any" aria-label="Col payoff 1,0" class="payoff-input w-14 text-center rounded-md py-1 text-sm font-bold tabular-nums" />
+                      </div>
+                      <div id="badges-1-0" class="flex flex-wrap justify-center gap-1 mt-2 min-h-[22px]"></div>
+                    </td>
+                    <td id="cell-1-1" class="p-3 rounded-xl border-2 border-[var(--border)] bg-[var(--card)]">
+                      <div class="flex items-center justify-center gap-1.5">
+                        <input id="p-11-r" type="number" step="any" aria-label="Row payoff 1,1" class="payoff-input w-14 text-center rounded-md py-1 text-sm font-bold tabular-nums" />
+                        <span class="text-[var(--muted-foreground)] font-bold">,</span>
+                        <input id="p-11-c" type="number" step="any" aria-label="Col payoff 1,1" class="payoff-input w-14 text-center rounded-md py-1 text-sm font-bold tabular-nums" />
+                      </div>
+                      <div id="badges-1-1" class="flex flex-wrap justify-center gap-1 mt-2 min-h-[22px]"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] px-1">
+              <span class="pill-success px-2 py-0.5 rounded font-semibold">Nash Eq</span>
+              <span class="pill-chart2 px-2 py-0.5 rounded font-semibold">Pareto Optimal</span>
+              <span class="pill-primary px-2 py-0.5 rounded font-semibold">&uarr;R = Ryan Best Response</span>
+              <span class="pill-warning px-2 py-0.5 rounded font-semibold">&larr;C = Rival Best Response</span>
+            </div>
+
+            <!-- Play 1 Round vs Bot -->
+            <div class="gt-surface-subtle border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold">Play 1 Round vs. Nash Bot</h3>
+                <div class="flex items-center gap-2 text-xs font-mono tabular-nums">
+                  <span id="bot-score-display" class="text-[var(--foreground)] font-semibold">Ryan: 0 | Bot: 0 (0 rounds)</span>
+                  <button type="button" id="bot-reset-btn" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-xs cursor-pointer">Reset</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs text-[var(--muted-foreground)]">Your move:</span>
+                <button type="button" id="play-r0-btn" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer border border-[var(--border)]">Play Row 1</button>
+                <button type="button" id="play-r1-btn" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer border border-[var(--border)]">Play Row 2</button>
+              </div>
+              <p id="bot-last-result" class="text-xs text-[var(--muted-foreground)]">Pick a move above to feel the tension of this game firsthand!</p>
+            </div>
+          </div>
+
+          <!-- Live Solver Output -->
+          <div class="lg:col-span-5 space-y-3 min-w-0">
+            <div class="border border-[var(--border)] rounded-xl p-3.5 space-y-2.5 bg-[var(--background)]">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Strategic Breakdown</h3>
+              <div id="solver-story" class="text-xs text-[var(--muted-foreground)]"></div>
+
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="font-bold text-[var(--foreground)] mb-1">1. Dominated Strategies</div>
+                  <div id="solver-dominance" class="text-[var(--muted-foreground)] space-y-1"></div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="font-bold text-[var(--foreground)] mb-1">2. Pure-Strategy Nash Equilibria</div>
+                  <div id="solver-pure-nash" class="text-[var(--muted-foreground)]"></div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="font-bold text-[var(--foreground)] mb-1">3. Mixed-Strategy Nash (Indifference Principle)</div>
+                  <div id="solver-mixed-nash" class="text-[var(--muted-foreground)] space-y-1.5"></div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="font-bold text-[var(--foreground)] mb-1">4. Pareto Efficiency Check</div>
+                  <div id="solver-pareto" class="text-[var(--muted-foreground)]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: REPEATED PD TOURNAMENT ==================== -->
+    <section id="panel-repeated" class="tab-panel hidden space-y-4 min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Repeated Prisoner's Dilemma Tournament <span class="text-xs font-medium text-[var(--muted-foreground)]">(Level 4)</span></h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Payoffs per round: Both Cooperate <strong>(3, 3)</strong>, Cheat vs Sucker <strong>(5, 0)</strong>, Both Defect <strong>(1, 1)</strong>.</p>
+          </div>
+          <button type="button" id="pd-reroll-btn" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer border border-[var(--border)]">Re-Run Tournament</button>
+        </div>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="pd-rounds">Rounds per Match</label>
+              <span id="pd-rounds-val" class="font-mono tabular-nums text-[var(--primary)]">25</span>
+            </div>
+            <input id="pd-rounds" type="range" min="10" max="100" step="5" value="25" class="w-full" />
+            <p class="text-xs text-[var(--muted-foreground)]">Longer matches reward trust &amp; retaliation.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="pd-noise">Noise (Mistake Chance)</label>
+              <span id="pd-noise-val" class="font-mono tabular-nums text-[var(--warning)]">0%</span>
+            </div>
+            <input id="pd-noise" type="range" min="0" max="20" step="1" value="0" class="w-full" />
+            <p class="text-xs text-[var(--muted-foreground)]">Accidental slips hurt Grim Trigger and favor Generous TFT!</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="pd-delta">Discount Factor (&delta;)</label>
+              <span id="pd-delta-val" class="font-mono tabular-nums text-[var(--success)]">0.70</span>
+            </div>
+            <input id="pd-delta" type="range" min="0.10" max="0.95" step="0.05" value="0.70" class="w-full" />
+            <p class="text-xs text-[var(--muted-foreground)]">How much tomorrow's points matter today.</p>
+          </div>
+        </div>
+
+        <!-- Grim Trigger Shadow of the Future Box -->
+        <div id="pd-delta-banner" class="p-3.5 rounded-xl border text-xs sm:text-sm space-y-1"></div>
+
+        <!-- Head-to-Head Match Visualizer -->
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">Head-to-Head Match Strip</h3>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <select id="pd-strat-a" aria-label="Strategy A" class="payoff-input rounded-lg px-2.5 py-1.5 text-xs font-semibold"></select>
+              <span class="font-bold text-[var(--muted-foreground)]">vs.</span>
+              <select id="pd-strat-b" aria-label="Strategy B" class="payoff-input rounded-lg px-2.5 py-1.5 text-xs font-semibold"></select>
+            </div>
+          </div>
+          <div id="pd-h2h-summary" class="text-xs text-[var(--muted-foreground)]"></div>
+          <div id="pd-move-strip" class="overflow-x-auto pb-1 space-y-1.5"></div>
+          <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm bg-[var(--success)]"></span> Cooperate (C)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm bg-[var(--error)]"></span> Defect (D)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm border-2 border-[var(--warning)]"></span> Noise Slip (!)</span>
+          </div>
+        </div>
+
+        <!-- Round-Robin Leaderboard -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold">Full Round-Robin Tournament Leaderboard</h3>
+          <div class="overflow-x-auto w-full min-w-0">
+            <table class="w-full min-w-[460px] text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
+                  <th class="py-2 px-2">Rank</th>
+                  <th class="py-2 px-2">Strategy</th>
+                  <th class="py-2 px-2">Style</th>
+                  <th class="py-2 px-2 text-right">Total Pts</th>
+                  <th class="py-2 px-2 text-right">Avg / Round</th>
+                  <th class="py-2 px-2 text-right">Coop %</th>
+                </tr>
+              </thead>
+              <tbody id="pd-leaderboard-body" class="divide-y tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GAME TREE & THREATS ==================== -->
+    <section id="panel-trees" class="tab-panel hidden space-y-4 min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Game Tree &amp; Backward Induction <span class="text-xs font-medium text-[var(--muted-foreground)]">(Level 3)</span></h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Walk backward from the leaves to prune empty threats and find the <strong>Subgame Perfect Nash Equilibrium (SPNE)</strong>!</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="tree-selector" class="flex flex-wrap gap-1.5">
+            <button type="button" data-tree="entry" class="tree-preset-btn px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">Market Entry (Empty Threat)</button>
+            <button type="button" data-tree="centipede" class="tree-preset-btn px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">3-Stage Centipede</button>
+            <button type="button" data-tree="ultimatum" class="tree-preset-btn px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">Ultimatum Game</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="tree-step-btn" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer border border-[var(--border)]">Step Backward &larr;</button>
+            <button type="button" id="tree-solve-btn" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">Solve All</button>
+            <button type="button" id="tree-reset-btn" class="px-3 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <!-- Ultimatum tunable slider -->
+        <div id="ultimatum-controls" class="hidden p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="text-xs">
+            <strong>Tough Offer Split (out of 10 coins):</strong>
+            <span id="ultimatum-split-text" class="text-[var(--primary)] font-mono font-bold ml-1">Ryan keeps 9, Rival gets 1</span>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+            Coins offered to Rival:
+            <input id="ultimatum-offer" type="range" min="0" max="4" step="1" value="1" class="w-32" />
+            <span id="ultimatum-offer-val" class="font-mono font-bold text-[var(--foreground)]">1</span>
+          </label>
+        </div>
+
+        <!-- SVG Game Tree Canvas -->
+        <div class="overflow-x-auto w-full min-w-0 rounded-xl bg-[var(--background)] border border-[var(--border)] p-3">
+          <svg id="tree-svg" viewBox="0 0 760 320" class="w-full min-w-[600px] h-auto block" role="img" aria-label="Interactive Game Tree"></svg>
+        </div>
+
+        <!-- Step Explanation + SPNE vs Non-Credible Comparison -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">Backward Induction Step Log</h3>
+              <span id="tree-step-counter" class="pill-primary text-xs px-2 py-0.5 rounded font-mono">Step 0 / 2</span>
+            </div>
+            <div id="tree-step-log" class="text-xs text-[var(--muted-foreground)] space-y-1.5"></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <h3 class="text-sm font-bold">SPNE vs. Empty Threats</h3>
+            <div id="tree-spne-box" class="text-xs text-[var(--muted-foreground)] space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EVOLUTION LAB ==================== -->
+    <section id="panel-evolution" class="tab-panel hidden space-y-4 min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Evolution Lab: Hawk vs. Dove &amp; Lizard Cycles <span class="text-xs font-medium text-[var(--muted-foreground)]">(Level 4)</span></h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Game theory without brains! Above-average strategies multiply automatically via <strong>Replicator Dynamics</strong>.</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" id="evo-mode-hd" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">Hawk vs. Dove</button>
+            <button type="button" id="evo-mode-rps" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">RPS Lizards (3-Cycle)</button>
+          </div>
+        </div>
+
+        <!-- Hawk-Dove Sliders -->
+        <div id="evo-hd-controls" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="evo-v">Prize Value (V)</label>
+              <span id="evo-v-val" class="font-mono tabular-nums text-[var(--success)]">4</span>
+            </div>
+            <input id="evo-v" type="range" min="1" max="10" step="1" value="4" class="w-full" />
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="evo-c">Fight Injury Cost (C)</label>
+              <span id="evo-c-val" class="font-mono tabular-nums text-[var(--error)]">8</span>
+            </div>
+            <input id="evo-c" type="range" min="1" max="12" step="1" value="8" class="w-full" />
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="evo-p0">Starting % Hawks</label>
+              <span id="evo-p0-val" class="font-mono tabular-nums text-[var(--primary)]">15%</span>
+            </div>
+            <input id="evo-p0" type="range" min="1" max="99" step="1" value="15" class="w-full" />
+          </div>
+        </div>
+
+        <!-- RPS Info Banner -->
+        <div id="evo-rps-controls" class="hidden p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <strong>Side-Blotched Lizards in California:</strong>
+            <span class="text-[var(--chart-1)] font-semibold">Orange (Aggressive)</span> beats
+            <span class="text-[var(--chart-2)] font-semibold">Blue (Mate-Guard)</span> beats
+            <span class="text-[var(--chart-4)] font-semibold">Yellow (Sneaker)</span> beats
+            <span class="text-[var(--chart-1)] font-semibold">Orange</span>!
+          </div>
+          <span class="pill-warning px-2.5 py-0.5 rounded-full font-semibold">Endless Evolutionary Cycle</span>
+        </div>
+
+        <!-- Playback & Stats -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="evo-play-btn" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer border border-[var(--border)]">Play</button>
+            <button type="button" id="evo-step-btn" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">+5 Generations</button>
+            <button type="button" id="evo-reset-btn" class="px-3 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">Reset</button>
+          </div>
+          <div id="evo-ess-readout" class="text-xs font-semibold tabular-nums"></div>
+        </div>
+
+        <!-- Live Population Bar -->
+        <div class="space-y-1.5">
+          <div id="evo-pop-labels" class="flex flex-wrap justify-between gap-2 text-xs font-semibold tabular-nums"></div>
+          <div id="evo-pop-bar" class="w-full h-4 rounded-full overflow-hidden flex border border-[var(--border)]"></div>
+        </div>
+
+        <!-- Canvas -->
+        <div class="w-full rounded-xl bg-[var(--background)] border border-[var(--border)] p-2 overflow-hidden min-w-0">
+          <canvas id="evo-canvas" class="w-full block" style="height: 280px;" aria-label="Replicator Dynamics Chart"></canvas>
+        </div>
+
+        <p id="evo-explanation" class="text-xs text-[var(--muted-foreground)]"></p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: AUCTIONS & STABLE MATCHING ==================== -->
+    <section id="panel-mechanism" class="tab-panel hidden space-y-4 min-w-0">
+      <!-- Part A: Auction Simulator -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Part A: Auction Simulator <span class="text-xs font-medium text-[var(--muted-foreground)]">(Level 6)</span></h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Compare <strong>Second-Price (Vickrey)</strong> vs. <strong>First-Price</strong> auctions across 1,000 simulated rounds!</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" id="auc-type-vickrey" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">Second-Price (Vickrey)</button>
+            <button type="button" id="auc-type-first" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">First-Price Sealed</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="auc-value">Your True Value (v)</label>
+              <span id="auc-value-val" class="font-mono tabular-nums text-[var(--success)]">$70</span>
+            </div>
+            <input id="auc-value" type="range" min="10" max="100" step="5" value="70" class="w-full" />
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="auc-bid">Your Bid (b)</label>
+              <span id="auc-bid-val" class="font-mono tabular-nums text-[var(--primary)]">$70</span>
+            </div>
+            <input id="auc-bid" type="range" min="0" max="100" step="5" value="70" class="w-full" />
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="auc-rivals">Rival Bidders (N)</label>
+              <span id="auc-rivals-val" class="font-mono tabular-nums text-[var(--chart-3)]">3</span>
+            </div>
+            <input id="auc-rivals" type="range" min="1" max="6" step="1" value="3" class="w-full" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
+          <div class="lg:col-span-5 space-y-3 min-w-0">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="auc-run-one" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer border border-[var(--border)]">Run 1 Live Auction</button>
+                <button type="button" id="auc-run-mc" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">Re-Run 1,000 Trials</button>
+              </div>
+              <div id="auc-one-result" class="text-xs text-[var(--muted-foreground)] space-y-1"></div>
+              <div id="auc-theory-box" class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs space-y-1"></div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="w-full rounded-xl bg-[var(--background)] border border-[var(--border)] p-2 overflow-hidden min-w-0">
+              <canvas id="auc-canvas" class="w-full block" style="height: 240px;" aria-label="1000-Trial Expected Profit Curve"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Gale-Shapley Matcher -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Part B: Gale-Shapley Stable Club Matcher <span class="text-xs font-medium text-[var(--muted-foreground)]">(Level 6)</span></h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Watch Deferred Acceptance match <strong>Ryan, Maya, and Leo</strong> to <strong>Robotics, Chess, and Film</strong> with zero blocking pairs!</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="gs-step-btn" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer border border-[var(--border)]">Step Proposal</button>
+            <button type="button" id="gs-run-btn" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">Auto-Run</button>
+            <button type="button" id="gs-reset-btn" class="px-3 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">Reset</button>
+            <button type="button" id="gs-rand-btn" class="px-3 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">Shuffle Prefs</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Students' Preference Rankings (Proposers)</h3>
+            <div id="gs-student-prefs" class="space-y-2"></div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Clubs' Preference Rankings (Receivers)</h3>
+            <div id="gs-club-prefs" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">Current Tentative Matches</h3>
+              <span id="gs-stability-badge" class="pill-primary text-xs px-2.5 py-0.5 rounded-full font-semibold">Ready</span>
+            </div>
+            <div id="gs-matches-view" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <h3 class="text-sm font-bold">Proposal &amp; Rejection Log</h3>
+            <div id="gs-log-view" class="space-y-1.5 text-xs text-[var(--muted-foreground)] max-h-48 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: FAIR SPLIT (SHAPLEY VALUE) ==================== -->
+    <section id="panel-shapley" class="tab-panel hidden space-y-4 min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Fair Split: Shapley Value &amp; The Core <span class="text-xs font-medium text-[var(--muted-foreground)]">(Level 7)</span></h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Average every friend's marginal contribution across all <strong>3! = 6 arrival orders</strong> to compute the uniquely fair Shapley split.</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" id="shp-mode-taxi" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">Shared Taxi (Costs)</button>
+            <button type="button" id="shp-mode-startup" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">Startup Coalition (Values)</button>
+          </div>
+        </div>
+
+        <!-- Taxi Inputs -->
+        <div id="shp-taxi-panel" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="taxi-a">Alex's Solo Ride</label>
+              <span id="taxi-a-val" class="font-mono text-[var(--chart-1)]">$6</span>
+            </div>
+            <input id="taxi-a" type="range" min="2" max="40" step="1" value="6" class="w-full" />
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="taxi-b">Ben's Solo Ride</label>
+              <span id="taxi-b-val" class="font-mono text-[var(--chart-2)]">$12</span>
+            </div>
+            <input id="taxi-b" type="range" min="2" max="40" step="1" value="12" class="w-full" />
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="taxi-c">Chloe's Solo Ride</label>
+              <span id="taxi-c-val" class="font-mono text-[var(--chart-3)]">$30</span>
+            </div>
+            <input id="taxi-c" type="range" min="2" max="60" step="1" value="30" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Startup Coalition Inputs -->
+        <div id="shp-startup-panel" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="text-[var(--muted-foreground)] font-semibold">Presets:</span>
+            <button type="button" data-shp-preset="app" class="shp-preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer font-semibold">App Startup (In Core)</button>
+            <button type="button" data-shp-preset="vote" class="shp-preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer font-semibold">Majority Vote (Empty Core!)</button>
+            <button type="button" data-shp-preset="veto" class="shp-preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer font-semibold">Superstar Team (Core Non-Empty, Shapley Outside!)</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            <label class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold flex flex-col gap-1">
+              <span>v(A)</span><input id="v-A" type="number" class="payoff-input rounded px-2 py-1 text-xs font-mono" value="10" />
+            </label>
+            <label class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold flex flex-col gap-1">
+              <span>v(B)</span><input id="v-B" type="number" class="payoff-input rounded px-2 py-1 text-xs font-mono" value="10" />
+            </label>
+            <label class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold flex flex-col gap-1">
+              <span>v(C)</span><input id="v-C" type="number" class="payoff-input rounded px-2 py-1 text-xs font-mono" value="0" />
+            </label>
+            <label class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold flex flex-col gap-1">
+              <span>v(AB)</span><input id="v-AB" type="number" class="payoff-input rounded px-2 py-1 text-xs font-mono" value="30" />
+            </label>
+            <label class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold flex flex-col gap-1">
+              <span>v(AC)</span><input id="v-AC" type="number" class="payoff-input rounded px-2 py-1 text-xs font-mono" value="20" />
+            </label>
+            <label class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold flex flex-col gap-1">
+              <span>v(BC)</span><input id="v-BC" type="number" class="payoff-input rounded px-2 py-1 text-xs font-mono" value="20" />
+            </label>
+            <label class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold flex flex-col gap-1">
+              <span>v(ABC)</span><input id="v-ABC" type="number" class="payoff-input rounded px-2 py-1 text-xs font-mono" value="60" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Shapley Results Cards -->
+        <div id="shp-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+        <!-- 6 Arrival Orders Table -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold">All 6 Arrival Orders (3! = 6 Permutations)</h3>
+          <div class="overflow-x-auto w-full min-w-0">
+            <table class="w-full min-w-[440px] text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                  <th class="py-2 px-2">#</th>
+                  <th class="py-2 px-2">Arrival Order</th>
+                  <th class="py-2 px-2 text-right text-[var(--chart-1)]">Alex (A) Adds</th>
+                  <th class="py-2 px-2 text-right text-[var(--chart-2)]">Ben (B) Adds</th>
+                  <th class="py-2 px-2 text-right text-[var(--chart-3)]">Chloe (C) Adds</th>
+                  <th class="py-2 px-2 text-right">Row Sum</th>
+                </tr>
+              </thead>
+              <tbody id="shp-perm-body" class="divide-y tabular-nums"></tbody>
+              <tfoot id="shp-perm-foot" class="border-t-2 border-[var(--border)] font-bold tabular-nums"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Core Verification Panel -->
+        <div id="shp-core-box" class="p-3.5 rounded-xl border text-xs space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: MIND GAMES & MASTERY QUIZ ==================== -->
+    <section id="panel-mind" class="tab-panel hidden space-y-4 min-w-0">
+      <!-- Part A: Guess 2/3 of the Average -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Part A: Guess 2/3 of the Average <span class="text-xs font-medium text-[var(--muted-foreground)]">(Level 8 &mdash; Level-k Thinking)</span></h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Pick a number from 0 to 100. Whoever lands closest to <strong>2/3 of the crowd's average</strong> wins! Can you beat the crowd?</p>
+          </div>
+          <span id="k-score-badge" class="pill-primary text-xs font-semibold px-3 py-1 rounded-full tabular-nums">Wins: 0 / 0</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
+          <div class="lg:col-span-5 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="k-guess">Ryan's Guess (0 &ndash; 100)</label>
+                <span id="k-guess-val" class="font-mono text-base font-bold text-[var(--primary)]">22</span>
+              </div>
+              <input id="k-guess" type="range" min="0" max="100" step="1" value="22" class="w-full" />
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-[var(--border)]">
+              <div class="text-xs font-bold text-[var(--foreground)]">Customize Your Rival Crowd:</div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="space-y-0.5">
+                  <span class="flex justify-between"><span>Level-0 (~50)</span><strong id="k-l0-val" class="font-mono">5</strong></span>
+                  <input id="k-l0" type="range" min="0" max="12" value="5" class="w-full" />
+                </label>
+                <label class="space-y-0.5">
+                  <span class="flex justify-between"><span>Level-1 (33.3)</span><strong id="k-l1-val" class="font-mono">6</strong></span>
+                  <input id="k-l1" type="range" min="0" max="12" value="6" class="w-full" />
+                </label>
+                <label class="space-y-0.5">
+                  <span class="flex justify-between"><span>Level-2 (22.2)</span><strong id="k-l2-val" class="font-mono">6</strong></span>
+                  <input id="k-l2" type="range" min="0" max="12" value="6" class="w-full" />
+                </label>
+                <label class="space-y-0.5">
+                  <span class="flex justify-between"><span>Nash Bots (0)</span><strong id="k-ln-val" class="font-mono">3</strong></span>
+                  <input id="k-ln" type="range" min="0" max="12" value="3" class="w-full" />
+                </label>
+              </div>
+            </div>
+
+            <button type="button" id="k-play-btn" class="w-full py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer border border-[var(--border)]">Lock In Guess &amp; Reveal Winner!</button>
+          </div>
+
+          <div class="lg:col-span-7 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3 min-w-0">
+            <h3 class="text-sm font-bold">Round Result &amp; Number Line (0 &ndash; 100)</h3>
+            <div id="k-result-box" class="text-xs text-[var(--muted-foreground)]">Adjust the crowd mix, pick your number, and click <strong>Lock In Guess</strong>!</div>
+            <div id="k-numberline" class="pt-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: 12-Question Mastery Quiz -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Part B: 12-Question Academy Mastery Quiz <span class="text-xs font-medium text-[var(--muted-foreground)]">(All 8 Levels)</span></h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Unlock all 8 level badges! Every answer gives you an instant plain-English explanation.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-score-label" class="pill-success text-xs font-bold px-3 py-1 rounded-full tabular-nums">Score: 0 / 12</span>
+            <button type="button" id="quiz-reset-btn" class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Restart Quiz</button>
+          </div>
+        </div>
+
+        <!-- Level Badges Strip -->
+        <div id="quiz-badges" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Questions Container -->
+        <div id="quiz-container" class="space-y-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =========================================================================
+       STANDALONE THEME TOGGLE (Light / Dark + Live Canvas themechange Sync)
+       ========================================================================= */
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    function applyTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      document.documentElement.classList.toggle('light', mode === 'light');
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      themeToggleBtn.textContent = mode === 'dark' ? 'Light Mode' : 'Dark Mode';
+      window.dispatchEvent(new Event('themechange'));
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme('dark');
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    /* =========================================================================
+       RYAN'S GAME THEORY ENGINE (Pure Math Core — Deterministic & Edge-Safe)
+       ========================================================================= */
+    const GameTheoryEngine = (() => {
+      function gcd(a, b) {
+        a = Math.abs(Math.round(a));
+        b = Math.abs(Math.round(b));
+        while (b !== 0) { const t = b; b = a % b; a = t; }
+        return a || 1;
+      }
+
+      function formatProb(num, den) {
+        const val = num / den;
+        const pct = (val * 100).toFixed(1).replace(/\.0$/, '') + '%';
+        if (Number.isInteger(num) && Number.isInteger(den) && den !== 0) {
+          let n = num, d = den;
+          if (d < 0) { n = -n; d = -d; }
+          const g = gcd(n, d);
+          return { value: val, fraction: (n / g) + '/' + (d / g), pct };
+        }
+        return { value: val, fraction: val.toFixed(3), pct };
+      }
+
+      function fmtNum(x) {
+        if (!Number.isFinite(x)) return '0';
+        const r = Math.round(x * 100) / 100;
+        return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, '');
+      }
+
+      // ---- 1. 2x2 Matrix Solver ----
+      function solve2x2(m) {
+        const a00 = Number(m.payoffs[0][0][0]) || 0, b00 = Number(m.payoffs[0][0][1]) || 0;
+        const a01 = Number(m.payoffs[0][1][0]) || 0, b01 = Number(m.payoffs[0][1][1]) || 0;
+        const a10 = Number(m.payoffs[1][0][0]) || 0, b10 = Number(m.payoffs[1][0][1]) || 0;
+        const a11 = Number(m.payoffs[1][1][0]) || 0, b11 = Number(m.payoffs[1][1][1]) || 0;
+        const EPS = 1e-9;
+
+        function checkDom(u0, u1, v0, v1, name0, name1) {
+          if (u0 > v0 + EPS && u1 > v1 + EPS) return { type: 'strict', winner: name0, loser: name1 };
+          if (v0 > u0 + EPS && v1 > u1 + EPS) return { type: 'strict', winner: name1, loser: name0 };
+          if (u0 >= v0 - EPS && u1 >= v1 - EPS && (u0 > v0 + EPS || u1 > v1 + EPS)) return { type: 'weak', winner: name0, loser: name1 };
+          if (v0 >= u0 - EPS && v1 >= u1 - EPS && (v0 > u0 + EPS || v1 > u1 + EPS)) return { type: 'weak', winner: name1, loser: name0 };
+          return { type: 'none', winner: null, loser: null };
+        }
+        const rowDom = checkDom(a00, a01, a10, a11, m.rLabels[0], m.rLabels[1]);
+        const colDom = checkDom(b00, b10, b01, b11, m.cLabels[0], m.cLabels[1]);
+
+        const rowBR = [
+          [a00 >= a10 - EPS, a01 >= a11 - EPS],
+          [a10 >= a00 - EPS, a11 >= a01 - EPS]
+        ];
+        const colBR = [
+          [b00 >= b01 - EPS, b01 >= b00 - EPS],
+          [b10 >= b11 - EPS, b11 >= b10 - EPS]
+        ];
+
+        const pureNash = [];
+        for (let i = 0; i < 2; i++) {
+          for (let j = 0; j < 2; j++) {
+            if (rowBR[i][j] && colBR[i][j]) {
+              pureNash.push({ i, j, rLabel: m.rLabels[i], cLabel: m.cLabels[j], payoff: m.payoffs[i][j] });
+            }
+          }
+        }
+
+        const cells = [
+          { i: 0, j: 0, r: a00, c: b00 },
+          { i: 0, j: 1, r: a01, c: b01 },
+          { i: 1, j: 0, r: a10, c: b10 },
+          { i: 1, j: 1, r: a11, c: b11 }
+        ];
+        const pareto = [[true, true], [true, true]];
+        for (const x of cells) {
+          for (const y of cells) {
+            if (y.r >= x.r - EPS && y.c >= x.c - EPS && (y.r > x.r + EPS || y.c > x.c + EPS)) {
+              pareto[x.i][x.j] = false;
+              break;
+            }
+          }
+        }
+        const paretoCells = cells.filter(x => pareto[x.i][x.j]);
+
+        const numP = b11 - b10;
+        const denP = (b00 - b01) - (b10 - b11);
+        const numQ = a11 - a01;
+        const denQ = (a00 - a10) - (a01 - a11);
+
+        let mixedNash = { status: 'none', p: null, q: null, pInfo: null, qInfo: null, expRow: null, expCol: null, note: '', algebra: [] };
+
+        const colAlwaysIndiff = Math.abs(denP) <= EPS && Math.abs(numP) <= EPS;
+        const rowAlwaysIndiff = Math.abs(denQ) <= EPS && Math.abs(numQ) <= EPS;
+
+        if (colAlwaysIndiff && rowAlwaysIndiff) {
+          mixedNash.status = 'degenerate-all';
+          mixedNash.note = 'Degenerate tie game! Both players get the exact same payoff no matter what they mix, so EVERY probability pair (p, q) in [0, 1] x [0, 1] is a Nash Equilibrium.';
+        } else if (Math.abs(denP) <= EPS || Math.abs(denQ) <= EPS) {
+          if (colAlwaysIndiff || rowAlwaysIndiff) {
+            mixedNash.status = 'degenerate-continuum';
+            mixedNash.note = 'Degenerate tie case! One player is always indifferent between their choices, creating a whole family of tied/partially-mixed Nash equilibria (see Pure Nash above).';
+          } else {
+            mixedNash.status = 'none';
+            mixedNash.note = 'No strictly mixed Nash equilibrium: at least one player always prefers one action by a fixed gap regardless of how the rival mixes.';
+          }
+        } else {
+          const p = numP / denP;
+          const q = numQ / denQ;
+          if (p > EPS && p < 1 - EPS && q > EPS && q < 1 - EPS) {
+            const pInfo = formatProb(numP, denP);
+            const qInfo = formatProb(numQ, denQ);
+            const expRow = a00 * q + a01 * (1 - q);
+            const expCol = b00 * p + b10 * (1 - p);
+            mixedNash = {
+              status: 'unique',
+              p, q, pInfo, qInfo, expRow, expCol,
+              note: `Both players mix so neither can be predicted or exploited!`,
+              algebra: [
+                `Make Rival indifferent: ${fmtNum(b00)}p + ${fmtNum(b10)}(1-p) = ${fmtNum(b01)}p + ${fmtNum(b11)}(1-p) => ${fmtNum(denP)}p = ${fmtNum(numP)} => p = ${pInfo.fraction} (${pInfo.pct})`,
+                `Make Ryan indifferent: ${fmtNum(a00)}q + ${fmtNum(a01)}(1-q) = ${fmtNum(a10)}q + ${fmtNum(a11)}(1-q) => ${fmtNum(denQ)}q = ${fmtNum(numQ)} => q = ${qInfo.fraction} (${qInfo.pct})`
+              ]
+            };
+          } else {
+            mixedNash.status = 'none';
+            mixedNash.note = 'No strictly mixed Nash equilibrium (indifference falls outside 0%–100%). Stick with the Pure-Strategy Nash Equilibrium above!';
+          }
+        }
+
+        const nashNotPareto = pureNash.some(eq => !pareto[eq.i][eq.j]);
+        return { rowDom, colDom, rowBR, colBR, pureNash, pareto, paretoCells, mixedNash, nashNotPareto };
+      }
+
+      // ---- 2. Repeated PD Engine ----
+      const PD_PAYOFFS = { T: 5, R: 3, P: 1, S: 0 };
+      const PD_STRATEGIES = [
+        { id: 'tft', name: 'Tit-for-Tat', style: 'Nice & Fair', desc: 'Starts Cooperate, then copies Rival\'s last move.' },
+        { id: 'gtft', name: 'Generous TFT', style: 'Forgiving', desc: 'Like TFT, but forgives 30% of defections (great with noise!).' },
+        { id: 'grim', name: 'Grim Trigger', style: 'Unforgiving', desc: 'Cooperates until Rival defects once, then defects forever.' },
+        { id: 'pavlov', name: 'Pavlov (WSLS)', style: 'Adaptive', desc: 'Win-Stay, Lose-Shift: keeps move after 3 or 5, switches after 0 or 1.' },
+        { id: 'allc', name: 'Always Cooperate', style: 'Pure Trust', desc: 'Always plays Cooperate no matter what.' },
+        { id: 'alld', name: 'Always Defect', style: 'Always Cheat', desc: 'Always plays Defect to grab temptation points.' },
+        { id: 'rand', name: 'Random 50/50', style: 'Chaotic', desc: 'Flips a fair coin every round.' }
+      ];
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function pdDecide(stratId, myHist, oppHist, rng) {
+        const round = myHist.length;
+        switch (stratId) {
+          case 'allc': return 'C';
+          case 'alld': return 'D';
+          case 'rand': return rng() < 0.5 ? 'C' : 'D';
+          case 'tft': return round === 0 ? 'C' : oppHist[round - 1];
+          case 'gtft':
+            if (round === 0) return 'C';
+            if (oppHist[round - 1] === 'C') return 'C';
+            return rng() < 0.30 ? 'C' : 'D';
+          case 'grim':
+            return oppHist.includes('D') ? 'D' : 'C';
+          case 'pavlov':
+            if (round === 0) return 'C';
+            return myHist[round - 1] === oppHist[round - 1] ? 'C' : 'D';
+          default: return 'C';
+        }
+      }
+
+      function runPDMatch(idA, idB, rounds, noiseProb, seed = 42) {
+        const rng = mulberry32(seed);
+        const histA = [], histB = [], slipA = [], slipB = [];
+        let scoreA = 0, scoreB = 0;
+        for (let r = 0; r < rounds; r++) {
+          let moveA = pdDecide(idA, histA, histB, rng);
+          let moveB = pdDecide(idB, histB, histA, rng);
+          let sA = false, sB = false;
+          if (noiseProb > 0 && rng() < noiseProb) { moveA = moveA === 'C' ? 'D' : 'C'; sA = true; }
+          if (noiseProb > 0 && rng() < noiseProb) { moveB = moveB === 'C' ? 'D' : 'C'; sB = true; }
+          histA.push(moveA); histB.push(moveB);
+          slipA.push(sA); slipB.push(sB);
+          if (moveA === 'C' && moveB === 'C') { scoreA += PD_PAYOFFS.R; scoreB += PD_PAYOFFS.R; }
+          else if (moveA === 'D' && moveB === 'C') { scoreA += PD_PAYOFFS.T; scoreB += PD_PAYOFFS.S; }
+          else if (moveA === 'C' && moveB === 'D') { scoreA += PD_PAYOFFS.S; scoreB += PD_PAYOFFS.T; }
+          else { scoreA += PD_PAYOFFS.P; scoreB += PD_PAYOFFS.P; }
+        }
+        return { histA, histB, slipA, slipB, scoreA, scoreB };
+      }
+
+      function grimTriggerThreshold(T = 5, R = 3, P = 1) {
+        return (T - R) / (T - P);
+      }
+
+      function runPDTournament(rounds, noiseProb, baseSeed = 101) {
+        const totals = {};
+        const coops = {};
+        const totalMoves = {};
+        for (const s of PD_STRATEGIES) { totals[s.id] = 0; coops[s.id] = 0; totalMoves[s.id] = 0; }
+        let seedCounter = baseSeed;
+        for (let i = 0; i < PD_STRATEGIES.length; i++) {
+          for (let j = i; j < PD_STRATEGIES.length; j++) {
+            const sA = PD_STRATEGIES[i].id, sB = PD_STRATEGIES[j].id;
+            const res = runPDMatch(sA, sB, rounds, noiseProb, seedCounter++);
+            if (i === j) {
+              totals[sA] += (res.scoreA + res.scoreB) / 2;
+              coops[sA] += (res.histA.filter(x => x === 'C').length + res.histB.filter(x => x === 'C').length) / 2;
+              totalMoves[sA] += rounds;
+            } else {
+              totals[sA] += res.scoreA;
+              totals[sB] += res.scoreB;
+              coops[sA] += res.histA.filter(x => x === 'C').length;
+              coops[sB] += res.histB.filter(x => x === 'C').length;
+              totalMoves[sA] += rounds;
+              totalMoves[sB] += rounds;
+            }
+          }
+        }
+        return PD_STRATEGIES.map(s => ({
+          ...s,
+          totalScore: Math.round(totals[s.id] * 10) / 10,
+          avgPerRound: totals[s.id] / totalMoves[s.id],
+          coopPct: (coops[s.id] / totalMoves[s.id]) * 100
+        })).sort((a, b) => b.totalScore - a.totalScore);
+      }
+
+      // ---- 3. Game Trees Backward Induction ----
+      function getTreeModel(kind, ultimatumOffer = 1) {
+        if (kind === 'entry') {
+          return {
+            title: 'Market Entry (Empty Threat)',
+            maxSteps: 2,
+            spneText: 'SPNE: (Enter, Share Market) -> Payoff (2, 2).',
+            threatText: 'Non-Credible Nash Equilibrium: (Stay Out, Price War) -> Payoff (0, 5). Big Shop threatens a Price War, which scares Ryan off ONLY if Ryan believes the bluff. Once Ryan enters, Big Shop prefers +2 over -1!',
+            steps: [
+              { node: 'N2', winner: 'share', loser: 'fight', text: 'Step 1 (Subgame at Big Shop): If Ryan enters, Big Shop compares Share (+2) vs. Price War (-1). Since 2 > -1, Big Shop rationally chooses Share! The Price War threat is pruned as an empty bluff.' },
+              { node: 'N1', winner: 'enter', loser: 'out', text: 'Step 2 (Root at Ryan): Knowing Big Shop will Share for (2, 2), Ryan compares Enter (+2) vs. Stay Out (0). Since 2 > 0, Ryan chooses Enter! SPNE = (Enter, Share).' }
+            ]
+          };
+        }
+        if (kind === 'centipede') {
+          return {
+            title: '3-Stage Centipede Game',
+            maxSteps: 3,
+            spneText: 'SPNE: Every player chooses Take at every node -> Ryan takes immediately on Move 1 for (2, 0)!',
+            threatText: 'Paradox! If both players passed all the way to the end, they would earn (4, 8) — way more than (2, 0). Yet backward induction unravels trust from the final move all the way back to Move 1!',
+            steps: [
+              { node: 'N3', winner: 'take3', loser: 'pass3', text: 'Step 1 (Node 3 — Ryan): Compare Take (6) vs. Pass (4). Since 6 > 4, Ryan picks Take -> (6, 2). Prune Pass!' },
+              { node: 'N2', winner: 'take2', loser: 'pass2', text: 'Step 2 (Node 2 — Rival): Passing leads to (6, 2) where Rival gets 2, while Take gives Rival 4. Since 4 > 2, Rival picks Take -> (1, 4). Prune Pass!' },
+              { node: 'N1', winner: 'take1', loser: 'pass1', text: 'Step 3 (Node 1 — Ryan): Passing leads to (1, 4) where Ryan gets 1, while Take gives Ryan 2. Since 2 > 1, Ryan picks Take immediately -> (2, 0)!' }
+            ]
+          };
+        }
+        const keep = 10 - ultimatumOffer;
+        const zeroTie = ultimatumOffer === 0;
+        return {
+          title: 'Ultimatum Game (10 Coins)',
+          maxSteps: 3,
+          keep, offer: ultimatumOffer,
+          spneText: zeroTie
+            ? 'SPNE (Edge Tie!): At (10, 0), Rival gets 0 either way! If Rival accepts 0, Ryan offers (10, 0); if Rival rejects 0, Ryan switches to Fair (5, 5).'
+            : `SPNE: (Tough Offer (${keep}, ${ultimatumOffer}), Accept Both) -> Payoff (${keep}, ${ultimatumOffer}).`,
+          threatText: zeroTie
+            ? 'When the offer is 0, rejecting costs Rival nothing (0 vs 0), so rejecting becomes a CREDIBLE threat!'
+            : `Behavioral Twist (Level 8): A pure money-maximizer accepts ${ultimatumOffer} > 0, so threatening to Reject (${keep}, ${ultimatumOffer}) is non-credible in classic SPNE. In real life, humans care about fairness and often reject greedy offers anyway!`,
+          steps: [
+            { node: 'N2A', winner: 'accA', loser: 'rejA', text: 'Step 1 (After Fair 5/5): Rival compares Accept (+5) vs. Reject (0). Since 5 > 0, Rival accepts -> (5, 5).' },
+            {
+              node: 'N2B',
+              winner: zeroTie ? 'tieB' : 'accB',
+              loser: zeroTie ? null : 'rejB',
+              text: zeroTie
+                ? 'Step 2 (After Tough 10/0): Rival gets 0 from Accept AND 0 from Reject — exact tie! Rejecting is no longer irrational.'
+                : `Step 2 (After Tough ${keep}/${ultimatumOffer}): Rival compares Accept (+${ultimatumOffer}) vs. Reject (0). Since ${ultimatumOffer} > 0, a pure money-maximizer accepts -> (${keep}, ${ultimatumOffer}). Prune Reject!`
+            },
+            {
+              node: 'N1',
+              winner: zeroTie ? 'tieRoot' : 'tough',
+              loser: zeroTie ? null : 'fair',
+              text: zeroTie
+                ? 'Step 3 (Root — Ryan): If Rival accepts 0, Tough gives 10 > 5; if Rival rejects 0, Fair gives 5 > 0. Both are SPNE!'
+                : `Step 3 (Root — Ryan): Knowing Rival accepts both, Ryan compares Tough (+${keep}) vs. Fair (+5). Since ${keep} > 5, Ryan chooses Tough Offer -> (${keep}, ${ultimatumOffer})!`
+            }
+          ]
+        };
+      }
+
+      // ---- 4. Evolutionary Replicator Dynamics ----
+      function hawkDoveESS(V, C) {
+        if (C <= 0) return 1;
+        return Math.min(1, V / C);
+      }
+
+      function stepHawkDove(p, V, C, dt = 0.05) {
+        const f = (x) => 0.5 * x * (1 - x) * (V - x * C);
+        const k1 = f(p);
+        const k2 = f(p + 0.5 * dt * k1);
+        const k3 = f(p + 0.5 * dt * k2);
+        const k4 = f(p + dt * k3);
+        const next = p + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+        return Math.max(0.0001, Math.min(0.9999, next));
+      }
+
+      function stepRPSLizards(state, dt = 0.06) {
+        const deriv = ([o, b, y]) => {
+          const fO = b - y;
+          const fB = y - o;
+          const fY = o - b;
+          const avg = o * fO + b * fB + y * fY;
+          return [o * (fO - avg), b * (fB - avg), y * (fY - avg)];
+        };
+        const add = (s, k, h) => [s[0] + h * k[0], s[1] + h * k[1], s[2] + h * k[2]];
+        const k1 = deriv(state);
+        const k2 = deriv(add(state, k1, 0.5 * dt));
+        const k3 = deriv(add(state, k2, 0.5 * dt));
+        const k4 = deriv(add(state, k3, dt));
+        const raw = [
+          Math.max(0.001, state[0] + (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])),
+          Math.max(0.001, state[1] + (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])),
+          Math.max(0.001, state[2] + (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]))
+        ];
+        const sum = raw[0] + raw[1] + raw[2];
+        return [raw[0] / sum, raw[1] / sum, raw[2] / sum];
+      }
+
+      // ---- 5A. Auctions Engine ----
+      function simulateAuctionCurve(type, trueValue, numRivals, trials = 1000, seed = 777) {
+        const rng = mulberry32(seed);
+        const maxRivalBids = new Float64Array(trials);
+        const shadeFactor = type === 'first' ? (numRivals / (numRivals + 1)) : 1.0;
+        for (let t = 0; t < trials; t++) {
+          let maxB = 0;
+          for (let r = 0; r < numRivals; r++) {
+            const rv = rng() * 100;
+            const rb = rv * shadeFactor;
+            if (rb > maxB) maxB = rb;
+          }
+          maxRivalBids[t] = maxB;
+        }
+        const bids = [];
+        for (let b = 0; b <= 100; b += 5) {
+          let totalProfit = 0;
+          let wins = 0;
+          for (let t = 0; t < trials; t++) {
+            if (b > maxRivalBids[t]) {
+              wins++;
+              const price = type === 'vickrey' ? maxRivalBids[t] : b;
+              totalProfit += (trueValue - price);
+            }
+          }
+          bids.push({ bid: b, avgProfit: totalProfit / trials, winRate: wins / trials });
+        }
+        const optimalBid = type === 'vickrey' ? trueValue : (numRivals / (numRivals + 1)) * trueValue;
+        return { bids, optimalBid };
+      }
+
+      function runSingleAuction(type, trueValue, userBid, numRivals) {
+        const shadeFactor = type === 'first' ? (numRivals / (numRivals + 1)) : 1.0;
+        const rivalBids = [];
+        for (let r = 0; r < numRivals; r++) {
+          const rv = Math.round(Math.random() * 100);
+          const rb = Math.round(rv * shadeFactor * 10) / 10;
+          rivalBids.push({ name: 'Rival ' + (r + 1), trueVal: rv, bid: rb });
+        }
+        const maxRival = Math.max(...rivalBids.map(x => x.bid));
+        const won = userBid > maxRival;
+        const pricePaid = won ? (type === 'vickrey' ? maxRival : userBid) : 0;
+        const profit = won ? Math.round((trueValue - pricePaid) * 10) / 10 : 0;
+        return { rivalBids, maxRival, won, pricePaid, profit };
+      }
+
+      // ---- 5B. Gale-Shapley Engine ----
+      function createGaleShapley(studentPrefs, clubPrefs) {
+        const students = Object.keys(studentPrefs);
+        const clubs = Object.keys(clubPrefs);
+        const nextIdx = {};
+        const freeQueue = [...students];
+        const clubHold = {};
+        const studentMatch = {};
+        students.forEach(s => { nextIdx[s] = 0; studentMatch[s] = null; });
+        clubs.forEach(c => { clubHold[c] = null; });
+        const log = [];
+        let done = false;
+
+        function step() {
+          if (done) return null;
+          if (freeQueue.length === 0) { done = true; return null; }
+          const s = freeQueue.shift();
+          if (nextIdx[s] >= studentPrefs[s].length) {
+            if (freeQueue.length === 0) done = true;
+            return null;
+          }
+          const c = studentPrefs[s][nextIdx[s]++];
+          const current = clubHold[c];
+          let entry = '';
+          if (current === null) {
+            clubHold[c] = s;
+            studentMatch[s] = c;
+            entry = `${s} proposes to ${c} -> ${c} is open and tentatively holds ${s}!`;
+          } else {
+            const rankNew = clubPrefs[c].indexOf(s);
+            const rankCur = clubPrefs[c].indexOf(current);
+            if (rankNew < rankCur) {
+              clubHold[c] = s;
+              studentMatch[s] = c;
+              studentMatch[current] = null;
+              freeQueue.push(current);
+              entry = `${s} proposes to ${c} -> ${c} prefers ${s} over ${current}! Holds ${s}, rejects ${current}.`;
+            } else {
+              freeQueue.push(s);
+              entry = `${s} proposes to ${c} -> ${c} prefers current hold ${current}, so ${c} rejects ${s}.`;
+            }
+          }
+          log.push(entry);
+          if (freeQueue.length === 0) done = true;
+          return entry;
+        }
+
+        function runAll() {
+          let guard = 0;
+          while (!done && guard < 50) { step(); guard++; }
+        }
+
+        function findBlockingPairs() {
+          const blocking = [];
+          for (const s of students) {
+            const curClub = studentMatch[s];
+            const sRankCur = curClub ? studentPrefs[s].indexOf(curClub) : 999;
+            for (const c of clubs) {
+              if (c === curClub) continue;
+              const sPrefersC = studentPrefs[s].indexOf(c) < sRankCur;
+              const curStu = clubHold[c];
+              const cRankCur = curStu ? clubPrefs[c].indexOf(curStu) : 999;
+              const cPrefersS = clubPrefs[c].indexOf(s) < cRankCur;
+              if (sPrefersC && cPrefersS) blocking.push([s, c]);
+            }
+          }
+          return blocking;
+        }
+
+        return {
+          step, runAll, findBlockingPairs,
+          getState: () => ({
+            done,
+            clubHold: { ...clubHold },
+            studentMatch: { ...studentMatch },
+            freeQueue: [...freeQueue],
+            log: [...log]
+          })
+        };
+      }
+
+      // ---- 6. Shapley Value & Core Engine (3 Players: A, B, C) ----
+      const PERMS_3 = [
+        ['A', 'B', 'C'],
+        ['A', 'C', 'B'],
+        ['B', 'A', 'C'],
+        ['B', 'C', 'A'],
+        ['C', 'A', 'B'],
+        ['C', 'B', 'A']
+      ];
+
+      function computeShapley3(v, isCostGame = false) {
+        const val = (setArr) => {
+          if (setArr.length === 0) return 0;
+          const key = [...setArr].sort().join('');
+          return Number(v[key]) || 0;
+        };
+        const rows = [];
+        const sums = { A: 0, B: 0, C: 0 };
+        for (const order of PERMS_3) {
+          const contrib = { A: 0, B: 0, C: 0 };
+          const cur = [];
+          let prevVal = 0;
+          for (const p of order) {
+            cur.push(p);
+            const nextVal = val(cur);
+            contrib[p] = nextVal - prevVal;
+            sums[p] += contrib[p];
+            prevVal = nextVal;
+          }
+          rows.push({ order, contrib, rowSum: contrib.A + contrib.B + contrib.C });
+        }
+        const shapley = { A: sums.A / 6, B: sums.B / 6, C: sums.C / 6 };
+        const grand = val(['A', 'B', 'C']);
+        const EPS = 1e-9;
+
+        const coalitions = [
+          { key: 'A', members: ['A'], alloc: shapley.A, bound: val(['A']) },
+          { key: 'B', members: ['B'], alloc: shapley.B, bound: val(['B']) },
+          { key: 'C', members: ['C'], alloc: shapley.C, bound: val(['C']) },
+          { key: 'AB', members: ['A', 'B'], alloc: shapley.A + shapley.B, bound: val(['A', 'B']) },
+          { key: 'AC', members: ['A', 'C'], alloc: shapley.A + shapley.C, bound: val(['A', 'C']) },
+          { key: 'BC', members: ['B', 'C'], alloc: shapley.B + shapley.C, bound: val(['B', 'C']) }
+        ].map(c => ({
+          ...c,
+          ok: isCostGame ? (c.alloc <= c.bound + EPS) : (c.alloc >= c.bound - EPS)
+        }));
+        const shapleyInCore = coalitions.every(c => c.ok);
+
+        let coreExists;
+        if (!isCostGame) {
+          const LA = val(['A']), LB = val(['B']), LC = val(['C']);
+          const UA = grand - val(['B', 'C']), UB = grand - val(['A', 'C']), UC = grand - val(['A', 'B']);
+          coreExists =
+            LA <= UA + EPS && LB <= UB + EPS && LC <= UC + EPS &&
+            (LA + LB + LC) <= grand + EPS &&
+            grand <= (UA + UB + UC) + EPS;
+        } else {
+          const LA = grand - val(['B', 'C']), LB = grand - val(['A', 'C']), LC = grand - val(['A', 'B']);
+          const UA = val(['A']), UB = val(['B']), UC = val(['C']);
+          coreExists =
+            LA <= UA + EPS && LB <= UB + EPS && LC <= UC + EPS &&
+            (LA + LB + LC) <= grand + EPS &&
+            grand <= (UA + UB + UC) + EPS;
+        }
+
+        return { rows, sums, shapley, grand, coalitions, shapleyInCore, coreExists };
+      }
+
+      function makeTaxiCharacteristic(a, b, c) {
+        return {
+          A: a, B: b, C: c,
+          AB: Math.max(a, b),
+          AC: Math.max(a, c),
+          BC: Math.max(b, c),
+          ABC: Math.max(a, b, c)
+        };
+      }
+
+      // ---- 7A. Guess 2/3 of the Average ----
+      function runLevelKRound(userGuess, counts, seed = null) {
+        const rng = seed !== null ? mulberry32(seed) : Math.random;
+        const players = [{ label: 'Ryan (You)', type: 'user', guess: userGuess }];
+        for (let i = 0; i < counts.l0; i++) {
+          players.push({ label: 'Level-0 Bot', type: 'l0', guess: Math.round(rng() * 100) });
+        }
+        for (let i = 0; i < counts.l1; i++) {
+          players.push({ label: 'Level-1 Bot', type: 'l1', guess: 33.3 });
+        }
+        for (let i = 0; i < counts.l2; i++) {
+          players.push({ label: 'Level-2 Bot', type: 'l2', guess: 22.2 });
+        }
+        for (let i = 0; i < counts.ln; i++) {
+          players.push({ label: 'Nash Bot', type: 'ln', guess: 0 });
+        }
+        const avg = players.reduce((acc, p) => acc + p.guess, 0) / players.length;
+        const target = (2 / 3) * avg;
+        let bestDist = Infinity;
+        for (const p of players) {
+          p.dist = Math.abs(p.guess - target);
+          if (p.dist < bestDist) bestDist = p.dist;
+        }
+        const winners = players.filter(p => Math.abs(p.dist - bestDist) < 1e-6);
+        const userWon = winners.some(w => w.type === 'user');
+        return { players, avg, target, winners, userWon, bestDist };
+      }
+
+      return {
+        fmtNum, formatProb, solve2x2, PD_PAYOFFS, PD_STRATEGIES,
+        runPDMatch, grimTriggerThreshold, runPDTournament, getTreeModel,
+        hawkDoveESS, stepHawkDove, stepRPSLizards, simulateAuctionCurve,
+        runSingleAuction, createGaleShapley, computeShapley3,
+        makeTaxiCharacteristic, runLevelKRound
+      };
+    })();
+    window.GameTheoryEngine = GameTheoryEngine;
+
+    /* =========================================================================
+       LIVE THEME TOKEN HELPER FOR CANVAS
+       ========================================================================= */
+    function readThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light') ||
+                      document.documentElement.getAttribute('data-theme') === 'light';
+      const tok = (name, lightFb, darkFb) => {
+        const v = cs.getPropertyValue(name).trim();
+        return v || (isLight ? lightFb : darkFb);
+      };
+      return {
+        bg: tok('--background', '#f8fafc', '#0f172a'),
+        card: tok('--card', '#ffffff', '#1e293b'),
+        border: tok('--border', '#cbd5e1', '#334155'),
+        fg: tok('--foreground', '#0f172a', '#f8fafc'),
+        muted: tok('--muted-foreground', '#475569', '#94a3b8'),
+        primary: tok('--primary', '#2563eb', '#60a5fa'),
+        success: tok('--success', '#15803d', '#4ade80'),
+        warning: tok('--warning', '#b45309', '#fbbf24'),
+        error: tok('--error', '#dc2626', '#f87171'),
+        chart1: tok('--chart-1', '#e11d48', '#fb7185'),
+        chart2: tok('--chart-2', '#2563eb', '#60a5fa'),
+        chart3: tok('--chart-3', '#7c3aed', '#a78bfa'),
+        chart4: tok('--chart-4', '#d97706', '#fbbf24')
+      };
+    }
+
+    function setupHiDPICanvas(canvas) {
+      const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(260, Math.round(rect.width || canvas.parentElement.clientWidth || 560));
+      const h = Math.round(rect.height || 260);
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    /* =========================================================================
+       TAB NAVIGATION
+       ========================================================================= */
+    let activeTab = 'matrix';
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      tabBtns.forEach(btn => {
+        const on = btn.dataset.tab === tabId;
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.classList.toggle('tab-btn-active', on);
+        btn.classList.toggle('tab-btn-idle', !on);
+      });
+      tabPanels.forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== 'panel-' + tabId);
+      });
+      if (tabId === 'evolution') drawEvolutionCanvas();
+      if (tabId === 'mechanism') drawAuctionCanvas();
+    }
+    tabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    /* =========================================================================
+       TAB 1: 2x2 MATRIX LAB UI
+       ========================================================================= */
+    const MATRIX_PRESETS = [
+      {
+        id: 'pd', name: "Prisoner's Dilemma",
+        rLabels: ['Cooperate', 'Defect'], cLabels: ['Cooperate', 'Defect'],
+        payoffs: [[[3, 3], [0, 5]], [[5, 0], [1, 1]]],
+        story: 'Two suspects interrogated separately: staying silent together is great (3, 3), but betraying tempts both into (1, 1).'
+      },
+      {
+        id: 'stag', name: 'Stag Hunt',
+        rLabels: ['Hunt Stag', 'Catch Hare'], cLabels: ['Hunt Stag', 'Catch Hare'],
+        payoffs: [[[4, 4], [0, 3]], [[3, 0], [2, 2]]],
+        story: 'Teamwork catches a giant Stag (4, 4), while playing safe gets a small Hare (2, 2). Both are Nash — trust decides which one!'
+      },
+      {
+        id: 'chicken', name: 'Chicken (Hawk-Dove)',
+        rLabels: ['Swerve (Dove)', 'Straight (Hawk)'], cLabels: ['Swerve (Dove)', 'Straight (Hawk)'],
+        payoffs: [[[3, 3], [1, 5]], [[5, 1], [-2, -2]]],
+        story: 'Two scooters race head-on! Whoever stays tough wins bragging rights (5, 1), unless BOTH refuse to swerve and crash (-2, -2)!'
+      },
+      {
+        id: 'bos', name: 'Battle of the Sexes',
+        rLabels: ['Movies', 'Arcade'], cLabels: ['Movies', 'Arcade'],
+        payoffs: [[[3, 2], [0, 0]], [[0, 0], [2, 3]]],
+        story: 'You prefer Movies, your friend prefers Arcade, but both want to hang out together rather than go alone (0, 0).'
+      },
+      {
+        id: 'pennies', name: 'Matching Pennies',
+        rLabels: ['Heads', 'Tails'], cLabels: ['Heads', 'Tails'],
+        payoffs: [[[1, -1], [-1, 1]], [[-1, 1], [1, -1]]],
+        story: 'Pure zero-sum mind game: Ryan wants coins to MATCH, Rival wants them DIFFERENT. Any predictable pattern gets crushed!'
+      },
+      {
+        id: 'penalty', name: 'Asymmetric Penalty Kick',
+        rLabels: ['Kick Left', 'Kick Right'], cLabels: ['Dive Left', 'Dive Right'],
+        payoffs: [[[20, 80], [95, 5]], [[75, 25], [30, 70]]],
+        story: 'Goal % vs Save %! Ryan shoots harder to the Left (95% vs 75%), so the goalie dives Left MORE often — forcing Ryan to kick Right 62.5% of the time!'
+      }
+    ];
+
+    let currentMatrix = JSON.parse(JSON.stringify(MATRIX_PRESETS[0]));
+    let lastSolve = null;
+    let botState = { ryan: 0, bot: 0, rounds: 0 };
+
+    const matrixPresetsEl = document.getElementById('matrix-presets');
+    MATRIX_PRESETS.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.preset = p.id;
+      b.className = 'matrix-preset-btn px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer';
+      b.textContent = p.name;
+      b.addEventListener('click', () => loadMatrixPreset(p));
+      matrixPresetsEl.appendChild(b);
+    });
+
+    const pInputs = [
+      [document.getElementById('p-00-r'), document.getElementById('p-00-c')],
+      [document.getElementById('p-01-r'), document.getElementById('p-01-c')],
+      [document.getElementById('p-10-r'), document.getElementById('p-10-c')],
+      [document.getElementById('p-11-r'), document.getElementById('p-11-c')]
+    ];
+
+    function loadMatrixPreset(preset) {
+      currentMatrix = JSON.parse(JSON.stringify(preset));
+      botState = { ryan: 0, bot: 0, rounds: 0 };
+      document.getElementById('bot-last-result').textContent = 'Pick a move above to play against the Nash Bot!';
+      syncInputsFromMatrix();
+      updateMatrixUI();
+    }
+
+    function syncInputsFromMatrix() {
+      pInputs[0][0].value = currentMatrix.payoffs[0][0][0];
+      pInputs[0][1].value = currentMatrix.payoffs[0][0][1];
+      pInputs[1][0].value = currentMatrix.payoffs[0][1][0];
+      pInputs[1][1].value = currentMatrix.payoffs[0][1][1];
+      pInputs[2][0].value = currentMatrix.payoffs[1][0][0];
+      pInputs[2][1].value = currentMatrix.payoffs[1][0][1];
+      pInputs[3][0].value = currentMatrix.payoffs[1][1][0];
+      pInputs[3][1].value = currentMatrix.payoffs[1][1][1];
+    }
+
+    function readMatrixFromInputs() {
+      currentMatrix.id = 'custom';
+      currentMatrix.story = 'Custom Game! Edit any payoff cell and watch how best responses, Nash equilibria, and mixing ratios respond instantly.';
+      currentMatrix.payoffs = [
+        [[Number(pInputs[0][0].value) || 0, Number(pInputs[0][1].value) || 0],
+         [Number(pInputs[1][0].value) || 0, Number(pInputs[1][1].value) || 0]],
+        [[Number(pInputs[2][0].value) || 0, Number(pInputs[2][1].value) || 0],
+         [Number(pInputs[3][0].value) || 0, Number(pInputs[3][1].value) || 0]]
+      ];
+      updateMatrixUI();
+    }
+    pInputs.flat().forEach(inp => inp.addEventListener('input', readMatrixFromInputs));
+
+    function updateMatrixUI() {
+      document.querySelectorAll('.matrix-preset-btn').forEach(btn => {
+        const active = btn.dataset.preset === currentMatrix.id;
+        btn.classList.toggle('tab-btn-active', active);
+        btn.classList.toggle('tab-btn-idle', !active);
+      });
+      document.getElementById('row-label-0').textContent = currentMatrix.rLabels[0];
+      document.getElementById('row-label-1').textContent = currentMatrix.rLabels[1];
+      document.getElementById('col-label-0').textContent = currentMatrix.cLabels[0];
+      document.getElementById('col-label-1').textContent = currentMatrix.cLabels[1];
+      document.getElementById('play-r0-btn').textContent = 'Play ' + currentMatrix.rLabels[0];
+      document.getElementById('play-r1-btn').textContent = 'Play ' + currentMatrix.rLabels[1];
+      document.getElementById('bot-score-display').textContent = `Ryan: ${botState.ryan} | Bot: ${botState.bot} (${botState.rounds} rounds)`;
+
+      const res = GameTheoryEngine.solve2x2(currentMatrix);
+      lastSolve = res;
+
+      for (let i = 0; i < 2; i++) {
+        for (let j = 0; j < 2; j++) {
+          const cell = document.getElementById(`cell-${i}-${j}`);
+          const badges = document.getElementById(`badges-${i}-${j}`);
+          const isNash = res.rowBR[i][j] && res.colBR[i][j];
+          const isPar = res.pareto[i][j];
+          cell.classList.toggle('cell-nash', isNash);
+          cell.classList.toggle('cell-pareto', isPar);
+          let html = '';
+          if (isNash) html += '<span class="pill-success text-xs font-bold px-1.5 py-0.5 rounded">Nash</span>';
+          if (isPar) html += '<span class="pill-chart2 text-xs font-semibold px-1.5 py-0.5 rounded">Pareto</span>';
+          if (res.rowBR[i][j]) html += '<span class="pill-primary text-xs font-semibold px-1.5 py-0.5 rounded">&uarr;R</span>';
+          if (res.colBR[i][j]) html += '<span class="pill-warning text-xs font-semibold px-1.5 py-0.5 rounded">&larr;C</span>';
+          badges.innerHTML = html;
+        }
+      }
+
+      document.getElementById('solver-story').textContent = currentMatrix.story;
+
+      const domLines = [];
+      if (res.rowDom.type !== 'none') {
+        domLines.push(`<div><strong>Ryan:</strong> <span class="text-[var(--error)] font-semibold">${res.rowDom.loser}</span> is ${res.rowDom.type}ly dominated by <span class="text-[var(--success)] font-semibold">${res.rowDom.winner}</span>.</div>`);
+      } else {
+        domLines.push('<div><strong>Ryan:</strong> No dominated strategy (best move depends on Rival).</div>');
+      }
+      if (res.colDom.type !== 'none') {
+        domLines.push(`<div><strong>Rival:</strong> <span class="text-[var(--error)] font-semibold">${res.colDom.loser}</span> is ${res.colDom.type}ly dominated by <span class="text-[var(--success)] font-semibold">${res.colDom.winner}</span>.</div>`);
+      } else {
+        domLines.push('<div><strong>Rival:</strong> No dominated strategy (best move depends on Ryan).</div>');
+      }
+      document.getElementById('solver-dominance').innerHTML = domLines.join('');
+
+      if (res.pureNash.length === 0) {
+        document.getElementById('solver-pure-nash').innerHTML = '<span class="text-[var(--warning)] font-semibold">None!</span> No single predictable square is stable — players must randomize!';
+      } else {
+        document.getElementById('solver-pure-nash').innerHTML = res.pureNash.map(eq =>
+          `<div class="text-[var(--success)] font-semibold">(${eq.rLabel}, ${eq.cLabel}) &rarr; (${eq.payoff[0]}, ${eq.payoff[1]})</div>`
+        ).join('');
+      }
+
+      const mn = res.mixedNash;
+      if (mn.status === 'unique') {
+        const pComp = GameTheoryEngine.formatProb(1 - mn.p, 1);
+        const qComp = GameTheoryEngine.formatProb(1 - mn.q, 1);
+        document.getElementById('solver-mixed-nash').innerHTML = `
+          <div class="text-[var(--foreground)] font-semibold">
+            Ryan mixes: <span class="text-[var(--primary)]">${mn.pInfo.fraction} (${mn.pInfo.pct})</span> ${currentMatrix.rLabels[0]}, ${pComp.pct} ${currentMatrix.rLabels[1]}<br/>
+            Rival mixes: <span class="text-[var(--chart-3)]">${mn.qInfo.fraction} (${mn.qInfo.pct})</span> ${currentMatrix.cLabels[0]}, ${qComp.pct} ${currentMatrix.cLabels[1]}
+          </div>
+          <div class="text-[var(--muted-foreground)]">Expected Payoffs: Ryan = <strong>${GameTheoryEngine.fmtNum(mn.expRow)}</strong>, Rival = <strong>${GameTheoryEngine.fmtNum(mn.expCol)}</strong></div>
+          <div class="font-mono text-xs p-2 rounded bg-[var(--background)] border border-[var(--border)] space-y-1 overflow-x-auto">
+            <div>${mn.algebra[0]}</div>
+            <div>${mn.algebra[1]}</div>
+          </div>`;
+      } else {
+        document.getElementById('solver-mixed-nash').textContent = mn.note;
+      }
+
+      const pList = res.paretoCells.map(x => `(${currentMatrix.rLabels[x.i]}, ${currentMatrix.cLabels[x.j]})`).join(', ');
+      let parHtml = `<div>Pareto-Efficient: <strong class="text-[var(--foreground)]">${pList}</strong></div>`;
+      if (res.nashNotPareto) {
+        parHtml += `<div class="mt-1 p-2 rounded-lg pill-warning font-semibold">Social Dilemma Alert! A Pure Nash Equilibrium here is NOT Pareto efficient — solo rationality traps both players below a better team outcome!</div>`;
+      } else if (res.pureNash.length > 0) {
+        parHtml += `<div class="mt-1 text-[var(--success)] font-semibold">Every Pure Nash Equilibrium here is Pareto efficient.</div>`;
+      }
+      document.getElementById('solver-pareto').innerHTML = parHtml;
+    }
+
+    function playVsBot(ryanIdx) {
+      if (!lastSolve) return;
+      let botIdx = 0;
+      let botWhy = '';
+      if (lastSolve.mixedNash.status === 'unique' && lastSolve.pureNash.length === 0) {
+        botIdx = Math.random() < lastSolve.mixedNash.q ? 0 : 1;
+        botWhy = `Nash mix (${lastSolve.mixedNash.qInfo.pct} ${currentMatrix.cLabels[0]})`;
+      } else if (lastSolve.pureNash.length > 0) {
+        const pick = lastSolve.pureNash[Math.floor(Math.random() * lastSolve.pureNash.length)];
+        botIdx = pick.j;
+        botWhy = 'Pure Nash strategy';
+      } else {
+        botIdx = Math.random() < 0.5 ? 0 : 1;
+        botWhy = '50/50 mix';
+      }
+      const [rPay, cPay] = currentMatrix.payoffs[ryanIdx][botIdx];
+      botState.ryan = Math.round((botState.ryan + rPay) * 100) / 100;
+      botState.bot = Math.round((botState.bot + cPay) * 100) / 100;
+      botState.rounds++;
+      document.getElementById('bot-score-display').textContent = `Ryan: ${botState.ryan} | Bot: ${botState.bot} (${botState.rounds} rounds)`;
+      document.getElementById('bot-last-result').innerHTML =
+        `You played <strong class="text-[var(--chart-1)]">${currentMatrix.rLabels[ryanIdx]}</strong> vs. Bot's <strong class="text-[var(--chart-3)]">${currentMatrix.cLabels[botIdx]}</strong> (${botWhy}) &rarr; Score: <strong>Ryan ${rPay >= 0 ? '+' : ''}${rPay}</strong>, Bot ${cPay >= 0 ? '+' : ''}${cPay}.`;
+    }
+
+    document.getElementById('play-r0-btn').addEventListener('click', () => playVsBot(0));
+    document.getElementById('play-r1-btn').addEventListener('click', () => playVsBot(1));
+    document.getElementById('bot-reset-btn').addEventListener('click', () => {
+      botState = { ryan: 0, bot: 0, rounds: 0 };
+      document.getElementById('bot-score-display').textContent = 'Ryan: 0 | Bot: 0 (0 rounds)';
+      document.getElementById('bot-last-result').textContent = 'Scores cleared. Pick a move!';
+    });
+
+    /* =========================================================================
+       TAB 2: REPEATED PD TOURNAMENT UI
+       ========================================================================= */
+    const pdRoundsEl = document.getElementById('pd-rounds');
+    const pdNoiseEl = document.getElementById('pd-noise');
+    const pdDeltaEl = document.getElementById('pd-delta');
+    const pdStratAEl = document.getElementById('pd-strat-a');
+    const pdStratBEl = document.getElementById('pd-strat-b');
+    let pdSeed = 2026;
+
+    GameTheoryEngine.PD_STRATEGIES.forEach(s => {
+      const o1 = document.createElement('option'); o1.value = s.id; o1.textContent = s.name;
+      const o2 = document.createElement('option'); o2.value = s.id; o2.textContent = s.name;
+      pdStratAEl.appendChild(o1);
+      pdStratBEl.appendChild(o2);
+    });
+    pdStratAEl.value = 'tft';
+    pdStratBEl.value = 'grim';
+
+    function updateRepeatedPD() {
+      const rounds = Number(pdRoundsEl.value);
+      const noisePct = Number(pdNoiseEl.value);
+      const noiseProb = noisePct / 100;
+      const delta = Number(pdDeltaEl.value);
+
+      document.getElementById('pd-rounds-val').textContent = rounds;
+      document.getElementById('pd-noise-val').textContent = noisePct + '%';
+      document.getElementById('pd-delta-val').textContent = delta.toFixed(2);
+
+      const thresh = GameTheoryEngine.grimTriggerThreshold(5, 3, 1);
+      const coopForever = 3 / (1 - delta);
+      const cheatOnce = 5 + (delta * 1) / (1 - delta);
+      const holds = delta >= thresh - 1e-9;
+      const banner = document.getElementById('pd-delta-banner');
+      banner.className = 'p-3.5 rounded-xl border text-xs sm:text-sm space-y-1 ' + (holds ? 'pill-success' : 'pill-error');
+      banner.innerHTML = `
+        <div class="font-bold">
+          Shadow of the Future Check (Grim Trigger): &delta; = ${delta.toFixed(2)} ${holds ? '&ge;' : '&lt;'} Threshold (T&minus;R)/(T&minus;P) = (5&minus;3)/(5&minus;1) = ${thresh.toFixed(2)}
+          &rarr; ${holds ? 'Cooperation HOLDS!' : 'Cooperation COLLAPSES!'}
+        </div>
+        <div class="text-xs">
+          Discounted value of Cooperate Forever = 3/(1&minus;&delta;) = <strong>${coopForever.toFixed(2)}</strong> vs.
+          Cheat Once then Punishment = 5 + &delta;/(1&minus;&delta;) = <strong>${cheatOnce.toFixed(2)}</strong>.
+        </div>`;
+
+      const idA = pdStratAEl.value, idB = pdStratBEl.value;
+      const nameA = GameTheoryEngine.PD_STRATEGIES.find(x => x.id === idA).name;
+      const nameB = GameTheoryEngine.PD_STRATEGIES.find(x => x.id === idB).name;
+      const match = GameTheoryEngine.runPDMatch(idA, idB, rounds, noiseProb, pdSeed);
+      document.getElementById('pd-h2h-summary').innerHTML =
+        `<strong>${nameA}</strong> scored <strong class="text-[var(--primary)]">${match.scoreA}</strong> (${(match.scoreA / rounds).toFixed(2)}/rd) vs. <strong>${nameB}</strong> scored <strong class="text-[var(--chart-3)]">${match.scoreB}</strong> (${(match.scoreB / rounds).toFixed(2)}/rd).`;
+
+      const renderRow = (label, hist, slips) => {
+        const blocks = hist.map((mv, idx) => {
+          const bg = mv === 'C' ? 'bg-[var(--success)]' : 'bg-[var(--error)]';
+          const ring = slips[idx] ? 'outline outline-2 outline-[var(--warning)]' : '';
+          return `<span title="Round ${idx + 1}: ${mv}${slips[idx] ? ' (Noise slip!)' : ''}" class="inline-flex items-center justify-center w-5 h-5 rounded text-xs font-bold text-[var(--primary-foreground)] ${bg} ${ring} shrink-0">${mv}</span>`;
+        }).join('');
+        return `<div class="flex items-center gap-2 min-w-max"><span class="w-28 text-xs font-semibold truncate shrink-0">${label}</span><div class="flex gap-1">${blocks}</div></div>`;
+      };
+      document.getElementById('pd-move-strip').innerHTML =
+        renderRow(nameA, match.histA, match.slipA) + renderRow(nameB, match.histB, match.slipB);
+
+      const board = GameTheoryEngine.runPDTournament(rounds, noiseProb, pdSeed + 7);
+      document.getElementById('pd-leaderboard-body').innerHTML = board.map((row, idx) => `
+        <tr>
+          <td class="py-2 px-2 font-bold">${idx === 0 ? '<span class="pill-success px-2 py-0.5 rounded-full text-xs">#1 Champ</span>' : '#' + (idx + 1)}</td>
+          <td class="py-2 px-2 font-semibold text-[var(--foreground)]">${row.name}</td>
+          <td class="py-2 px-2 text-xs text-[var(--muted-foreground)]">${row.style}</td>
+          <td class="py-2 px-2 text-right font-mono font-bold">${row.totalScore.toFixed(1)}</td>
+          <td class="py-2 px-2 text-right font-mono">${row.avgPerRound.toFixed(2)}</td>
+          <td class="py-2 px-2 text-right font-mono">${row.coopPct.toFixed(0)}%</td>
+        </tr>`).join('');
+    }
+
+    [pdRoundsEl, pdNoiseEl, pdDeltaEl, pdStratAEl, pdStratBEl].forEach(el => el.addEventListener('input', updateRepeatedPD));
+    document.getElementById('pd-reroll-btn').addEventListener('click', () => { pdSeed += 13; updateRepeatedPD(); });
+
+    /* =========================================================================
+       TAB 3: GAME TREE & BACKWARD INDUCTION UI
+       ========================================================================= */
+    let treeKind = 'entry';
+    let treeStep = 0;
+
+    function getCurrentTreeModel() {
+      const offer = Number(document.getElementById('ultimatum-offer').value);
+      return GameTheoryEngine.getTreeModel(treeKind, offer);
+    }
+
+    function renderTreeUI() {
+      const model = getCurrentTreeModel();
+      document.querySelectorAll('.tree-preset-btn').forEach(btn => {
+        const on = btn.dataset.tree === treeKind;
+        btn.classList.toggle('tab-btn-active', on);
+        btn.classList.toggle('tab-btn-idle', !on);
+      });
+      const ultCtrl = document.getElementById('ultimatum-controls');
+      ultCtrl.classList.toggle('hidden', treeKind !== 'ultimatum');
+      if (treeKind === 'ultimatum') {
+        document.getElementById('ultimatum-offer-val').textContent = model.offer;
+        document.getElementById('ultimatum-split-text').textContent = `Ryan keeps ${model.keep}, Rival gets ${model.offer}`;
+      }
+
+      document.getElementById('tree-step-counter').textContent = `Step ${treeStep} / ${model.maxSteps}`;
+      const logEl = document.getElementById('tree-step-log');
+      if (treeStep === 0) {
+        logEl.innerHTML = '<p>Click <strong>Step Backward &larr;</strong> to start at the rightmost decision node and prune bad branches one by one!</p>';
+      } else {
+        logEl.innerHTML = model.steps.slice(0, treeStep).map((st, idx) =>
+          `<div class="p-2 rounded-lg ${idx === treeStep - 1 ? 'pill-primary' : 'bg-[var(--card)] border border-[var(--border)]'}">${st.text}</div>`
+        ).join('');
+      }
+
+      const spneBox = document.getElementById('tree-spne-box');
+      if (treeStep >= model.maxSteps) {
+        spneBox.innerHTML = `
+          <div class="p-2.5 rounded-lg pill-success font-semibold">${model.spneText}</div>
+          <div class="p-2.5 rounded-lg pill-warning">${model.threatText}</div>`;
+      } else {
+        spneBox.innerHTML = `<p>Finish stepping backward (${model.maxSteps - treeStep} step${model.maxSteps - treeStep === 1 ? '' : 's'} left) to reveal the full SPNE vs. Empty Threat verdict!</p>`;
+      }
+
+      renderTreeSVG(model);
+    }
+
+    function renderTreeSVG(model) {
+      const svg = document.getElementById('tree-svg');
+      const edgeStyle = (state) => {
+        if (state === 'win') return 'stroke="var(--success)" stroke-width="4"';
+        if (state === 'offpath') return 'stroke="var(--success)" stroke-width="2.5" opacity="0.5"';
+        if (state === 'pruned') return 'stroke="var(--error)" stroke-width="2" stroke-dasharray="6 5" opacity="0.35"';
+        if (state === 'tie') return 'stroke="var(--warning)" stroke-width="3" stroke-dasharray="4 3"';
+        return 'stroke="var(--muted-foreground)" stroke-width="2.5"';
+      };
+      const nodeCircle = (x, y, label, player, active) => `
+        <circle cx="${x}" cy="${y}" r="24" fill="${active ? 'var(--primary)' : 'var(--card)'}" stroke="${active ? 'var(--primary)' : 'var(--foreground)'}" stroke-width="2.5"/>
+        <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${active ? 'var(--primary-foreground)' : 'var(--foreground)'}">${label}</text>
+        <text x="${x}" y="${y - 32}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)">${player}</text>`;
+      const leafBox = (x, y, pay, highlight, dimmed) => `
+        <g opacity="${dimmed ? 0.35 : 1}">
+          <rect x="${x - 42}" y="${y - 17}" width="84" height="34" rx="8" fill="${highlight ? 'var(--success)' : 'var(--secondary)'}" stroke="${highlight ? 'var(--success)' : 'var(--border)'}" stroke-width="2"/>
+          <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${highlight ? 'var(--primary-foreground)' : 'var(--foreground)'}">${pay}</text>
+        </g>`;
+      const edgeLabel = (x, y, txt, pruned) => `
+        <text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="600" fill="${pruned ? 'var(--error)' : 'var(--foreground)'}" opacity="${pruned ? 0.55 : 1}">${txt}</text>`;
+
+      let content = '';
+      if (treeKind === 'entry') {
+        const s1 = treeStep >= 1;
+        const s2 = treeStep >= 2;
+        content += `<line x1="120" y1="160" x2="360" y2="90" ${edgeStyle(s2 ? 'pruned' : 'idle')}/>`;
+        content += `<line x1="120" y1="160" x2="360" y2="230" ${edgeStyle(s2 ? 'win' : 'idle')}/>`;
+        content += `<line x1="360" y1="230" x2="620" y2="160" ${edgeStyle(s1 ? 'win' : 'idle')}/>`;
+        content += `<line x1="360" y1="230" x2="620" y2="280" ${edgeStyle(s1 ? 'pruned' : 'idle')}/>`;
+        content += edgeLabel(230, 112, 'Stay Out', s2);
+        content += edgeLabel(230, 212, 'Enter', false);
+        content += edgeLabel(490, 180, 'Share Market', false);
+        content += edgeLabel(490, 274, 'Price War (Threat!)', s1);
+        content += nodeCircle(120, 160, 'N1', 'Ryan', treeStep === 2);
+        content += nodeCircle(360, 230, 'N2', 'Big Shop', treeStep === 1);
+        content += leafBox(410, 90, '(0, 5)', false, s2);
+        content += leafBox(665, 160, '(2, 2)', s2, false);
+        content += leafBox(665, 280, '(-1, -1)', false, s1);
+      } else if (treeKind === 'centipede') {
+        const s1 = treeStep >= 1, s2 = treeStep >= 2, s3 = treeStep >= 3;
+        content += `<line x1="110" y1="110" x2="300" y2="110" ${edgeStyle(s3 ? 'pruned' : 'idle')}/>`;
+        content += `<line x1="300" y1="110" x2="490" y2="110" ${edgeStyle(s2 ? 'pruned' : 'idle')}/>`;
+        content += `<line x1="490" y1="110" x2="650" y2="110" ${edgeStyle(s1 ? 'pruned' : 'idle')}/>`;
+        content += `<line x1="110" y1="110" x2="110" y2="235" ${edgeStyle(s3 ? 'win' : 'idle')}/>`;
+        content += `<line x1="300" y1="110" x2="300" y2="235" ${edgeStyle(s2 && !s3 ? 'win' : (s3 ? 'offpath' : 'idle'))}/>`;
+        content += `<line x1="490" y1="110" x2="490" y2="235" ${edgeStyle(s1 && !s2 ? 'win' : (s2 ? 'offpath' : 'idle'))}/>`;
+
+        content += edgeLabel(205, 96, 'Pass', s3);
+        content += edgeLabel(395, 96, 'Pass', s2);
+        content += edgeLabel(570, 96, 'Pass', s1);
+        content += edgeLabel(78, 178, 'Take', false);
+        content += edgeLabel(268, 178, 'Take', false);
+        content += edgeLabel(458, 178, 'Take', false);
+
+        content += nodeCircle(110, 110, 'N1', 'Ryan', treeStep === 3);
+        content += nodeCircle(300, 110, 'N2', 'Rival', treeStep === 2);
+        content += nodeCircle(490, 110, 'N3', 'Ryan', treeStep === 1);
+
+        content += leafBox(110, 255, '(2, 0)', s3, false);
+        content += leafBox(300, 255, '(1, 4)', s2 && !s3, s3);
+        content += leafBox(490, 255, '(6, 2)', s1 && !s2, s2);
+        content += leafBox(695, 110, '(4, 8)', false, s1);
+      } else {
+        const s1 = treeStep >= 1, s2 = treeStep >= 2, s3 = treeStep >= 3;
+        const z = model.offer === 0;
+        content += `<line x1="115" y1="160" x2="340" y2="85" ${edgeStyle(s3 ? (z ? 'tie' : 'pruned') : 'idle')}/>`;
+        content += `<line x1="115" y1="160" x2="340" y2="235" ${edgeStyle(s3 ? (z ? 'tie' : 'win') : 'idle')}/>`;
+        content += `<line x1="340" y1="85" x2="610" y2="48" ${edgeStyle(s1 ? (s3 && !z ? 'offpath' : 'win') : 'idle')}/>`;
+        content += `<line x1="340" y1="85" x2="610" y2="122" ${edgeStyle(s1 ? 'pruned' : 'idle')}/>`;
+        content += `<line x1="340" y1="235" x2="610" y2="198" ${edgeStyle(s2 ? (z ? 'tie' : 'win') : 'idle')}/>`;
+        content += `<line x1="340" y1="235" x2="610" y2="272" ${edgeStyle(s2 ? (z ? 'tie' : 'pruned') : 'idle')}/>`;
+
+        content += edgeLabel(215, 108, 'Fair (5, 5)', s3 && !z);
+        content += edgeLabel(215, 222, `Tough (${model.keep}, ${model.offer})`, false);
+        content += edgeLabel(475, 55, 'Accept', false);
+        content += edgeLabel(475, 118, 'Reject', s1);
+        content += edgeLabel(475, 205, 'Accept', false);
+        content += edgeLabel(475, 268, 'Reject', s2 && !z);
+
+        content += nodeCircle(115, 160, 'N1', 'Ryan', treeStep === 3);
+        content += nodeCircle(340, 85, 'N2A', 'Rival', treeStep === 1);
+        content += nodeCircle(340, 235, 'N2B', 'Rival', treeStep === 2);
+
+        content += leafBox(665, 48, '(5, 5)', s1 && (!s3 || z), s3 && !z);
+        content += leafBox(665, 122, '(0, 0)', false, s1);
+        content += leafBox(665, 198, `(${model.keep}, ${model.offer})`, s2 && !z, false);
+        content += leafBox(665, 272, '(0, 0)', false, s2 && !z);
+      }
+      svg.innerHTML = content;
+    }
+
+    document.querySelectorAll('.tree-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => { treeKind = btn.dataset.tree; treeStep = 0; renderTreeUI(); });
+    });
+    document.getElementById('tree-step-btn').addEventListener('click', () => {
+      const m = getCurrentTreeModel();
+      if (treeStep < m.maxSteps) { treeStep++; renderTreeUI(); }
+    });
+    document.getElementById('tree-solve-btn').addEventListener('click', () => {
+      treeStep = getCurrentTreeModel().maxSteps; renderTreeUI();
+    });
+    document.getElementById('tree-reset-btn').addEventListener('click', () => { treeStep = 0; renderTreeUI(); });
+    document.getElementById('ultimatum-offer').addEventListener('input', () => { treeStep = 0; renderTreeUI(); });
+
+    /* =========================================================================
+       TAB 4: EVOLUTION LAB UI (WITH LIVE themechange REDRAW)
+       ========================================================================= */
+    let evoMode = 'hd';
+    let evoRunning = false;
+    let evoTimer = null;
+    let evoHistoryHD = [];
+    let evoHistoryRPS = [];
+
+    const evoVEl = document.getElementById('evo-v');
+    const evoCEl = document.getElementById('evo-c');
+    const evoP0El = document.getElementById('evo-p0');
+
+    function resetEvolution(stop = true) {
+      if (stop && evoRunning) toggleEvoPlay();
+      const V = Number(evoVEl.value);
+      const C = Number(evoCEl.value);
+      const p0 = Number(evoP0El.value) / 100;
+      evoHistoryHD = [p0];
+      evoHistoryRPS = [[0.62, 0.23, 0.15]];
+      for (let i = 0; i < 16; i++) {
+        evoHistoryHD.push(GameTheoryEngine.stepHawkDove(evoHistoryHD[evoHistoryHD.length - 1], V, C, 0.08));
+        evoHistoryRPS.push(GameTheoryEngine.stepRPSLizards(evoHistoryRPS[evoHistoryRPS.length - 1], 0.08));
+      }
+      updateEvoReadouts();
+      drawEvolutionCanvas();
+    }
+
+    function advanceEvoStep(redraw = true) {
+      const V = Number(evoVEl.value);
+      const C = Number(evoCEl.value);
+      if (evoMode === 'hd') {
+        const cur = evoHistoryHD[evoHistoryHD.length - 1];
+        evoHistoryHD.push(GameTheoryEngine.stepHawkDove(cur, V, C, 0.08));
+        if (evoHistoryHD.length > 260) evoHistoryHD.shift();
+      } else {
+        const cur = evoHistoryRPS[evoHistoryRPS.length - 1];
+        evoHistoryRPS.push(GameTheoryEngine.stepRPSLizards(cur, 0.08));
+        if (evoHistoryRPS.length > 260) evoHistoryRPS.shift();
+      }
+      if (redraw) {
+        updateEvoReadouts();
+        drawEvolutionCanvas();
+      }
+    }
+
+    function toggleEvoPlay() {
+      evoRunning = !evoRunning;
+      const btn = document.getElementById('evo-play-btn');
+      btn.textContent = evoRunning ? 'Pause' : 'Play';
+      if (evoRunning) {
+        evoTimer = setInterval(() => advanceEvoStep(true), 60);
+      } else if (evoTimer) {
+        clearInterval(evoTimer);
+        evoTimer = null;
+      }
+    }
+
+    function updateEvoReadouts() {
+      const V = Number(evoVEl.value);
+      const C = Number(evoCEl.value);
+      const p0 = Number(evoP0El.value);
+      document.getElementById('evo-v-val').textContent = V;
+      document.getElementById('evo-c-val').textContent = C;
+      document.getElementById('evo-p0-val').textContent = p0 + '%';
+
+      document.getElementById('evo-mode-hd').classList.toggle('tab-btn-active', evoMode === 'hd');
+      document.getElementById('evo-mode-hd').classList.toggle('tab-btn-idle', evoMode !== 'hd');
+      document.getElementById('evo-mode-rps').classList.toggle('tab-btn-active', evoMode === 'rps');
+      document.getElementById('evo-mode-rps').classList.toggle('tab-btn-idle', evoMode !== 'rps');
+      document.getElementById('evo-hd-controls').classList.toggle('hidden', evoMode !== 'hd');
+      document.getElementById('evo-rps-controls').classList.toggle('hidden', evoMode !== 'rps');
+
+      const labelsEl = document.getElementById('evo-pop-labels');
+      const barEl = document.getElementById('evo-pop-bar');
+      const essEl = document.getElementById('evo-ess-readout');
+      const expEl = document.getElementById('evo-explanation');
+
+      if (evoMode === 'hd') {
+        const ess = GameTheoryEngine.hawkDoveESS(V, C);
+        const curH = evoHistoryHD[evoHistoryHD.length - 1] * 100;
+        const curD = 100 - curH;
+        const essText = V >= C ? 'Pure Hawk ESS: p* = 100% (V ≥ C)' : `Mixed ESS: p* = V/C = ${V}/${C} = ${(ess * 100).toFixed(1)}% Hawks`;
+        essEl.innerHTML = `<span class="pill-primary px-2.5 py-1 rounded-full">${essText}</span>`;
+        labelsEl.innerHTML = `
+          <span class="text-[var(--error)]">Hawks: ${curH.toFixed(1)}%</span>
+          <span class="text-[var(--success)]">Doves: ${curD.toFixed(1)}%</span>`;
+        barEl.innerHTML = `
+          <div style="width:${curH}%; background: var(--error);" class="h-full"></div>
+          <div style="width:${curD}%; background: var(--success);" class="h-full"></div>`;
+        expEl.textContent = V >= C
+          ? `Because the prize (V=${V}) is at least as big as the injury cost (C=${C}), fighting always pays off — Hawks take over 100% of the population!`
+          : `Because injury (C=${C}) hurts more than the prize (V=${V}), too many Hawks beat each other up while too many Doves get bullied. Evolution settles cleanly at exactly ${(ess * 100).toFixed(1)}% Hawks!`;
+      } else {
+        const [o, b, y] = evoHistoryRPS[evoHistoryRPS.length - 1];
+        essEl.innerHTML = '<span class="pill-warning px-2.5 py-1 rounded-full">Interior Center: (33.3%, 33.3%, 33.3%) — Neutrally Cycling!</span>';
+        labelsEl.innerHTML = `
+          <span class="text-[var(--chart-1)]">Orange: ${(o * 100).toFixed(1)}%</span>
+          <span class="text-[var(--chart-2)]">Blue: ${(b * 100).toFixed(1)}%</span>
+          <span class="text-[var(--chart-4)]">Yellow: ${(y * 100).toFixed(1)}%</span>`;
+        barEl.innerHTML = `
+          <div style="width:${o * 100}%; background: var(--chart-1);" class="h-full"></div>
+          <div style="width:${b * 100}%; background: var(--chart-2);" class="h-full"></div>
+          <div style="width:${y * 100}%; background: var(--chart-4);" class="h-full"></div>`;
+        expEl.textContent = 'Just like real side-blotched lizards in California, no single strategy dominates! Whenever Orange surges, Yellow sneaks in to beat Orange, then Blue rises to guard against Yellow — an endless wave!';
+      }
+    }
+
+    function drawEvolutionCanvas() {
+      const canvas = document.getElementById('evo-canvas');
+      if (!canvas) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas);
+      const c = readThemeColors();
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 48, r: 20, t: 22, b: 34 };
+      const pw = Math.max(80, w - pad.l - pad.r);
+      const ph = Math.max(80, h - pad.t - pad.b);
+
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1;
+      ctx.font = '12px system-ui, sans-serif';
+      ctx.fillStyle = c.muted;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (const pct of [0, 25, 50, 75, 100]) {
+        const y = pad.t + ph * (1 - pct / 100);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(pad.l + pw, y);
+        ctx.stroke();
+        ctx.fillText(pct + '%', pad.l - 8, y);
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('Generations Over Time →', pad.l + pw / 2, h - 6);
+
+      if (evoMode === 'hd') {
+        const V = Number(evoVEl.value);
+        const C = Number(evoCEl.value);
+        const ess = GameTheoryEngine.hawkDoveESS(V, C);
+        const essY = pad.t + ph * (1 - ess);
+
+        ctx.save();
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, essY);
+        ctx.lineTo(pad.l + pw, essY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = c.primary;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = ess > 0.85 ? 'top' : 'bottom';
+        ctx.fillText(`ESS p* = ${(ess * 100).toFixed(1)}%`, pad.l + pw - 4, ess > 0.85 ? essY + 4 : essY - 4);
+
+        const n = Math.max(2, evoHistoryHD.length);
+        const drawCurve = (vals, strokeColor) => {
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          vals.forEach((v, i) => {
+            const x = pad.l + (i / (n - 1)) * pw;
+            const y = pad.t + ph * (1 - v);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        };
+        drawCurve(evoHistoryHD, c.error);
+        drawCurve(evoHistoryHD.map(p => 1 - p), c.success);
+
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = c.error; ctx.fillText('● Hawks', pad.l + 8, 4);
+        ctx.fillStyle = c.success; ctx.fillText('● Doves', pad.l + 82, 4);
+      } else {
+        const n = Math.max(2, evoHistoryRPS.length);
+        const series = [
+          { idx: 0, color: c.chart1 },
+          { idx: 1, color: c.chart2 },
+          { idx: 2, color: c.chart4 }
+        ];
+        series.forEach(s => {
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          evoHistoryRPS.forEach((st, i) => {
+            const x = pad.l + (i / (n - 1)) * pw;
+            const y = pad.t + ph * (1 - st[s.idx]);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        });
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = c.chart1; ctx.fillText('● Orange', pad.l + 8, 4);
+        ctx.fillStyle = c.chart2; ctx.fillText('● Blue', pad.l + 84, 4);
+        ctx.fillStyle = c.chart4; ctx.fillText('● Yellow', pad.l + 144, 4);
+      }
+    }
+
+    document.getElementById('evo-mode-hd').addEventListener('click', () => { evoMode = 'hd'; updateEvoReadouts(); drawEvolutionCanvas(); });
+    document.getElementById('evo-mode-rps').addEventListener('click', () => { evoMode = 'rps'; updateEvoReadouts(); drawEvolutionCanvas(); });
+    document.getElementById('evo-play-btn').addEventListener('click', toggleEvoPlay);
+    document.getElementById('evo-step-btn').addEventListener('click', () => { for (let i = 0; i < 5; i++) advanceEvoStep(false); updateEvoReadouts(); drawEvolutionCanvas(); });
+    document.getElementById('evo-reset-btn').addEventListener('click', () => resetEvolution(true));
+    [evoVEl, evoCEl, evoP0El].forEach(el => el.addEventListener('input', () => resetEvolution(false)));
+
+    /* =========================================================================
+       TAB 5A: AUCTION SIMULATOR UI
+       ========================================================================= */
+    let aucType = 'vickrey';
+    let aucSeed = 777;
+    let aucCurveData = null;
+    const aucValEl = document.getElementById('auc-value');
+    const aucBidEl = document.getElementById('auc-bid');
+    const aucRivEl = document.getElementById('auc-rivals');
+
+    const fmtDollar = (val, dec = 2) => {
+      const thresh = dec === 0 ? 0.5 : 0.005;
+      const clean = Math.abs(val) < thresh ? 0 : val;
+      return (clean < 0 ? '-$' : '$') + Math.abs(clean).toFixed(dec);
+    };
+
+    function updateAuctionLab() {
+      const v = Number(aucValEl.value);
+      const b = Number(aucBidEl.value);
+      const n = Number(aucRivEl.value);
+      document.getElementById('auc-value-val').textContent = '$' + v;
+      document.getElementById('auc-bid-val').textContent = '$' + b;
+      document.getElementById('auc-rivals-val').textContent = n;
+
+      document.getElementById('auc-type-vickrey').classList.toggle('tab-btn-active', aucType === 'vickrey');
+      document.getElementById('auc-type-vickrey').classList.toggle('tab-btn-idle', aucType !== 'vickrey');
+      document.getElementById('auc-type-first').classList.toggle('tab-btn-active', aucType === 'first');
+      document.getElementById('auc-type-first').classList.toggle('tab-btn-idle', aucType !== 'first');
+
+      aucCurveData = GameTheoryEngine.simulateAuctionCurve(aucType, v, n, 1000, aucSeed);
+      const curPoint = aucCurveData.bids.find(pt => pt.bid === b) || aucCurveData.bids[0];
+      const optBid = aucCurveData.optimalBid;
+
+      document.getElementById('auc-theory-box').innerHTML = aucType === 'vickrey'
+        ? `<div class="font-bold text-[var(--success)]">Vickrey Magic: Bidding Your True Value ($${v}) Maximizes Expected Profit!</div>
+           <div class="text-[var(--muted-foreground)]">At your bid ($${b}), 1,000-trial average profit = <strong>${fmtDollar(curPoint.avgProfit, 2)}</strong> (win rate ${(curPoint.winRate * 100).toFixed(0)}%). Bidding below $${v} misses good deals; bidding above $${v} risks overpaying!</div>`
+        : `<div class="font-bold text-[var(--warning)]">First-Price Rule: Shade Your Bid! Optimal Bid = (N / (N+1)) &times; v = $${optBid.toFixed(1)}</div>
+           <div class="text-[var(--muted-foreground)]">If you bid your full $${v}, winning gives $0 profit! Shading to ~$${Math.round(optBid)} balances winning odds vs. profit margin. Your current bid ($${b}) averages <strong>${fmtDollar(curPoint.avgProfit, 2)}</strong>.</div>`;
+
+      drawAuctionCanvas();
+    }
+
+    function drawAuctionCanvas() {
+      const canvas = document.getElementById('auc-canvas');
+      if (!canvas || !aucCurveData) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas);
+      const c = readThemeColors();
+      const v = Number(aucValEl.value);
+      const b = Number(aucBidEl.value);
+      const pts = aucCurveData.bids;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 50, r: 20, t: 24, b: 34 };
+      const pw = Math.max(80, w - pad.l - pad.r);
+      const ph = Math.max(80, h - pad.t - pad.b);
+
+      const minY = Math.min(0, ...pts.map(p => p.avgProfit));
+      const maxY = Math.max(10, ...pts.map(p => p.avgProfit)) * 1.15;
+      const yToPx = (val) => pad.t + ph * (1 - (val - minY) / Math.max(1e-6, maxY - minY));
+      const xToPx = (bid) => pad.l + (bid / 100) * pw;
+
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1;
+      ctx.font = '12px system-ui, sans-serif';
+      ctx.fillStyle = c.muted;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const val = minY + ((maxY - minY) * i) / steps;
+        const y = yToPx(val);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.fillText(fmtDollar(val, 0), pad.l - 8, y);
+      }
+
+      const zeroY = yToPx(0);
+      ctx.strokeStyle = c.muted;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pad.l, zeroY); ctx.lineTo(pad.l + pw, zeroY); ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (const tick of [0, 25, 50, 75, 100]) {
+        const x = xToPx(tick);
+        ctx.fillText('$' + tick, x, pad.t + ph + 8);
+      }
+
+      const optX = xToPx(aucCurveData.optimalBid);
+      ctx.save();
+      ctx.strokeStyle = c.success;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(optX, pad.t); ctx.lineTo(optX, pad.t + ph); ctx.stroke();
+      ctx.restore();
+
+      if (Math.abs(v - aucCurveData.optimalBid) > 1) {
+        const vx = xToPx(v);
+        ctx.save();
+        ctx.strokeStyle = c.warning;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(vx, pad.t); ctx.lineTo(vx, pad.t + ph); ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = c.primary;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const x = xToPx(p.bid), y = yToPx(p.avgProfit);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      const curPt = pts.find(p => p.bid === b);
+      if (curPt) {
+        ctx.fillStyle = c.error;
+        ctx.beginPath();
+        ctx.arc(xToPx(curPt.bid), yToPx(curPt.avgProfit), 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.font = 'bold 12px system-ui, sans-serif';
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = c.primary; ctx.fillText('— Expected Profit', pad.l + 4, 4);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = c.success; ctx.fillText(`Peak $${aucCurveData.optimalBid.toFixed(0)}`, pad.l + pw, 4);
+    }
+
+    document.getElementById('auc-type-vickrey').addEventListener('click', () => { aucType = 'vickrey'; updateAuctionLab(); });
+    document.getElementById('auc-type-first').addEventListener('click', () => { aucType = 'first'; updateAuctionLab(); });
+    [aucValEl, aucBidEl, aucRivEl].forEach(el => el.addEventListener('input', updateAuctionLab));
+    document.getElementById('auc-run-mc').addEventListener('click', () => { aucSeed += 17; updateAuctionLab(); });
+    document.getElementById('auc-run-one').addEventListener('click', () => {
+      const v = Number(aucValEl.value), b = Number(aucBidEl.value), n = Number(aucRivEl.value);
+      const r = GameTheoryEngine.runSingleAuction(aucType, v, b, n);
+      const rivalsTxt = r.rivalBids.map(x => `${x.name}: $${x.bid}`).join(' | ');
+      document.getElementById('auc-one-result').innerHTML = r.won
+        ? `<div class="p-2 rounded-lg pill-success font-semibold">You WON! Paid $${r.pricePaid} (highest rival: $${r.maxRival}) &rarr; Profit: ${r.profit >= 0 ? '+$' + r.profit : '-$' + Math.abs(r.profit)}</div><div class="text-xs">Rival bids: ${rivalsTxt}</div>`
+        : `<div class="p-2 rounded-lg pill-warning font-semibold">You lost (highest rival bid was $${r.maxRival} vs your $${b}) &rarr; Profit: $0.</div><div class="text-xs">Rival bids: ${rivalsTxt}</div>`;
+    });
+
+    /* =========================================================================
+       TAB 5B: GALE-SHAPLEY STABLE MATCHER UI
+       ========================================================================= */
+    const DEFAULT_GS_STUDENTS = {
+      Ryan: ['Robotics', 'Chess', 'Film'],
+      Maya: ['Robotics', 'Film', 'Chess'],
+      Leo: ['Chess', 'Robotics', 'Film']
+    };
+    const DEFAULT_GS_CLUBS = {
+      Robotics: ['Maya', 'Leo', 'Ryan'],
+      Chess: ['Ryan', 'Maya', 'Leo'],
+      Film: ['Leo', 'Ryan', 'Maya']
+    };
+    let gsStudentPrefs = JSON.parse(JSON.stringify(DEFAULT_GS_STUDENTS));
+    let gsClubPrefs = JSON.parse(JSON.stringify(DEFAULT_GS_CLUBS));
+    let gsEngine = GameTheoryEngine.createGaleShapley(gsStudentPrefs, gsClubPrefs);
+
+    function resetGS() {
+      gsEngine = GameTheoryEngine.createGaleShapley(gsStudentPrefs, gsClubPrefs);
+      renderGSUI();
+    }
+
+    function swapPref(mapObj, key, idxA, idxB) {
+      const arr = mapObj[key];
+      const tmp = arr[idxA]; arr[idxA] = arr[idxB]; arr[idxB] = tmp;
+      resetGS();
+    }
+
+    function renderPrefList(containerId, mapObj) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      Object.keys(mapObj).forEach(owner => {
+        const list = mapObj[owner];
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs';
+        row.innerHTML = `
+          <span class="font-bold w-16 shrink-0">${owner}:</span>
+          <span class="font-medium text-[var(--foreground)] flex-1 min-w-[140px]">1. ${list[0]} &gt; 2. ${list[1]} &gt; 3. ${list[2]}</span>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" class="swap12 px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--secondary)] text-xs cursor-pointer">1&harr;2</button>
+            <button type="button" class="swap23 px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--secondary)] text-xs cursor-pointer">2&harr;3</button>
+          </div>`;
+        row.querySelector('.swap12').addEventListener('click', () => swapPref(mapObj, owner, 0, 1));
+        row.querySelector('.swap23').addEventListener('click', () => swapPref(mapObj, owner, 1, 2));
+        el.appendChild(row);
+      });
+    }
+
+    function renderGSUI() {
+      renderPrefList('gs-student-prefs', gsStudentPrefs);
+      renderPrefList('gs-club-prefs', gsClubPrefs);
+      const st = gsEngine.getState();
+      const clubs = Object.keys(gsClubPrefs);
+      document.getElementById('gs-matches-view').innerHTML = clubs.map(c => {
+        const holder = st.clubHold[c];
+        return `<div class="flex items-center justify-between p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <span class="font-bold">${c} Club</span>
+          <span class="${holder ? 'pill-success' : 'pill-warning'} px-2.5 py-0.5 rounded-full font-semibold">${holder ? 'Holds: ' + holder : 'Open'}</span>
+        </div>`;
+      }).join('');
+
+      const badge = document.getElementById('gs-stability-badge');
+      if (st.done) {
+        const blocking = gsEngine.findBlockingPairs();
+        badge.className = (blocking.length === 0 ? 'pill-success' : 'pill-error') + ' text-xs px-2.5 py-0.5 rounded-full font-semibold';
+        badge.textContent = blocking.length === 0 ? 'STABLE: 0 Blocking Pairs!' : `Unstable (${blocking.length})`;
+      } else {
+        badge.className = 'pill-primary text-xs px-2.5 py-0.5 rounded-full font-semibold';
+        badge.textContent = st.log.length === 0 ? 'Ready to Run' : `In Progress (${st.freeQueue.length} free)`;
+      }
+
+      const logEl = document.getElementById('gs-log-view');
+      logEl.innerHTML = st.log.length === 0
+        ? '<p>Click <strong>Step Proposal</strong> to watch one proposal at a time, or <strong>Auto-Run</strong> to jump to the final stable matching!</p>'
+        : st.log.map((line, i) => `<div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><strong>Step ${i + 1}:</strong> ${line}</div>`).join('');
+    }
+
+    document.getElementById('gs-step-btn').addEventListener('click', () => { gsEngine.step(); renderGSUI(); });
+    document.getElementById('gs-run-btn').addEventListener('click', () => { gsEngine.runAll(); renderGSUI(); });
+    document.getElementById('gs-reset-btn').addEventListener('click', () => {
+      gsStudentPrefs = JSON.parse(JSON.stringify(DEFAULT_GS_STUDENTS));
+      gsClubPrefs = JSON.parse(JSON.stringify(DEFAULT_GS_CLUBS));
+      resetGS();
+    });
+    document.getElementById('gs-rand-btn').addEventListener('click', () => {
+      const shuf = (arr) => [...arr].sort(() => Math.random() - 0.5);
+      Object.keys(gsStudentPrefs).forEach(k => { gsStudentPrefs[k] = shuf(['Robotics', 'Chess', 'Film']); });
+      Object.keys(gsClubPrefs).forEach(k => { gsClubPrefs[k] = shuf(['Ryan', 'Maya', 'Leo']); });
+      resetGS();
+    });
+
+    /* =========================================================================
+       TAB 6: SHAPLEY VALUE & CORE UI
+       ========================================================================= */
+    let shpMode = 'taxi';
+    const SHP_PRESETS = {
+      app: { A: 10, B: 10, C: 0, AB: 30, AC: 20, BC: 20, ABC: 60 },
+      vote: { A: 0, B: 0, C: 0, AB: 60, AC: 60, BC: 60, ABC: 60 },
+      veto: { A: 0, B: 0, C: 0, AB: 90, AC: 90, BC: 0, ABC: 100 }
+    };
+
+    function updateShapleyUI() {
+      document.getElementById('shp-mode-taxi').classList.toggle('tab-btn-active', shpMode === 'taxi');
+      document.getElementById('shp-mode-taxi').classList.toggle('tab-btn-idle', shpMode !== 'taxi');
+      document.getElementById('shp-mode-startup').classList.toggle('tab-btn-active', shpMode === 'startup');
+      document.getElementById('shp-mode-startup').classList.toggle('tab-btn-idle', shpMode !== 'startup');
+      document.getElementById('shp-taxi-panel').classList.toggle('hidden', shpMode !== 'taxi');
+      document.getElementById('shp-startup-panel').classList.toggle('hidden', shpMode !== 'startup');
+
+      let v;
+      const isCost = shpMode === 'taxi';
+      if (isCost) {
+        const a = Number(document.getElementById('taxi-a').value);
+        const b = Number(document.getElementById('taxi-b').value);
+        const c = Number(document.getElementById('taxi-c').value);
+        document.getElementById('taxi-a-val').textContent = '$' + a;
+        document.getElementById('taxi-b-val').textContent = '$' + b;
+        document.getElementById('taxi-c-val').textContent = '$' + c;
+        v = GameTheoryEngine.makeTaxiCharacteristic(a, b, c);
+      } else {
+        v = {
+          A: Number(document.getElementById('v-A').value) || 0,
+          B: Number(document.getElementById('v-B').value) || 0,
+          C: Number(document.getElementById('v-C').value) || 0,
+          AB: Number(document.getElementById('v-AB').value) || 0,
+          AC: Number(document.getElementById('v-AC').value) || 0,
+          BC: Number(document.getElementById('v-BC').value) || 0,
+          ABC: Number(document.getElementById('v-ABC').value) || 0
+        };
+      }
+
+      const res = GameTheoryEngine.computeShapley3(v, isCost);
+      const unit = '$';
+      const label = isCost ? 'Fair Cost Share' : 'Fair Reward Share';
+      const names = [
+        { k: 'A', name: 'Alex (A)', color: 'var(--chart-1)' },
+        { k: 'B', name: 'Ben (B)', color: 'var(--chart-2)' },
+        { k: 'C', name: 'Chloe (C)', color: 'var(--chart-3)' }
+      ];
+
+      document.getElementById('shp-summary-cards').innerHTML = names.map(p => `
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">${p.name} &mdash; ${label}</div>
+            <div class="text-xl font-bold font-mono tabular-nums mt-0.5" style="color:${p.color}">${unit}${GameTheoryEngine.fmtNum(res.shapley[p.k])}</div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] text-right font-mono">
+            Solo: ${unit}${v[p.k]}<br/>
+            ${res.grand !== 0 ? ((res.shapley[p.k] / res.grand) * 100).toFixed(1) + '%' : '0%'}
+          </div>
+        </div>`).join('');
+
+      document.getElementById('shp-perm-body').innerHTML = res.rows.map((row, idx) => `
+        <tr>
+          <td class="py-1.5 px-2 text-[var(--muted-foreground)]">${idx + 1}</td>
+          <td class="py-1.5 px-2 font-mono font-semibold">${row.order.join(' → ')}</td>
+          <td class="py-1.5 px-2 text-right font-mono">${unit}${GameTheoryEngine.fmtNum(row.contrib.A)}</td>
+          <td class="py-1.5 px-2 text-right font-mono">${unit}${GameTheoryEngine.fmtNum(row.contrib.B)}</td>
+          <td class="py-1.5 px-2 text-right font-mono">${unit}${GameTheoryEngine.fmtNum(row.contrib.C)}</td>
+          <td class="py-1.5 px-2 text-right font-mono text-[var(--muted-foreground)]">${unit}${GameTheoryEngine.fmtNum(row.rowSum)}</td>
+        </tr>`).join('');
+
+      document.getElementById('shp-perm-foot').innerHTML = `
+        <tr>
+          <td class="py-2 px-2" colspan="2">Shapley Average (Sum &divide; 6)</td>
+          <td class="py-2 px-2 text-right font-mono text-[var(--chart-1)]">${unit}${GameTheoryEngine.fmtNum(res.shapley.A)}</td>
+          <td class="py-2 px-2 text-right font-mono text-[var(--chart-2)]">${unit}${GameTheoryEngine.fmtNum(res.shapley.B)}</td>
+          <td class="py-2 px-2 text-right font-mono text-[var(--chart-3)]">${unit}${GameTheoryEngine.fmtNum(res.shapley.C)}</td>
+          <td class="py-2 px-2 text-right font-mono text-[var(--success)]">${unit}${GameTheoryEngine.fmtNum(res.grand)} ✓</td>
+        </tr>`;
+
+      const coreBox = document.getElementById('shp-core-box');
+      const op = isCost ? '&le;' : '&ge;';
+      let headline = '';
+      if (res.shapleyInCore) {
+        coreBox.className = 'p-3.5 rounded-xl border text-xs space-y-2 pill-success';
+        headline = 'Inside The Core! No solo player or pair can do better by breaking away from the group.';
+      } else if (!res.coreExists) {
+        coreBox.className = 'p-3.5 rounded-xl border text-xs space-y-2 pill-error';
+        headline = 'THE CORE IS EMPTY! No split on Earth can satisfy every subgroup simultaneously — coalitions keep tempting each other to break away!';
+      } else {
+        coreBox.className = 'p-3.5 rounded-xl border text-xs space-y-2 pill-warning';
+        headline = 'The Core IS non-empty, but the Shapley Value sits OUTSIDE it! At least one solo player or pair fails its Core condition.';
+      }
+      const checksHtml = res.coalitions.map(c =>
+        `<span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-mono">${c.key}: ${unit}${GameTheoryEngine.fmtNum(c.alloc)} ${op} ${unit}${c.bound} ${c.ok ? '✓' : '✗'}</span>`
+      ).join('');
+      coreBox.innerHTML = `<div class="font-bold text-sm">${headline}</div><div class="flex flex-wrap gap-1.5">${checksHtml}</div>`;
+    }
+
+    document.getElementById('shp-mode-taxi').addEventListener('click', () => { shpMode = 'taxi'; updateShapleyUI(); });
+    document.getElementById('shp-mode-startup').addEventListener('click', () => { shpMode = 'startup'; updateShapleyUI(); });
+    ['taxi-a', 'taxi-b', 'taxi-c', 'v-A', 'v-B', 'v-C', 'v-AB', 'v-AC', 'v-BC', 'v-ABC'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateShapleyUI);
+    });
+    document.querySelectorAll('.shp-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = SHP_PRESETS[btn.dataset.shpPreset];
+        Object.keys(p).forEach(k => { document.getElementById('v-' + k).value = p[k]; });
+        updateShapleyUI();
+      });
+    });
+
+    /* =========================================================================
+       TAB 7A: GUESS 2/3 OF THE AVERAGE UI
+       ========================================================================= */
+    let kWins = 0, kRounds = 0;
+    const kIds = [['k-guess', 'k-guess-val'], ['k-l0', 'k-l0-val'], ['k-l1', 'k-l1-val'], ['k-l2', 'k-l2-val'], ['k-ln', 'k-ln-val']];
+    kIds.forEach(([inp, lbl]) => {
+      document.getElementById(inp).addEventListener('input', () => {
+        document.getElementById(lbl).textContent = document.getElementById(inp).value;
+      });
+    });
+
+    document.getElementById('k-play-btn').addEventListener('click', () => {
+      const guess = Number(document.getElementById('k-guess').value);
+      const counts = {
+        l0: Number(document.getElementById('k-l0').value),
+        l1: Number(document.getElementById('k-l1').value),
+        l2: Number(document.getElementById('k-l2').value),
+        ln: Number(document.getElementById('k-ln').value)
+      };
+      const res = GameTheoryEngine.runLevelKRound(guess, counts);
+      kRounds++;
+      if (res.userWon) kWins++;
+      document.getElementById('k-score-badge').textContent = `Wins: ${kWins} / ${kRounds}`;
+
+      const winnerNames = [...new Set(res.winners.map(w => w.label))].join(', ');
+      const lesson = guess === 0 && !res.userWon
+        ? 'Classic Behavioral Trap! 0 is the Nash Equilibrium, yet picking 0 loses whenever real humans are only thinking 1 or 2 steps ahead!'
+        : res.userWon
+          ? 'Nice read! You predicted the crowd\'s exact depth of thinking and landed right on the 2/3 bullseye!'
+          : `Tip: Look at the crowd mix! More Level-0/Level-1 players pull the average up; more Level-2/Nash bots pull it down.`;
+
+      document.getElementById('k-result-box').innerHTML = `
+        <div class="p-3 rounded-xl ${res.userWon ? 'pill-success' : 'pill-warning'} space-y-1">
+          <div class="font-bold text-sm">${res.userWon ? 'YOU WON THIS ROUND!' : 'Winner: ' + winnerNames}</div>
+          <div>Crowd Average = <strong>${res.avg.toFixed(1)}</strong> &rarr; Target (2/3 of Avg) = <strong>${res.target.toFixed(1)}</strong> | Your Guess = <strong>${guess}</strong> (off by ${Math.abs(guess - res.target).toFixed(1)})</div>
+          <div class="text-xs">${lesson}</div>
+        </div>`;
+
+      const xFor = (v) => 44 + (Math.max(0, Math.min(100, v)) / 100) * 512;
+      const clampX = (x) => Math.max(62, Math.min(538, x));
+      const tx = xFor(res.target), rx = xFor(guess), ax = xFor(res.avg);
+      const tLx = clampX(tx), rLx = clampX(rx), aLx = clampX(ax);
+      const ticks = [0, 25, 50, 75, 100].map(t => {
+        const x = xFor(t);
+        return `<line x1="${x}" y1="52" x2="${x}" y2="66" stroke="var(--border)" stroke-width="1.5"/>
+                <text x="${x}" y="80" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${t}</text>`;
+      }).join('');
+
+      document.getElementById('k-numberline').innerHTML = `
+        <svg viewBox="0 0 600 138" class="w-full h-auto block select-none" role="img" aria-label="Guess 2/3 of the Average Number Line from 0 to 100">
+          <rect x="44" y="52" width="512" height="8" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+          ${ticks}
+          <line x1="${tx}" y1="52" x2="${tLx}" y2="28" stroke="var(--success)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <line x1="${rx}" y1="60" x2="${rLx}" y2="92" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <line x1="${ax}" y1="60" x2="${aLx}" y2="116" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <circle cx="${ax}" cy="56" r="5" fill="var(--warning)" stroke="var(--card)" stroke-width="1.5"/>
+          <circle cx="${rx}" cy="56" r="5.5" fill="var(--primary)" stroke="var(--card)" stroke-width="1.5"/>
+          <circle cx="${tx}" cy="56" r="6" fill="var(--success)" stroke="var(--card)" stroke-width="1.5"/>
+          <text x="${tLx}" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">★ Target ${res.target.toFixed(1)}</text>
+          <text x="${rLx}" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Ryan ${guess}</text>
+          <text x="${aLx}" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">Crowd Avg ${res.avg.toFixed(1)}</text>
+        </svg>`;
+    });
+
+    /* =========================================================================
+       TAB 7B: 12-QUESTION MASTERY QUIZ
+       ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      {
+        level: 1, tag: 'Level 1: Dominance',
+        q: "In Prisoner's Dilemma (C,C=(3,3), C,D=(0,5), D,C=(5,0), D,D=(1,1)), why do both rational players end up at (Defect, Defect)?",
+        options: [
+          '(1, 1) gives the highest combined score.',
+          'Defect strictly dominates Cooperate for both players (5 > 3 and 1 > 0), no matter what the rival picks.',
+          'Cooperate is not allowed in normal-form matrices.',
+          'Neither player knows their own payoffs.'
+        ],
+        answer: 1,
+        explain: 'Whether your rival cooperates (5 > 3) or defects (1 > 0), Defect always pays more — so both rational players defect!'
+      },
+      {
+        level: 1, tag: 'Level 1: Pareto vs Nash',
+        q: 'True or False: Every Nash Equilibrium is guaranteed to be Pareto Efficient.',
+        options: [
+          'True — if nobody wants to switch alone, society must be at its best.',
+          "False — in Prisoner's Dilemma and Braess's Paradox, solo best responses can trap everyone in a worse outcome.",
+          'True — as long as all payoffs are positive.',
+          'False — Nash Equilibria are NEVER Pareto efficient.'
+        ],
+        answer: 1,
+        explain: "In Prisoner's Dilemma, (1, 1) is the unique Nash Equilibrium, yet (3, 3) is strictly better for both players!"
+      },
+      {
+        level: 2, tag: 'Level 2: Indifference Principle',
+        q: 'When finding a Mixed-Strategy Nash Equilibrium in a 2×2 game, how do you choose YOUR mixing probability p?',
+        options: [
+          'Choose p so YOUR OWN two actions have equal payoffs.',
+          'Always pick 50/50, even when payoffs are lopsided.',
+          'Choose p to make your OPPONENT indifferent between their two actions so they cannot exploit you.',
+          'Always pick the row with the single largest number in the table.'
+        ],
+        answer: 2,
+        explain: 'Key trick of Level 2: YOUR mix makes your OPPONENT indifferent, and your opponent\'s mix makes YOU indifferent!'
+      },
+      {
+        level: 2, tag: 'Level 2: Mixed Nash Math',
+        q: 'In Battle of the Sexes — Movies=(3,2), Arcade=(2,3), mismatch=(0,0) — what probability p must Ryan (Row) play Movies to make Rival (Column) indifferent?',
+        options: ['1/2 (50%)', '2/5 (40%)', '3/5 (60%)', '3/4 (75%)'],
+        answer: 2,
+        explain: 'Set Rival\'s payoffs equal: 2p = 3(1 − p) ⇒ 5p = 3 ⇒ p = 3/5 (60% Movies)!'
+      },
+      {
+        level: 3, tag: 'Level 3: Backward Induction & SPNE',
+        q: 'In Market Entry, Big Shop threatens: "If you enter, I will start a Price War (-1, -1) instead of Sharing (2, 2)!" Why does SPNE eliminate this threat?',
+        options: [
+          'Once Ryan enters, Sharing (+2) beats Fighting (-1), so the threat is non-credible (an empty bluff).',
+          'Negative numbers are banned in game trees.',
+          'Backward induction starts at the root and ignores the last branches.',
+          '(Stay Out, Price War) is not even a Nash equilibrium.'
+        ],
+        answer: 0,
+        explain: 'SPNE requires optimal play inside EVERY subgame — exposing empty bluffs that a player would never carry out if tested.'
+      },
+      {
+        level: 4, tag: 'Level 4: Repeated PD',
+        q: 'In infinitely repeated Prisoner\'s Dilemma (T=5, R=3, P=1, S=0), what is the minimum discount factor δ so Grim Trigger sustains cooperation?',
+        options: ['δ ≥ 0.25', 'δ ≥ 0.50', 'δ ≥ 0.75', 'Cooperation is impossible for any δ < 1'],
+        answer: 1,
+        explain: 'Formula: δ ≥ (T − R)/(T − P) = (5 − 3)/(5 − 1) = 2/4 = 0.50!'
+      },
+      {
+        level: 4, tag: 'Level 4: Evolution & ESS',
+        q: 'In the evolutionary Hawk-Dove game with Prize V = 6 and Fight Cost C = 10, what is the Evolutionarily Stable Strategy (ESS) share of Hawks?',
+        options: ['100% Hawks', '40% Hawks', '60% Hawks', '0% Hawks'],
+        answer: 2,
+        explain: 'When V < C, the unique ESS is p* = V/C = 6/10 = 60% Hawks and 40% Doves!'
+      },
+      {
+        level: 5, tag: 'Level 5: Signaling Games',
+        q: 'What makes a signal (like a peacock\'s heavy tail or a 5-year warranty) truly believable in a Separating Equilibrium?',
+        options: [
+          'Repeating the claim loudly (cheap talk).',
+          'It must be much costlier or harder for a low-quality type to fake than for a high-quality type to send.',
+          'It must be completely free for everyone.',
+          'Both high and low types send the exact same signal.'
+        ],
+        answer: 1,
+        explain: 'Spence\'s differential-cost condition makes faking unprofitable for low types while high types happily send the signal.'
+      },
+      {
+        level: 6, tag: 'Level 6: Vickrey Auctions',
+        q: 'You value a rare collectible card at $40 in a Second-Price Sealed-Bid (Vickrey) Auction. What is your weakly dominant strategy?',
+        options: [
+          'Shade your bid down to $30.',
+          'Overbid $50 so you never lose.',
+          'Bid your exact true value of $40.',
+          'Bid half your value ($20).'
+        ],
+        answer: 2,
+        explain: 'Because your bid only decides WHETHER you win (not the price you pay!), bidding your exact true value $40 can never be beaten!'
+      },
+      {
+        level: 6, tag: 'Level 6: Gale-Shapley Matching',
+        q: 'When students propose to clubs in the Gale-Shapley Deferred Acceptance algorithm, what is guaranteed about the outcome?',
+        options: [
+          'Every student gets their #1 choice.',
+          'There are ZERO blocking pairs (always stable), and it is the best possible stable match for the proposing side.',
+          'It can get stuck in an infinite loop.',
+          'Clubs always get their best possible stable match.'
+        ],
+        answer: 1,
+        explain: 'Gale-Shapley always finishes, always guarantees 0 blocking pairs, and is proposer-optimal!'
+      },
+      {
+        level: 7, tag: 'Level 7: Shapley Value',
+        q: 'Three friends share one highway taxi. Solo rides would cost $6, $12, and $30. What is the fair Shapley Value split?',
+        options: ['$10, $10, $10', '$6, $6, $18', '$2, $5, $23', '$3, $9, $18'],
+        answer: 2,
+        explain: 'Split the first $6 three ways ($2 each), the next $6 two ways ($3 each), and the last $18 to Friend C: $2, $5, $23!'
+      },
+      {
+        level: 8, tag: 'Level 8: Level-k Thinking',
+        q: 'In "Guess 2/3 of the Average (0 to 100)", if Level-0 players average 50, what number does a Level-2 thinker pick?',
+        options: ['50', '33.3', '22.2', '0'],
+        answer: 2,
+        explain: 'Level-0 averages 50 → Level-1 picks (2/3)×50 = 33.3 → Level-2 expects Level-1 rivals and picks (2/3)×33.3 = 22.2!'
+      }
+    ];
+    window.QUIZ_QUESTIONS = QUIZ_QUESTIONS;
+
+    let quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const correctCount = quizAnswers.reduce((acc, ans, idx) => acc + (ans === QUIZ_QUESTIONS[idx].answer ? 1 : 0), 0);
+      document.getElementById('quiz-score-label').textContent = `Score: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('global-progress-pill').textContent = `Quiz: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+
+      const badgesHtml = [];
+      for (let lv = 1; lv <= 8; lv++) {
+        const qs = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter(x => x.q.level === lv);
+        const mastered = qs.every(x => quizAnswers[x.i] === x.q.answer);
+        badgesHtml.push(`<span class="${mastered ? 'pill-success' : 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)]'} text-xs font-semibold px-2.5 py-1 rounded-full">${mastered ? '★ ' : ''}Level ${lv}</span>`);
+      }
+      document.getElementById('quiz-badges').innerHTML = badgesHtml.join('');
+
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      QUIZ_QUESTIONS.forEach((item, qIdx) => {
+        const picked = quizAnswers[qIdx];
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5';
+        let optsHtml = item.options.map((opt, oIdx) => {
+          let cls = 'tab-btn-idle';
+          if (picked !== null) {
+            if (oIdx === item.answer) cls = 'pill-success font-bold';
+            else if (oIdx === picked) cls = 'pill-error font-semibold';
+          }
+          return `<button type="button" data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt-btn w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm cursor-pointer ${cls}">
+            <span class="font-mono font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span>${opt}
+          </button>`;
+        }).join('');
+
+        const fbHtml = picked === null ? '' : `
+          <div class="p-2.5 rounded-lg text-xs ${picked === item.answer ? 'pill-success' : 'pill-error'}">
+            <strong>${picked === item.answer ? 'Correct!' : 'Not quite!'}</strong> ${item.explain}
+          </div>`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="pill-primary text-xs font-semibold px-2 py-0.5 rounded">${item.tag}</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Q${qIdx + 1} / ${QUIZ_QUESTIONS.length}</span>
+          </div>
+          <div class="text-sm font-semibold text-[var(--foreground)]">${item.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+          ${fbHtml}`;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qi = Number(btn.dataset.q);
+          const oi = Number(btn.dataset.o);
+          quizAnswers[qi] = oi;
+          renderQuiz();
+        });
+      });
+    }
+
+    document.getElementById('quiz-reset-btn').addEventListener('click', () => {
+      quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+      renderQuiz();
+    });
+
+    /* =========================================================================
+       LIVE THEMECHANGE & RESIZE LISTENERS (REDRAW CANVASES WITHOUT RESETTING STATE)
+       ========================================================================= */
+    function redrawAllCanvases() {
+      drawEvolutionCanvas();
+      drawAuctionCanvas();
+    }
+    window.addEventListener('themechange', redrawAllCanvases);
+    window.addEventListener('resize', redrawAllCanvases);
+
+    /* =========================================================================
+       INITIALIZE ALL 7 LABS
+       ========================================================================= */
+    loadMatrixPreset(MATRIX_PRESETS[0]);
+    updateRepeatedPD();
+    renderTreeUI();
+    resetEvolution(true);
+    updateAuctionLab();
+    renderGSUI();
+    updateShapleyUI();
+    renderQuiz();
+  </script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="game-theory"></script>
+</body>
+</html>

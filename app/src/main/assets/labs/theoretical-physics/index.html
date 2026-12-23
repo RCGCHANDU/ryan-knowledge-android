@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Complete Guide to Theoretical Physics — Ryan's Interactive Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Thin chapter reading scroll bar -->
+  <div id="read-progress-track" class="read-progress-track" aria-hidden="true">
+    <div id="read-progress-fill" class="read-progress-fill"></div>
+  </div>
+
+  <!-- Top Navigation & Comfort Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button id="btn-sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle chapter menu" title="Toggle chapter menu">
+        <span class="hamburger-icon" aria-hidden="true">&#9776;</span>
+      </button>
+      <button id="btn-brand-home" class="brand-btn" type="button" title="Go to Overview & Progress">
+        <span class="brand-orb" aria-hidden="true">&#8463;</span>
+        <span class="brand-text">
+          <span class="brand-title">Theoretical Physics</span>
+          <span class="brand-sub">Ryan's Interactive Guide</span>
+        </span>
+      </button>
+    </div>
+
+    <nav class="mode-tabs" role="navigation" aria-label="Main sections">
+      <button id="tab-home" class="mode-tab" type="button" data-view="home">
+        <span class="tab-icon" aria-hidden="true">&#128506;</span>
+        <span class="tab-label">Map</span>
+      </button>
+      <button id="tab-reader" class="mode-tab active" type="button" data-view="reader">
+        <span class="tab-icon" aria-hidden="true">&#128214;</span>
+        <span class="tab-label">Read</span>
+      </button>
+      <button id="tab-labs" class="mode-tab" type="button" data-view="labs">
+        <span class="tab-icon" aria-hidden="true">&#9883;</span>
+        <span class="tab-label">Physics Labs <span class="pill-count">6</span></span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="search-box">
+        <label for="global-search" class="sr-only">Search chapters and equations</label>
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+        <input id="global-search" type="search" placeholder="Search topics, laws, symbols..." autocomplete="off" />
+        <div id="search-results" class="search-dropdown hidden" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="comfort-controls" role="group" aria-label="Reading comfort controls">
+        <div class="theme-group" role="group" aria-label="Color theme">
+          <button class="comfort-btn theme-btn active" type="button" data-theme-choice="light" title="Light paper theme" aria-label="Light theme">&#9728;</button>
+          <button class="comfort-btn theme-btn" type="button" data-theme-choice="sepia" title="Warm sepia study theme" aria-label="Sepia theme">&#128218;</button>
+          <button class="comfort-btn theme-btn" type="button" data-theme-choice="dark" title="Dark cosmos theme" aria-label="Dark theme">&#9790;</button>
+        </div>
+
+        <div class="font-group" role="group" aria-label="Font size">
+          <button id="btn-font-dec" class="comfort-btn" type="button" title="Decrease text size" aria-label="Decrease text size">A&minus;</button>
+          <button id="btn-font-inc" class="comfort-btn" type="button" title="Increase text size" aria-label="Increase text size">A+</button>
+        </div>
+
+        <button id="btn-zen" class="comfort-btn zen-btn" type="button" title="Toggle Focus / Zen Mode (hide sidebar)" aria-pressed="false">
+          <span aria-hidden="true">&#9635;</span> <span class="zen-label">Focus</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Book table of contents">
+      <div class="sidebar-progress-card">
+        <div class="progress-header">
+          <span class="progress-title">Mastery Progress</span>
+          <span id="sidebar-progress-text" class="progress-count">0 / 18</span>
+        </div>
+        <div class="progress-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="sidebar-progress-aria">
+          <div id="sidebar-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+        <p id="sidebar-progress-hint" class="progress-hint">Take it one chapter at a time &mdash; no rush!</p>
+      </div>
+
+      <button id="btn-sidebar-labs" class="sidebar-labs-cta" type="button">
+        <span class="labs-cta-icon" aria-hidden="true">&#9883;</span>
+        <span class="labs-cta-text">
+          <strong>6 Interactive Physics Labs</strong>
+          <span>Orbits, Light Clock, Lensing, Entropy, Slits &amp; Particles</span>
+        </span>
+      </button>
+
+      <div id="volume-nav" class="volume-nav" role="navigation" aria-label="Volumes and chapters">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </aside>
+
+    <!-- Primary Scrollable Content Stage -->
+    <main id="main-stage" class="main-stage" tabindex="-1">
+      <!-- VIEW 1: Overview & Grand Map -->
+      <section id="view-home" class="view-section hidden" aria-label="Book Overview">
+        <div class="home-container">
+          <div class="hero-card">
+            <div class="hero-badge">Offline Interactive Edition &bull; 6 Volumes &bull; 18 Chapters &bull; 6 Live Labs</div>
+            <h1 class="hero-title">The Complete Guide to Theoretical Physics</h1>
+            <p class="hero-subtitle">
+              Built especially for Ryan: real physics from first principles &mdash; starting with arrows, slopes, and falling cannonballs, all the way to Einstein's curved spacetime, quantum entanglement, the Standard Model, and the unsolved frontiers of quantum gravity.
+            </p>
+            <div class="hero-actions">
+              <button id="btn-continue-reading" class="btn-primary" type="button">Start Chapter 00 &rarr;</button>
+              <button id="btn-home-labs" class="btn-secondary" type="button">Explore the 6 Physics Labs</button>
+            </div>
+            <div id="home-stats" class="hero-stats"></div>
+          </div>
+
+          <div class="section-heading-row">
+            <h2>Your 6-Volume Journey</h2>
+            <p>Click any chapter to jump right in, or check chapters off as you master them.</p>
+          </div>
+          <div id="home-volumes-grid" class="home-volumes-grid"></div>
+
+          <div class="section-heading-row">
+            <h2>Interactive Physics Playgrounds</h2>
+            <p>Don't just read equations &mdash; poke the universe and watch how it responds!</p>
+          </div>
+          <div id="home-labs-grid" class="home-labs-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Chapter Reader -->
+      <section id="view-reader" class="view-section" aria-label="Chapter Reader">
+        <div class="reader-container">
+          <div id="reader-topbar" class="reader-meta-bar">
+            <div id="reader-breadcrumb" class="reader-breadcrumb">Volume I &rsaquo; Chapter 00</div>
+            <div id="reader-badges" class="reader-badges"></div>
+          </div>
+
+          <!-- Interactive Lab Callout Banner (shown on Ch 02, 06, 07, 08, 09, 10, 13) -->
+          <div id="chapter-lab-banner" class="lab-banner hidden">
+            <div class="lab-banner-left">
+              <span class="lab-banner-badge">Interactive Simulation</span>
+              <h3 id="lab-banner-title">Try the Interactive Lab!</h3>
+              <p id="lab-banner-desc"></p>
+            </div>
+            <button id="btn-chapter-open-lab" class="btn-lab-launch" type="button">Launch Lab &rarr;</button>
+          </div>
+
+          <!-- Rendered Markdown + Math + Diagrams -->
+          <article id="chapter-article" class="chapter-article">
+            <div class="empty-state">
+              <h2>Loading chapters...</h2>
+              <p>If no chapters appear, run <code>python build_reader.py</code> to bundle <code>chapters/*.md</code>.</p>
+            </div>
+          </article>
+
+          <!-- Bottom Mastery & Navigation Footer -->
+          <footer id="reader-footer" class="reader-footer">
+            <div class="mastery-panel">
+              <div class="mastery-panel-text">
+                <h3>Finished exploring this chapter?</h3>
+                <p>Mark it mastered to update your progress bar. You can always come back to review!</p>
+              </div>
+              <div class="mastery-panel-actions">
+                <button id="btn-footer-lab" class="btn-secondary hidden" type="button">&#9883; Open Matching Lab</button>
+                <button id="btn-mark-mastered" class="btn-mastery" type="button" aria-pressed="false">
+                  <span class="mastery-check" aria-hidden="true">&#10003;</span>
+                  <span id="mastery-btn-label">Mark Chapter Mastered</span>
+                </button>
+              </div>
+            </div>
+
+            <nav class="chapter-pager" aria-label="Previous and next chapter">
+              <button id="btn-prev-chapter" class="pager-card prev" type="button">
+                <span class="pager-dir">&larr; Previous Chapter</span>
+                <span id="prev-chapter-title" class="pager-title">None</span>
+              </button>
+              <button id="btn-next-chapter" class="pager-card next" type="button">
+                <span class="pager-dir">Next Chapter &rarr;</span>
+                <span id="next-chapter-title" class="pager-title">None</span>
+              </button>
+            </nav>
+          </footer>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Interactive Physics Labs -->
+      <section id="view-labs" class="view-section hidden" aria-label="Interactive Physics Labs">
+        <div class="labs-container">
+          <div class="labs-header">
+            <div>
+              <span class="labs-eyebrow">Hands-On Physics Playground &bull; 100% Offline</span>
+              <h1 class="labs-main-title">Interactive Physics Labs</h1>
+              <p class="labs-main-sub">Experiment with real equations in real time. Change a slider, pause the universe, and test your intuition!</p>
+            </div>
+            <button id="btn-lab-back-chapter" class="btn-secondary" type="button">&larr; Back to Chapter</button>
+          </div>
+
+          <div id="lab-selector-bar" class="lab-selector-bar" role="tablist" aria-label="Select physics simulation">
+            <!-- Populated by labs.js / app.js -->
+          </div>
+
+          <div id="lab-workspace" class="lab-workspace" role="tabpanel">
+            <!-- Active interactive simulation rendered here by PhysicsLabs -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Standard synchronous scripts for zero-CORS offline file:// compatibility -->
+  <script src="chapters_data.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="theoretical-physics"></script>
+</body>
+</html>

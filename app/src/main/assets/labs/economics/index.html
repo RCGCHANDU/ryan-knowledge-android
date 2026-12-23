@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Economics for Ryan — Interactive Study Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M7 22L13 15L18 18L25 10' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='25' cy='10' r='2.5' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("econ_ryan_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+        var fsz = localStorage.getItem("econ_ryan_fontsize");
+        if (fsz === "large" || fsz === "normal") {
+          document.documentElement.setAttribute("data-font-size", fsz);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="studio-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Course Navigation">
+      <div class="sidebar-brand">
+        <button type="button" class="brand-btn" data-view="home" aria-label="Go to Welcome and Big Map">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <rect width="28" height="28" rx="7" fill="currentColor" opacity="0.14" />
+              <path d="M5.5 20L11 13.5L15.5 16.5L22.5 8.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="22.5" cy="8.5" r="2.2" fill="var(--accent-warm)" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Economics for Ryan</span>
+            <span class="brand-sub">Interactive Study Studio</span>
+          </span>
+        </button>
+        <button type="button" id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Mastery Progress Card -->
+      <div class="mastery-card">
+        <div class="mastery-head">
+          <span class="mastery-label">Mastery Progress</span>
+          <span id="masteryPct" class="mastery-pct">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="masteryTrack">
+          <div class="progress-fill" id="masteryFill" style="width: 0%"></div>
+        </div>
+        <div class="mastery-meta" id="masteryMeta">0/8 modules · 0/8 labs · Quiz 0/40</div>
+      </div>
+
+      <nav class="sidebar-scroll">
+        <!-- Home -->
+        <div class="nav-group">
+          <button type="button" class="nav-item" data-view="home">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
+            </span>
+            <span class="nav-label">Welcome &amp; Big Map</span>
+          </button>
+        </div>
+
+        <!-- Study Tools -->
+        <div class="nav-group">
+          <div class="nav-group-title">Study Tools</div>
+          <button type="button" class="nav-item" data-view="labs">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.5 18a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
+            </span>
+            <span class="nav-label">Interactive Labs</span>
+            <span class="nav-badge">8</span>
+          </button>
+          <button type="button" class="nav-item" data-view="flashcards">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="15" height="13" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/></svg>
+            </span>
+            <span class="nav-label">Flashcards</span>
+            <span class="nav-badge" id="navFlashCount">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="quiz">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span class="nav-label">Mastery Quiz</span>
+            <span class="nav-badge">40</span>
+          </button>
+          <button type="button" class="nav-item" data-view="glossary">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <span class="nav-label">Glossary</span>
+            <span class="nav-badge" id="navGlossaryCount">0</span>
+          </button>
+        </div>
+
+        <!-- Learning Path Modules 1-8 -->
+        <div class="nav-group">
+          <div class="nav-group-title">Learning Path (Modules 1–8)</div>
+          <div id="moduleNavList" class="module-nav-list"></div>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer Controls -->
+      <div class="sidebar-footer">
+        <button type="button" id="themeToggleBtn" class="utility-btn" aria-label="Toggle light or dark theme">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+        <button type="button" id="fontSizeBtn" class="utility-btn utility-btn-compact" title="Toggle reading text size" aria-label="Toggle reading text size">
+          <span id="fontSizeLabel">A+</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div id="topbarBreadcrumb" class="topbar-breadcrumb">Welcome &amp; Big Map</div>
+        </div>
+        <div class="topbar-right">
+          <div id="moduleModeToggle" class="segmented-control hidden" role="group" aria-label="Reading Mode">
+            <button type="button" class="seg-btn active" data-reading-mode="full">Full Chapter</button>
+            <button type="button" class="seg-btn" data-reading-mode="focus">Bite-Sized Focus</button>
+          </div>
+          <button type="button" id="topThemeBtn" class="icon-btn" title="Switch Light / Dark Mode" aria-label="Switch theme">
+            <span id="topThemeIcon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <noscript>
+          <div class="noscript-banner">
+            Please enable JavaScript to use the Complete Economics for Ryan Interactive Study Studio.
+          </div>
+        </noscript>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bundled offline data, interactive simulators, and app engine -->
+  <script src="curriculum-data.js"></script>
+  <script src="simulators.js"></script>
+  <script src="app.js"></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="economics"></script>
+</body>
+</html>

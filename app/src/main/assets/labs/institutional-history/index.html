@@ -1,0 +1,3560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan's Study Hub — History &amp; Institutional Dynamics</title>
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --bg-subtle: #F2EEE4;
+      --surface: #FFFFFF;
+      --surface-alt: #F7F4EC;
+      --ink: #1E2421;
+      --ink-muted: #505A55;
+      --border: #E2DCCE;
+      --border-strong: #C9C0AD;
+      --accent: #1B5E5A;
+      --accent-hover: #144946;
+      --accent-soft: #E5F1F0;
+      --accent-ink: #FFFFFF;
+      --warm: #A84A24;
+      --warm-soft: #F9ECE6;
+      --indigo: #344775;
+      --indigo-soft: #EBF0FA;
+      --sage: #2E6648;
+      --sage-soft: #E6F2EC;
+      --danger: #9B2C2C;
+      --danger-soft: #FDECEC;
+      --shadow: 0 2px 10px rgba(30, 36, 33, 0.05);
+      --shadow-lg: 0 8px 24px rgba(30, 36, 33, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --base-size: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141817;
+      --bg-subtle: #1B201E;
+      --surface: #202624;
+      --surface-alt: #262E2B;
+      --ink: #F1EDE4;
+      --ink-muted: #B6B1A6;
+      --border: #333C38;
+      --border-strong: #4A5651;
+      --accent: #5CC4BD;
+      --accent-hover: #7AD4CE;
+      --accent-soft: #1D3533;
+      --accent-ink: #0F1716;
+      --warm: #E58C63;
+      --warm-soft: #38251E;
+      --indigo: #94B0F0;
+      --indigo-soft: #222B40;
+      --sage: #7BC99B;
+      --sage-soft: #1D3326;
+      --danger: #F08A8A;
+      --danger-soft: #3B2020;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-text-size="large"] {
+      --base-size: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin: 0.1rem 0 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.42rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.52rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-subtle {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+    }
+
+    .btn-subtle:hover {
+      border-color: var(--accent);
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-tabs {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.08rem 0.38rem;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+
+    .nav-tab[aria-selected="true"] .tab-num {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-intro {
+      margin-bottom: 1.5rem;
+      max-width: 760px;
+    }
+
+    .section-intro h1 {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      line-height: 1.25;
+      margin: 0 0 0.45rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-intro p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Cards & Badges */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .badge-warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border-color: transparent;
+    }
+
+    .badge-indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: transparent;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: transparent;
+    }
+
+    /* Tab 1: Progress Overview & Parts */
+    .progress-banner {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.45rem;
+      gap: 0.75rem;
+    }
+
+    .progress-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .progress-count {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 11px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .next-up-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warm);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+    }
+
+    .next-up-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--warm);
+      margin: 0 0 0.25rem;
+    }
+
+    .next-up-text {
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+      font-size: 0.95rem;
+    }
+
+    .next-up-meta {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .part-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .part-card.completed {
+      border-color: var(--sage);
+    }
+
+    .part-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .part-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .part-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin: 0.2rem 0 0;
+      line-height: 1.3;
+    }
+
+    .part-question {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0;
+      padding: 0.6rem 0.8rem;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent);
+    }
+
+    .part-takeaways {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .part-takeaways li {
+      margin-bottom: 0.25rem;
+    }
+
+    .lesson-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.65rem 0 0;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .lesson-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      padding: 0.3rem 0.4rem;
+      border-radius: 6px;
+      transition: background 0.12s ease;
+    }
+
+    .lesson-item label:hover {
+      background: var(--surface-alt);
+    }
+
+    .lesson-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 0.2rem;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .lesson-item.checked .lesson-name {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .lesson-time {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      padding-left: 0.4rem;
+    }
+
+    .part-footer {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Tab 2: 6 Gears Explorer */
+    .gears-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .gear-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .gear-select-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .gear-select-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    .gear-select-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .gear-select-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .gear-select-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .gear-select-hook {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .gear-detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .gear-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .gear-detail-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin: 0;
+    }
+
+    .gear-core-def {
+      font-size: 1rem;
+      margin: 0 0 1.2rem;
+      color: var(--ink);
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--accent);
+    }
+
+    .lens-switcher {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lens-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink-muted);
+    }
+
+    .lens-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .lens-panel-body {
+      min-height: 145px;
+      margin-bottom: 1.25rem;
+    }
+
+    .lens-panel-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      margin: 0 0 0.45rem;
+      color: var(--ink);
+    }
+
+    .lens-panel-body p {
+      margin: 0 0 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .cause-chain {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+
+    .chain-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+    }
+
+    .chain-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--warm);
+      margin-bottom: 0.25rem;
+    }
+
+    .chain-text {
+      font-size: 0.86rem;
+      margin: 0;
+    }
+
+    .simulator-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+
+    .simulator-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .simulator-title {
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 0;
+    }
+
+    .sim-toggle-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .sim-toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink-muted);
+    }
+
+    .sim-toggle-btn.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .sim-toggle-btn.active {
+      color: #0F1716;
+    }
+
+    .sim-output {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Tab 3: Timeline */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-width: 72px;
+    }
+
+    .filter-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink-muted);
+      transition: all 0.12s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding-left: 1.15rem;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    .timeline-item {
+      position: relative;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      width: 100%;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.55rem;
+      top: 1.15rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2.5px solid var(--border-strong);
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    .timeline-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-item.active::before {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--warm);
+    }
+
+    .tl-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+      color: var(--ink);
+    }
+
+    .tl-teaser {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .timeline-detail-sticky {
+      position: sticky;
+      top: 5.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tl-detail-date {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--warm);
+      margin-bottom: 0.25rem;
+    }
+
+    .tl-detail-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin: 0 0 0.75rem;
+      line-height: 1.3;
+    }
+
+    .tl-detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .tl-detail-block {
+      margin-bottom: 0.95rem;
+    }
+
+    .tl-detail-block h4 {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 0 0 0.3rem;
+    }
+
+    .tl-detail-block p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .nuance-box {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--indigo);
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 0.75rem;
+    }
+
+    /* Tab 4: 5-Question Society Analyzer */
+    .analyzer-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .analyzer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .q-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .q-dim {
+      font-size: 0.8rem;
+      color: var(--warm);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .q-answer {
+      font-size: 0.9rem;
+      margin: 0.25rem 0 0;
+      color: var(--ink);
+    }
+
+    .compare-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-top: 0.35rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .compare-col-label {
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 0.2rem;
+    }
+
+    .custom-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-field {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.58rem 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .form-field textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    /* Tab 5: Flashcards & Quiz */
+    .subtab-bar {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 0.3rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 1.35rem;
+      gap: 0.3rem;
+    }
+
+    .subtab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--ink-muted);
+    }
+
+    .subtab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .flashcard-stage {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .flashcard-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .flashcard-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .flashcard-box:hover {
+      border-color: var(--accent);
+    }
+
+    .flashcard-box.flipped {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    .fc-side-tag {
+      position: absolute;
+      top: 1rem;
+      left: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .fc-part-tag {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+    }
+
+    .fc-term {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      text-align: center;
+      margin: 1rem 0 0.5rem;
+      line-height: 1.25;
+    }
+
+    .fc-hint {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      margin: 0;
+    }
+
+    .fc-back-content {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .fc-def {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .fc-extra {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent);
+    }
+
+    .fc-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    /* Quiz */
+    .quiz-stage {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .quiz-scenario {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--warm);
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-sm);
+      margin: 0.8rem 0 1.15rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      transition: all 0.14s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt.correct {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--ink);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--ink);
+    }
+
+    .quiz-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .quiz-feedback.is-correct {
+      border-left: 4px solid var(--sage);
+    }
+
+    .quiz-feedback.is-wrong {
+      border-left: 4px solid var(--warm);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .progress-banner,
+      .parts-grid,
+      .gears-layout,
+      .timeline-layout,
+      .cause-chain,
+      .compare-split {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-detail-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        padding: 0.75rem 1rem;
+      }
+      .main-container {
+        padding: 1.25rem 1rem 3rem;
+      }
+      .section-intro h1 {
+        font-size: 1.45rem;
+      }
+      .flashcard-box {
+        padding: 1.5rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-title">History &amp; Institutional Dynamics</p>
+          <p class="brand-sub">Ryan's Offline Interactive Study Notebook</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a class="btn-ghost" href="./README.md" title="Open the Start Here reading guide">Start Here Guide</a>
+        <button type="button" class="btn-ghost" id="btn-text-size" aria-label="Toggle larger reading text">Text: Normal</button>
+        <button type="button" class="btn-ghost" id="btn-theme" aria-label="Toggle dark or light reading mode">Dark Mode</button>
+      </div>
+    </div>
+    <nav class="nav-wrap" aria-label="Study Hub sections">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab" role="tab" id="tab-btn-map" aria-controls="panel-map" aria-selected="true" data-tab="map">
+          <span class="tab-num">01</span> Learning Map &amp; Progress
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-btn-gears" aria-controls="panel-gears" aria-selected="false" data-tab="gears">
+          <span class="tab-num">02</span> The 6 Gears Explorer
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-btn-timeline" aria-controls="panel-timeline" aria-selected="false" data-tab="timeline">
+          <span class="tab-num">03</span> Cross-Era Timeline
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-btn-analyzer" aria-controls="panel-analyzer" aria-selected="false" data-tab="analyzer">
+          <span class="tab-num">04</span> 5-Question Analyzer
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-btn-practice" aria-controls="panel-practice" aria-selected="false" data-tab="practice">
+          <span class="tab-num">05</span> Flashcards &amp; Quiz
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <!-- TAB 1: LEARNING MAP & PROGRESS TRACKER -->
+    <section id="panel-map" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-map">
+      <div class="section-intro">
+        <h1>Your Zero-Overwhelm Learning Map</h1>
+        <p>Read one 4-minute Mini-Lesson whenever you feel curious, then check it off below. Your progress stays saved right here on your device—no account or internet needed.</p>
+      </div>
+
+      <div class="card progress-banner">
+        <div>
+          <div class="progress-stats">
+            <h2 class="progress-title">Curriculum Progress</h2>
+            <span class="progress-count" id="progress-summary">0 / 37 lessons (0%)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+            <span class="badge badge-sage" id="parts-done-badge">0 of 8 Parts finished</span>
+            <button type="button" class="btn-ghost" id="btn-reset-progress" style="margin-left: auto;">Reset Checkboxes</button>
+          </div>
+        </div>
+        <div class="next-up-box" id="next-up-box">
+          <p class="next-up-label">Recommended Next Bite (~4 min)</p>
+          <p class="next-up-text" id="next-up-title">Part 1 · Lesson 1.1: The Rules of the Game</p>
+          <p class="next-up-meta" id="next-up-meta">Open Part 1 to discover Douglass North's rules-vs-players lens.</p>
+        </div>
+      </div>
+
+      <div class="parts-grid" id="parts-grid"></div>
+    </section>
+
+    <!-- TAB 2: THE 6 INSTITUTIONAL GEARS EXPLORER -->
+    <section id="panel-gears" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-gears">
+      <div class="section-intro">
+        <h1>The 6 Institutional Gears Explorer</h1>
+        <p>Every empire, market, school, and online community runs on the same six hidden mechanisms. Pick a gear on the left, switch between everyday analogies and history, then test the mini rule-simulator.</p>
+      </div>
+
+      <div class="gears-layout">
+        <div class="gear-selector-list" id="gear-selector-list" aria-label="Choose an institutional gear"></div>
+        <div class="gear-detail-card" id="gear-detail-card"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE CROSS-ERA TIMELINE -->
+    <section id="panel-timeline" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-timeline">
+      <div class="section-intro">
+        <h1>Cross-Era Institutional Timeline</h1>
+        <p>Trace how human rules evolved across every region of the world—from hunter-gatherer bands to AI governance. Filter by region or gear, then click any milestone for its institutional breakdown.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-row" id="region-filters" role="group" aria-label="Filter timeline by region">
+          <span class="filter-label">Region</span>
+        </div>
+        <div class="filter-row" id="gear-filters" role="group" aria-label="Filter timeline by institutional gear">
+          <span class="filter-label">Gear</span>
+        </div>
+        <div class="filter-row" style="justify-content: space-between; padding-top: 0.25rem; border-top: 1px dashed var(--border);">
+          <span class="muted" style="font-size: 0.85rem;" id="timeline-count">Showing 0 milestones</span>
+          <button type="button" class="btn-ghost" id="btn-clear-tl-filters">Clear Filters</button>
+        </div>
+      </div>
+
+      <div class="timeline-layout">
+        <div class="timeline-list" id="timeline-list"></div>
+        <aside class="timeline-detail-sticky" id="timeline-detail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- TAB 4: THE 5-QUESTION SOCIETY ANALYZER -->
+    <section id="panel-analyzer" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-analyzer">
+      <div class="section-intro">
+        <h1>The 5-Question Society Analyzer</h1>
+        <p>Inspect any civilization side-by-side through the five questions every institutional historian asks—or type in your own school, club, or game server to see how its hidden rules work.</p>
+      </div>
+
+      <div class="analyzer-toolbar">
+        <div>
+          <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 0.45rem;">Choose a Society to Inspect</div>
+          <div class="preset-pills" id="society-pills"></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+          <label for="compare-select" style="font-size: 0.84rem; font-weight: 600; color: var(--ink-muted);">Compare with:</label>
+          <select id="compare-select" style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.4rem 0.65rem; font-size: 0.86rem;">
+            <option value="">Single View (No Comparison)</option>
+          </select>
+          <button type="button" class="btn-primary" id="btn-toggle-custom">+ Analyze Your Own</button>
+        </div>
+      </div>
+
+      <div id="analyzer-view-container">
+        <div class="card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap;" id="society-header-card"></div>
+        <div class="analyzer-grid" id="analyzer-grid"></div>
+      </div>
+
+      <div id="custom-analyzer-wrap" class="custom-form hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;">
+          <div>
+            <h2 style="font-family: var(--font-serif); margin: 0 0 0.2rem; font-size: 1.3rem;">Analyze Your Own Society, School, or Game Server</h2>
+            <p class="muted" style="margin: 0; font-size: 0.88rem;">Fill in quick notes for each question, save it locally, and compare it directly against Han China, the Inca Empire, or Medieval Venice.</p>
+          </div>
+          <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+            <button type="button" class="btn-ghost" id="btn-prefill-school">Starter: My School</button>
+            <button type="button" class="btn-ghost" id="btn-prefill-game">Starter: Game Server</button>
+            <button type="button" class="btn-ghost" id="btn-cancel-custom">Back to Societies</button>
+          </div>
+        </div>
+        <form id="custom-society-form">
+          <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.85rem;">
+            <div class="form-field">
+              <label for="cs-name">Society / Group Name</label>
+              <input id="cs-name" type="text" required placeholder="e.g., Oakridge Middle School, Our Minecraft Realm, Student Robotics Club">
+            </div>
+            <div class="form-field">
+              <label for="cs-era">Setting or Era</label>
+              <input id="cs-era" type="text" placeholder="e.g., Today · 600 students">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="cs-q1">1. Who makes the rules? (Legitimacy &amp; Representation)</label>
+            <textarea id="cs-q1" required placeholder="Who writes the rules, and do regular members get a say?"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="cs-q2">2. How are resources collected, protected, and shared? (Property, Tax &amp; Markets)</label>
+            <textarea id="cs-q2" required placeholder="How are money, supplies, time, grades, or in-game resources earned and distributed?"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="cs-q3">3. How are rules enforced and rulers checked? (State Capacity &amp; Accountability)</label>
+            <textarea id="cs-q3" required placeholder="Who enforces rules, and what stops leaders or moderators from being unfair?"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="cs-q4">4. What holds strangers together? (Informal Norms, Trust &amp; Culture)</label>
+            <textarea id="cs-q4" required placeholder="What unwritten habits, reputation, or shared values make people cooperate?"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="cs-q5">5. How does the system adapt to shocks? (Resilience vs. Sclerosis)</label>
+            <textarea id="cs-q5" required placeholder="When a sudden problem or loophole pops up, how fast and fairly do the rules update?"></textarea>
+          </div>
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center;">
+            <button type="submit" class="btn-primary">Save &amp; Inspect Society</button>
+            <span class="muted" style="font-size: 0.83rem;">Saved privately in your browser's localStorage.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: FLASHCARDS & SCENARIO QUIZ -->
+    <section id="panel-practice" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-practice">
+      <div class="section-intro">
+        <h1>Flashcards &amp; Spot-the-Gear Quiz</h1>
+        <p>Active recall locks ideas into memory much faster than re-reading. Flip through 24 core concepts or test your instincts on 12 real-world and historical institutional puzzles.</p>
+      </div>
+
+      <div class="subtab-bar" role="tablist" aria-label="Practice modes">
+        <button type="button" class="subtab-btn active" id="subtab-flashcards" role="tab" aria-selected="true">Flip Flashcards (24 Terms)</button>
+        <button type="button" class="subtab-btn" id="subtab-quiz" role="tab" aria-selected="false">Scenario Quiz (12 Puzzles)</button>
+      </div>
+
+      <!-- Flashcards View -->
+      <div id="view-flashcards" class="flashcard-stage">
+        <div class="flashcard-meta">
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;" id="fc-category-pills"></div>
+          <span class="badge badge-sage" id="fc-mastered-count">0 / 24 mastered</span>
+        </div>
+
+        <div class="flashcard-box" id="flashcard-box" tabindex="0" role="button" aria-label="Flip flashcard">
+          <span class="fc-side-tag" id="fc-side-tag">FRONT · TERM</span>
+          <span class="badge badge-accent fc-part-tag" id="fc-part-tag">Part 1</span>
+          <div id="fc-front-view">
+            <h2 class="fc-term" id="fc-term">Loading...</h2>
+            <p class="fc-hint">Click card or press Space to flip for definition, analogy &amp; history</p>
+          </div>
+          <div id="fc-back-view" class="fc-back-content hidden">
+            <p class="fc-def" id="fc-def"></p>
+            <p class="fc-extra" id="fc-analogy"></p>
+            <p class="fc-extra" style="border-left-color: var(--warm);" id="fc-history"></p>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <div style="display: flex; gap: 0.45rem;">
+            <button type="button" class="btn-ghost" id="fc-prev">Previous</button>
+            <button type="button" class="btn-ghost" id="fc-flip">Flip Card</button>
+            <button type="button" class="btn-ghost" id="fc-next">Next</button>
+          </div>
+          <span class="muted" style="font-family: var(--font-mono); font-size: 0.84rem;" id="fc-position">Card 1 of 24</span>
+          <div style="display: flex; gap: 0.45rem;">
+            <button type="button" class="btn-subtle" id="fc-toggle-master">Mark Mastered</button>
+            <button type="button" class="btn-ghost" id="fc-shuffle">Shuffle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario Quiz View -->
+      <div id="view-quiz" class="quiz-stage hidden">
+        <div class="quiz-card" id="quiz-active-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem;">
+            <span class="badge badge-indigo" id="quiz-progress-label">Question 1 of 12</span>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <span class="badge badge-sage" id="quiz-score-label">Score: 0</span>
+              <span class="badge" id="quiz-best-label">Best: —</span>
+            </div>
+          </div>
+          <div class="progress-track" style="height: 7px; margin-bottom: 1rem;">
+            <div class="progress-fill" id="quiz-bar-fill"></div>
+          </div>
+          <h2 style="font-family: var(--font-serif); font-size: 1.22rem; margin: 0;" id="quiz-prompt"></h2>
+          <div class="quiz-scenario" id="quiz-scenario"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+          <div style="margin-top: 1.1rem; display: flex; justify-content: flex-end; gap: 0.6rem;">
+            <button type="button" class="btn-primary hidden" id="quiz-next-btn">Next Puzzle</button>
+          </div>
+        </div>
+
+        <div class="quiz-card hidden" id="quiz-summary-box" style="text-align: center; padding: 2rem 1.5rem;">
+          <span class="badge badge-accent" style="margin-bottom: 0.6rem;">Quiz Complete</span>
+          <h2 style="font-family: var(--font-serif); font-size: 1.7rem; margin: 0 0 0.4rem;" id="quiz-final-score"></h2>
+          <p class="muted" style="max-width: 540px; margin: 0 auto 1.25rem;" id="quiz-final-msg"></p>
+          <div id="quiz-review-list" style="text-align: left; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem;"></div>
+          <button type="button" class="btn-primary" id="quiz-restart-btn">Play Again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------
+         SAFE LOCAL STORAGE HELPERS
+      ------------------------------------------------------------- */
+      const STORAGE_KEYS = {
+        progress: "ryan_inst_progress_v1",
+        theme: "ryan_inst_theme_v1",
+        textSize: "ryan_inst_textsize_v1",
+        mastered: "ryan_inst_mastered_v1",
+        customSocieties: "ryan_inst_custom_societies_v1",
+        bestQuiz: "ryan_inst_best_quiz_v1"
+      };
+
+      function safeGet(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage restrictions gracefully
+        }
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* -------------------------------------------------------------
+         CURRICULUM DATA: 8 PARTS (MATCHING FILES 01-08)
+      ------------------------------------------------------------- */
+      const PARTS = [
+        {
+          id: "part1",
+          num: "Part 1",
+          title: "The Toolkit: What Institutions Are & The 6 Gears",
+          file: "./01_foundations_and_toolkit.md",
+          time: "~18 min",
+          question: "Why do invisible rules decide whether human groups cooperate or fall apart?",
+          takeaways: [
+            "Institutions are the 'rules of the game' (laws + unwritten norms); organizations are the players.",
+            "Elinor Ostrom proved communities can govern shared resources without a king or privatization.",
+            "Six core gears explain institutional stability, innovation, lock-in, and decay."
+          ],
+          lessons: [
+            { id: "1.1", title: "Lesson 1.1: The Rules of the Game (North)", time: "4 min" },
+            { id: "1.2", title: "Lesson 1.2: Collective Action, Free Riders & Ostrom", time: "4 min" },
+            { id: "1.3", title: "Lesson 1.3: The 6 Core Gears of Institutional Dynamics", time: "5 min" },
+            { id: "1.4", title: "Lesson 1.4: How Institutions Change & The 5 Questions", time: "4 min" }
+          ]
+        },
+        {
+          id: "part2",
+          num: "Part 2",
+          title: "From Bands to Ancient States & The Axial Age",
+          file: "./02_ancient_states_and_early_institutions.md",
+          time: "~22 min",
+          question: "How did humans scale from 150-person bands to vast ancient kingdoms?",
+          takeaways: [
+            "Early states grew where countable, storable cereal grains made taxation possible.",
+            "Writing began largely as tax accounting and property ledgers—not poetry.",
+            "Axial Age philosophies created 'portable trust software' for trade among strangers."
+          ],
+          lessons: [
+            { id: "2.1", title: "Lesson 2.1: Before Kings — Hunter-Gatherer Norms", time: "4 min" },
+            { id: "2.2", title: "Lesson 2.2: Agriculture (~10,000 BCE) & The Grain Trap", time: "4 min" },
+            { id: "2.3", title: "Lesson 2.3: First States & Writing Invented for Taxes", time: "5 min" },
+            { id: "2.4", title: "Lesson 2.4: Law, Legitimacy & Mandate of Heaven", time: "4 min" },
+            { id: "2.5", title: "Lesson 2.5: The Axial Age — Portable Trust Software", time: "5 min" }
+          ]
+        },
+        {
+          id: "part3",
+          num: "Part 3",
+          title: "Classical Empires, Bureaucracy & Citizens",
+          file: "./03_classical_empires_and_governance.md",
+          time: "~22 min",
+          question: "How do you govern millions of people across thousands of miles without telephones?",
+          takeaways: [
+            "Persia, Rome, Han China, and Mauryan India invented distinct fixes for the principal-agent problem.",
+            "The Roman Republic cracked when army loyalty shifted from the state to rival generals.",
+            "China's bureaucratic template enabled re-unification, while post-Roman Europe stayed fragmented."
+          ],
+          lessons: [
+            { id: "3.1", title: "Lesson 3.1: Scaling Empires — Persia's Satrapies & Roads", time: "4 min" },
+            { id: "3.2", title: "Lesson 3.2: Citizens & Broken Republics — Athens & Rome", time: "5 min" },
+            { id: "3.3", title: "Lesson 3.3: Meritocratic Statecraft — Qin & Han China", time: "4 min" },
+            { id: "3.4", title: "Lesson 3.4: South Asian Governance & Shrenis Guilds", time: "4 min" },
+            { id: "3.5", title: "Lesson 3.5: Collapse & The Great Political Divergence", time: "5 min" }
+          ]
+        },
+        {
+          id: "part4",
+          num: "Part 4",
+          title: "Faith, Guilds, Trade Networks & Medieval Institutions",
+          file: "./04_medieval_networks_and_feudalism.md",
+          time: "~23 min",
+          question: "When central empires broke down, how did medieval societies keep order and long-distance trade alive?",
+          takeaways: [
+            "Islamic waqf trusts, hawala credit, Song paper money, and Mongol passports slashed trade friction.",
+            "The Inca governed millions with mit'a labor and quipu cords—without money or alphabetic writing.",
+            "The 1347–1351 Black Death split Western and Eastern Europe down opposite institutional paths."
+          ],
+          lessons: [
+            { id: "4.1", title: "Lesson 4.1: Feudalism, Guilds & Chartered Towns", time: "4 min" },
+            { id: "4.2", title: "Lesson 4.2: Islamic Golden Age — Sharia, Waqf & Hawala", time: "5 min" },
+            { id: "4.3", title: "Lesson 4.3: Song China, Mongol Pax & The Black Death", time: "5 min" },
+            { id: "4.4", title: "Lesson 4.4: Mali, Great Zimbabwe, Aztecs & The Inca", time: "5 min" },
+            { id: "4.5", title: "Lesson 4.5: Trust Without Police — Maghribi vs. Genoa", time: "4 min" }
+          ]
+        },
+        {
+          id: "part5",
+          num: "Part 5",
+          title: "Early Modern States, Empires & Revolutions",
+          file: "./05_early_modern_states_and_revolutions.md",
+          time: "~24 min",
+          question: "How did printing presses, gunpowder wars, and revolutions invent the modern nation-state?",
+          takeaways: [
+            "Tying a monarch's hands (like England after 1688) created credible commitment and cheap public debt.",
+            "Colonial extractive blueprints left deep path-dependent scars across the Americas, Africa, and Asia.",
+            "Industrialization came from a blend of coal, wages, patents, science, and global trade—not one magic trait."
+          ],
+          lessons: [
+            { id: "5.1", title: "Lesson 5.1: Printing Press, Westphalia & Open Science", time: "5 min" },
+            { id: "5.2", title: "Lesson 5.2: War Made the State & 1688 Credible Commitment", time: "5 min" },
+            { id: "5.3", title: "Lesson 5.3: Colonialism & Institutional Path Dependence", time: "5 min" },
+            { id: "5.4", title: "Lesson 5.4: The Great Divergence — Balanced Explanations", time: "4 min" },
+            { id: "5.5", title: "Lesson 5.5: Age of Revolutions (US, France, Haiti & Beyond)", time: "5 min" }
+          ]
+        },
+        {
+          id: "part6",
+          num: "Part 6",
+          title: "The Modern World & Global Order",
+          file: "./06_modern_era_and_global_order.md",
+          time: "~23 min",
+          question: "How did humanity tame industrial capitalism, rebuild after 1945, and protect democracy?",
+          takeaways: [
+            "Modern economies rely on co-evolving rules: central banks, schools, unions, and antitrust laws.",
+            "Resource windfalls can weaken accountability, whereas East Asian developmental states built capacity.",
+            "Democracies depend as much on unwritten norms (toleration & forbearance) as on written constitutions."
+          ],
+          lessons: [
+            { id: "6.1", title: "Lesson 6.1: Taming Industrial Capitalism", time: "4 min" },
+            { id: "6.2", title: "Lesson 6.2: 20th-Century Collapse & Hayek's Knowledge Problem", time: "5 min" },
+            { id: "6.3", title: "Lesson 6.3: Decolonization, Resource Curses & East Asia", time: "5 min" },
+            { id: "6.4", title: "Lesson 6.4: Post-1945 Global Rules — UN, Bretton Woods & EU", time: "5 min" },
+            { id: "6.5", title: "Lesson 6.5: Why Democracies Endure or Backslide", time: "4 min" }
+          ]
+        },
+        {
+          id: "part7",
+          num: "Part 7",
+          title: "Today, Tomorrow & The Grand Synthesis",
+          file: "./07_contemporary_dynamics_and_grand_synthesis.md",
+          time: "~18 min",
+          question: "How do institutional gears operate in the age of algorithms, climate commons, and AI?",
+          takeaways: [
+            "Digital platforms act as private rule-makers whose algorithms shape public incentives.",
+            "The 1987 Montreal Protocol shows global commons problems can be solved with smart incentives.",
+            "The 5-Question Lens lets you analyze any society—ancient, modern, or brand-new."
+          ],
+          lessons: [
+            { id: "7.1", title: "Lesson 7.1: Digital Platforms, Algorithms & AI Governance", time: "4 min" },
+            { id: "7.2", title: "Lesson 7.2: 21st-Century Global Commons & Montreal Protocol", time: "4 min" },
+            { id: "7.3", title: "Lesson 7.3: The 5-Question Grand Unified Lens", time: "5 min" },
+            { id: "7.4", title: "Lesson 7.4: 10 Big Historical Myths Debunked & Next Reads", time: "5 min" }
+          ]
+        },
+        {
+          id: "part8",
+          num: "Part 8",
+          title: "Master Glossary, Timeline & Mastery Challenge",
+          file: "./08_master_glossary_timeline_and_quizzes.md",
+          time: "~20 min",
+          question: "Can you connect all 6 Gears and 5 Questions into rapid historical detective instincts?",
+          takeaways: [
+            "40+ key institutional terms and thinkers with plain-English definitions and analogies.",
+            "A single cross-era world timeline spanning 300,000 BCE to the 2020s.",
+            "18 tiered scenario puzzles to test your institutional reasoning."
+          ],
+          lessons: [
+            { id: "8.1", title: "Section 1: A–Z Institutional Dynamics Master Glossary", time: "5 min" },
+            { id: "8.2", title: "Section 2: Grand Cross-Era Institutional Timeline", time: "5 min" },
+            { id: "8.3", title: "Section 3: The 6 Gears Cross-Era Cheat Sheet", time: "4 min" },
+            { id: "8.4", title: "Section 4: 18-Question Mastery Challenge Arena", time: "6 min" }
+          ]
+        }
+      ];
+
+      /* -------------------------------------------------------------
+         DATA: THE 6 INSTITUTIONAL GEARS
+      ------------------------------------------------------------- */
+      const GEARS = [
+        {
+          id: "incentives",
+          num: "Gear 01",
+          name: "Incentives",
+          thinker: "Douglass North",
+          hook: "Rules reshape rewards and costs, steering millions without direct orders.",
+          definition: "People respond to what a system rewards, ignores, or punishes. Change the payoff structure of a rule, and human behavior shifts—sometimes in ways the rule-makers never expected.",
+          analogyTitle: "The Group Project Grading Rule",
+          analogyBody: "If a teacher gives every member of a 4-person group the exact same grade without checking who worked, the rule accidentally rewards free riders—some teammates coast while one student does everything. Add peer accountability and clear individual milestones, and suddenly everyone has a reason to pitch in.",
+          historyTitle: "Patents & Open Science in Early Modern Europe",
+          historyBody: "Before patent laws and scientific societies like the Royal Society (1660), inventors often guarded breakthroughs as lifelong family secrets so rivals could not copy them. By offering temporary legal protection in exchange for publishing how an invention worked, states flipped the incentive from secrecy to open, cumulative innovation.",
+          chain: {
+            cause: "Inventors feared rivals would steal breakthroughs immediately",
+            rule: "Patent law grants temporary rights in exchange for public blueprints",
+            outcome: "Knowledge spreads faster and sparks waves of follow-on inventions"
+          },
+          breaksTitle: "Perverse Incentives (The 'Cobra Effect')",
+          breaksBody: "A rule breaks when it rewards the wrong metric. If a teacher pays extra credit per page written, students pad essays with fluff instead of clear ideas. Good institutional designers always ask: 'How might a clever person game this rule?'",
+          simQuestion: "Test the rule in a school library:",
+          simA: { label: "Rule A: No Return Tracking", text: "Students borrow popular books and rarely bring them back on time. Shelves empty out—classic free-rider failure." },
+          simB: { label: "Rule B: Clear Checkouts & Reminders", text: "Simple checkout logs and a 1-book limit until overdue items return keep 95% of books circulating fairly." }
+        },
+        {
+          id: "path",
+          num: "Gear 02",
+          name: "Path Dependence & Lock-In",
+          thinker: "Paul David & Douglass North",
+          hook: "Early choices build habits and infrastructure that stay locked in for centuries.",
+          definition: "History is not a blank whiteboard. Once a society invests heavily in a standard, border, or political habit, switching becomes expensive—even when a newer option is objectively better.",
+          analogyTitle: "Why Your Keyboard Says QWERTY",
+          analogyBody: "The QWERTY keyboard was arranged in the 1870s so mechanical typewriter hammers would not jam. Even though modern glass touchscreens have zero metal hammers, billions of people have muscle memory for QWERTY, so the old design stays locked in.",
+          historyTitle: "Why China Re-Unified While Europe Stayed Divided",
+          historyBody: "After Han China fell (220 CE), a shared written script and bureaucratic civil service template made re-unification attractive to later dynasties like the Sui and Tang. After Western Rome collapsed (476 CE), geography and local feudal lords locked Europe into competing states—fueling constant warfare, yet also giving thinkers and merchants alternative courts to flee to.",
+          chain: {
+            cause: "Early institutional template (shared script/exams vs. fractured kingdoms)",
+            rule: "Elites invest skills and loyalties into the existing system",
+            outcome: "Centuries of self-reinforcing unity in East Asia vs. multi-state rivalry in Europe"
+          },
+          breaksTitle: "How Lock-In Turns Dangerous",
+          breaksBody: "Lock-in freezes bad blueprints alongside good ones. Arbitrary colonial borders drawn with rulers in the 1800s and extractive plantation systems stayed hard to unwind long after independence because elite fortunes and infrastructure were built around them. Breaking lock-in usually takes a major shock or deliberate coalition reform.",
+          simQuestion: "Test path dependence in a growing town:",
+          simA: { label: "Early Choice: Narrow Winding Cart Lanes", text: "Buildings rise tightly along old trails. Centuries later, traffic jams persist because widening roads means tearing down historic blocks." },
+          simB: { label: "Early Choice: Wide Grid & Rail Reserve", text: "Early planners reserve broad corridors. Centuries later, buses, bike lanes, and transit fit smoothly without massive demolition." }
+        },
+        {
+          id: "junctures",
+          num: "Gear 03",
+          name: "Critical Junctures",
+          thinker: "Acemoglu & Robinson",
+          hook: "Rare crisis moments crack open rigid systems and send societies down different roads.",
+          definition: "Most of the time, institutions change slowly. A critical juncture is a sudden shock—a plague, revolution, war, or tech leap—that weakens old power structures and turns small institutional differences into giant long-term splits.",
+          analogyTitle: "The Snow-Day Policy Pivot",
+          analogyBody: "For decades, every school assumed classes had to happen in one building. When a sudden storm or emergency hits, one school builds flexible online check-ins and keeps them for future snow days, while another doubles down on strict makeup Saturdays. One shock splits two similar schools onto different tracks.",
+          historyTitle: "The Black Death Split (1347–1351)",
+          historyBody: "When the Black Death killed roughly a third to half of Europe's population, surviving farm workers suddenly became scarce. In Western Europe, where towns offered escape and peasants were more organized, serfs bargained for wages and freedom. In Eastern Europe, stronger landlord coalitions coordinated to tighten control—creating a 'Second Serfdom' that lasted for centuries.",
+          chain: {
+            cause: "Massive plague shock creates sudden labor scarcity across Europe",
+            rule: "Small prior balance-of-power differences determine who wins the bargaining",
+            outcome: "Freer wage labor in the West vs. stricter serfdom in the East"
+          },
+          breaksTitle: "Why Junctures Are Unpredictable",
+          breaksBody: "A crisis does NOT guarantee progress. Critical junctures open a doorway, not a staircase: the same economic depression helped build democratic social safety nets in some countries while helping authoritarian movements seize power in others (like interwar Germany).",
+          simQuestion: "Test a critical juncture on a multiplayer server:",
+          simA: { label: "Post-Crash Path A: Council Reform", text: "After a server griefing crisis, players draft transparent moderator rules and open appeal logs—trust rebounds stronger than before." },
+          simB: { label: "Post-Crash Path B: Emergency Lockdown", text: "One admin grabs permanent unchecked ban power 'temporarily.' Honest players leave and the community shrinks." }
+        },
+        {
+          id: "inclusive",
+          num: "Gear 04",
+          name: "Inclusive vs. Extractive Institutions",
+          thinker: "Acemoglu, Johnson & Robinson",
+          hook: "Broad opportunity sustains innovation; narrow extraction eventually hits a ceiling.",
+          definition: "Inclusive institutions spread political voice, protect everyday people's property, and reward new ideas. Extractive institutions concentrate power in a narrow group that pulls wealth from everyone else and fears disruptive change.",
+          analogyTitle: "Open Science Fair vs. Rigged Club",
+          analogyBody: "In an open school science fair, any student can enter, keep credit for their invention, and win based on fair judging—so hundreds of cool ideas appear. If only the club president's friends can win and they take credit for others' projects, talented kids stop trying.",
+          historyTitle: "Venice's Commenda Boom vs. The Serrata Lockout",
+          historyBody: "Medieval Venice soared by letting ordinary young sailors raise capital through commenda contracts—if a voyage succeeded, both investor and captain got rich, creating new wealthy families. Later, after 1297 (the Serrata), established noble families closed off council seats and restricted trade licenses to protect their status, turning an inclusive engine more extractive and slowing Venice's edge.",
+          chain: {
+            cause: "Open contracts let outsiders join trade and earn fair rewards",
+            rule: "Later elite closure blocks newcomers to protect old fortunes",
+            outcome: "Early dynamism gives way to narrower elites and slower adaptation"
+          },
+          breaksTitle: "Why Extractive Systems Still Exist",
+          breaksBody: "Extractive states CAN grow rapidly for a while by forcing resources into giant projects (like Soviet heavy industry or colonial silver mines). They break down over the long run because elites block 'creative destruction'—new inventions that might upset their power—and citizens lack motivation to innovate.",
+          simQuestion: "Test how an economy rewards new inventors:",
+          simA: { label: "Inclusive Rules", text: "Anyone can start a workshop, secure a patent, and rely on fair courts. Productivity rises as fresh talent enters every generation." },
+          simB: { label: "Extractive Rules", text: "Only royal favorites receive trade monopolies, and officials can seize profitable shops. Talent shifts from inventing to flattering insiders." }
+        },
+        {
+          id: "principal",
+          num: "Gear 05",
+          name: "Principal-Agent Problem & Accountability",
+          thinker: "Agency Theory & Historical Statecraft",
+          hook: "When a boss delegates power to a helper, the helper may chase their own agenda.",
+          definition: "Whenever a 'principal' (like voters or an emperor) hires an 'agent' (like a governor, general, or moderator) who has more local information, the agent can secretly serve themselves unless monitoring and checks align their interests.",
+          analogyTitle: "Hall Monitors Without Oversight",
+          analogyBody: "Suppose the principal asks a student monitor to keep hallways safe. If nobody checks the monitor, they might let their best friends run wild while writing up rivals. Rotating shifts, clear written rules, and student appeals keep the agent loyal to the real mission.",
+          historyTitle: "Persia's 'King's Eyes' vs. Rome's Rogue Generals",
+          historyBody: "Achaemenid Persia ruled millions without telephones by splitting military and tax powers inside each satrapy and sending surprise royal inspectors ('the King's Eyes'). By contrast, late Republican Rome let generals recruit and pay their own veterans after the Marian reforms—making soldiers loyal to Caesar or Sulla instead of the Senate.",
+          chain: {
+            cause: "Empire stretches thousands of miles faster than messages can travel",
+            rule: "Split provincial powers + independent surprise audits (Persia)",
+            outcome: "Governors stay checked instead of turning into rival warlords"
+          },
+          breaksTitle: "Who Watches the Watchers?",
+          breaksBody: "Accountability fails when the inspector can be bribed, or when one branch swallows the others. Modern constitutional democracies tackle this with both vertical accountability (elections) and horizontal accountability (independent courts, free press, and legislative oversight).",
+          simQuestion: "Test accountability in a giant empire:",
+          simA: { label: "Single Unchecked Governor", text: "One official controls both tax collection and the local army. Within a decade, tax money disappears and rebellion brews." },
+          simB: { label: "Split Roles + Independent Auditor", text: "Separate civilian tax officers, local military commanders, and rotating auditors make secret embezzlement far harder." }
+        },
+        {
+          id: "decay",
+          num: "Gear 06",
+          name: "Institutional Decay, Sclerosis & Cycles",
+          thinker: "Mancur Olson, Ibn Khaldun & Peter Turchin",
+          hook: "Even brilliant institutions clog up over time as insiders protect their privileges.",
+          definition: "During long calm stretches, organized insider groups pile up special exemptions and loopholes ('institutional sclerosis'), while shared social solidarity ('asabiyyah') and unwritten norms quietly erode.",
+          analogyTitle: "The Overstuffed Club Rulebook",
+          analogyBody: "A new robotics club starts nimble and welcoming. Five years later, senior cliques have added 40 picky bylaws protecting their favorite lab benches and blocking freshmen from using tools. The club looks impressive on paper, yet when a new competition format arrives, it cannot adapt.",
+          historyTitle: "Ibn Khaldun's Asabiyyah & Late Imperial Sclerosis",
+          historyBody: "In the 1370s, North African scholar Ibn Khaldun observed that frontier dynasties rose through intense group solidarity (asabiyyah), then grew comfortable over generations—raising taxes, hiring detached mercenaries, and losing cohesion. Centuries later, Mancur Olson showed how long-stable nations accumulate lobbying bottlenecks, while Peter Turchin linked elite overproduction (too many elites fighting for too few top posts) to political instability.",
+          chain: {
+            cause: "Generations of stability let insiders build protective loopholes",
+            rule: "Rules prioritize defending existing privileges over solving new problems",
+            outcome: "Brittle system stalls or fractures when an external shock strikes"
+          },
+          breaksTitle: "How Societies Fight Decay",
+          breaksBody: "Decay is NOT fate. Institutions stay healthy when they include built-in renewal valves: sunset clauses on old rules, open entry for newcomers, free criticism that exposes rot early, and leaders who practice institutional forbearance rather than exploiting every technical loophole.",
+          simQuestion: "Test how an organization ages over 30 years:",
+          simA: { label: "No Renewal Mechanism", text: "Old committees veto every update to keep their perks. Budgets bloat while everyday members lose trust." },
+          simB: { label: "Built-In Audits & Open Entry", text: "Term limits, transparent reviews, and open competition prune outdated rules before a crisis forces collapse." }
+        }
+      ];
+
+      /* -------------------------------------------------------------
+         DATA: INTERACTIVE CROSS-ERA TIMELINE (GLOBAL & BALANCED)
+      ------------------------------------------------------------- */
+      const TIMELINE_EVENTS = [
+        {
+          id: "bands",
+          date: "~300,000–10,000 BCE",
+          title: "Hunter-Gatherer Bands & Informal Norms",
+          region: "Global",
+          regions: ["Global"],
+          gears: ["Incentives", "Principal-Agent"],
+          part: "Part 2 · Lesson 2.1",
+          teaser: "Small bands kept peace without kings, police, or written laws using reputation and leveling norms.",
+          story: "For over 95% of human history, people lived in mobile bands near Dunbar's number (~150 acquaintances). Instead of written courts, communities relied on daily face-to-face reciprocity, gossip, and gentle teasing ('leveling mechanisms') to keep any one hunter from acting like a boss.",
+          engine: "Cause: Everyone knew everyone and depended on sharing unpredictable hunts -> Rule: Informal norms rewarded generosity and shamed bullies -> Outcome: High equality and low hierarchy without formal states.",
+          nuance: "Historians and anthropologists emphasize that states were NOT an automatic destiny—many human societies deliberately resisted permanent rulers for millennia."
+        },
+        {
+          id: "agriculture",
+          date: "~10,000 BCE",
+          title: "The Agricultural Revolution & The Grain Trap",
+          region: "Global",
+          regions: ["Global", "East Asia", "Americas", "Africa"],
+          gears: ["Incentives", "Path Dependence"],
+          part: "Part 2 · Lesson 2.2",
+          teaser: "Settled cereal farming created storable surpluses—and the first tax collectors.",
+          story: "Farming began independently in the Fertile Crescent, China's river valleys, Mesoamerica, the Andes, and Africa. Fixed fields and granaries created valuable surpluses that needed protection from raids, spurring permanent property rules and hierarchies.",
+          engine: "Cause: Cereal grains (wheat, barley, rice) ripened together above ground -> Rule: Easy to measure, store, and tax -> Outcome: Early tax-collecting elites emerged around grain valleys, while underground root crops resisted state capture.",
+          nuance: "Political scientist James C. Scott argues early farming was often harder work and less healthy than foraging; people did not instantly leap from seeds to kingdoms."
+        },
+        {
+          id: "first-states",
+          date: "~3200–1046 BCE",
+          title: "First States, Writing for Taxes & Mandate of Heaven",
+          region: "Global",
+          regions: ["Global", "South Asia", "East Asia", "Americas", "Africa"],
+          gears: ["Principal-Agent", "Inclusive vs. Extractive"],
+          part: "Part 2 · Lessons 2.3–2.4",
+          teaser: "Early writing began as tax ledgers across Mesopotamia, Egypt, Indus, Shang/Zhou China, and Caral-Supe.",
+          story: "From Sumerian cuneiform barley receipts and Hammurabi's laws to Egypt's Ma'at, Harappa's standardized city drains, and Caral-Supe in Peru, early states solved irrigation and accounting puzzles. In China (~1046 BCE), the Zhou Dynasty introduced the Mandate of Heaven: rulers kept legitimacy only while governing justly.",
+          engine: "Cause: Growing cities outstripped human memory for grain taxes and labor -> Rule: Standardized writing, weights, and conditional legitimacy ideals -> Outcome: Durable early states—though most practiced 'rule BY law' rather than checking kings equally.",
+          nuance: "The Indus Valley (Harappa) built stunning urban grids and standardized weights with no obvious royal palaces, reminding us early states did not all look identical."
+        },
+        {
+          id: "axial-age",
+          date: "~800–200 BCE",
+          title: "The Axial Age: 'Portable Trust Software'",
+          region: "Global",
+          regions: ["Global", "East Asia", "South Asia", "Europe"],
+          gears: ["Incentives"],
+          part: "Part 2 · Lesson 2.5",
+          teaser: "Confucianism, Buddhism, Greek philosophy, Dharma, and monotheism created shared ethics across regions.",
+          story: "Across China, India, the Mediterranean, and the Near East, thinkers developed universal moral codes that applied to strangers—not just one tiny local tribe or city god. Merchants and travelers could now recognize shared honesty rules hundreds of miles from home.",
+          engine: "Cause: Expanding trade and multi-ethnic kingdoms brought strangers face to face -> Rule: Shared ethical systems internalized honesty and duty -> Outcome: Lower transaction costs and wider cooperation across vast regions.",
+          nuance: "Scholars debate whether the Axial Age was one synchronized shift or several parallel local responses to urbanization, coinage, and warfare."
+        },
+        {
+          id: "persia",
+          date: "550–330 BCE",
+          title: "Achaemenid Persia: Satrapies & 'The King's Eyes'",
+          region: "Global",
+          regions: ["Global", "South Asia"],
+          gears: ["Principal-Agent", "Incentives"],
+          part: "Part 3 · Lesson 3.1",
+          teaser: "How Persia governed a multi-ethnic super-empire without telephones or instant travel.",
+          story: "Stretching from Egypt to the Indus River, Persian rulers let local peoples keep their religions and customs while building the Royal Road courier network. Crucially, they split civil tax authority from local garrisons and sent independent inspectors known as 'the King's Eyes.'",
+          engine: "Cause: Distance gave provincial governors room to rebel or skim taxes -> Rule: Split provincial powers + surprise royal audits + low-cost religious tolerance -> Outcome: Two centuries of stable imperial administration.",
+          nuance: "Local autonomy lowered revolt costs, proving early empires did not survive on brute force alone."
+        },
+        {
+          id: "athens-rome",
+          date: "508–27 BCE",
+          title: "Athenian Democracy & The Roman Republic",
+          region: "Europe",
+          regions: ["Europe"],
+          gears: ["Inclusive vs. Extractive", "Institutional Decay"],
+          part: "Part 3 · Lesson 3.2",
+          teaser: "Citizen assemblies, checks and balances—and how informal norm erosion undid a republic.",
+          story: "Athens used citizen assemblies and lottery selection (sortition) for many offices (though excluding women and enslaved people). Rome built a mixed constitution balancing consuls, Senate, and Tribunes—yet soaring land inequality and private armies loyal to generals rather than the Republic shattered its unwritten norms.",
+          engine: "Cause: Conquests flooded Rome with wealth and displaced small citizen-farmers -> Rule: Marian army reforms tied veterans' pensions to their generals -> Outcome: Civil wars ended the Republic even before the formal title of Emperor appeared.",
+          nuance: "Rome's Western Empire later fell (476 CE) not from one unlucky battle, but from decades of shrinking tax bases, currency debasement, and overstretched frontiers."
+        },
+        {
+          id: "qin-han",
+          date: "221 BCE–220 CE",
+          title: "Qin Standardization & Han Civil Service Roots",
+          region: "East Asia",
+          regions: ["East Asia"],
+          gears: ["Path Dependence", "Principal-Agent"],
+          part: "Part 3 · Lesson 3.3",
+          teaser: "Standardized axles, script, and early meritocratic exams gave China deep institutional continuity.",
+          story: "The harsh Legalist Qin Dynasty unified weights, coins, script, and axle widths in a burst of standardization. The longer-lived Han Dynasty blended Legalist administrative muscle with Confucian ethics and early merit exams for officials—laying foundations for the later keju examination system.",
+          engine: "Cause: Aristocratic warlords constantly fractured kingdoms -> Rule: Recruit trained bureaucrats loyal to the state rather than hereditary dukes -> Outcome: An enduring bureaucratic template China returned to across two millennia.",
+          nuance: "Even merit exams favored wealthier families who could afford years of tutoring, yet they opened far wider social mobility than pure hereditary nobility."
+        },
+        {
+          id: "maurya-gupta",
+          date: "322 BCE–550 CE",
+          title: "Mauryan Statecraft & Gupta Shrenis Guilds",
+          region: "South Asia",
+          regions: ["South Asia"],
+          gears: ["Incentives", "Principal-Agent"],
+          part: "Part 3 · Lesson 3.4",
+          teaser: "Kautilya's Arthashastra, Ashoka's Dhamma edicts, and powerful self-governing merchant guilds.",
+          story: "South Asia combined sharp statecraft (Kautilya's Arthashastra advising rulers on audits, espionage, and public welfare) with Ashoka's stone Dhamma edicts promoting ethical tolerance. Alongside kings, artisan and merchant guilds called shrenis acted like self-governing banks, courts, and quality regulators.",
+          engine: "Cause: Vast regional diversity across the Indian subcontinent -> Rule: Layer central imperial ideals over autonomous local shrenis guilds -> Outcome: Flourishing Indian Ocean trade and resilient commercial trust.",
+          nuance: "Shrenis often survived even when royal dynasties changed—showing how non-state economic institutions can outlast empires."
+        },
+        {
+          id: "feudal-charters",
+          date: "~800–1300 CE",
+          title: "Feudal Protection, Chartered Towns & Universities",
+          region: "Europe",
+          regions: ["Europe", "East Asia"],
+          gears: ["Path Dependence", "Principal-Agent"],
+          part: "Part 4 · Lesson 4.1",
+          teaser: "Decentralized feudal contracts in Europe and Japan—and how European fragmentation birthed self-governing towns.",
+          story: "When central authority weakened in medieval Europe and Kamakura Japan, local lords traded land and protection for military loyalty from knights or samurai. In politically divided Europe, rivalry between kings, nobles, and the Church accidentally created room for chartered merchant towns, early parliaments, and self-governing universities.",
+          engine: "Cause: Weak central states could not police distant villages -> Rule: Decentralized lord-vassal contracts + competing jurisdictions -> Outcome: Local order returned, while Europe's fragmented map sparked institutional experimentation.",
+          nuance: "Feudalism was never one neat pyramid everywhere—contracts varied wildly by valley, and medieval society was far more inventive than the old 'Dark Ages' stereotype."
+        },
+        {
+          id: "islamic-golden",
+          date: "~750–1380 CE",
+          title: "Islamic Golden Age: Waqf, Hawala & Ibn Khaldun",
+          region: "Islamic World",
+          regions: ["Islamic World", "Africa"],
+          gears: ["Incentives", "Institutional Decay"],
+          part: "Part 4 · Lesson 4.2",
+          teaser: "Charitable trusts, paperless credit networks, Qadi courts, and the first theory of institutional cycles.",
+          story: "Across Baghdad, Cairo, and Cordoba, Sharia legal frameworks and Qadi judges gave merchants predictable contracts. Waqf endowments funded hospitals, libraries, and madrasas permanently, while hawala and suftaja let travelers move money safely without hauling heavy gold coins. In the 1370s, North African scholar Ibn Khaldun mapped how social solidarity (asabiyyah) rises and decays.",
+          engine: "Cause: Long-distance caravan and sea trade faced banditry and currency risks -> Rule: Portable legal reputation + hawala credit notes + charitable waqf trusts -> Outcome: One of the most connected commercial and scientific networks in the medieval world.",
+          nuance: "Historians note waqf trusts brilliantly protected public services from royal seizure, though their fixed founding rules could become rigid centuries later."
+        },
+        {
+          id: "song-mongol",
+          date: "960–1368 CE",
+          title: "Song Paper Money & The Mongol Yam Network",
+          region: "East Asia",
+          regions: ["East Asia", "Global", "Islamic World"],
+          gears: ["Incentives", "Path Dependence"],
+          part: "Part 4 · Lesson 4.3",
+          teaser: "Song China pioneered jiaozi paper currency and full keju exams; the Mongols wired Eurasia with relay posts.",
+          story: "Song China (960–1279) saw booming cities, movable type, fully matured keju civil service exams, and the world's first government-issued paper money (jiaozi). Later, the Mongol Empire connected China, Persia, and Eastern Europe through the Yam horse-relay postal system and metal Paiza safe-conduct passports.",
+          engine: "Cause: Heavy bronze coins and dangerous Silk Road borders drove up trade costs -> Rule: Paper currency + empire-wide protected relay stations -> Outcome: Plunging trans-Eurasian transaction costs and fast idea exchange.",
+          nuance: "Faster trade routes also carried microbes—setting the stage for the 14th-century plague shock."
+        },
+        {
+          id: "mali-timbuktu",
+          date: "1235–1591 CE",
+          title: "Mali, Songhai & Timbuktu's Legal Scholarship",
+          region: "Africa",
+          regions: ["Africa", "Islamic World"],
+          gears: ["Incentives", "Inclusive vs. Extractive"],
+          part: "Part 4 · Lesson 4.4",
+          teaser: "Trans-Saharan trade norms, Sankore scholars, and Great Zimbabwe's Indian Ocean hub.",
+          story: "West Africa's Mali and Songhai empires linked goldfields with Mediterranean salt and book markets through trusted caravan networks and standardized weights. Timbuktu's Sankore scholarly community trained jurists and preserved hundreds of thousands of manuscripts, while Great Zimbabwe anchored southern Africa's gold trade.",
+          engine: "Cause: High-value gold-for-salt trade across the harsh Sahara required ironclad trust -> Rule: Shared Islamic commercial law, local merchant lineages, and protected market towns -> Outcome: Centuries of trans-Saharan prosperity and scholarly exchange.",
+          nuance: "African kingdoms were central institutional innovators in global trade—not isolated regions waiting for outside contact."
+        },
+        {
+          id: "medieval-merchants",
+          date: "~1050–1450 CE",
+          title: "Trust Without Police: Maghribi vs. Genoa & Venice",
+          region: "Europe",
+          regions: ["Europe", "Islamic World", "Africa"],
+          gears: ["Principal-Agent", "Inclusive vs. Extractive"],
+          part: "Part 4 · Lesson 4.5",
+          teaser: "Informal reputation coalitions vs. formal courts, Venetian commenda contracts, and Hanseatic guilds.",
+          story: "Economist Avner Greif compared two clever solutions to cheating agents overseas: Maghribi Jewish merchants across Egypt and North Africa shared information in a tight informal coalition (cheat one member, lose everyone's business), while Genoese traders invested in formal courts and written contracts. Venice's commenda partnerships let young sailors pool investor capital.",
+          engine: "Cause: Ship captains sailed far beyond an investor's sight -> Rule: Coalition reputation (Maghribi) or formal courts + shared-risk contracts (Genoa/Venice) -> Outcome: Both sparked booming trade, while formal courts scaled more easily to total strangers.",
+          nuance: "Neither approach was universally 'superior'—informal networks were cheap and fast inside communities, while formal courts cost more upfront but scaled wider."
+        },
+        {
+          id: "black-death",
+          date: "1347–1351 CE",
+          title: "The Black Death Critical Juncture",
+          region: "Europe",
+          regions: ["Europe", "Global"],
+          gears: ["Critical Junctures", "Path Dependence"],
+          part: "Part 4 · Lesson 4.3",
+          teaser: "The same devastating shock ended serfdom in Western Europe while hardening serfdom in the East.",
+          story: "Killing roughly one-third to one-half of Europe's people, the plague made surviving farm workers urgently valuable. In Western Europe, rival towns and weaker manor grips let peasants negotiate wages and freedom. In Eastern Europe, better-organized nobles coordinated to lock peasants onto estates in a 'Second Serfdom.'",
+          engine: "Cause: Catastrophic population collapse shifts bargaining power -> Rule: Small pre-existing institutional differences dictate who wins -> Outcome: Centuries of diverging economic freedom between Western and Eastern Europe.",
+          nuance: "Textbook proof that identical external shocks produce opposite outcomes depending on existing local institutions."
+        },
+        {
+          id: "inca",
+          date: "1438–1533 CE",
+          title: "The Inca Empire: Mit'a Labor & Quipu Cords",
+          region: "Americas",
+          regions: ["Americas"],
+          gears: ["Principal-Agent", "Incentives"],
+          part: "Part 4 · Lesson 4.4",
+          teaser: "An institutional masterpiece managing millions across the Andes with NO money and NO alphabetic writing.",
+          story: "Stretching 2,500 miles along the Andes, the Inca state collected taxes as rotational public service (mit'a) instead of coins—building roads, terraces, and emergency food storehouses (qullqas) across mountain altitudes ('vertical archipelagos'). Accountants tracked censuses and grain supplies using intricate knotted cords called quipu.",
+          engine: "Cause: Extreme mountain microclimates risked localized crop failure -> Rule: Rotational mit'a labor + quipu accounting + central food redistribution -> Outcome: Remarkable famine insurance and engineering across rugged terrain.",
+          nuance: "Later Spanish conquerors hijacked the mit'a name to force brutal silver-mining labor at Potosi—turning a reciprocal welfare-and-tax institution into an extractive nightmare."
+        },
+        {
+          id: "printing-westphalia",
+          date: "c. 1450–1648 CE",
+          title: "Printing Press, Open Science & Peace of Westphalia",
+          region: "Europe",
+          regions: ["Europe"],
+          gears: ["Critical Junctures", "Incentives"],
+          part: "Part 5 · Lesson 5.1",
+          teaser: "Movable-type printing shattered information monopolies; 1648 defined sovereign nation-states.",
+          story: "Building on earlier Chinese and Korean printing traditions, Gutenberg's European press collapsed book-copying costs—fueling both scientific networks and fierce religious wars. Exhausted after the Thirty Years' War, European powers signed the 1648 Peace of Westphalia, recognizing sovereign states with control over their own borders.",
+          engine: "Cause: Cheap printing spreads competing ideas faster than censors can burn them -> Rule: Sovereign state borders (1648) + peer-reviewed scientific societies -> Outcome: Modern international diplomacy and cumulative open science.",
+          nuance: "Korea invented metal movable type earlier (1200s–1300s), showing why alphabet size, market demand, and local politics all shape how fast a technology transforms institutions."
+        },
+        {
+          id: "colonialism",
+          date: "1500s–1700s",
+          title: "Colonial Extraction & Joint-Stock Empires",
+          region: "Americas",
+          regions: ["Americas", "Africa", "South Asia", "Europe", "Global"],
+          gears: ["Inclusive vs. Extractive", "Path Dependence"],
+          part: "Part 5 · Lesson 5.3",
+          teaser: "Corporate empires (VOC, EIC), plantation slavery, encomienda, and long-lasting institutional scars.",
+          story: "European states chartered armed joint-stock corporations like the Dutch VOC and British East India Company alongside brutal colonial systems: Spanish encomienda and colonial mita mines in the Americas, and the trans-Atlantic slave trade fueling Caribbean and American plantations.",
+          engine: "Cause: Imperial powers sought rapid mineral and crop extraction with few European settlers -> Rule: Coercive labor systems and monopoly charters -> Outcome: Immense wealth transferred to Europe alongside deeply unequal post-colonial institutions.",
+          nuance: "Acemoglu, Johnson & Robinson call this the 'Reversal of Fortune' (formerly wealthier regions got harsher extractive rules), though historians also debate the roles of geography, disease, and trade."
+        },
+        {
+          id: "glorious-1688",
+          date: "1688–1694 CE",
+          title: "1688 Glorious Revolution & Credible Commitment",
+          region: "Europe",
+          regions: ["Europe"],
+          gears: ["Principal-Agent", "Inclusive vs. Extractive"],
+          part: "Part 5 · Lesson 5.2",
+          teaser: "Tying the king's hands via Parliament and the Bank of England (1694) unlocked cheap public credit.",
+          story: "Charles Tilly famously wrote that 'war made the state.' Expensive gunpowder wars forced monarchs to borrow heavily—but absolute kings kept defaulting on debts. After England's 1688 Glorious Revolution gave Parliament control over taxes and the 1694 Bank of England institutionalized public debt, lenders trusted repayment and lent at far lower interest rates.",
+          engine: "Cause: Rulers who can break promises at will face sky-high interest rates -> Rule: Constitutional checks tie the monarch's hands ('credible commitment') -> Outcome: Stronger fiscal capacity than wealthier absolute monarchies.",
+          nuance: "Britain's post-1688 system was still restricted to wealthy male property owners—more inclusive than absolutism, yet still far from full democracy."
+        },
+        {
+          id: "revolutions",
+          date: "1775–1825 CE",
+          title: "Age of Revolutions: U.S., France & Haiti",
+          region: "Americas",
+          regions: ["Americas", "Europe"],
+          gears: ["Critical Junctures", "Inclusive vs. Extractive"],
+          part: "Part 5 · Lesson 5.5",
+          teaser: "Written constitutions, citizenship, and Haiti's historic triumph against colonial slavery.",
+          story: "Atlantic revolutions turned subjects into citizens under written constitutions, separated powers, and standardized law (like the Napoleonic Code). Crucially, the Haitian Revolution (1791–1804) became the world's first successful revolution by enslaved people, creating an independent republic—though punished for decades by foreign debt demands and isolation.",
+          engine: "Cause: Fiscal crisis + Enlightenment rights ideas collide with hereditary privilege and slavery -> Rule: Written constitutions and legal equality reshape legitimacy -> Outcome: The modern constitutional nation-state spreads globally, though struggles over inclusion continue.",
+          nuance: "Early constitutions declared universal rights while often leaving out women, Indigenous peoples, and enslaved populations—making expansion of inclusion a multi-century battle."
+        },
+        {
+          id: "industrialization",
+          date: "c. 1760–1900 CE",
+          title: "Industrialization & The Great Divergence",
+          region: "Europe",
+          regions: ["Europe", "East Asia", "South Asia", "Islamic World", "Global"],
+          gears: ["Incentives", "Path Dependence"],
+          part: "Part 5 · Lesson 5.4 & Part 6 · Lesson 6.1",
+          teaser: "Why factory power took off first in Britain—and how societies invented new rules to tame it.",
+          story: "Steam engines, factories, and railroads transformed human productivity. Historians avoid simplistic one-cause myths: Britain combined accessible coal, high wages (making labor-saving machines profitable), secure patents, scientific culture, and global imperial markets. Soon, societies built public schools, labor unions, antitrust laws, and central banks to tame industrial volatility.",
+          engine: "Cause: High wages + cheap coal + patent incentives + global trade links -> Rule: Industrial markets co-evolve with safety nets, unions, and regulation -> Outcome: Unprecedented living-standard gains alongside fierce early inequality and global power shifts.",
+          nuance: "Until ~1800, parts of Qing China, Mughal India, and the Ottoman Empire matched Europe in prosperity; the Great Divergence was a late, multi-factor shift, not ancient destiny."
+        },
+        {
+          id: "bretton-woods",
+          date: "1944–1957 CE",
+          title: "Post-1945 Global Order: Bretton Woods, UN & EU",
+          region: "Global",
+          regions: ["Global", "Europe"],
+          gears: ["Critical Junctures", "Principal-Agent"],
+          part: "Part 6 · Lesson 6.4",
+          teaser: "After depression and two world wars, leaders designed institutions to make war between rivals unthinkable.",
+          story: "Remembering how the rigid Gold Standard worsened the Great Depression and how broken norms fueled totalitarianism, leaders built the 1944 Bretton Woods financial system (IMF, World Bank), the UN, GATT/WTO, and Europe's Coal & Steel Community (forerunner of the EU)—pooling sovereignty so France and Germany depended on peace.",
+          engine: "Cause: Catastrophic global depression and World War II -> Rule: Permanent international forums, trade rules, and pooled European sovereignty -> Outcome: Decades of Western European peace and global trade growth—still limited by the lack of a world police force.",
+          nuance: "International rules face the 'anarchy problem': powerful nations follow them most reliably when cooperation also aligns with their own long-term interests."
+        },
+        {
+          id: "decolonization-east-asia",
+          date: "1945–1990s CE",
+          title: "Decolonization, Resource Curses & Developmental States",
+          region: "East Asia",
+          regions: ["East Asia", "Africa", "South Asia", "Global"],
+          gears: ["Path Dependence", "Inclusive vs. Extractive"],
+          part: "Part 6 · Lesson 6.3",
+          teaser: "Why some post-1945 nations got trapped by oil windfalls while East Asian economies surged.",
+          story: "As dozens of Asian and African nations won independence, many inherited arbitrary borders and extractive export pipelines. Countries dependent on oil or mineral windfalls often suffered the 'Resource Curse' (leaders did not need citizen taxes, weakening accountability). Meanwhile, Japan, South Korea, Taiwan, and Singapore paired land reform, mass education, and disciplined export targets to industrialize rapidly.",
+          engine: "Cause: Different starting endowments and colonial legacies -> Rule: Tax-funded accountability + education/export discipline vs. unearned resource rents -> Outcome: Dramatic divergence in state capacity and broad prosperity.",
+          nuance: "Several East Asian developmental states began under authoritarian governments before transitioning to democracy once educated middle classes demanded voice."
+        },
+        {
+          id: "montreal-protocol",
+          date: "1987 CE",
+          title: "The Montreal Protocol: Saving the Ozone Layer",
+          region: "Global",
+          regions: ["Global"],
+          gears: ["Incentives", "Critical Junctures"],
+          part: "Part 7 · Lesson 7.2",
+          teaser: "Proof that nations CAN solve a global commons problem when incentives and fairness align.",
+          story: "When scientists discovered CFC chemicals were tearing a hole in Earth's protective ozone layer, nearly every nation signed the 1987 Montreal Protocol. Smart institutional design—clear phase-out timelines, affordable chemical substitutes, trade penalties for non-joiners, and a Multilateral Fund helping poorer nations switch—made compliance practical.",
+          engine: "Cause: Shared atmospheric crisis threatened every nation -> Rule: Phased targets + transition funding + clear verification (Ostrom-style design) -> Outcome: Over 98% of ozone-depleting chemicals phased out and the ozone layer is healing.",
+          nuance: "Climate change is harder than CFCs because fossil fuels power the entire global economy, requiring polycentric action from cities, companies, and nations together."
+        },
+        {
+          id: "digital-ai",
+          date: "2000s–2020s",
+          title: "Digital Platforms, Algorithms & The AI Era",
+          region: "Global",
+          regions: ["Global"],
+          gears: ["Incentives", "Principal-Agent", "Institutional Decay"],
+          part: "Part 7 · Lesson 7.1",
+          teaser: "Private platforms act like mini-states, algorithms steer attention, and AI creates a pacing problem.",
+          story: "Billions of people now spend hours inside private digital arenas—social networks, app stores, and game platforms—governed by Terms of Service and recommendation algorithms designed to maximize engagement. Meanwhile, blockchains showed that even 'code as law' still needs human governance during hacks, and rapid AI advances outpace slow traditional lawmaking.",
+          engine: "Cause: Digital scale outgrows 20th-century regulations ('pacing problem') -> Rule: Platform algorithms optimize clicks unless safety and transparency rules align them -> Outcome: Today's defining institutional challenge: keeping digital tools accountable to human trust.",
+          nuance: "Ryan's generation will help write the 21st-century rules for AI safety, data rights, and online public spaces—using the exact same 6 Gears historians see in ancient Rome and 1688 Britain."
+        }
+      ];
+
+      /* -------------------------------------------------------------
+         DATA: 5-QUESTION SOCIETY ANALYZER PRESETS
+      ------------------------------------------------------------- */
+      const FIVE_QUESTIONS = [
+        { key: "q1", num: "Question 01", title: "Who makes the rules?", dim: "Legitimacy & Representation" },
+        { key: "q2", num: "Question 02", title: "How are resources collected, protected, and shared?", dim: "Property, Tax & Markets" },
+        { key: "q3", num: "Question 03", title: "How are rules enforced and rulers checked?", dim: "State Capacity & Accountability" },
+        { key: "q4", num: "Question 04", title: "What holds strangers together?", dim: "Informal Norms, Trust & Culture" },
+        { key: "q5", num: "Question 05", title: "How does the system adapt to shocks?", dim: "Resilience vs. Sclerosis" }
+      ];
+
+      const PRESET_SOCIETIES = [
+        {
+          id: "han",
+          name: "Han China",
+          era: "202 BCE–220 CE · East Asia",
+          summary: "An early bureaucratic superpower blending Legalist efficiency with Confucian ethics.",
+          q1: "The Emperor held supreme authority under the Mandate of Heaven, advised by trained scholar-officials selected through recommendations and early merit exams.",
+          q2: "Land taxes on peasant farmers, state monopolies on salt and iron, standardized bronze coins, and Silk Road trade tariffs funded the empire.",
+          q3: "A centralized county bureaucracy and roving inspectors monitored local officials; the Mandate of Heaven morally warned that corrupt dynasties could lose the right to rule.",
+          q4: "Shared written Chinese characters, Confucian family and civic duties, and common weights and measures linked distant provinces.",
+          q5: "Very resilient structurally—even when dynasties fell to elite land-grabbing or frontier wars, the bureaucratic blueprint allowed later dynasties to re-unify."
+        },
+        {
+          id: "rome",
+          name: "Roman Republic",
+          era: "509–27 BCE · Mediterranean",
+          summary: "A power-sharing republic with famous checks and balances that broke under imperial overstretch.",
+          q1: "Mixed constitution: two elected Consuls (who could veto each other), an aristocratic Senate, and citizen Assemblies plus Tribunes defending plebeian rights.",
+          q2: "Early taxes fell on land and conquered provinces; vast war plunder and enslaved labor enriched senators while squeezing small Italian family farms.",
+          q3: "Short 1-year terms, mutual vetoes, written Twelve Tables laws, and unwritten respect for constitutional limits (mos maiorum)—until private armies broke those checks.",
+          q4: "Roman citizenship pride, shared civic rituals, legal contracts, and paved roads bound allies across Italy and the Mediterranean.",
+          q5: "Adapted brilliantly to foreign wars like Hannibal's invasion, yet failed to adapt domestically to extreme inequality and professional armies loyal to generals."
+        },
+        {
+          id: "inca",
+          name: "Inca Empire",
+          era: "1438–1533 CE · Andes, South America",
+          summary: "A giant alpine redistributive empire functioning without coins or alphabetic writing.",
+          q1: "The Sapa Inca ruled from Cusco through a tight hierarchy of decimal officials (overseeing groups of 10 to 10,000 households) and local allied chiefs (kurakas).",
+          q2: "No market money: households paid taxes in rotational labor (mit'a) on farms, roads, and bridges; the state stored surplus food in giant qullqa granaries for redistribution.",
+          q3: "Quipu knotted-cord accountants tracked every village's labor and grain; swift chasqui relay runners carried orders along 25,000 miles of stone mountain roads.",
+          q4: "Reciprocal duty (ayni) inside local ayllu kinship communities, shared festivals, and state-funded famine relief earned loyalty across diverse valleys.",
+          q5: "Remarkably resilient to mountain droughts and earthquakes thanks to altitude-diverse food stores, yet vulnerable to sudden succession civil war and unfamiliar Eurasian diseases."
+        },
+        {
+          id: "venice",
+          name: "Medieval Venice",
+          era: "1100–1450 CE · Adriatic / Mediterranean",
+          summary: "A maritime merchant republic whose open contracts sparked a trade boom—until insiders closed the door.",
+          q1: "An elected Doge checked by the Great Council and complex multi-round lottery/voting rules designed to prevent any single family from becoming king.",
+          q2: "Trade tariffs, state-run Arsenal shipyards, public bonds, and innovative commenda contracts letting investors fund talented young captains.",
+          q3: "Independent commercial courts, strict anti-corruption audits of the Doge, and a powerful navy protecting sea lanes.",
+          q4: "Civic pride in 'La Serenissima,' merchant reputation across Mediterranean ports, and shared maritime law.",
+          q5: "Highly innovative in its rising era, but after the 1297 Serrata locked council membership to hereditary nobles, the city grew more rigid and struggled when Atlantic routes surged."
+        },
+        {
+          id: "britain1688",
+          name: "Post-1688 Britain",
+          era: "1688–1800 CE · Europe / Global",
+          summary: "A constitutional monarchy whose credible commitment lowered borrowing costs and backed patent-driven industry.",
+          q1: "Power shared between the Monarch and an elected Parliament (still restricted to wealthier property-owning men, not yet full democracy).",
+          q2: "Parliament-approved taxes, secure property rights, patents for inventors, the 1694 Bank of England, and—on the darker side—imperial and slave-trade profits.",
+          q3: "The 1689 Bill of Rights barred monarchs from taxing or suspending laws alone, backed by increasingly independent courts and a lively print press.",
+          q4: "Common law precedent, coffeehouse debate culture, scientific societies (Royal Society), and commercial trust in public bonds.",
+          q5: "High fiscal and technological adaptability during wars and early industrialization, though slowly forced by protests and reformers to expand voting and labor rights."
+        },
+        {
+          id: "internet",
+          name: "Modern Global Internet",
+          era: "2000s–Present · Global Digital Space",
+          summary: "A hybrid of open technical protocols and giant private platforms acting as everyday rule-makers.",
+          q1: "Split governance: open engineering groups set base standards (like TCP/IP), national governments pass privacy laws, and private tech companies write platform Terms of Service.",
+          q2: "Free services funded largely by attention-driven digital advertising, app store commissions, cloud subscriptions, and creator marketplaces.",
+          q3: "Automated content-moderation bots, human trust-and-safety teams, and national antitrust or privacy regulators—often struggling with scale and transparency.",
+          q4: "Shared netiquette, user ratings and reviews, open-source contributor norms, and niche community moderators.",
+          q5: "Lightning-fast software innovation, yet faces a tough 'pacing problem' as algorithmic polarization, scams, and AI evolve faster than public rules."
+        }
+      ];
+
+      /* -------------------------------------------------------------
+         DATA: 24 FLASHCARDS
+      ------------------------------------------------------------- */
+      const FLASHCARDS = [
+        {
+          id: "fc1", cat: "Foundations & Gears", part: "Part 1",
+          term: "Institutions (Formal vs. Informal)",
+          def: "The human-made 'rules of the game'—both written formal rules (laws, constitutions) and unwritten informal rules (customs, norms, trust).",
+          analogy: "Analogy: In basketball, the official rulebook is formal; passing to an open teammate and not hogging the ball is informal.",
+          history: "History: Economist Douglass North distinguished institutions (the rules) from organizations like teams, guilds, or states (the players)."
+        },
+        {
+          id: "fc2", cat: "Foundations & Gears", part: "Part 1",
+          term: "Transaction Costs",
+          def: "All the hidden time, effort, risk, and hassle required to make a deal, verify honesty, and enforce an agreement.",
+          analogy: "Analogy: Buying lunch from a trusted friend takes 5 seconds; trading rare cards with a total stranger online requires escrow, photos, and shipping insurance.",
+          history: "History: Standardized coins, Axial Age ethics, and Mongol postal stations all boomed trade by slashing transaction costs."
+        },
+        {
+          id: "fc3", cat: "Foundations & Gears", part: "Part 1",
+          term: "Collective Action Problem & Free Riders",
+          def: "When everyone benefits from a shared goal, yet each individual is tempted to let others do the hard work while still enjoying the reward.",
+          analogy: "Analogy: One teammate skips cleaning up the science lab table hoping the rest of the group will handle it.",
+          history: "History: Maintaining irrigation canals, funding national defense, and curbing global emissions all require solving free-rider incentives."
+        },
+        {
+          id: "fc4", cat: "Foundations & Gears", part: "Part 1",
+          term: "Polycentric Governance (Elinor Ostrom)",
+          def: "Managing shared resources through overlapping local, regional, and global rule-makers—showing communities can govern commons without a single boss.",
+          analogy: "Analogy: A shared neighborhood park stays clean through family norms, a youth sports league schedule, and city park maintenance working together.",
+          history: "History: Nobel laureate Elinor Ostrom studied Swiss alpine pastures and Japanese village forests that thrived sustainably for centuries."
+        },
+        {
+          id: "fc5", cat: "Foundations & Gears", part: "Part 1",
+          term: "Incentives",
+          def: "The rewards and costs built into a rule that nudge how people behave, often more powerfully than speeches or slogans.",
+          analogy: "Analogy: Offering bonus points for peer-reviewed edits produces cleaner essays than simply asking students to 'try harder.'",
+          history: "History: Patent laws flipped early modern inventors' incentives from hiding secrets to publishing blueprints."
+        },
+        {
+          id: "fc6", cat: "Foundations & Gears", part: "Part 1",
+          term: "Path Dependence & Lock-In",
+          def: "How early historical choices create habits, tools, and investments that become costly to reverse later.",
+          analogy: "Analogy: Millions still type on QWERTY keyboards designed in the 1870s to prevent mechanical typewriter jams.",
+          history: "History: Railway track gauges, post-colonial borders, and China's recurring bureaucratic unification all reflect path dependence."
+        },
+        {
+          id: "fc7", cat: "Foundations & Gears", part: "Part 1",
+          term: "Critical Juncture",
+          def: "A rare major shock or turning point that cracks open locked-in institutions and steers similar societies onto different long-term paths.",
+          analogy: "Analogy: A sudden snowstorm forces two identical schools to pick totally different permanent remote-learning policies.",
+          history: "History: The 1347–1351 Black Death weakened serfdom in Western Europe while triggering a stricter 'Second Serfdom' in Eastern Europe."
+        },
+        {
+          id: "fc8", cat: "Foundations & Gears", part: "Part 1",
+          term: "Inclusive vs. Extractive Institutions",
+          def: "Inclusive rules share voice, property protection, and opportunity widely; extractive rules funnel wealth and power to a narrow elite.",
+          analogy: "Analogy: An open tournament anyone can enter vs. a private club where only founders' relatives can compete.",
+          history: "History: Acemoglu & Robinson contrast inclusive constitutional evolution with extractive colonial plantations and monopolies."
+        },
+        {
+          id: "fc9", cat: "Foundations & Gears", part: "Part 1",
+          term: "Principal-Agent Problem",
+          def: "The risk that a hired helper ('agent') acts in their own interest rather than the interest of the person who empowered them ('principal').",
+          analogy: "Analogy: A hall monitor who lets friends break rules when the teacher isn't watching.",
+          history: "History: Persian kings solved distant governor disloyalty by splitting provincial powers and sending 'King's Eyes' inspectors."
+        },
+        {
+          id: "fc10", cat: "Foundations & Gears", part: "Part 1",
+          term: "Institutional Sclerosis",
+          def: "The gradual clogging of a society's rules when entrenched insider groups build privileges and block helpful reforms.",
+          analogy: "Analogy: A club rulebook buried under 50 old exceptions written to protect senior members' favorite seats.",
+          history: "History: Economist Mancur Olson argued long-stable countries accumulate special-interest bottlenecks that slow adaptation."
+        },
+        {
+          id: "fc11", cat: "Ancient & Classical", part: "Part 2",
+          term: "The Grain Trap (James C. Scott)",
+          def: "The insight that early states formed around above-ground cereal crops (wheat, barley, rice) because they were visible, countable, and easy to tax.",
+          analogy: "Analogy: It's easy for a teacher to count labeled stacks of notebooks on a desk, but hard to audit notes scattered in pockets.",
+          history: "History: Mesopotamia, Egypt, and early Yellow River China all grew around grain river valleys—while root-crop regions resisted early taxation."
+        },
+        {
+          id: "fc12", cat: "Ancient & Classical", part: "Part 2",
+          term: "Mandate of Heaven",
+          def: "The ancient Zhou Chinese political principle that a ruler's right to govern is conditional on justice, stability, and caring for the people.",
+          analogy: "Analogy: A team captain keeps the armband only while leading fairly—not permanently just because they won it once.",
+          history: "History: Introduced around 1046 BCE, it acted as an ideological accountability valve explaining why corrupt dynasties could rightfully fall."
+        },
+        {
+          id: "fc13", cat: "Ancient & Classical", part: "Part 2",
+          term: "Rule of Law vs. Rule by Law",
+          def: "Rule OF law means even the ruler must obey the law; rule BY law means the ruler uses laws as a tool to control others while staying above them.",
+          analogy: "Analogy: A referee who also gets penalized for breaking court rules (Rule of Law) vs. a boss who enforces rules only on employees (Rule by Law).",
+          history: "History: Hammurabi's Code brought written predictability (mostly rule by law with unequal classes), while constitutional checks slowly built rule of law."
+        },
+        {
+          id: "fc14", cat: "Ancient & Classical", part: "Part 3",
+          term: "Keju (Imperial Civil Service Exams)",
+          def: "China's merit-based written examination system for selecting government officials based on scholarly mastery rather than purely noble birth.",
+          analogy: "Analogy: Picking club officers through a fair public skill challenge instead of inheriting the seat from your older sibling.",
+          history: "History: Rooted in Han Dynasty exams and matured under the Tang and Song, the keju anchored Chinese governance for over a millennium."
+        },
+        {
+          id: "fc15", cat: "Ancient & Classical", part: "Part 3",
+          term: "Shrenis",
+          def: "Powerful self-governing guilds of merchants and artisans in ancient and classical South Asia that set standards, lent money, and resolved disputes.",
+          analogy: "Analogy: A student makerspace association that sets safety standards, shares tools, and mediates member disputes without waiting for the principal.",
+          history: "History: Flourishing across Mauryan and Gupta India, shrenis sustained Indian Ocean commerce even across changing royal dynasties."
+        },
+        {
+          id: "fc16", cat: "Medieval & Global", part: "Part 4",
+          term: "Waqf",
+          def: "A permanent charitable trust in the Islamic world whose assets funded public goods like hospitals, schools, fountains, and libraries.",
+          analogy: "Analogy: Locking a scholarship fund in a legal vault so no future school administrator can spend it on something else.",
+          history: "History: Waqf endowments built vast civic infrastructure across Baghdad, Cairo, and Istanbul while sheltering wealth from sudden confiscation."
+        },
+        {
+          id: "fc17", cat: "Medieval & Global", part: "Part 4",
+          term: "Hawala",
+          def: "A trust-based long-distance credit network letting merchants deposit funds in one city and collect cash from an associate in another without carrying gold.",
+          analogy: "Analogy: Giving lunch money to a trusted cousin in Town A so their business partner hands you lunch in Town B.",
+          history: "History: Widely used across the Islamic world and Indian Ocean trade routes, slashing robbery risks and currency friction."
+        },
+        {
+          id: "fc18", cat: "Medieval & Global", part: "Part 4",
+          term: "Asabiyyah (Ibn Khaldun)",
+          def: "Group solidarity and shared social cohesion that helps rising communities cooperate tightly—and weakens when elites grow comfortable and divided.",
+          analogy: "Analogy: An underdog sports team plays with fierce teamwork until championship fame turns players selfish.",
+          history: "History: North African historian Ibn Khaldun (1332–1406) used asabiyyah in his Muqaddimah to explain recurring dynastic cycles."
+        },
+        {
+          id: "fc19", cat: "Medieval & Global", part: "Part 4",
+          term: "Mit'a & Quipu",
+          def: "The Inca Empire's rotational public-labor tax system (mit'a) and knotted-cord accounting records (quipu).",
+          analogy: "Analogy: A town where every family works one week a year repairing roads and bridges, tracked on color-coded knotted strings instead of spreadsheets.",
+          history: "History: Enabled the Inca to manage millions of citizens and famine storehouses across the Andes with no currency and no alphabet."
+        },
+        {
+          id: "fc20", cat: "Medieval & Global", part: "Part 4",
+          term: "Commenda",
+          def: "A medieval Mediterranean partnership contract where investors funded a voyage and a traveling captain ran it, sharing profits while limiting risk.",
+          analogy: "Analogy: You provide the lemonade stand supplies, your friend runs the booth all day, and you split the earnings according to a clear deal.",
+          history: "History: Popularized in medieval Italy (with roots across Mediterranean/Islamic qirad contracts), commendas fueled Venice's commercial surge."
+        },
+        {
+          id: "fc21", cat: "Modern & 21st Century", part: "Part 5",
+          term: "Credible Commitment",
+          def: "A believable institutional guarantee—such as constitutional limits—that a ruler cannot break promises whenever it becomes convenient.",
+          analogy: "Analogy: Lending your bike to a classmate is much easier if the school holds a clear deposit rule neither of you can secretly cancel.",
+          history: "History: After England's 1688 Glorious Revolution and the 1694 Bank of England, lenders trusted Parliament and offered much cheaper loans."
+        },
+        {
+          id: "fc22", cat: "Modern & 21st Century", part: "Part 6",
+          term: "The Knowledge Problem (Friedrich Hayek)",
+          def: "The insight that vital local information about needs, skills, and shortages is scattered across millions of people—too complex for one central office to know.",
+          analogy: "Analogy: No single school official knows every student's exact sandwich craving on Tuesday, whereas a cafeteria menu with choices adjusts quickly.",
+          history: "History: Helped explain why Soviet central planning could mobilize steel mills yet struggled to deliver responsive everyday consumer goods."
+        },
+        {
+          id: "fc23", cat: "Modern & 21st Century", part: "Part 6",
+          term: "Resource Curse",
+          def: "The paradox in which sudden oil or mineral windfalls can weaken governance because rulers no longer depend on citizen taxes and consent.",
+          analogy: "Analogy: A club president who discovers a hidden pile of cash stops listening to member dues or feedback.",
+          history: "History: Contrasts post-1945 resource-dependent states with resource-poor East Asian economies that invested heavily in education and institutions."
+        },
+        {
+          id: "fc24", cat: "Modern & 21st Century", part: "Part 6",
+          term: "Institutional Forbearance (Levitsky & Ziblatt)",
+          def: "An unwritten democratic norm where leaders deliberately avoid pushing every legal power to its extreme limit just to crush political rivals.",
+          analogy: "Analogy: Even if a board-game rulebook doesn't ban stalling for 20 minutes per turn, fair players don't exploit the loophole because it ruins the game.",
+          history: "History: Both the late Roman Republic and modern democracies show that written constitutions struggle when forbearance disappears."
+        }
+      ];
+
+      /* -------------------------------------------------------------
+         DATA: 12-QUESTION SCENARIO QUIZ ("SPOT THE INSTITUTIONAL GEAR")
+      ------------------------------------------------------------- */
+      const QUIZ_QUESTIONS = [
+        {
+          prompt: "Spot the Institutional Gear — Medieval Europe (1347–1351)",
+          scenario: "The same terrible plague sweeps across all of Europe, wiping out huge numbers of farm workers. In Western Europe, peasants use the sudden labor shortage to win wages and end serfdom. In Eastern Europe, coordinated landlords tighten control and lock peasants onto estates for centuries.",
+          options: [
+            "Critical Juncture interacting with small prior institutional differences",
+            "Purely a failure of written alphabets",
+            "The Resource Curse caused by gold mining",
+            "Hayek's Knowledge Problem in central planning"
+          ],
+          correct: 0,
+          explain: "Spot on! The Black Death is history's textbook Critical Juncture: the exact same external shock split Western and Eastern Europe down opposite tracks because of small pre-existing differences in town power and landlord organization."
+        },
+        {
+          prompt: "Spot the Institutional Gear — Ancient Persia",
+          scenario: "An emperor rules territory stretching 2,500 miles with no telephones or internet. To keep provincial governors from pocketing tax money or marching armies against the capital, the emperor puts one official in charge of taxes, a different officer in charge of troops, and sends surprise royal auditors.",
+          options: [
+            "Path Dependence & Lock-In",
+            "Solving the Principal-Agent Problem",
+            "Institutional Sclerosis",
+            "The Grain Trap"
+          ],
+          correct: 1,
+          explain: "Yes! Distant governors are 'agents' working for a far-away 'principal' (the emperor). Achaemenid Persia split local powers and sent 'King's Eyes' inspectors specifically to solve the Principal-Agent Problem."
+        },
+        {
+          prompt: "Spot the Institutional Gear — Everyday School Design",
+          scenario: "A middle school switches from individual project scores to one shared group score with zero check-ins. Within two weeks, half the students let their most organized classmate do all the slides and research.",
+          options: [
+            "Credible Commitment",
+            "Polycentric Governance",
+            "Incentives creating a Collective Action / Free-Rider Problem",
+            "Institutional Forbearance"
+          ],
+          correct: 2,
+          explain: "Exactly right! Nobody suddenly turned lazy by magic—the grading rule changed the Incentives, creating a classic Free-Rider Problem where coasting earned the same reward as hard work."
+        },
+        {
+          prompt: "Spot the Institutional Gear — Post-1688 Britain",
+          scenario: "King A has absolute power and can cancel his debts whenever he wants. King B is bound by an elected Parliament and an independent central bank that control taxes and debt repayment. When war breaks out, bankers happily lend to King B at half the interest rate they demand from King A.",
+          options: [
+            "Credible Commitment (tying a ruler's hands increases trust and state strength)",
+            "Institutional Decay weakening the state",
+            "The Resource Curse",
+            "Informal Hunter-Gatherer Leveling"
+          ],
+          correct: 0,
+          explain: "Great catch! Paradoxically, tying a ruler's hands via Parliament and the 1694 Bank of England made Britain stronger, because Credible Commitment convinced lenders they would actually be repaid."
+        },
+        {
+          prompt: "Spot the Institutional Gear — QWERTY & Railway Tracks",
+          scenario: "Engineers invent a brand-new train track width that is safer and smoother. Yet a country refuses to switch because thousands of existing bridges, tunnels, and locomotives were built for the older 19th-century width.",
+          options: [
+            "Critical Juncture",
+            "Path Dependence & Lock-In",
+            "Asabiyyah",
+            "Rule by Law"
+          ],
+          correct: 1,
+          explain: "Nailed it! Even when a better design exists, huge past investments in compatible infrastructure create Path Dependence & Lock-In."
+        },
+        {
+          prompt: "Spot the Institutional Gear — Medieval Venice (1297)",
+          scenario: "For two centuries, a trading city grows fabulously rich by letting ambitious newcomers invest in ship voyages and join the city council. Then established noble families pass a law closing council seats to newcomers and reserving key trade licenses for themselves. Over time, innovation slows.",
+          options: [
+            "A shift from Inclusive toward Extractive Institutions",
+            "Elinor Ostrom's Polycentric Governance",
+            "The Axial Age Trust Revolution",
+            "Credible Commitment"
+          ],
+          correct: 0,
+          explain: "Right on target! Venice's Serrata ('closing') shows how incumbents who get rich under Inclusive Institutions can become tempted to pull up the ladder—turning the system Extractive to protect their perks."
+        },
+        {
+          prompt: "Spot the Institutional Gear — Ancient River Valleys",
+          scenario: "Archaeologists notice that the earliest tax-collecting kingdoms arose where farmers grew wheat, barley, and rice—not in neighboring hills where families grew underground yams and cassava that stayed hidden in the soil until dinner.",
+          options: [
+            "The Principal-Agent Problem",
+            "James C. Scott's Grain Trap (taxability shapes early state formation)",
+            "Institutional Forbearance",
+            "The Montreal Protocol model"
+          ],
+          correct: 1,
+          explain: "Sharp! Countable, above-ground cereal grains ripened all at once and were easy to measure and tax—explaining why early tax-collecting states clustered around grain valleys."
+        },
+        {
+          prompt: "Spot the Institutional Gear — The Inca Empire",
+          scenario: "Without gold coins, paper money, or an alphabet, an Andean empire feeds millions across steep mountains, builds 25,000 miles of stone roads, and stocks disaster granaries using rotational labor service and knotted-string accounting.",
+          options: [
+            "Markets only work when powered by paper money",
+            "Non-Eurasian states invented distinct high-capacity institutions (Mit'a & Quipu) tailored to their environment",
+            "Only European feudalism solved medieval coordination",
+            "Central empires cannot exist without alphabetic writing"
+          ],
+          correct: 1,
+          explain: "Yes! The Inca Empire proves institutional brilliance is global—their mit'a labor tax, quipu cords, and vertical archipelago storehouses solved massive scaling puzzles without money or alphabetic scripts."
+        },
+        {
+          prompt: "Spot the Institutional Gear — Late Roman Republic",
+          scenario: "A republic's written constitution has not changed on paper. Yet rival politicians stop accepting election losses peacefully, weaponize obscure vetoes to paralyze government, and rely on armies loyal to individual generals rather than the state.",
+          options: [
+            "Institutional Decay through erosion of informal norms and forbearance",
+            "The Knowledge Problem of central planning",
+            "Elinor Ostrom's commons success",
+            "Credible Commitment strengthening democracy"
+          ],
+          correct: 0,
+          explain: "Exactly! Both the late Roman Republic and modern political scientists (like Levitsky & Ziblatt) teach a crucial lesson: written constitutions crumble when unwritten norms—like mutual toleration and forbearance—decay."
+        },
+        {
+          prompt: "Spot the Institutional Gear — Command Economies",
+          scenario: "A central government office tries to decide from one capital city exactly how many size-8 winter boots, pencils, and loaves of bread every town in a giant country needs next year. Factories hit heavy weight quotas, yet stores still run out of everyday items people actually want.",
+          options: [
+            "Friedrich Hayek's Knowledge Problem",
+            "The Black Death Critical Juncture",
+            "Maghribi Coalition Trust",
+            "The Mandate of Heaven"
+          ],
+          correct: 0,
+          explain: "Spot on! Hayek's Knowledge Problem explains why local information is too scattered and fast-changing for any single central office to calculate cleanly from the top down."
+        },
+        {
+          prompt: "Spot the Institutional Gear — Saving the Ozone Layer (1987)",
+          scenario: "To stop chemicals destroying Earth's ozone shield, nations sign a treaty with clear phase-out dates, affordable substitute chemicals, trade penalties for holdouts, and a shared fund helping lower-income nations afford the switch. Nearly every country complies.",
+          options: [
+            "Why global commons problems can never be solved without a world police force",
+            "Smart institutional design aligning incentives and fairness to solve a Global Commons dilemma",
+            "Institutional Sclerosis blocking environmental progress",
+            "Extractive colonialism"
+          ],
+          correct: 1,
+          explain: "Yes! The 1987 Montreal Protocol shows that global commons problems are hard—not impossible—when rules combine verifiable targets, practical alternatives, and fair cost-sharing."
+        },
+        {
+          prompt: "Spot the Institutional Gear — 21st-Century Social Platforms",
+          scenario: "A video app's recommendation algorithm earns more ad revenue the longer users stay glued to the screen. Even though the company's mission statement praises 'healthy dialogue,' outrage-filled videos get promoted far more often than calm explainers.",
+          options: [
+            "Incentives: algorithmic payoffs override mission-statement slogans",
+            "The Grain Trap",
+            "Medieval Feudalism",
+            "Ibn Khaldun's frontier solidarity"
+          ],
+          correct: 0,
+          explain: "Brilliant finish! Just like in ancient markets or school projects, what an institution actually rewards (engagement clicks) shapes real behavior far more than what its poster claims."
+        }
+      ];
+
+      /* -------------------------------------------------------------
+         STATE
+      ------------------------------------------------------------- */
+      let progressMap = safeGet(STORAGE_KEYS.progress, {});
+      let masteredMap = safeGet(STORAGE_KEYS.mastered, {});
+      let customSocieties = safeGet(STORAGE_KEYS.customSocieties, []);
+      let bestQuizScore = safeGet(STORAGE_KEYS.bestQuiz, null);
+
+      let activeGearId = GEARS[0].id;
+      let activeGearLens = "analogy"; // "analogy" | "history" | "breaks"
+      let activeGearSim = "A"; // "A" | "B"
+
+      let tlRegionFilter = "All";
+      let tlGearFilter = "All";
+      let activeTimelineId = TIMELINE_EVENTS[0].id;
+
+      let activeSocietyId = PRESET_SOCIETIES[0].id;
+      let compareSocietyId = "";
+
+      let fcCategory = "All";
+      let fcDeck = FLASHCARDS.slice();
+      let fcIndex = 0;
+      let fcFlipped = false;
+
+      let quizIdx = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+      let quizLog = [];
+
+      /* -------------------------------------------------------------
+         THEME & TEXT SIZE CONTROLS
+      ------------------------------------------------------------- */
+      const btnTheme = document.getElementById("btn-theme");
+      const btnTextSize = document.getElementById("btn-text-size");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          btnTheme.textContent = "Light Mode";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          btnTheme.textContent = "Dark Mode";
+        }
+      }
+
+      function applyTextSize(size) {
+        if (size === "large") {
+          document.documentElement.setAttribute("data-text-size", "large");
+          btnTextSize.textContent = "Text: Large";
+        } else {
+          document.documentElement.removeAttribute("data-text-size");
+          btnTextSize.textContent = "Text: Normal";
+        }
+      }
+
+      applyTheme(safeGet(STORAGE_KEYS.theme, "light"));
+      applyTextSize(safeGet(STORAGE_KEYS.textSize, "normal"));
+
+      btnTheme.addEventListener("click", function () {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        safeSet(STORAGE_KEYS.theme, next);
+        applyTheme(next);
+      });
+
+      btnTextSize.addEventListener("click", function () {
+        const next = document.documentElement.getAttribute("data-text-size") === "large" ? "normal" : "large";
+        safeSet(STORAGE_KEYS.textSize, next);
+        applyTextSize(next);
+      });
+
+      /* -------------------------------------------------------------
+         TOP-LEVEL TABS
+      ------------------------------------------------------------- */
+      const tabButtons = Array.prototype.slice.call(document.querySelectorAll(".nav-tab"));
+      const tabPanels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+
+      function switchTab(tabName) {
+        tabButtons.forEach(function (btn) {
+          const isMatch = btn.getAttribute("data-tab") === tabName;
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        tabPanels.forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === "panel-" + tabName);
+        });
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      /* -------------------------------------------------------------
+         TAB 1: LEARNING MAP & PROGRESS TRACKER
+      ------------------------------------------------------------- */
+      const partsGrid = document.getElementById("parts-grid");
+      const progressSummary = document.getElementById("progress-summary");
+      const progressFill = document.getElementById("progress-fill");
+      const progressBarWrap = document.getElementById("progress-bar-wrap");
+      const partsDoneBadge = document.getElementById("parts-done-badge");
+      const nextUpTitle = document.getElementById("next-up-title");
+      const nextUpMeta = document.getElementById("next-up-meta");
+      const btnResetProgress = document.getElementById("btn-reset-progress");
+
+      function renderLearningMap() {
+        let totalLessons = 0;
+        let doneLessons = 0;
+        let partsFinished = 0;
+        let firstUnchecked = null;
+
+        let html = "";
+
+        PARTS.forEach(function (part) {
+          let partDoneCount = 0;
+          part.lessons.forEach(function (lesson) {
+            totalLessons += 1;
+            const isChecked = Boolean(progressMap[lesson.id]);
+            if (isChecked) {
+              doneLessons += 1;
+              partDoneCount += 1;
+            } else if (!firstUnchecked) {
+              firstUnchecked = { part: part, lesson: lesson };
+            }
+          });
+
+          const isPartDone = partDoneCount === part.lessons.length;
+          if (isPartDone) partsFinished += 1;
+
+          html += '<article class="part-card' + (isPartDone ? " completed" : "") + '">';
+          html += '  <div class="part-header">';
+          html += '    <div>';
+          html += '      <span class="part-eyebrow">' + esc(part.num) + " · " + esc(part.time) + "</span>";
+          html += '      <h3 class="part-title">' + esc(part.title) + "</h3>";
+          html += '    </div>';
+          html += '    <span class="badge ' + (isPartDone ? "badge-sage" : "badge-accent") + '">' + partDoneCount + "/" + part.lessons.length + "</span>";
+          html += '  </div>';
+          html += '  <p class="part-question"><strong>Big Question:</strong> ' + esc(part.question) + "</p>";
+          html += '  <ul class="part-takeaways">';
+          part.takeaways.forEach(function (t) {
+            html += "<li>" + esc(t) + "</li>";
+          });
+          html += "  </ul>";
+          html += '  <ul class="lesson-list">';
+          part.lessons.forEach(function (lesson) {
+            const isChecked = Boolean(progressMap[lesson.id]);
+            html += '<li class="lesson-item' + (isChecked ? " checked" : "") + '">';
+            html += '  <label>';
+            html += '    <input type="checkbox" data-lesson-id="' + esc(lesson.id) + '"' + (isChecked ? " checked" : "") + ">";
+            html += '    <span class="lesson-name">' + esc(lesson.title) + "</span>";
+            html += '    <span class="lesson-time">' + esc(lesson.time) + "</span>";
+            html += '  </label>';
+            html += "</li>";
+          });
+          html += "  </ul>";
+          html += '  <div class="part-footer">';
+          html += '    <a class="btn-subtle" href="' + esc(part.file) + '">Open ' + esc(part.num) + " File</a>";
+          html += '    <button type="button" class="btn-ghost" data-toggle-part="' + esc(part.id) + '">' + (isPartDone ? "Uncheck Part" : "Check Whole Part") + "</button>";
+          html += "  </div>";
+          html += "</article>";
+        });
+
+        partsGrid.innerHTML = html;
+
+        const pct = totalLessons ? Math.round((doneLessons / totalLessons) * 100) : 0;
+        progressSummary.textContent = doneLessons + " / " + totalLessons + " lessons (" + pct + "%)";
+        progressFill.style.width = pct + "%";
+        progressBarWrap.setAttribute("aria-valuenow", String(pct));
+        partsDoneBadge.textContent = partsFinished + " of " + PARTS.length + " Parts finished";
+
+        if (firstUnchecked) {
+          nextUpTitle.textContent = firstUnchecked.part.num + " · " + firstUnchecked.lesson.title;
+          nextUpMeta.textContent = "Estimated reading time: ~" + firstUnchecked.lesson.time + " · File: " + firstUnchecked.part.file.replace("./", "");
+        } else {
+          nextUpTitle.textContent = "Every Mini-Lesson Completed!";
+          nextUpMeta.textContent = "Outstanding work, Ryan—try the Scenario Quiz or analyze a new society in Tab 4.";
+        }
+      }
+
+      partsGrid.addEventListener("change", function (e) {
+        const target = e.target;
+        if (target && target.matches('input[type="checkbox"][data-lesson-id]')) {
+          const id = target.getAttribute("data-lesson-id");
+          progressMap[id] = target.checked;
+          safeSet(STORAGE_KEYS.progress, progressMap);
+          renderLearningMap();
+        }
+      });
+
+      partsGrid.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-toggle-part]");
+        if (!btn) return;
+        const partId = btn.getAttribute("data-toggle-part");
+        const part = PARTS.find(function (p) { return p.id === partId; });
+        if (!part) return;
+        const allChecked = part.lessons.every(function (l) { return Boolean(progressMap[l.id]); });
+        part.lessons.forEach(function (l) {
+          progressMap[l.id] = !allChecked;
+        });
+        safeSet(STORAGE_KEYS.progress, progressMap);
+        renderLearningMap();
+      });
+
+      btnResetProgress.addEventListener("click", function () {
+        if (window.confirm("Reset all lesson checkboxes back to 0%?")) {
+          progressMap = {};
+          safeSet(STORAGE_KEYS.progress, progressMap);
+          renderLearningMap();
+        }
+      });
+
+      /* -------------------------------------------------------------
+         TAB 2: THE 6 GEARS EXPLORER
+      ------------------------------------------------------------- */
+      const gearSelectorList = document.getElementById("gear-selector-list");
+      const gearDetailCard = document.getElementById("gear-detail-card");
+
+      function renderGears() {
+        let listHtml = "";
+        GEARS.forEach(function (g) {
+          const isAct = g.id === activeGearId;
+          listHtml += '<button type="button" class="gear-select-btn' + (isAct ? " active" : "") + '" data-gear-id="' + esc(g.id) + '">';
+          listHtml += '  <span class="gear-select-num">' + esc(g.num) + "</span>";
+          listHtml += '  <span class="gear-select-name">' + esc(g.name) + "</span>";
+          listHtml += '  <span class="gear-select-hook">' + esc(g.hook) + "</span>";
+          listHtml += "</button>";
+        });
+        gearSelectorList.innerHTML = listHtml;
+
+        const gear = GEARS.find(function (g) { return g.id === activeGearId; }) || GEARS[0];
+
+        let lensHtml = "";
+        if (activeGearLens === "analogy") {
+          lensHtml += "<h3>" + esc(gear.analogyTitle) + "</h3>";
+          lensHtml += "<p>" + esc(gear.analogyBody) + "</p>";
+        } else if (activeGearLens === "history") {
+          lensHtml += "<h3>" + esc(gear.historyTitle) + "</h3>";
+          lensHtml += "<p>" + esc(gear.historyBody) + "</p>";
+          lensHtml += '<div class="cause-chain">';
+          lensHtml += '  <div class="chain-step"><div class="chain-label">1. Cause</div><p class="chain-text">' + esc(gear.chain.cause) + "</p></div>";
+          lensHtml += '  <div class="chain-step"><div class="chain-label">2. Rule</div><p class="chain-text">' + esc(gear.chain.rule) + "</p></div>";
+          lensHtml += '  <div class="chain-step"><div class="chain-label">3. Outcome</div><p class="chain-text">' + esc(gear.chain.outcome) + "</p></div>";
+          lensHtml += "</div>";
+        } else {
+          lensHtml += "<h3>" + esc(gear.breaksTitle) + "</h3>";
+          lensHtml += "<p>" + esc(gear.breaksBody) + "</p>";
+        }
+
+        const simText = activeGearSim === "A" ? gear.simA.text : gear.simB.text;
+
+        let detailHtml = "";
+        detailHtml += '<div class="gear-detail-head">';
+        detailHtml += "  <div>";
+        detailHtml += '    <span class="badge badge-accent" style="margin-bottom: 0.4rem;">' + esc(gear.num) + "</span>";
+        detailHtml += "    <h2>" + esc(gear.name) + "</h2>";
+        detailHtml += "  </div>";
+        detailHtml += '  <span class="badge">Key Thinker: ' + esc(gear.thinker) + "</span>";
+        detailHtml += "</div>";
+        detailHtml += '<p class="gear-core-def">' + esc(gear.definition) + "</p>";
+        detailHtml += '<div class="lens-switcher" role="tablist" aria-label="Gear perspective switcher">';
+        detailHtml += '  <button type="button" class="lens-btn' + (activeGearLens === "analogy" ? " active" : "") + '" data-lens="analogy">Everyday School / Game Analogy</button>';
+        detailHtml += '  <button type="button" class="lens-btn' + (activeGearLens === "history" ? " active" : "") + '" data-lens="history">Real Historical Case</button>';
+        detailHtml += '  <button type="button" class="lens-btn' + (activeGearLens === "breaks" ? " active" : "") + '" data-lens="breaks">What Breaks It</button>';
+        detailHtml += "</div>";
+        detailHtml += '<div class="lens-panel-body">' + lensHtml + "</div>";
+        detailHtml += '<div class="simulator-box">';
+        detailHtml += '  <div class="simulator-head">';
+        detailHtml += '    <p class="simulator-title">Mini Rule Simulator · ' + esc(gear.simQuestion) + "</p>";
+        detailHtml += '    <div class="sim-toggle-group">';
+        detailHtml += '      <button type="button" class="sim-toggle-btn' + (activeGearSim === "A" ? " active" : "") + '" data-sim="A">' + esc(gear.simA.label) + "</button>";
+        detailHtml += '      <button type="button" class="sim-toggle-btn' + (activeGearSim === "B" ? " active" : "") + '" data-sim="B">' + esc(gear.simB.label) + "</button>";
+        detailHtml += "    </div>";
+        detailHtml += "  </div>";
+        detailHtml += '  <p class="sim-output"><strong>Result:</strong> ' + esc(simText) + "</p>";
+        detailHtml += "</div>";
+
+        gearDetailCard.innerHTML = detailHtml;
+      }
+
+      gearSelectorList.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-gear-id]");
+        if (!btn) return;
+        activeGearId = btn.getAttribute("data-gear-id");
+        activeGearSim = "A";
+        renderGears();
+      });
+
+      gearDetailCard.addEventListener("click", function (e) {
+        const lensBtn = e.target.closest("[data-lens]");
+        if (lensBtn) {
+          activeGearLens = lensBtn.getAttribute("data-lens");
+          renderGears();
+          return;
+        }
+        const simBtn = e.target.closest("[data-sim]");
+        if (simBtn) {
+          activeGearSim = simBtn.getAttribute("data-sim");
+          renderGears();
+        }
+      });
+
+      /* -------------------------------------------------------------
+         TAB 3: INTERACTIVE CROSS-ERA TIMELINE
+      ------------------------------------------------------------- */
+      const REGIONS = ["All", "Global", "East Asia", "South Asia", "Islamic World", "Europe", "Africa", "Americas"];
+      const GEAR_TAGS = ["All", "Incentives", "Path Dependence", "Critical Junctures", "Inclusive vs. Extractive", "Principal-Agent", "Institutional Decay"];
+
+      const regionFiltersEl = document.getElementById("region-filters");
+      const gearFiltersEl = document.getElementById("gear-filters");
+      const timelineListEl = document.getElementById("timeline-list");
+      const timelineDetailEl = document.getElementById("timeline-detail");
+      const timelineCountEl = document.getElementById("timeline-count");
+      const btnClearTl = document.getElementById("btn-clear-tl-filters");
+
+      function renderTimelineFilters() {
+        let rHtml = '<span class="filter-label">Region</span>';
+        REGIONS.forEach(function (reg) {
+          rHtml += '<button type="button" class="filter-pill' + (tlRegionFilter === reg ? " active" : "") + '" data-region="' + esc(reg) + '">' + esc(reg === "All" ? "All Regions" : reg) + "</button>";
+        });
+        regionFiltersEl.innerHTML = rHtml;
+
+        let gHtml = '<span class="filter-label">Gear</span>';
+        GEAR_TAGS.forEach(function (gt) {
+          gHtml += '<button type="button" class="filter-pill' + (tlGearFilter === gt ? " active" : "") + '" data-tl-gear="' + esc(gt) + '">' + esc(gt === "All" ? "All Gears" : gt) + "</button>";
+        });
+        gearFiltersEl.innerHTML = gHtml;
+      }
+
+      function renderTimeline() {
+        renderTimelineFilters();
+
+        const filtered = TIMELINE_EVENTS.filter(function (ev) {
+          const regionOk = tlRegionFilter === "All" || (ev.regions ? ev.regions.indexOf(tlRegionFilter) !== -1 : ev.region === tlRegionFilter);
+          const gearOk = tlGearFilter === "All" || ev.gears.indexOf(tlGearFilter) !== -1;
+          return regionOk && gearOk;
+        });
+
+        timelineCountEl.textContent = "Showing " + filtered.length + " of " + TIMELINE_EVENTS.length + " milestones";
+
+        if (filtered.length === 0) {
+          timelineListEl.innerHTML = '<div class="card"><p style="margin:0;">No milestones match that exact region + gear combination yet. Try clicking <strong>Clear Filters</strong> to view all ' + TIMELINE_EVENTS.length + ' milestones.</p></div>';
+          timelineDetailEl.innerHTML = '<p class="muted" style="margin:0;">Select a filter combination with matching events to inspect its Story &amp; Institutional Engine.</p>';
+          return;
+        }
+
+        if (!filtered.some(function (ev) { return ev.id === activeTimelineId; })) {
+          activeTimelineId = filtered[0].id;
+        }
+
+        let listHtml = "";
+        filtered.forEach(function (ev) {
+          const isAct = ev.id === activeTimelineId;
+          listHtml += '<button type="button" class="timeline-item' + (isAct ? " active" : "") + '" data-tl-id="' + esc(ev.id) + '">';
+          listHtml += '  <div class="tl-top">';
+          listHtml += '    <span class="tl-date">' + esc(ev.date) + "</span>";
+          listHtml += '    <span class="badge">' + esc(ev.region) + "</span>";
+          listHtml += "  </div>";
+          listHtml += '  <div class="tl-title">' + esc(ev.title) + "</div>";
+          listHtml += '  <p class="tl-teaser">' + esc(ev.teaser) + "</p>";
+          listHtml += "</button>";
+        });
+        timelineListEl.innerHTML = listHtml;
+
+        const current = filtered.find(function (ev) { return ev.id === activeTimelineId; }) || filtered[0];
+
+        let detHtml = "";
+        detHtml += '<div class="tl-detail-date">' + esc(current.date) + " · " + esc(current.part) + "</div>";
+        detHtml += '<h2 class="tl-detail-title">' + esc(current.title) + "</h2>";
+        detHtml += '<div class="tl-detail-badges">';
+        (current.regions || [current.region]).forEach(function (r) {
+          detHtml += '  <span class="badge badge-warm">' + esc(r) + "</span>";
+        });
+        current.gears.forEach(function (g) {
+          detHtml += '<span class="badge badge-accent">' + esc(g) + "</span>";
+        });
+        detHtml += "</div>";
+        detHtml += '<div class="tl-detail-block"><h4>The Story</h4><p>' + esc(current.story) + "</p></div>";
+        detHtml += '<div class="tl-detail-block"><h4>Institutional Gear Breakdown</h4><p>' + esc(current.engine) + "</p></div>";
+        detHtml += '<div class="nuance-box"><strong>Historian\'s Nuance:</strong> ' + esc(current.nuance) + "</div>";
+        timelineDetailEl.innerHTML = detHtml;
+      }
+
+      regionFiltersEl.addEventListener("click", function (e) {
+        const pill = e.target.closest("[data-region]");
+        if (!pill) return;
+        tlRegionFilter = pill.getAttribute("data-region");
+        renderTimeline();
+      });
+
+      gearFiltersEl.addEventListener("click", function (e) {
+        const pill = e.target.closest("[data-tl-gear]");
+        if (!pill) return;
+        tlGearFilter = pill.getAttribute("data-tl-gear");
+        renderTimeline();
+      });
+
+      btnClearTl.addEventListener("click", function () {
+        tlRegionFilter = "All";
+        tlGearFilter = "All";
+        renderTimeline();
+      });
+
+      timelineListEl.addEventListener("click", function (e) {
+        const item = e.target.closest("[data-tl-id]");
+        if (!item) return;
+        activeTimelineId = item.getAttribute("data-tl-id");
+        renderTimeline();
+      });
+
+      /* -------------------------------------------------------------
+         TAB 4: THE 5-QUESTION SOCIETY ANALYZER
+      ------------------------------------------------------------- */
+      const societyPillsEl = document.getElementById("society-pills");
+      const compareSelectEl = document.getElementById("compare-select");
+      const societyHeaderCard = document.getElementById("society-header-card");
+      const analyzerGridEl = document.getElementById("analyzer-grid");
+      const analyzerViewContainer = document.getElementById("analyzer-view-container");
+      const customAnalyzerWrap = document.getElementById("custom-analyzer-wrap");
+      const btnToggleCustom = document.getElementById("btn-toggle-custom");
+      const btnCancelCustom = document.getElementById("btn-cancel-custom");
+      const btnPrefillSchool = document.getElementById("btn-prefill-school");
+      const btnPrefillGame = document.getElementById("btn-prefill-game");
+      const customForm = document.getElementById("custom-society-form");
+
+      function getAllSocieties() {
+        return PRESET_SOCIETIES.concat(customSocieties);
+      }
+
+      function renderAnalyzer() {
+        const all = getAllSocieties();
+        if (!all.some(function (s) { return s.id === activeSocietyId; })) {
+          activeSocietyId = all[0].id;
+        }
+        if (compareSocietyId && !all.some(function (s) { return s.id === compareSocietyId; })) {
+          compareSocietyId = "";
+        }
+
+        let pillsHtml = "";
+        all.forEach(function (soc) {
+          const isAct = soc.id === activeSocietyId;
+          pillsHtml += '<button type="button" class="filter-pill' + (isAct ? " active" : "") + '" data-soc-id="' + esc(soc.id) + '">' + esc(soc.name) + (soc.isCustom ? " ★" : "") + "</button>";
+        });
+        societyPillsEl.innerHTML = pillsHtml;
+
+        let optHtml = '<option value="">Single View (No Comparison)</option>';
+        all.forEach(function (soc) {
+          if (soc.id === activeSocietyId) return;
+          optHtml += '<option value="' + esc(soc.id) + '"' + (compareSocietyId === soc.id ? " selected" : "") + ">" + esc(soc.name) + "</option>";
+        });
+        compareSelectEl.innerHTML = optHtml;
+
+        const primary = all.find(function (s) { return s.id === activeSocietyId; }) || all[0];
+        const secondary = compareSocietyId ? all.find(function (s) { return s.id === compareSocietyId; }) : null;
+
+        let headHtml = "<div>";
+        headHtml += '  <span class="badge badge-accent">' + esc(primary.era) + "</span>";
+        headHtml += '  <h2 style="font-family: var(--font-serif); margin: 0.35rem 0 0.2rem; font-size: 1.35rem;">' + esc(primary.name) + (secondary ? " vs. " + esc(secondary.name) : "") + "</h2>";
+        headHtml += '  <p class="muted" style="margin: 0; font-size: 0.9rem;">' + esc(primary.summary) + "</p>";
+        headHtml += "</div>";
+        if (primary.isCustom) {
+          headHtml += '<button type="button" class="btn-ghost" id="btn-delete-custom-soc">Delete Custom Society</button>';
+        }
+        societyHeaderCard.innerHTML = headHtml;
+
+        const delBtn = document.getElementById("btn-delete-custom-soc");
+        if (delBtn) {
+          delBtn.addEventListener("click", function () {
+            customSocieties = customSocieties.filter(function (s) { return s.id !== primary.id; });
+            safeSet(STORAGE_KEYS.customSocieties, customSocieties);
+            activeSocietyId = PRESET_SOCIETIES[0].id;
+            renderAnalyzer();
+          });
+        }
+
+        let gridHtml = "";
+        FIVE_QUESTIONS.forEach(function (q) {
+          gridHtml += '<article class="q-card">';
+          gridHtml += '  <span class="q-num">' + esc(q.num) + "</span>";
+          gridHtml += '  <h3 class="q-title">' + esc(q.title) + "</h3>";
+          gridHtml += '  <p class="q-dim">' + esc(q.dim) + "</p>";
+          if (secondary) {
+            gridHtml += '  <div class="compare-split">';
+            gridHtml += '    <div><div class="compare-col-label">' + esc(primary.name) + '</div><p class="q-answer">' + esc(primary[q.key]) + "</p></div>";
+            gridHtml += '    <div><div class="compare-col-label" style="color: var(--warm);">' + esc(secondary.name) + '</div><p class="q-answer">' + esc(secondary[q.key]) + "</p></div>";
+            gridHtml += "  </div>";
+          } else {
+            gridHtml += '  <p class="q-answer">' + esc(primary[q.key]) + "</p>";
+          }
+          gridHtml += "</article>";
+        });
+        analyzerGridEl.innerHTML = gridHtml;
+      }
+
+      societyPillsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-soc-id]");
+        if (!btn) return;
+        activeSocietyId = btn.getAttribute("data-soc-id");
+        if (compareSocietyId === activeSocietyId) compareSocietyId = "";
+        customAnalyzerWrap.classList.add("hidden");
+        analyzerViewContainer.classList.remove("hidden");
+        renderAnalyzer();
+      });
+
+      compareSelectEl.addEventListener("change", function () {
+        compareSocietyId = compareSelectEl.value;
+        renderAnalyzer();
+      });
+
+      btnToggleCustom.addEventListener("click", function () {
+        const isHidden = customAnalyzerWrap.classList.contains("hidden");
+        customAnalyzerWrap.classList.toggle("hidden", !isHidden);
+        analyzerViewContainer.classList.toggle("hidden", isHidden);
+      });
+
+      btnCancelCustom.addEventListener("click", function () {
+        customAnalyzerWrap.classList.add("hidden");
+        analyzerViewContainer.classList.remove("hidden");
+      });
+
+      btnPrefillSchool.addEventListener("click", function () {
+        document.getElementById("cs-name").value = "My Junior High School";
+        document.getElementById("cs-era").value = "Today · Everyday Institutional Lab";
+        document.getElementById("cs-q1").value = "The school board and principal set core policies; teachers set classroom rules; student council voices ideas on clubs and events.";
+        document.getElementById("cs-q2").value = "Public taxes fund classrooms and textbooks; clubs raise funds through bake sales; grades reward completed assignments and exams.";
+        document.getElementById("cs-q3").value = "Teachers and hall monitors enforce rules; students and parents can appeal unfair grades to counselors or the principal.";
+        document.getElementById("cs-q4").value = "Unwritten sportsmanship, lining up cleanly, sharing lab equipment, and protecting friends' reputations hold daily life together.";
+        document.getElementById("cs-q5").value = "Updated policies for phones, AI homework tools, or snow days take a semester of debate—slower than tech, yet steadier than knee-jerk bans.";
+      });
+
+      btnPrefillGame.addEventListener("click", function () {
+        document.getElementById("cs-name").value = "Multiplayer Survival Game Server";
+        document.getElementById("cs-era").value = "Today · 80 Active Players";
+        document.getElementById("cs-q1").value = "The server founder owns the host machine, while a 5-player council votes on seasonal rules and map resets.";
+        document.getElementById("cs-q2").value = "Players mine resources and trade at a central player-built market using diamonds; optional donations cover server hosting.";
+        document.getElementById("cs-q3").value = "Block-logging plugins catch griefers immediately; moderators must post screenshot proof in Discord before issuing a ban.";
+        document.getElementById("cs-q4").value = "Reputation for honoring trades, helping new players survive night one, and never stealing from shared farms.";
+        document.getElementById("cs-q5").value = "When a game update introduces a duplication glitch, admins patch rules within 48 hours and poll players on keeping the economy fair.";
+      });
+
+      customForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("cs-name").value.trim();
+        if (!name) return;
+        const newSoc = {
+          id: "custom_" + Date.now(),
+          name: name,
+          era: document.getElementById("cs-era").value.trim() || "Custom Society Analysis",
+          summary: "Ryan's custom 5-Question institutional analysis.",
+          q1: document.getElementById("cs-q1").value.trim(),
+          q2: document.getElementById("cs-q2").value.trim(),
+          q3: document.getElementById("cs-q3").value.trim(),
+          q4: document.getElementById("cs-q4").value.trim(),
+          q5: document.getElementById("cs-q5").value.trim(),
+          isCustom: true
+        };
+        customSocieties.push(newSoc);
+        safeSet(STORAGE_KEYS.customSocieties, customSocieties);
+        activeSocietyId = newSoc.id;
+        customForm.reset();
+        customAnalyzerWrap.classList.add("hidden");
+        analyzerViewContainer.classList.remove("hidden");
+        renderAnalyzer();
+      });
+
+      /* -------------------------------------------------------------
+         TAB 5: FLASHCARDS & SCENARIO QUIZ
+      ------------------------------------------------------------- */
+      const subtabFlashcards = document.getElementById("subtab-flashcards");
+      const subtabQuiz = document.getElementById("subtab-quiz");
+      const viewFlashcards = document.getElementById("view-flashcards");
+      const viewQuiz = document.getElementById("view-quiz");
+
+      subtabFlashcards.addEventListener("click", function () {
+        subtabFlashcards.classList.add("active");
+        subtabFlashcards.setAttribute("aria-selected", "true");
+        subtabQuiz.classList.remove("active");
+        subtabQuiz.setAttribute("aria-selected", "false");
+        viewFlashcards.classList.remove("hidden");
+        viewQuiz.classList.add("hidden");
+      });
+
+      subtabQuiz.addEventListener("click", function () {
+        subtabQuiz.classList.add("active");
+        subtabQuiz.setAttribute("aria-selected", "true");
+        subtabFlashcards.classList.remove("active");
+        subtabFlashcards.setAttribute("aria-selected", "false");
+        viewQuiz.classList.remove("hidden");
+        viewFlashcards.classList.add("hidden");
+      });
+
+      // Flashcards logic
+      const FC_CATS = ["All", "Foundations & Gears", "Ancient & Classical", "Medieval & Global", "Modern & 21st Century"];
+      const fcCatPillsEl = document.getElementById("fc-category-pills");
+      const fcMasteredCountEl = document.getElementById("fc-mastered-count");
+      const fcBox = document.getElementById("flashcard-box");
+      const fcSideTag = document.getElementById("fc-side-tag");
+      const fcPartTag = document.getElementById("fc-part-tag");
+      const fcFrontView = document.getElementById("fc-front-view");
+      const fcBackView = document.getElementById("fc-back-view");
+      const fcTermEl = document.getElementById("fc-term");
+      const fcDefEl = document.getElementById("fc-def");
+      const fcAnalogyEl = document.getElementById("fc-analogy");
+      const fcHistoryEl = document.getElementById("fc-history");
+      const fcPositionEl = document.getElementById("fc-position");
+      const fcToggleMasterBtn = document.getElementById("fc-toggle-master");
+
+      function rebuildFcDeck() {
+        fcDeck = FLASHCARDS.filter(function (c) {
+          return fcCategory === "All" || c.cat === fcCategory;
+        });
+        fcIndex = 0;
+        fcFlipped = false;
+      }
+
+      function renderFlashcards() {
+        let pillsHtml = "";
+        FC_CATS.forEach(function (cat) {
+          pillsHtml += '<button type="button" class="filter-pill' + (fcCategory === cat ? " active" : "") + '" data-fc-cat="' + esc(cat) + '">' + esc(cat) + "</button>";
+        });
+        fcCatPillsEl.innerHTML = pillsHtml;
+
+        const masteredTotal = FLASHCARDS.filter(function (c) { return Boolean(masteredMap[c.id]); }).length;
+        fcMasteredCountEl.textContent = masteredTotal + " / " + FLASHCARDS.length + " mastered";
+
+        const card = fcDeck[fcIndex] || FLASHCARDS[0];
+        const isMastered = Boolean(masteredMap[card.id]);
+
+        fcPartTag.textContent = card.part + (isMastered ? " · Mastered" : "");
+        fcTermEl.textContent = card.term;
+        fcDefEl.textContent = card.def;
+        fcAnalogyEl.textContent = card.analogy;
+        fcHistoryEl.textContent = card.history;
+        fcPositionEl.textContent = "Card " + (fcIndex + 1) + " of " + fcDeck.length;
+        fcToggleMasterBtn.textContent = isMastered ? "Unmark Mastered" : "Mark Mastered";
+
+        fcBox.classList.toggle("flipped", fcFlipped);
+        fcSideTag.textContent = fcFlipped ? "BACK · EXPLANATION" : "FRONT · TERM";
+        fcFrontView.classList.toggle("hidden", fcFlipped);
+        fcBackView.classList.toggle("hidden", !fcFlipped);
+      }
+
+      fcCatPillsEl.addEventListener("click", function (e) {
+        const pill = e.target.closest("[data-fc-cat]");
+        if (!pill) return;
+        fcCategory = pill.getAttribute("data-fc-cat");
+        rebuildFcDeck();
+        renderFlashcards();
+      });
+
+      function flipCurrentCard() {
+        fcFlipped = !fcFlipped;
+        renderFlashcards();
+      }
+
+      fcBox.addEventListener("click", flipCurrentCard);
+      fcBox.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          flipCurrentCard();
+        }
+      });
+
+      document.getElementById("fc-flip").addEventListener("click", flipCurrentCard);
+      document.getElementById("fc-prev").addEventListener("click", function () {
+        fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("fc-next").addEventListener("click", function () {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("fc-shuffle").addEventListener("click", function () {
+        for (let i = fcDeck.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = fcDeck[i];
+          fcDeck[i] = fcDeck[j];
+          fcDeck[j] = temp;
+        }
+        fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+      fcToggleMasterBtn.addEventListener("click", function () {
+        const card = fcDeck[fcIndex];
+        if (!card) return;
+        masteredMap[card.id] = !masteredMap[card.id];
+        safeSet(STORAGE_KEYS.mastered, masteredMap);
+        renderFlashcards();
+      });
+
+      // Scenario Quiz logic
+      const quizActiveBox = document.getElementById("quiz-active-box");
+      const quizSummaryBox = document.getElementById("quiz-summary-box");
+      const quizProgressLabel = document.getElementById("quiz-progress-label");
+      const quizScoreLabel = document.getElementById("quiz-score-label");
+      const quizBestLabel = document.getElementById("quiz-best-label");
+      const quizBarFill = document.getElementById("quiz-bar-fill");
+      const quizPromptEl = document.getElementById("quiz-prompt");
+      const quizScenarioEl = document.getElementById("quiz-scenario");
+      const quizOptionsEl = document.getElementById("quiz-options");
+      const quizFeedbackEl = document.getElementById("quiz-feedback");
+      const quizNextBtn = document.getElementById("quiz-next-btn");
+      const quizFinalScoreEl = document.getElementById("quiz-final-score");
+      const quizFinalMsgEl = document.getElementById("quiz-final-msg");
+      const quizReviewListEl = document.getElementById("quiz-review-list");
+
+      function renderQuizQuestion() {
+        const q = QUIZ_QUESTIONS[quizIdx];
+        quizAnswered = false;
+        quizActiveBox.classList.remove("hidden");
+        quizSummaryBox.classList.add("hidden");
+
+        quizProgressLabel.textContent = "Question " + (quizIdx + 1) + " of " + QUIZ_QUESTIONS.length;
+        quizScoreLabel.textContent = "Score: " + quizScore;
+        quizBestLabel.textContent = "Best: " + (bestQuizScore === null ? "—" : bestQuizScore + "/" + QUIZ_QUESTIONS.length);
+        quizBarFill.style.width = Math.round((quizIdx / QUIZ_QUESTIONS.length) * 100) + "%";
+
+        quizPromptEl.textContent = q.prompt;
+        quizScenarioEl.textContent = q.scenario;
+        quizFeedbackEl.classList.add("hidden");
+        quizFeedbackEl.innerHTML = "";
+        quizNextBtn.classList.add("hidden");
+
+        const letters = ["A", "B", "C", "D"];
+        let optHtml = "";
+        q.options.forEach(function (opt, idx) {
+          optHtml += '<button type="button" class="quiz-opt" data-opt-idx="' + idx + '">';
+          optHtml += '  <span class="quiz-letter">' + letters[idx] + "</span>";
+          optHtml += "  <span>" + esc(opt) + "</span>";
+          optHtml += "</button>";
+        });
+        quizOptionsEl.innerHTML = optHtml;
+      }
+
+      quizOptionsEl.addEventListener("click", function (e) {
+        if (quizAnswered) return;
+        const btn = e.target.closest("[data-opt-idx]");
+        if (!btn) return;
+        quizAnswered = true;
+
+        const chosen = parseInt(btn.getAttribute("data-opt-idx"), 10);
+        const q = QUIZ_QUESTIONS[quizIdx];
+        const isCorrect = chosen === q.correct;
+
+        if (isCorrect) {
+          quizScore += 1;
+        }
+        quizLog.push({ prompt: q.prompt, isCorrect: isCorrect, rightText: q.options[q.correct], explain: q.explain });
+
+        const allBtns = quizOptionsEl.querySelectorAll(".quiz-opt");
+        allBtns.forEach(function (b) {
+          const idx = parseInt(b.getAttribute("data-opt-idx"), 10);
+          b.disabled = true;
+          if (idx === q.correct) {
+            b.classList.add("correct");
+          } else if (idx === chosen && !isCorrect) {
+            b.classList.add("wrong");
+          }
+        });
+
+        quizScoreLabel.textContent = "Score: " + quizScore;
+        quizFeedbackEl.className = "quiz-feedback " + (isCorrect ? "is-correct" : "is-wrong");
+        quizFeedbackEl.innerHTML = "<strong>" + (isCorrect ? "Correct!" : "Good try — here is the gear at work:") + "</strong><p style='margin:0.35rem 0 0;'>" + esc(q.explain) + "</p>";
+        quizFeedbackEl.classList.remove("hidden");
+
+        quizNextBtn.textContent = quizIdx === QUIZ_QUESTIONS.length - 1 ? "See Final Score" : "Next Puzzle";
+        quizNextBtn.classList.remove("hidden");
+      });
+
+      quizNextBtn.addEventListener("click", function () {
+        if (quizIdx < QUIZ_QUESTIONS.length - 1) {
+          quizIdx += 1;
+          renderQuizQuestion();
+        } else {
+          showQuizSummary();
+        }
+      });
+
+      function showQuizSummary() {
+        if (bestQuizScore === null || quizScore > bestQuizScore) {
+          bestQuizScore = quizScore;
+          safeSet(STORAGE_KEYS.bestQuiz, bestQuizScore);
+        }
+
+        quizActiveBox.classList.add("hidden");
+        quizSummaryBox.classList.remove("hidden");
+        quizFinalScoreEl.textContent = "You scored " + quizScore + " out of " + QUIZ_QUESTIONS.length;
+
+        if (quizScore >= 10) {
+          quizFinalMsgEl.textContent = "Outstanding institutional detective work, Ryan! You can spot hidden rules across centuries and everyday life.";
+        } else if (quizScore >= 7) {
+          quizFinalMsgEl.textContent = "Solid instincts! Review any tricky scenarios below, then try another run or explore those gears in Tab 2.";
+        } else {
+          quizFinalMsgEl.textContent = "Great warm-up! Institutional gears click fast once you read a couple of Mini-Lessons and flip through the Flashcards.";
+        }
+
+        let revHtml = "";
+        quizLog.forEach(function (entry, i) {
+          revHtml += '<div class="card" style="padding: 0.85rem 1rem; border-left: 4px solid ' + (entry.isCorrect ? "var(--sage)" : "var(--warm)") + ';">';
+          revHtml += '  <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:0.25rem;">';
+          revHtml += "    <strong>#" + (i + 1) + " · " + esc(entry.prompt) + "</strong>";
+          revHtml += '    <span class="badge ' + (entry.isCorrect ? "badge-sage" : "badge-warm") + '">' + (entry.isCorrect ? "Correct" : "Review") + "</span>";
+          revHtml += "  </div>";
+          revHtml += '  <p style="margin:0; font-size:0.86rem;" class="muted"><strong>Key Gear:</strong> ' + esc(entry.rightText) + "</p>";
+          revHtml += "</div>";
+        });
+        quizReviewListEl.innerHTML = revHtml;
+      }
+
+      document.getElementById("quiz-restart-btn").addEventListener("click", function () {
+        quizIdx = 0;
+        quizScore = 0;
+        quizLog = [];
+        renderQuizQuestion();
+      });
+
+      /* -------------------------------------------------------------
+         INITIAL RENDER
+      ------------------------------------------------------------- */
+      renderLearningMap();
+      renderGears();
+      renderTimeline();
+      renderAnalyzer();
+      renderFlashcards();
+      renderQuizQuestion();
+    })();
+  </script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="institutional-history"></script>
+</body>
+</html>

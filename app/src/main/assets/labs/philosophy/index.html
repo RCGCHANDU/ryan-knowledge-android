@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philosophy Explorer — Complete Philosophy for Ryan</title>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #efeae0;
+      --text: #1f2428;
+      --text-muted: #525c66;
+      --border: #ddd6c8;
+      --accent: #1d6f6a;
+      --accent-hover: #155652;
+      --accent-soft: #e3f2f0;
+      --warm: #b85d19;
+      --warm-soft: #fdf1e6;
+      --indigo: #46499e;
+      --indigo-soft: #ececfd;
+      --ok: #1f7a4c;
+      --ok-soft: #e6f6ed;
+      --err: #b53838;
+      --err-soft: #fdecec;
+      --shadow: 0 4px 18px rgba(25, 30, 35, 0.06);
+      --radius: 14px;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #13171d;
+      --bg-elevated: #1c222b;
+      --bg-subtle: #252d38;
+      --text: #eef1f5;
+      --text-muted: #a8b3c2;
+      --border: #313b4a;
+      --accent: #4ec4ba;
+      --accent-hover: #6ad4cb;
+      --accent-soft: #1b3838;
+      --warm: #f0a45c;
+      --warm-soft: #3a2a1a;
+      --indigo: #9ea2ff;
+      --indigo-soft: #262849;
+      --ok: #5cd695;
+      --ok-soft: #173626;
+      --err: #ff8585;
+      --err-soft: #3b1e21;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 18px 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover { background: var(--bg-subtle); border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary { color: #0c1717; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn-ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .btn-warm { background: var(--warm-soft); border-color: var(--warm); color: var(--warm); }
+
+    /* Tabs */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .tab-btn {
+      flex: 1 1 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .tab-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .tab-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section intro */
+    .panel-intro {
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+    }
+
+    .panel-intro h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+    }
+
+    .panel-intro p { margin: 0; color: var(--text-muted); font-size: 0.96rem; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+    .pill-warm { background: var(--warm-soft); color: var(--warm); }
+    .pill-indigo { background: var(--indigo-soft); color: var(--indigo); }
+
+    /* Tab 1: Philosophy Map */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .map-layout { grid-template-columns: 1fr; }
+    }
+
+    .map-group-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+
+    .map-group-label:first-child { margin-top: 0; }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .map-grid { grid-template-columns: 1fr; }
+    }
+
+    .map-node {
+      text-align: left;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.14s ease, background 0.2s ease;
+    }
+
+    .map-node:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .map-node.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(29, 111, 106, 0.15);
+    }
+
+    .map-node-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 6px 0 4px;
+    }
+
+    .map-node-q { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+    .detail-sticky { position: sticky; top: 16px; }
+    .detail-heading {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      margin: 8px 0 4px;
+    }
+    .detail-pron { font-style: italic; color: var(--text-muted); font-size: 0.92rem; margin: 0 0 12px; }
+    .detail-question {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 10px 14px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      margin: 0 0 14px;
+    }
+    .detail-subhead {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 6px;
+      font-weight: 700;
+    }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Tab 2: World Timeline */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn:hover { border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .filter-btn.active { color: #0c1717; }
+
+    .search-input {
+      margin-left: auto;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      min-width: 210px;
+    }
+    .search-input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .tl-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .tl-card.open { border-color: var(--accent); background: var(--bg-elevated); box-shadow: var(--shadow); }
+    .tl-toggle {
+      all: unset;
+      box-sizing: border-box;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      border-radius: 8px;
+    }
+    .tl-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .tl-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tl-era { font-size: 0.82rem; font-weight: 700; color: var(--warm); }
+    .tl-name { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; margin: 2px 0; }
+    .tl-short { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+    .tl-extra {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .tl-card.open .tl-extra { display: block; }
+
+    /* Tab 3: Thought Experiment Lab */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .lab-layout { grid-template-columns: 1fr; }
+    }
+
+    .lab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .lab-item {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-item:hover { border-color: var(--accent); }
+    .lab-item.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .lab-done-dot { color: var(--ok); font-weight: 700; font-size: 0.9rem; }
+
+    .choice-stack { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+    .choice-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .choice-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .choice-btn.picked { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+
+    .lab-result {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .lab-box {
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .lab-agree { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+    .lab-challenge { background: var(--warm-soft); border-left: 4px solid var(--warm); }
+    .lab-takeaway { background: var(--indigo-soft); border-left: 4px solid var(--indigo); margin-bottom: 0; }
+
+    /* Tab 4: Flashcards */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 18px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .fc-stage {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      padding: 28px 26px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .fc-card:hover { border-color: var(--accent); }
+    .fc-card.flipped { border-color: var(--warm); background: var(--bg-elevated); }
+
+    .fc-term {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 18px 0 8px;
+    }
+    .fc-pron { font-style: italic; color: var(--text-muted); margin: 0 0 12px; }
+    .fc-def { font-size: 1.05rem; line-height: 1.65; margin: 12px 0; text-align: left; }
+    .fc-hint { font-size: 0.84rem; color: var(--text-muted); }
+
+    .fc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Tab 5: Quiz Arena */
+    .quiz-box { max-width: 760px; margin: 0 auto; }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-option.correct { background: var(--ok-soft); border-color: var(--ok); font-weight: 700; }
+    .quiz-option.wrong { background: var(--err-soft); border-color: var(--err); }
+    .quiz-option:disabled { cursor: default; }
+
+    .quiz-explain {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .profile-card {
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      margin: 16px 0;
+    }
+    .profile-card h3 { font-family: var(--font-serif); margin: 0 0 6px; font-size: 1.45rem; }
+
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .domain-stat {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .domain-stat strong { display: block; font-size: 1.25rem; color: var(--accent); }
+
+    .footer-note {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Philosophy Explorer</h1>
+        <p>Interactive Offline Companion for <strong>Complete Philosophy for Ryan</strong></p>
+      </div>
+      <div class="top-actions">
+        <a class="btn" href="00-START-HERE-roadmap.md">Open Roadmap</a>
+        <button type="button" class="btn" id="themeToggle" aria-label="Toggle dark or light theme">Dark Mode</button>
+      </div>
+    </header>
+
+    <nav class="tab-nav" role="tablist" aria-label="Philosophy Explorer Sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-map" aria-selected="true" aria-controls="panel-map" data-tab="map">1. Philosophy Map</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-timeline" aria-selected="false" aria-controls="panel-timeline" data-tab="timeline">2. World Timeline</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-lab" aria-selected="false" aria-controls="panel-lab" data-tab="lab">3. Thought Experiment Lab</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-cards" aria-selected="false" aria-controls="panel-cards" data-tab="cards">4. Flashcard Deck</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" data-tab="quiz">5. Quiz Arena</button>
+    </nav>
+
+    <!-- TAB 1: PHILOSOPHY MAP -->
+    <section id="panel-map" class="tab-panel active" role="tabpanel" aria-labelledby="tab-map">
+      <div class="panel-intro">
+        <h2>Explore the Map of Philosophy</h2>
+        <p>Every giant branch is just ONE human question. Click any branch or global tradition below to see its plain-English core idea, key thinkers, and chapter link.</p>
+      </div>
+      <div class="map-layout">
+        <div class="card">
+          <div class="map-group-label">The 6 Core Branches</div>
+          <div class="map-grid" id="mapCoreGrid"></div>
+          <div class="map-group-label">Global Traditions &amp; History</div>
+          <div class="map-grid" id="mapGlobalGrid"></div>
+        </div>
+        <div class="card detail-sticky" id="mapDetail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WORLD TIMELINE -->
+    <section id="panel-timeline" class="tab-panel" role="tabpanel" aria-labelledby="tab-timeline">
+      <div class="panel-intro">
+        <h2>World Philosophy Timeline (600 BCE – 2026)</h2>
+        <p>Filter by region or search any thinker or concept. Click any card to unpack their big idea, common myths to watch out for, and where to read more.</p>
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-region="all">All Regions</button>
+        <button type="button" class="filter-btn" data-region="western">Western</button>
+        <button type="button" class="filter-btn" data-region="indian">Indian</button>
+        <button type="button" class="filter-btn" data-region="east-asian">East Asian</button>
+        <button type="button" class="filter-btn" data-region="african-islamic">African &amp; Islamic</button>
+        <button type="button" class="filter-btn" data-region="indigenous-modern">Indigenous &amp; Modern</button>
+        <input type="search" id="timelineSearch" class="search-input" placeholder="Search thinker or idea..." aria-label="Search world timeline">
+      </div>
+      <p id="timelineCount" style="color:var(--text-muted);font-size:0.88rem;margin:0 0 12px;"></p>
+      <div class="timeline-grid" id="timelineGrid"></div>
+    </section>
+
+    <!-- TAB 3: THOUGHT EXPERIMENT LAB -->
+    <section id="panel-lab" class="tab-panel" role="tabpanel" aria-labelledby="tab-lab">
+      <div class="panel-intro">
+        <h2>Thought Experiment Lab (12 Famous Dilemmas)</h2>
+        <p>Pick a mind-bending puzzle, make your call, and immediately see which philosophical schools agree with you, which ones challenge you, and why.</p>
+      </div>
+      <div class="lab-layout">
+        <div class="card" style="padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:0.9rem;">Pick a Puzzle</strong>
+            <span class="pill pill-accent" id="labProgress">0 / 12 explored</span>
+          </div>
+          <div class="lab-list" id="labList"></div>
+        </div>
+        <div class="card" id="labStage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FLASHCARD DECK -->
+    <section id="panel-cards" class="tab-panel" role="tabpanel" aria-labelledby="tab-cards">
+      <div class="panel-intro">
+        <h2>Interactive Flashcard Deck (54 Essential Terms &amp; Thinkers)</h2>
+        <p>Click the card (or press Space / Enter) to flip between the term and its plain-English meaning. Track what you've mastered and drill anything you want to review again.</p>
+      </div>
+      <div class="card">
+        <div class="fc-controls" id="fcCategoryBar"></div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:0.9rem;">
+          <span id="fcStatusText"></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="fcReviewOnlyBtn">Review Only: OFF</button>
+            <button type="button" class="btn" id="fcShuffleBtn">Shuffle</button>
+            <button type="button" class="btn" id="fcResetBtn">Reset Progress</button>
+          </div>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="fcProgressBar" style="width:0%"></div></div>
+        <div class="fc-stage">
+          <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Flip flashcard">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="pill pill-accent" id="fcCardCat"></span>
+              <span class="pill" id="fcCardSide">FRONT</span>
+            </div>
+            <div id="fcCardBody"></div>
+            <div class="fc-hint" id="fcCardHint">Click card or press Space to reveal answer</div>
+          </div>
+          <div class="fc-actions">
+            <button type="button" class="btn" id="fcPrevBtn">&larr; Previous</button>
+            <button type="button" class="btn btn-warm" id="fcAgainBtn">Review Again</button>
+            <button type="button" class="btn btn-ok" id="fcGotItBtn">Got It!</button>
+            <button type="button" class="btn" id="fcNextBtn">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: QUIZ ARENA -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="panel-intro">
+        <h2>Quiz Arena (20 Scenario Challenges + Your Philosopher Profile)</h2>
+        <p>No dry date cramming — test your philosophical instincts on 20 real-world dilemmas, sci-fi puzzles, and classic showdowns to unlock your personalized Philosopher Profile!</p>
+      </div>
+      <div class="card quiz-box" id="quizContainer" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer-note">
+      100% offline &amp; zero-dependency companion app &bull; Built for Ryan &bull; Jump back anytime to <a href="00-START-HERE-roadmap.md">00-START-HERE-roadmap.md</a> or <a href="12-glossary-atlas-and-quizzes.md">12-glossary-atlas-and-quizzes.md</a>.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================== DATA: 1. PHILOSOPHY MAP ===================== */
+      var MAP_NODES = [
+        {
+          id: "logic",
+          group: "core",
+          badge: "Toolkit",
+          title: "Logic & Critical Thinking",
+          pron: "LOJ-ik",
+          question: "How do we tell solid reasoning apart from sneaky tricks?",
+          plain: "Logic is the gym for your brain. It teaches you how premises support conclusions, how to tell valid arguments from sound ones, and how to spot 12+ everyday fallacies (like Straw Man and Ad Hominem) plus hidden cognitive biases.",
+          subtopics: ["Deductive vs. Inductive", "Validity vs. Soundness", "Informal Fallacies", "Occam's Razor", "Principle of Charity", "Socratic Method"],
+          thinkers: "Aristotle, Nyaya logicians (India), Mohist logicians (China), George Boole, Gottlob Frege",
+          everyday: "Spotting clickbait headlines, winning debates fairly without insults, and double-checking your own gut instincts.",
+          chapter: "01-logic-and-toolkit.md",
+          chapterLabel: "Ch 01: Logic & Critical Thinking"
+        },
+        {
+          id: "metaphysics",
+          group: "core",
+          badge: "Core Branch",
+          title: "Metaphysics",
+          pron: "met-uh-FIZ-iks",
+          question: "What is actually real at the deepest level?",
+          plain: "Metaphysics asks the mind-bending questions beneath physics: What makes you the same person as you change over time? Is time flowing, or do past and future exist like pages in a book? Do we truly have free will in a cause-and-effect universe?",
+          subtopics: ["Ontology (What Exists)", "Personal Identity", "Time & Change", "Causation", "Free Will vs. Determinism", "Possible Worlds"],
+          thinkers: "Heraclitus, Parmenides, Plato, Aristotle, David Hume, John Locke, Derek Parfit",
+          everyday: "Upgrading every part of a bike or PC and asking if it's still the same one, or wondering whether your choices are truly yours.",
+          chapter: "02-metaphysics.md",
+          chapterLabel: "Ch 02: Metaphysics"
+        },
+        {
+          id: "epistemology",
+          group: "core",
+          badge: "Core Branch",
+          title: "Epistemology",
+          pron: "ih-pis-tuh-MOL-uh-jee",
+          question: "How do we know what is actually true?",
+          plain: "Epistemology investigates what separates real knowledge from lucky guesses, rumors, and illusions. It compares relying on pure reason versus sensory observation, tackles radical skepticism, and explores how online echo chambers shape what we believe.",
+          subtopics: ["Truth Theories", "Gettier Problems", "Rationalism vs. Empiricism", "Radical Skepticism", "Bayesian Updating", "Social Epistemology"],
+          thinkers: "Socrates, René Descartes, John Locke, David Hume, Immanuel Kant, Edmund Gettier, Miranda Fricker",
+          everyday: "Fact-checking viral clips, noticing when an algorithm traps you in one viewpoint, and staying open to better evidence.",
+          chapter: "03-epistemology.md",
+          chapterLabel: "Ch 03: Epistemology"
+        },
+        {
+          id: "ethics",
+          group: "core",
+          badge: "Core Branch",
+          title: "Ethics & Moral Philosophy",
+          pron: "ETH-iks",
+          question: "What makes an action right or wrong — and how should we live?",
+          plain: "Ethics gives you structured ways to wrestle with tough choices: building strong character (Virtue Ethics), honoring universal duties and human dignity (Deontology), improving real-world outcomes (Utilitarianism), and nurturing caring relationships (Care Ethics).",
+          subtopics: ["Virtue Ethics", "Deontology", "Utilitarianism", "Care Ethics", "Metaethics & Is-Ought Gap", "AI & Climate Ethics"],
+          thinkers: "Aristotle, Confucius, Mozi, Immanuel Kant, John Stuart Mill, Philippa Foot, Peter Singer, Carol Gilligan",
+          everyday: "Deciding whether to speak up for an excluded classmate, weighing honesty vs. kindness, or debating ethical AI.",
+          chapter: "04-ethics.md",
+          chapterLabel: "Ch 04: Ethics & Moral Philosophy"
+        },
+        {
+          id: "politics-art",
+          group: "core",
+          badge: "Core Branch",
+          title: "Politics, Society & Aesthetics",
+          pron: "es-THET-iks (philosophy of art)",
+          question: "What makes a society fair — and what makes something art?",
+          plain: "Political philosophy asks why governments have authority, how to balance freedom with fairness, and when peaceful protest is justified. Aesthetics explores beauty, music, movies, video games, and why we even enjoy sad or scary stories!",
+          subtopics: ["Social Contract", "Harm Principle", "Veil of Ignorance", "Civil Disobedience", "What Counts as Art?", "AI-Generated Art"],
+          thinkers: "John Locke, Mary Wollstonecraft, Karl Marx, John Rawls, Robert Nozick, Martha Nussbaum, David Hume, Arthur Danto",
+          everyday: "Debating fair school rules, discussing protests in history class, or arguing whether a video game soundtrack is high art.",
+          chapter: "05-political-social-and-aesthetics.md",
+          chapterLabel: "Ch 05: Political, Social & Aesthetics"
+        },
+        {
+          id: "frontiers",
+          group: "core",
+          badge: "Frontier Branches",
+          title: "Mind, Language, Science & Religion",
+          pron: "Four huge specialty arenas",
+          question: "What is consciousness, how do words work, how does science prove things, and what about God?",
+          plain: "These four frontier fields connect philosophy straight to neuroscience, AI, linguistics, physics, math, and spirituality — from whether an AI could truly feel emotions to what separates real science from untestable myths.",
+          subtopics: ["Consciousness & Qualia", "AI & Chinese Room", "Language Games", "Falsifiability & Paradigms", "Math: Discovered or Invented?", "Faith, Reason & Problem of Evil"],
+          thinkers: "René Descartes, Ludwig Wittgenstein, Karl Popper, Thomas Kuhn, Thomas Aquinas, Alan Turing, John Searle, David Chalmers",
+          everyday: "Wondering if an AI chatbot actually understands you, spotting pseudoscience, or exploring big cosmic questions respectfully.",
+          chapter: "06-mind-language-science-religion.md",
+          chapterLabel: "Ch 06: Mind, Language, Science & Religion"
+        },
+        {
+          id: "western",
+          group: "global",
+          badge: "History",
+          title: "Western Philosophy (600 BCE – Today)",
+          pron: "One 2,600-year reply-thread",
+          question: "How did ideas evolve from ancient Athens to modern labs and cafes?",
+          plain: "Follow the massive conversation from Greek wonder-seekers, Stoics, and Epicureans through medieval thinkers to Descartes, Kant, Marx, Nietzsche, Existentialists, and today's Analytic & Continental reconnection.",
+          subtopics: ["Pre-Socratics to Aristotle", "Stoicism & Epicureanism", "Rationalists vs. Empiricists", "19th-Century Rebels", "Analytic vs. Continental", "21st-Century Frontiers"],
+          thinkers: "Socrates, Plato, Aristotle, Epicurus, Kant, Mill, Nietzsche, Wittgenstein, Simone de Beauvoir, Rawls",
+          everyday: "Seeing how modern democracy, scientific thinking, and debates about meaning grew out of centuries of lively disagreements.",
+          chapter: "07-ancient-and-medieval-western.md",
+          chapterLabel: "Ch 07–09: Western Philosophy Story"
+        },
+        {
+          id: "indian",
+          group: "global",
+          badge: "Global Tradition",
+          title: "Indian Philosophy",
+          pron: "Upanishads, Logic, Jainism & Buddhism",
+          question: "What is the self, how do we know reliably, and how do we end suffering?",
+          plain: "India developed millennia of extraordinarily rigorous logic (Nyaya), ancient atomism (Vaisheshika), radical materialism (Charvaka), non-dual metaphysics (Advaita Vedanta), Jain many-sided truth (Anekantavada), and Buddhist interdependence (Anatta & Shunyata).",
+          subtopics: ["Brahman & Atman", "Advaita Vedanta", "Nyaya Logic (Pramanas)", "Charvaka Skepticism", "Jain Anekantavada & Ahimsa", "Buddhism & Shunyata"],
+          thinkers: "Mahavira, Siddhartha Gautama (Buddha), Nagarjuna, Adi Shankara, Akshapada Gautama, B.R. Ambedkar, Amartya Sen",
+          everyday: "Practicing mindfulness, seeing complex disagreements from multiple angles, and noticing how deeply interconnected life is.",
+          chapter: "10-eastern-and-global-philosophy.md",
+          chapterLabel: "Ch 10: Eastern & Global Philosophy"
+        },
+        {
+          id: "east-asian",
+          group: "global",
+          badge: "Global Tradition",
+          title: "East Asian Philosophy",
+          pron: "Chinese, Korean & Japanese Traditions",
+          question: "How do humans cultivate harmony with family, society, and nature?",
+          plain: "From China's Hundred Schools — Confucian character (ren & li), Daoist effortless flow (wu wei), Mohist impartial care, and Legalism — to Korean Neo-Confucianism and Japan's Zen and Kyoto School, East Asian philosophy treats wisdom as a lived craft.",
+          subtopics: ["Confucianism (Ren, Li, Junzi)", "Mencius vs. Xunzi", "Daoism & Wu Wei", "Mohist Consequentialism", "Korean Neo-Confucianism", "Zen & Kyoto School"],
+          thinkers: "Confucius (Kongzi), Laozi, Mozi, Mencius, Zhuangzi, Xunzi, Toegye, Yulgok, Dogen, Nishida Kitaro",
+          everyday: "Finding calm flow in sports or music (wu wei), practicing daily respect, and debating whether human nature starts good.",
+          chapter: "10-eastern-and-global-philosophy.md",
+          chapterLabel: "Ch 10: Eastern & Global Philosophy"
+        },
+        {
+          id: "african-indigenous",
+          group: "global",
+          badge: "Global Tradition",
+          title: "African, Islamic & Indigenous Wisdom",
+          pron: "Ma'at, Golden Age, Ubuntu, Teotl & Buen Vivir",
+          question: "How do reason, community, and our bond with the living Earth guide a good life?",
+          plain: "Islamic Golden Age polymaths preserved and transformed Greek logic; Egyptian Ma'at and Southern African Ubuntu root personhood in community ('I am because we are'); Ethiopia's Zara Yaqob championed independent reason; Nahua teotl and Andean Buen Vivir weave humanity into living ecosystems.",
+          subtopics: ["Islamic Golden Age (Avicenna, Averroes)", "Egyptian Ma'at", "Zara Yaqob's Rationalism", "Ubuntu & Akan Personhood", "Nahua Teotl & Sor Juana", "Andean Buen Vivir & Liberation"],
+          thinkers: "Hypatia, Ibn Sina (Avicenna), Ibn Rushd (Averroes), Zara Yaqob, Sor Juana Inés de la Cruz, Kwasi Wiredu, Enrique Dussel",
+          everyday: "Recognizing that thriving takes a community, questioning unfair stereotypes with reason, and caring for our shared planet.",
+          chapter: "10-eastern-and-global-philosophy.md",
+          chapterLabel: "Ch 10: Eastern & Global Philosophy"
+        }
+      ];
+
+      /* ===================== DATA: 2. WORLD TIMELINE ===================== */
+      var TIMELINE = [
+        { era: "c. 600–450 BCE", region: "western", regionLabel: "Western", name: "The Pre-Socratics", short: "Shifted from mythic stories to asking what nature is actually made of.", detail: "Thales asked for natural explanations; Heraclitus saw reality as constant flux ('you cannot step into the same river twice'); Parmenides argued true reality never changes; Democritus proposed tiny uncuttable atoms!", myth: "They didn't have labs, yet their wild debates launched both philosophy and science.", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "551–479 BCE", region: "east-asian", regionLabel: "East Asian", name: "Confucius (Kongzi)", short: "Taught that a peaceful society grows from daily kindness (ren) and respectful habits (li).", detail: "Confucius believed greatness isn't inherited by noble blood — anyone can become an exemplary person (junzi) through lifelong learning, empathy, and practicing integrity in family and community.", myth: "Confucianism isn't robotic obedience — Confucius insisted good advisors must respectfully speak up when leaders do wrong.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "c. 6th–4th c. BCE", region: "east-asian", regionLabel: "East Asian", name: "Laozi & the Dao De Jing", short: "Pointed to the Dao ('the Way') and wu wei — effortless, unforced alignment with nature.", detail: "Using vivid images like soft water wearing down hard rock, classical Daoism teaches humility, flexibility, and acting smoothly in tune with reality instead of straining aggressively.", myth: "Wu wei is NOT laziness or doing nothing — it's skilled, relaxed flow like a great musician or surfer.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "c. 6th–5th c. BCE", region: "indian", regionLabel: "Indian", name: "Mahavira & Jainism", short: "Taught radical non-violence (Ahimsa) and many-sided truth (Anekantavada).", detail: "Jain philosophy argues that reality is endlessly complex — any single perspective captures only one side, like blindfolded observers touching different parts of an elephant.", myth: "Anekantavada isn't 'anything goes' relativism — it urges careful, humble listening to assemble a fuller truth.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "c. 5th c. BCE", region: "indian", regionLabel: "Indian", name: "Siddhartha Gautama (The Buddha)", short: "Diagnosed why humans suffer and taught interdependence and no-self (Anatta).", detail: "The Four Noble Truths analyze how clinging to impermanent things creates suffering. Through Dependent Origination and Anatta, Buddhism sees the 'self' not as a frozen stone, but an ever-changing river of experience.", myth: "Buddhism isn't gloomy pessimism — it's practical training for clarity, compassion, and inner freedom.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "c. 469–399 BCE", region: "western", regionLabel: "Western", name: "Socrates", short: "Walked Athens asking sharp questions to test people's assumptions.", detail: "Through the Socratic Method (elenchus), Socrates showed that admitting 'I don't know' beats fake certainty. Sentenced to death for questioning convention, he famously insisted that 'the unexamined life is not worth living.'", myth: "Socrates wasn't trying to troll people — he genuinely wanted friends to live wiser, more honest lives.", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "c. 470–391 BCE", region: "east-asian", regionLabel: "East Asian", name: "Mozi & Mohism", short: "Advocated impartial universal care (jian'ai) and early consequentialism.", detail: "Centuries before modern utilitarianism, Mozi challenged favoritism and pointless wars, arguing rules should be judged by whether they genuinely benefit ordinary people.", myth: "Mozi wasn't anti-family — he argued caring equally for other people's families makes everyone's family safer.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "c. 428–348 BCE", region: "western", regionLabel: "Western", name: "Plato", short: "Founded the Academy and proposed timeless perfect blueprints (Forms).", detail: "In dialogues like The Republic (featuring the Allegory of the Cave and Ring of Gyges), Plato argued that messy physical things are shadows of unchanging ideals like Justice and pure geometry.", myth: "Plato didn't hate the world — he wanted people to look past surface appearances and illusions.", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "384–322 BCE", region: "western", regionLabel: "Western", name: "Aristotle", short: "Built formal logic, empirical science, and character-centered Virtue Ethics.", detail: "Plato's brilliant student looked closely at the real physical world, mapped out syllogistic logic, and taught that human flourishing (eudaimonia) comes from practicing virtues along the Golden Mean.", myth: "The Golden Mean isn't a dull average — it's hitting the exact right response for each real situation.", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "c. 369–286 BCE", region: "east-asian", regionLabel: "East Asian", name: "Zhuangzi", short: "Master storyteller of Daoist playfulness, perspective, and the Butterfly Dream.", detail: "Through hilarious parables (like Cook Ding effortlessly carving and dreaming of being a butterfly), Zhuangzi gently dissolves rigid human ego and encourages joyful openness.", myth: "Zhuangzi wasn't confused about reality — he used humor to show how narrow our everyday assumptions can be.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "341–270 BCE", region: "western", regionLabel: "Western", name: "Epicurus", short: "Taught that calm peace of mind (ataraxia) comes from simple joys and true friends.", detail: "In his welcoming Garden school (open to women and enslaved people too!), Epicurus argued that escaping unnecessary anxiety, debt, and fear brings far deeper happiness than chasing status.", myth: "Mythbuster: Epicureanism is NOT reckless partying or luxury! Epicurus happily ate bread, water, and a little cheese with friends.", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "300 BCE – 180 CE", region: "western", regionLabel: "Western", name: "The Stoics (Zeno, Epictetus, Marcus Aurelius)", short: "Focused energy on what you control — your character and choices.", detail: "Spanning a shipwrecked founder (Zeno of Citium), a formerly enslaved teacher (Epictetus), and a Roman emperor (Marcus Aurelius), Stoicism trains resilience, duty, and calm under pressure.", myth: "Stoicism does NOT mean being an emotionless robot — Stoics value warm friendship, love, and courage, while letting go of destructive panic.", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "c. 2nd c. BCE – 2nd c. CE", region: "indian", regionLabel: "Indian", name: "Nyaya & Vaisheshika Schools", short: "Created India's powerhouse traditions of formal logic, debate, and atomism.", detail: "Nyaya mapped four reliable sources of knowledge (pramanas: perception, inference, comparison, trustworthy testimony) and five-step logical proofs, while Vaisheshika analyzed physical reality into indivisible atoms.", myth: "Eastern philosophy isn't 'mystical only' — Indian logic rivaled and paralleled Aristotle's rigor!", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "c. 150–250 CE", region: "indian", regionLabel: "Indian", name: "Nagarjuna", short: "Philosopher of Madhyamaka Buddhism and 'emptiness' (shunyata).", detail: "Using razor-sharp logical arguments, Nagarjuna showed that nothing exists as a frozen, standalone island — everything arises through a web of interdependent causes.", myth: "Mythbuster: Shunyata ('emptiness') is NOT bleak nothingness — it means empty of isolated independence, full of interconnection!", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "c. 355–415 CE", region: "african-islamic", regionLabel: "African & Islamic", name: "Hypatia of Alexandria", short: "Renowned North African mathematician, astronomer, and Neoplatonist teacher.", detail: "Teaching in Alexandria (Egypt), Hypatia drew students from across religious and cultural lines for her clarity in mathematics, astronomy, and rational philosophy.", myth: "She was a major working philosopher and scientist whose legacy highlights Africa's ancient intellectual centers.", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "c. 8th c. CE", region: "indian", regionLabel: "Indian", name: "Adi Shankara", short: "Systematized Advaita Vedanta — non-dual unity of Atman and Brahman.", detail: "Shankara argued that the deep awareness inside you (Atman) and ultimate cosmic reality (Brahman) are fundamentally non-separate, like waves appearing distinct yet all made of the same ocean.", myth: "Advaita doesn't mean ignoring everyday duties — Shankara wrote prolifically, debated nationwide, and taught compassionate clarity.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "980–1037 CE", region: "african-islamic", regionLabel: "African & Islamic", name: "Ibn Sina (Avicenna)", short: "Islamic Golden Age polymath and author of the 'Floating Man' mind experiment.", detail: "A master physician and philosopher, Avicenna imagined a person floating in midair with zero sensory input — arguing they would still know 'I exist!', foreshadowing Descartes by 600 years!", myth: "Medieval Islamic scholars didn't just 'store' Greek texts — they created breakthroughs in metaphysics, medicine, and logic.", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "1126–1198 CE", region: "african-islamic", regionLabel: "African & Islamic", name: "Ibn Rushd (Averroes)", short: "Defended philosophy and reason in Al-Andalus; Europe's 'Great Commentator.'", detail: "In Córdoba (Spain) and Marrakesh (Morocco), Ibn Rushd argued that genuine truth from reason and genuine truth from faith cannot contradict each other, deeply sparking Europe's medieval revival of Aristotle.", myth: "His works bridged Islamic, Jewish (Maimonides), and Christian (Aquinas) thinkers across the Mediterranean.", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "1225–1274 CE", region: "western", regionLabel: "Western", name: "Thomas Aquinas", short: "Wove Aristotle's reason together with medieval Christian theology.", detail: "In his massive Summa Theologiae, Aquinas famously presented the Five Ways (including cosmological and design arguments) and insisted that careful philosophical reason works in harmony with faith.", myth: "Aquinas always stated his opponents' strongest objections BEFORE giving his own answers — true intellectual fairness!", chapter: "07-ancient-and-medieval-western.md" },
+        { era: "14th–16th c. CE", region: "indigenous-modern", regionLabel: "Indigenous & Modern", name: "Nahua Tlamatinime & Teotl", short: "Aztec/Nahua philosophers who saw reality as one sacred weaving process (teotl).", detail: "Nahua 'knowers of things' (including poet-philosopher Nezahualcoyotl) explored how to find steady footing ('rootedness') inside a constantly shifting universe driven by dynamic process energy (teotl).", myth: "Indigenous Mesoamerican thought featured sophisticated metaphysics and poetic philosophy parallel to Heraclitus and Daoism.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "1501–1584 CE", region: "east-asian", regionLabel: "East Asian", name: "Toegye & Yulgok (Korea)", short: "Korean Neo-Confucian masters who debated how reason and emotion interact.", detail: "Yi Hwang (Toegye) and Yi I (Yulgok) launched the famous Four-Seven Debate, dissecting how moral principles (li) and living energy/emotions (qi) shape human character.", myth: "Their debate is one of history's sharpest analyses of moral psychology!", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "1596–1650 CE", region: "western", regionLabel: "Western", name: "René Descartes", short: "Used methodical doubt to find an unshakable foundation: 'I think, therefore I am.'", detail: "By asking 'What if an evil demon tricks my senses?', Descartes launched modern Western epistemology and mind-body dualism, while also inventing coordinate geometry!", myth: "Descartes did NOT invent skepticism (ancient Pyrrhonists came 1,800 years earlier) — he used doubt as a tool to defeat skepticism.", chapter: "08-modern-and-19th-century.md" },
+        { era: "1599–1692 CE", region: "african-islamic", regionLabel: "African & Islamic", name: "Zara Yaqob (Ethiopia)", short: "17th-century Ethiopian rationalist contemporary with Descartes.", detail: "In his treatise Hatata ('Inquiry'), Zara Yaqob tested religious traditions with the 'light of reason,' arguing against intolerance and defending the equal dignity of men and women.", myth: "Independent rationalist philosophy blossomed in Africa at the exact same moment as Europe's early Enlightenment!", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "1648–1695 CE", region: "indigenous-modern", regionLabel: "Indigenous & Modern", name: "Sor Juana Inés de la Cruz", short: "Mexican scholar and pioneering feminist philosopher of knowledge.", detail: "Teaching herself science, music, and philosophy in colonial Mexico, Sor Juana defended women's equal right to study, reason, and think — famously quipping that one can philosophize while cooking dinner!", myth: "Long before modern debates on educational equality, Sor Juana argued passionately for women's intellectual freedom.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "1711–1776 CE", region: "western", regionLabel: "Western", name: "David Hume", short: "Empiricist detective who questioned causation, induction, and the fixed 'self.'", detail: "Hume noticed we see one billiard ball hit another, not an invisible 'force' guaranteeing tomorrow acts like today. He also warned of the Is-Ought Gap and described the self as a bundle of experiences.", myth: "Hume wasn't paralyzed by doubt — he said everyday custom, kindness, and good company keep life warm and practical.", chapter: "08-modern-and-19th-century.md" },
+        { era: "1724–1804 CE", region: "western", regionLabel: "Western", name: "Immanuel Kant", short: "Bridged rationalism & empiricism and built duty-based ethics.", detail: "Kant argued the mind actively organizes sensory input into space, time, and cause. In ethics, his Categorical Imperative demands universalizable moral laws and treating every person as an end, never merely a tool.", myth: "Kant's Categorical Imperative is NOT just 'the Golden Rule' — it tests universal logical consistency and human dignity, not personal preferences.", chapter: "08-modern-and-19th-century.md" },
+        { era: "1759–1797 CE", region: "western", regionLabel: "Western", name: "Mary Wollstonecraft", short: "Trailblazing Enlightenment philosopher of women's rights and equal education.", detail: "In A Vindication of the Rights of Woman (1792), she exposed the hypocrisy of preaching 'universal human rights' while denying half of humanity education and citizenship.", myth: "She insisted equality isn't a favor — it follows directly from recognizing women as equally rational human beings.", chapter: "08-modern-and-19th-century.md" },
+        { era: "1806–1873 CE", region: "western", regionLabel: "Western", name: "John Stuart Mill & Harriet Taylor Mill", short: "Refined Utilitarianism, defended free speech, and championed the Harm Principle.", detail: "Together they argued for women's suffrage, distinguished deeper intellectual/moral pleasures from fleeting ones, and insisted society should only limit liberty to prevent real harm to others.", myth: "Utilitarianism under Mill isn't selfish pleasure-chasing — it protects strong rights and everyone's long-term flourishing.", chapter: "08-modern-and-19th-century.md" },
+        { era: "1818–1883 CE", region: "western", regionLabel: "Western", name: "Karl Marx", short: "Analyzed how economic systems shape history, work, and human alienation.", detail: "Marx examined how industrial factories could leave workers alienated from their own creativity and labor, insisting philosophy shouldn't just interpret the world — it should help transform unfair conditions.", myth: "Regardless of whether you agree with Marx's solutions, his questions about work, inequality, and power reshaped modern sociology and politics.", chapter: "08-modern-and-19th-century.md" },
+        { era: "1844–1900 CE", region: "western", regionLabel: "Western", name: "Friedrich Nietzsche", short: "Challenged inherited herd-thinking and warned humanity to overcome nihilism.", detail: "With his famous line 'God is dead,' Nietzsche diagnosed the crisis of fading traditional certainties and urged individuals to embrace honesty, creativity, and bold affirmation of life.", myth: "Mythbuster: Nietzsche was NOT a nihilist or a Nazi! He fiercely opposed antisemitism and warned AGAINST nihilism.", chapter: "08-modern-and-19th-century.md" },
+        { era: "1870–1945 CE", region: "east-asian", regionLabel: "East Asian", name: "Nishida Kitaro & Kyoto School", short: "Wove Zen insight together with modern Western philosophy in Japan.", detail: "Founder of Japan's Kyoto School, Nishida explored 'pure experience' and the 'logic of place' (basho), challenging rigid divisions between observer and observed.", myth: "He proved modern philosophy is a genuinely two-way global conversation, not a one-way Western export.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "1889–1951 CE", region: "western", regionLabel: "Western", name: "Ludwig Wittgenstein", short: "Revolutionized philosophy of language TWICE in one lifetime!", detail: "Young Wittgenstein pictured language as mirroring logical facts; older Wittgenstein changed his mind, revealing that words work like versatile tools inside social 'language games.'", myth: "Changing your mind after deeper reflection is one of the coolest power moves in philosophy!", chapter: "09-20th-century-and-contemporary.md" },
+        { era: "1905–1986 CE", region: "western", regionLabel: "Western", name: "Simone de Beauvoir & Jean-Paul Sartre", short: "Pioneers of Existentialism: 'Existence precedes essence.'", detail: "They argued humans aren't stamped with a fixed destiny — we create meaning through our free choices. In The Second Sex, Beauvoir revealed how society constructs gender norms ('One is not born, but rather becomes, a woman').", myth: "Existentialism isn't an excuse to act selfishly — Beauvoir stressed that my freedom is tightly linked to protecting everyone else's freedom.", chapter: "09-20th-century-and-contemporary.md" },
+        { era: "1921–2002 CE", region: "western", regionLabel: "Western", name: "John Rawls", short: "Revived political philosophy with the Veil of Ignorance fairness test.", detail: "In A Theory of Justice (1971), Rawls asked what rules we'd pick if we didn't know our place in society — concluding we'd guard equal basic liberties and ensure inequalities help the least advantaged.", myth: "Rawls didn't say everyone must earn identical pay — he asked whether the rules are fair to the person at the bottom.", chapter: "05-political-social-and-aesthetics.md" },
+        { era: "20th–21st c.", region: "african-islamic", regionLabel: "African & Islamic", name: "Ubuntu & Modern African Thinkers", short: "Kwasi Wiredu, Kwame Gyekye, Kwame Anthony Appiah & Ubuntu ethics.", detail: "Drawing on Southern African Ubuntu ('I am because we are') and West African Akan concepts of mind and community, modern African philosophers connect rich communal ethics with global human rights and cosmopolitanism.", myth: "Ubuntu respects individuality too — it teaches that individuals blossom best inside caring communities.", chapter: "10-eastern-and-global-philosophy.md" },
+        { era: "2000–2026", region: "indigenous-modern", regionLabel: "Indigenous & Modern", name: "21st-Century Global Frontiers", short: "Buen Vivir, Liberation Philosophy, AI alignment, consciousness & climate justice.", detail: "Enrique Dussel's Philosophy of Liberation and Andean Buen Vivir (in Ecuador's 2008 & Bolivia's 2009 constitutions) join contemporary philosophers tackling AI minds, algorithmic fairness, bioethics, and duties to future generations.", myth: "Philosophy isn't finished in a museum — it's actively helping design a fairer, wiser future right now!", chapter: "09-20th-century-and-contemporary.md" }
+      ];
+
+      /* ===================== DATA: 3. THOUGHT EXPERIMENT LAB (12) ===================== */
+      var LAB_ITEMS = [
+        {
+          id: "trolley",
+          title: "1. The Trolley Problem",
+          branch: "Ethics (Ch 04 & 11)",
+          setup: "A runaway trolley (introduced by Philippa Foot in 1967 and expanded by Judith Jarvis Thomson) is hurtling toward 5 workers tied to the main track. You stand next to a lever: if you pull it, the trolley switches onto a side track where only 1 worker is tied. You have three seconds to act. (Bonus twist: what if there's no lever, and the only way to stop it is pushing a stranger off a footbridge?)",
+          choices: [
+            {
+              label: "Pull the lever — saving 5 lives over 1 is the right call.",
+              agree: "Utilitarians (Jeremy Bentham, John Stuart Mill, Peter Singer) and Mohists agree: when forced into a tragic choice, minimizing total harm and saving five lives over one produces the better overall outcome.",
+              challenge: "Deontologists (Immanuel Kant) ask: by actively redirecting the trolley, are you using that 1 innocent person as a tool to save others? And notice how most people who pull the lever refuse to push someone off the footbridge — why does direct harm feel so different?",
+              takeaway: "Real-world engineers programming self-driving cars and doctors doing emergency triage still wrestle with this exact tension between numbers and individual rights!"
+            },
+            {
+              label: "Don't pull the lever — I cannot actively cause an innocent person's death.",
+              agree: "Strict Deontologists (Kant) and advocates of the 'Doing vs. Allowing' distinction (Philippa Foot) back you up: deliberately killing an innocent person crosses a moral line even when the goal is noble.",
+              challenge: "Consequentialists push back: if you hold the lever and do nothing when you could easily save five people, aren't you still choosing an outcome where four extra people die?",
+              takeaway: "Ethics isn't just about math — it reveals how deeply humans care about personal responsibility, intention, and respecting every individual's rights."
+            },
+            {
+              label: "Pull the lever, but I'd NEVER push someone off the footbridge.",
+              agree: "You match what roughly 80% of people choose in experimental philosophy (X-Phi) studies! Virtue ethicists and 'Doctrine of Double Effect' thinkers distinguish foreseeing a tragic side-effect (switching tracks) from intentionally using someone's body as a human brake.",
+              challenge: "Act Utilitarians argue both cases have identical 5-vs-1 math — challenging whether our gut reaction to pushing is deep moral wisdom or just an evolutionary instinct about physical contact.",
+              takeaway: "Comparing the switch and footbridge versions exposes the hidden rules your moral brain uses automatically!"
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "theseus",
+          title: "2. The Ship of Theseus",
+          branch: "Metaphysics (Ch 02 & 11)",
+          setup: "Legend says the hero Theseus's wooden ship is preserved in a harbor. Over decades, every rotten plank is swapped out one by one until zero original wood remains. Meanwhile, a collector saves every discarded plank and reassembles a second complete ship! Which one is the REAL Ship of Theseus?",
+          choices: [
+            {
+              label: "The harbor ship — continuous history and function matter more than old wood.",
+              agree: "Aristotle (focusing on form and purpose) and continuity theorists agree: just like your own body replaces cells over years, smooth continuous life and structure keep identity alive.",
+              challenge: "Material-identity thinkers ask: if you walk up to the collector's museum and touch the actual planks Theseus stood on, doesn't physical origin count for something huge?",
+              takeaway: "This puzzle hits close to home: you have replaced huge portions of your body's matter since age 5 — yet you still feel like the same Ryan!"
+            },
+            {
+              label: "The reassembled old-planks ship — it has the genuine original material!",
+              agree: "Material-composition thinkers and museum curators resonate here: authenticity is anchored in the real physical pieces that sailed the ancient sea.",
+              challenge: "Continuity theorists counter: if someone secretly replaced one plank while Theseus was sailing, did the ship suddenly stop being his? If one swap doesn't break identity, how did swap #1,000 suddenly break it?",
+              takeaway: "Pinning identity strictly to raw parts collides with how living things, bands, and sports teams survive total roster changes."
+            },
+            {
+              label: "Neither is strictly 'the' one — 'sameness' is just a handy human label!",
+              agree: "Buddhist Anatta (no fixed essence), Nominalists, and Derek Parfit cheer! Reality has wooden planks, shapes, and histories — 'which one is THE true ship?' is a puzzle created by our tidy labels, not a hidden glowing tag inside the wood.",
+              challenge: "Commonsense realists argue we still need clear identity rules in law and life (who owns the ship — or who is responsible for yesterday's promise?).",
+              takeaway: "Sometimes the sharpest philosophical move is noticing when a question demands a neat yes/no answer that messy reality doesn't actually have."
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "experience-machine",
+          title: "3. The Experience Machine",
+          branch: "Ethics (Ch 04 & 11)",
+          setup: "Neuroscientists invent a cozy VR pod (Robert Nozick's thought experiment) that plugs directly into your brain. Once inside, you forget you're plugged in and live out a lifetime of maximum joy, friendship, epic adventures, and zero heartbreak. Would you plug in permanently?",
+          choices: [
+            {
+              label: "No way! Even if it feels amazing, I want REAL experiences and real people.",
+              agree: "Robert Nozick, Aristotle (eudaimonia), and Existentialists agree! You just revealed that human well-being isn't ONLY pleasant brain chemicals — we care deeply about actually doing things, becoming real people, and connecting with real friends.",
+              challenge: "Hedonistic utilitarians gently poke back: if you'd genuinely never know the difference from the inside, and you'd avoid all suffering, isn't refusing just stubborn attachment to the word 'real'?",
+              takeaway: "This puzzle is one of the strongest challenges to simple 'pleasure-only' theories of happiness — and a super relevant question in an era of immersive VR and AI companions!"
+            },
+            {
+              label: "Yes — if it genuinely feels completely joyful and hurts nobody, sign me up!",
+              agree: "Pure Hedonists and Classical Utilitarians (like Bentham) agree: ultimately, what makes a life good from the inside is rich positive experience and absence of misery.",
+              challenge: "Virtue ethicists and Care ethicists challenge you: what about the real family and friends left outside the pod who need you? And wouldn't achieving a real goal feel more meaningful than having a computer fake it?",
+              takeaway: "Even thinking through why someone might plug in forces us to ask: what actually makes real life worth its bumpy moments?"
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "veil",
+          title: "4. The Veil of Ignorance",
+          branch: "Political Philosophy (Ch 05 & 11)",
+          setup: "Imagine you get to design all the laws, schools, and economic rules of a brand-new country — with ONE catch (John Rawls): you step behind a 'Veil of Ignorance' where you have ZERO clue whether you will be born wealthy or poor, super healthy or needing medical care, popular or in a minority. Which society do you build?",
+          choices: [
+            {
+              label: "Strong safety net, great public schools, equal rights — protect the worst-off!",
+              agree: "John Rawls and Capabilities theorists (Amartya Sen, Martha Nussbaum) applaud! Not knowing your spot pushes rational people to protect equal liberties and follow the Difference Principle (inequalities are fair only if they lift up the worst-off).",
+              challenge: "Political Libertarians (Robert Nozick) push back: once real people work hard and fairly earn things, doesn't heavy redistribution interfere with individual liberty and earned ownership?",
+              takeaway: "The Veil of Ignorance is a superpower tool for testing ANY rule (even school or family rules): 'Would I still think this rule is fair if I didn't know which role I'd get?'"
+            },
+            {
+              label: "High-risk, high-reward — tiny taxes, massive prizes for top winners!",
+              agree: "Risk-tolerant thinkers and some Libertarian theorists argue that maximum economic freedom and big rewards can spark bold innovation and let individuals keep almost everything they earn.",
+              challenge: "Rawlsians warn: remember, you only live ONCE — if you wake up on the unlucky side without healthcare or good schools, you can't hit 'restart' on real life!",
+              takeaway: "Disagreements about politics often boil down to how much risk we think a fair society should ask its unluckiest members to carry."
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "mary",
+          title: "5. Mary's Room",
+          branch: "Philosophy of Mind (Ch 06 & 11)",
+          setup: "Mary is a genius color scientist trapped from birth in a 100% black-and-white room. Through grayscale screens, she learns EVERY physical fact in the universe about light wavelengths, retinas, and brain chemistry for the color red. One day, she walks outside and sees a bright red tomato for the first time. Did she learn a brand-new fact?",
+          choices: [
+            {
+              label: "YES! Knowing physics equations isn't the same as actually experiencing redness.",
+              agree: "Frank Jackson (who invented the puzzle), David Chalmers (Hard Problem of Consciousness), and Dualists/Panpsychists agree: first-person 'what-it-feels-like' experience (qualia) seems to go beyond third-person textbook physics!",
+              challenge: "Physicalists (like Daniel Dennett) reply: wait — if she really knew EVERY physical fact about brains, maybe she could predict what red looks like, OR maybe she only gained a new ability (recognizing red), not a spooky non-physical fact.",
+              takeaway: "Mary's Room shows why consciousness remains one of science and philosophy's biggest unsolved mysteries!"
+            },
+            {
+              label: "NO — she already knew every fact; she just gained a new skill/memory pathway.",
+              agree: "Physicalists and 'Ability Hypothesis' defenders (David Lewis, Laurence Nemirow) agree! Just as reading about riding a bike doesn't give you the motor skill until you hop on, Mary gained a brain ability, not a non-physical substance.",
+              challenge: "Qualia defenders ask: surely 'oh, THAT is what red feels like!' feels like discovering a real feature of conscious experience, not just learning how to balance a bicycle!",
+              takeaway: "Whether you say yes or no, you are standing right at the frontier of modern neuroscience and philosophy of mind."
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "chinese-room",
+          title: "6. The Chinese Room",
+          branch: "Mind & AI (Ch 06 & 11)",
+          setup: "You don't speak a word of Chinese. You are locked in a room with a huge English rulebook that tells you exactly which Chinese characters to slip back under the door whenever someone slips Chinese characters in. Native speakers outside think the room is holding a brilliant conversation in Chinese! Does the room (or you) actually UNDERSTAND Chinese?",
+          choices: [
+            {
+              label: "NO! Matching symbols by a rulebook isn't real understanding.",
+              agree: "John Searle (who invented this in 1980) agrees 100%: manipulating syntax (symbol rules) is never enough by itself to create semantics (genuine meaning and awareness). That's his big challenge to 'Strong AI'!",
+              challenge: "Functionalists and the 'Systems Reply' counter: sure, the person inside the room doesn't understand Chinese — just like one single neuron in your brain doesn't understand English! Maybe the WHOLE SYSTEM (person + rulebook + scratchpad) understands.",
+              takeaway: "Every time you chat with an AI today, you're testing Searle's exact question: impressive outputs vs. real lived understanding!"
+            },
+            {
+              label: "The WHOLE system understands — just like brain cells don't individually 'understand' English.",
+              agree: "Alan Turing's heirs, Functionalists, and Daniel Dennett cheer! Understanding isn't magic fairy dust inside one tiny spot — it emerges from complex information-processing systems interacting meaningfully with the world.",
+              challenge: "Searle shoots back: okay, memorize the entire rulebook inside your head and walk outside chatting in Chinese — you ARE the whole system now, yet you still have no clue what 'hamburger' means in Chinese!",
+              takeaway: "This debate defines the modern frontier of AI philosophy: what would it take for a machine to truly MEAN what it says?"
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "butterfly",
+          title: "7. Zhuangzi's Butterfly Dream",
+          branch: "Epistemology & Daoism (Ch 10 & 11)",
+          setup: "One afternoon, ancient Chinese philosopher Zhuangzi fell asleep and dreamed vividly that he was a carefree butterfly fluttering over flowers, completely forgetting he was human. Suddenly he woke up as Zhuangzi! He paused and wondered: 'Am I Zhuangzi who dreamed of being a butterfly — or am I a butterfly right now dreaming I am Zhuangzi?'",
+          choices: [
+            {
+              label: "I'm clearly awake now — waking life is consistent and detailed, dreams are glitchy.",
+              agree: "Aristotle, John Locke, and Pragmatists agree: waking reality stays coherent day after day, obeys physics, and matches other people's reports — giving us strong practical grounds to trust it.",
+              challenge: "Zhuangzi smiles and asks: wait — inside a super vivid dream, doesn't it ALSO feel 100% convincing until you wake up? And what if clinging too tightly to one identity makes us miss the joyful flow of transformation?",
+              takeaway: "Zhuangzi wasn't actually panicking — he used the dream to remind us to stay humble, flexible, and open to how things transform!"
+            },
+            {
+              label: "Whoa — we can't prove with 100% certainty which state is 'the final reality'!",
+              agree: "Radical Skeptics, Descartes (in his Dream Argument), and Daoist sages nod appreciatively! Pure logic alone struggles to give an airtight certificate proving right now isn't a dream or simulation.",
+              challenge: "Everyday Empiricists and G.E. Moore reply: even without 100% cosmic proof, treating waking life and real friendships seriously is still the wisest, sanest way to live.",
+              takeaway: "Notice the awesome cross-cultural bridge: Zhuangzi raised the Dream Puzzle in China nearly 2,000 years before Descartes in France!"
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "gyges",
+          title: "8. The Ring of Gyges",
+          branch: "Ethics (Ch 04, 07 & 11)",
+          setup: "In Plato's Republic, a shepherd named Gyges finds a golden ring that turns him completely invisible whenever he twists the bezel. He can sneak anywhere, take anything, and break any rule with ZERO chance of ever getting caught. If you found this ring, why should anyone still choose to act fairly?",
+          choices: [
+            {
+              label: "I'd still be fair — being honest shapes who I am inside, even when nobody watches.",
+              agree: "Plato, Aristotle (Virtue Ethics), Confucius (Junzi), and Immanuel Kant stand up and applaud! Plato argued that cheating warps your own inner harmony and turns you into a slave to greedy impulses — integrity is its own reward.",
+              challenge: "Glaucon (Plato's brother, playing Devil's Advocate) tests you: really? Think honestly — are most people good because they love justice itself, or mostly because they're afraid of getting caught and losing their reputation?",
+              takeaway: "Today's online anonymity acts a bit like a digital Ring of Gyges — revealing how people behave when they think nobody knows who they are!"
+            },
+            {
+              label: "Honestly, most people would be tempted — rules mostly keep society polite.",
+              agree: "Thomas Hobbes (Social Contract) and Glaucon's challenge highlight a real insight: clear fair laws and accountability exist precisely because human beings aren't angels and temptation is real!",
+              challenge: "Virtue ethicists and Care ethicists push back: if you only behave because of cameras or punishments, can you ever enjoy real trust, genuine friendship, or self-respect?",
+              takeaway: "The Ring of Gyges forces ethics to prove its deepest claim: why being a good person matters even in the dark."
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "biv",
+          title: "9. Brain in a Vat",
+          branch: "Epistemology (Ch 03 & 11)",
+          setup: "Imagine a super-advanced scientist secretly kept your brain alive in a nutrient vat and fed it electrical signals that perfectly simulate your school, bedroom, friends, and the screen you're reading right now. Can you PROVE you aren't a brain in a vat?",
+          choices: [
+            {
+              label: "No — any evidence I check (like pinching myself) could just be part of the simulation!",
+              agree: "Descartes (Evil Demon) and Radical Skeptics point out this exact trap: sensory tests can't step OUTSIDE the senses to verify them with 100% certainty.",
+              challenge: "Pragmatists, Fallibilists, and Occam's Razor fans reply: you don't need 100% absolute certainty to have solid knowledge! The real-world explanation is way simpler than a secret evil lab — and Hilary Putnam even argued a vat-brain's word 'vat' wouldn't refer to real vats anyway!",
+              takeaway: "Healthy skepticism keeps you sharp against scams and fake news — without needing to doubt that your own hands exist!"
+            },
+            {
+              label: "I don't need cosmic proof — the simplest, best-supported explanation is that the world is real!",
+              agree: "Fallibilists, Occam's Razor users, and G.E. Moore ('Here is one hand!') cheer! Knowledge doesn't demand zero logical possibility of error; it demands good reasons and reliable evidence.",
+              challenge: "Skeptics whisper back: fair enough for everyday life — just notice how much of our confidence rests on practical trust rather than airtight mathematical certainty!",
+              takeaway: "Epistemology teaches the sweet spot between being gullible (believing everything) and being paranoid (believing nothing)."
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "teletransporter",
+          title: "10. The Teletransporter",
+          branch: "Personal Identity (Ch 02 & 11)",
+          setup: "It's the year 2150! To travel to Mars in 3 seconds, you step into a Teletransporter (Derek Parfit): it scans every atom of your brain and body, vaporizes you on Earth, and instantly beams the exact blueprint to Mars where an atom-for-atom replica steps out with ALL your memories and feelings. Do you step inside?",
+          choices: [
+            {
+              label: "Yes! If the person on Mars has all my memories, personality, and plans, that's ME.",
+              agree: "John Locke (psychological continuity) and Derek Parfit lean your way: what matters in survival is continuous memories, character, and intentions — not holding onto the exact same carbon atoms!",
+              challenge: "Now here's Parfit's killer twist: what if the Earth scanner glitches and FAILS to vaporize you, so BOTH Earth-Ryan and Mars-Ryan wake up staring at each other on video chat?! Which one is you now?",
+              takeaway: "Parfit argued this wild branching case proves personal identity isn't an all-or-nothing soul-box — it's about psychological connectedness!"
+            },
+            {
+              label: "No way — that machine destroys ME and prints a clone who only THINKS he's me!",
+              agree: "Biological/Animalism theorists (Eric Olson) and soul-dualists back your caution: destroying your living brain breaks physical continuity — a fresh copy isn't literally the same organism.",
+              challenge: "Psychological theorists ask: wait — your body already swaps molecules over time, and if doctors replaced brain parts gradually with exact silicon matches while you stayed conscious, where would 'you' vanish?",
+              takeaway: "Sci-fi transporter puzzles force us to decide what really makes you YOU: your body, your memories, or both?"
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "elephant",
+          title: "11. The Blind Men & the Elephant",
+          branch: "Global Epistemology (Ch 10 & 11)",
+          setup: "Six blindfolded travelers meet an elephant for the first time. One touches the trunk ('It's a snake!'), one hugs a leg ('It's a tree!'), one pats the side ('It's a wall!'), one grabs the tail ('It's a rope!'), one feels an ear ('A giant fan!'), and one holds a tusk ('A spear!'). They start shouting that everyone else is wrong. What's the real lesson?",
+          choices: [
+            {
+              label: "Each person caught ONE real angle — combining perspectives gets closer to the whole truth!",
+              agree: "Jain philosophers (Anekantavada — 'many-sided reality') and modern Social Epistemologists applaud! Truth really exists (there IS an elephant!), AND every individual viewpoint is partial, so humility and collaboration beat arrogance.",
+              challenge: "Watch out for one trap: does this mean EVERY claim is equally true? No! If someone claimed 'the elephant is made of purple jelly,' they'd simply be mistaken — partial truth isn't 'anything goes'!",
+              takeaway: "Next time two classmates argue furiously, ask: 'Are we touching different parts of the same elephant?'"
+            },
+            {
+              label: "It proves truth is totally subjective — everyone just has their own truth!",
+              agree: "Strong Relativists often use the story this way to emphasize how differently people experience the world.",
+              challenge: "Jain thinkers actually PUSH BACK here! Look closely at the story: there REALLY IS an objective elephant standing there — the travelers aren't making up imaginary realities, they're describing different genuine sides of ONE real creature!",
+              takeaway: "That subtle difference — intellectual humility vs. 'there is no truth' — is one of philosophy's sharpest distinctions."
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        },
+        {
+          id: "prisoner",
+          title: "12. The Prisoner's Dilemma",
+          branch: "Logic, Ethics & Politics (Ch 05 & 11)",
+          setup: "You and your partner are questioned in separate rooms after a prank. If you BOTH stay quiet (cooperate), you each get 1 day of detention. If you BOTH rat each other out (defect), you each get 3 days. If ONE rats while the other stays quiet, the snitch gets 0 days and the loyal friend gets 5 days! What's your play?",
+          choices: [
+            {
+              label: "Stay quiet (Cooperate) — trust and loyalty beat mutual sabotage!",
+              agree: "Care ethicists, Kantians, Ubuntu thinkers, and Repeated-Game theorists (Robert Axelrod's 'Tit-for-Tat') celebrate! In real life, we interact with the same people over and over — building trust unlocks outcomes (1 day each) far better than endless betrayal.",
+              challenge: "Cold one-shot game theorists warn: if you'll NEVER see this person again and they act purely selfishly, staying quiet risks getting stuck with the brutal 5-day penalty!",
+              takeaway: "This single puzzle explains why real-world problems like climate change and littering are so tricky — and why trust, community norms, and fair agreements are essential!"
+            },
+            {
+              label: "Rat them out (Defect) — strictly by solo math, it protects me either way!",
+              agree: "Classical rational-choice game theorists note you found the 'Nash Equilibrium' for a one-time game: whether your partner stays quiet (0 vs. 1) or rats (3 vs. 5), defecting saves you time individually.",
+              challenge: "Here's the paradox: when BOTH players use that 'smart' selfish math, you BOTH end up worse off (3 days each instead of 1)! That's exactly why Thomas Hobbes argued humans need fair shared agreements (a Social Contract).",
+              takeaway: "Sometimes individual 'smart' selfishness leads to collective disaster — proving why ethics and cooperation aren't just nice, they're genuinely smart!"
+            }
+          ],
+          chapter: "11-thought-experiments-and-paradoxes.md"
+        }
+      ];
+
+      /* ===================== DATA: 4. FLASHCARDS (54) ===================== */
+      var FLASHCARDS = [
+        { cat: "Logic", term: "Deductive Reasoning", pron: "dih-DUK-tiv", def: "Logic where the structure guarantees the conclusion: if all premises are true, the conclusion MUST follow." },
+        { cat: "Logic", term: "Inductive Reasoning", pron: "in-DUK-tiv", def: "Logic using observations and patterns to make a conclusion probable rather than 100% guaranteed." },
+        { cat: "Logic", term: "Valid vs. Sound", pron: "Key Logic Distinction", def: "A VALID argument has airtight structure; a SOUND argument is both valid AND starts from actually true premises." },
+        { cat: "Logic", term: "Straw Man Fallacy", pron: "Informal Fallacy", def: "Twisting someone's real view into a silly cartoon version so it's easy to knock down." },
+        { cat: "Logic", term: "Ad Hominem", pron: "ad HOM-ih-nem", def: "Attacking the person speaking ('You're just jealous!') instead of addressing their actual reasons." },
+        { cat: "Logic", term: "False Dilemma", pron: "Informal Fallacy", def: "Pretending there are only two extreme choices when sensible middle options exist." },
+        { cat: "Logic", term: "Occam's Razor", pron: "OK-umz RAY-zer", def: "When two explanations fit the facts equally well, prefer the simpler one without extra invented mysteries." },
+        { cat: "Logic", term: "Principle of Charity", pron: "Steelmanning", def: "Interpreting someone's argument in its strongest, fairest form before evaluating or critiquing it." },
+        { cat: "Logic", term: "Socratic Method", pron: "soh-KRAT-ik (elenchus)", def: "Testing ideas through calm, probing follow-up questions to uncover hidden assumptions and contradictions." },
+
+        { cat: "Metaphysics & Knowledge", term: "Metaphysics", pron: "met-uh-FIZ-iks", def: "The branch of philosophy studying what ultimately exists: time, causation, free will, identity, and reality." },
+        { cat: "Metaphysics & Knowledge", term: "Ontology", pron: "on-TOL-uh-jee", def: "The core part of metaphysics asking 'What kinds of things genuinely exist?' (atoms, numbers, minds, colors?)." },
+        { cat: "Metaphysics & Knowledge", term: "Theory of Forms", pron: "Plato's Metaphysics", def: "Plato's proposal that unchanging, perfect blueprints ('Forms') stand behind imperfect physical objects." },
+        { cat: "Metaphysics & Knowledge", term: "Nominalism", pron: "NOM-ih-nul-iz-um", def: "The view that only individual things exist — general categories like 'redness' are just useful mental labels." },
+        { cat: "Metaphysics & Knowledge", term: "Compatibilism", pron: "kum-PAT-ih-bil-iz-um", def: "The view that free will fits right alongside physical laws: you're free when acting from your own uncoerced choices." },
+        { cat: "Metaphysics & Knowledge", term: "Eternalism (Block Universe)", pron: "Philosophy of Time", def: "The view that past, present, and future are all equally real — like pages of a book existing all at once." },
+        { cat: "Metaphysics & Knowledge", term: "Epistemology", pron: "ih-pis-tuh-MOL-uh-jee", def: "The branch of philosophy studying knowledge, truth, evidence, skepticism, and how we justify beliefs." },
+        { cat: "Metaphysics & Knowledge", term: "Rationalism", pron: "RASH-uh-nul-iz-um", def: "The view that pure reason and logic uncover deep truths beyond what our five senses alone deliver." },
+        { cat: "Metaphysics & Knowledge", term: "Empiricism", pron: "em-PIR-ih-siz-um", def: "The view that real knowledge about the world begins with sensory observation, testing, and experience." },
+        { cat: "Metaphysics & Knowledge", term: "Gettier Problem", pron: "GET-ee-er", def: "Cases (including Bertrand Russell's stopped clock and Gettier's 1963 examples) showing 'justified true belief' isn't quite knowledge when you end up right purely by freak luck." },
+        { cat: "Metaphysics & Knowledge", term: "Fallibilism", pron: "FAL-ih-bil-iz-um", def: "Holding strong, evidence-based knowledge while staying humble and willing to revise beliefs when better evidence arrives." },
+        { cat: "Metaphysics & Knowledge", term: "Bayesian Thinking", pron: "BAY-zhee-un", def: "Treating beliefs like probability percentages and smoothly adjusting confidence as fresh clues come in." },
+        { cat: "Metaphysics & Knowledge", term: "Pragmatism", pron: "PRAG-muh-tiz-um", def: "American tradition (Peirce, James, Dewey) testing ideas by how reliably they work as tools in inquiry and real life." },
+
+        { cat: "Ethics & Politics", term: "Virtue Ethics", pron: "Aristotle, Confucius", def: "Ethics focused on shaping strong character habits (courage, honesty, kindness, wisdom) rather than rigid checklists." },
+        { cat: "Ethics & Politics", term: "Eudaimonia", pron: "yoo-dy-MOH-nee-uh", def: "Aristotle's term for deep human flourishing — living well by actively practicing good character over a whole life." },
+        { cat: "Ethics & Politics", term: "Golden Mean", pron: "Aristotle's Virtue Balance", def: "The sweet spot of virtue tailored to the moment — e.g., courage sits between cowardice and recklessness." },
+        { cat: "Ethics & Politics", term: "Deontology", pron: "dee-on-TOL-uh-jee", def: "Duty-based ethics (Kant): some actions are right or wrong in themselves, regardless of convenient consequences." },
+        { cat: "Ethics & Politics", term: "Categorical Imperative", pron: "Immanuel Kant", def: "Act only on rules you could consistently will everyone to follow, and always treat people as ends, never merely as tools." },
+        { cat: "Ethics & Politics", term: "Utilitarianism", pron: "yoo-til-ih-TAIR-ee-un-iz-um", def: "Consequentialist ethics (Bentham, Mill) aiming to maximize overall well-being and minimize suffering for everyone affected." },
+        { cat: "Ethics & Politics", term: "Care Ethics", pron: "Gilligan, Noddings", def: "Ethics centered on empathy, real relationships, trust, and responding thoughtfully to people who depend on us." },
+        { cat: "Ethics & Politics", term: "Is-Ought Gap", pron: "Hume's Guillotine", def: "David Hume's point that you cannot leap straight from how the world IS (facts) to how it OUGHT to be (values)." },
+        { cat: "Ethics & Politics", term: "Social Contract", pron: "Hobbes, Locke, Rousseau, Rawls", def: "The idea that fair government rests on mutual agreement among citizens to cooperate and protect rights." },
+        { cat: "Ethics & Politics", term: "Veil of Ignorance", pron: "John Rawls", def: "Fairness test: design society's rules while blind to whether you'll be rich or poor, strong or vulnerable." },
+        { cat: "Ethics & Politics", term: "Harm Principle", pron: "John Stuart Mill", def: "Society should restrict someone's freedom ONLY to prevent real harm to others, not merely because we dislike their choices." },
+        { cat: "Ethics & Politics", term: "Capabilities Approach", pron: "Amartya Sen & Martha Nussbaum", def: "Measuring a society's fairness by what people are genuinely free to BE and DO (health, education, safety, voice)." },
+        { cat: "Ethics & Politics", term: "Aesthetics", pron: "es-THET-iks", def: "The branch of philosophy exploring beauty, taste, music, movies, games, and what makes something count as art." },
+
+        { cat: "Mind & Frontiers", term: "Dualism", pron: "DOO-uh-liz-um", def: "The view (Descartes) that conscious minds and physical bodies are two fundamentally different kinds of reality." },
+        { cat: "Mind & Frontiers", term: "Physicalism", pron: "FIZ-ih-kul-iz-um", def: "The view that everything real — including consciousness and thoughts — is ultimately physical matter and processes." },
+        { cat: "Mind & Frontiers", term: "Functionalism", pron: "FUNGK-shuh-nul-iz-um", def: "The view that mental states are defined by what job they perform (inputs/outputs), like software runnable on different hardware." },
+        { cat: "Mind & Frontiers", term: "Qualia", pron: "KWAH-lee-uh", def: "The raw, subjective 'what-it-feels-like' inside of experience — the taste of mango, the redness of red, the sting of pain." },
+        { cat: "Mind & Frontiers", term: "Hard Problem of Consciousness", pron: "David Chalmers", def: "Why does physical brain activity feel like anything from the inside at all, instead of happening 'in the dark'?" },
+        { cat: "Mind & Frontiers", term: "Language Games", pron: "Late Wittgenstein", def: "Words gain meaning through how communities actually USE them inside everyday social activities (joking, promising, cheering)." },
+        { cat: "Mind & Frontiers", term: "Falsifiability", pron: "Karl Popper", def: "A real scientific theory must make bold predictions that could potentially be tested and proven wrong by evidence." },
+        { cat: "Mind & Frontiers", term: "Paradigm Shift", pron: "Thomas Kuhn", def: "A revolutionary reboot of science's core framework (such as moving from Newton's physics to Einstein's relativity)." },
+
+        { cat: "Western Thinkers", term: "Epicureanism", pron: "ep-ih-kyoo-REE-un-iz-um", def: "Epicurus's philosophy of simple, tranquil joy, honest friendship, and peace of mind (ataraxia) — NOT wild partying!" },
+        { cat: "Western Thinkers", term: "Stoicism", pron: "STOH-ih-siz-um", def: "Building steady virtue and calm resilience by focusing on what you control (your own choices) rather than outside chaos." },
+        { cat: "Western Thinkers", term: "Existentialism", pron: "eg-zis-TEN-shul-iz-um", def: "Sartre & Beauvoir's view that 'existence precedes essence' — humans have no preset script and define themselves through free choices." },
+        { cat: "Western Thinkers", term: "Absurdism", pron: "Albert Camus", def: "Facing a silent universe that doesn't hand out automatic meaning — and choosing to live boldly, joyfully, and honestly anyway." },
+
+        { cat: "Eastern & Global", term: "Anatta (No-Self)", pron: "uh-NAH-tuh (Buddhism)", def: "The Buddhist insight that there is no frozen, permanent 'little boss' inside you — you're a flowing stream of changing experience." },
+        { cat: "Eastern & Global", term: "Shunyata (Emptiness)", pron: "shoon-YAH-tuh (Nagarjuna)", def: "NOT blank nothingness! Things are 'empty' of isolated, standalone essence because everything exists interdependently." },
+        { cat: "Eastern & Global", term: "Anekantavada", pron: "uh-nay-kahn-tuh-VAH-duh (Jainism)", def: "Many-sided reality: truth is rich and complex, so every single viewpoint captures only one angle (Blind Men & Elephant)." },
+        { cat: "Eastern & Global", term: "Wu Wei", pron: "woo WAY (Daoism)", def: "Effortless, skillful, unforced action in tune with natural flow — NOT laziness or sitting around doing nothing!" },
+        { cat: "Eastern & Global", term: "Ren & Li", pron: "ren & lee (Confucianism)", def: "Ren is warm humaneness and empathy; Li is respectful shared customs and manners that help communities flourish." },
+        { cat: "Eastern & Global", term: "Ubuntu", pron: "oo-BOON-too (Southern Africa)", def: "'I am because we are' — a relational philosophy teaching that we truly become persons through shared humanity and care." },
+        { cat: "Eastern & Global", term: "Teotl & Buen Vivir", pron: "TEH-oh-tul & bwen vee-VEER", def: "Nahua teotl sees reality as one sacred weaving process; Andean Buen Vivir centers living well in harmony with community and nature." }
+      ];
+
+      /* ===================== DATA: 5. QUIZ ARENA (20 SCENARIOS) ===================== */
+      var QUIZ_QUESTIONS = [
+        {
+          domain: "Logic",
+          q: "In class, Leo argues that students need longer recess for focus. Mia responds: 'Ignore Leo, he barely passed last week's spelling quiz!' What fallacy did Mia commit?",
+          opts: ["Straw Man", "Ad Hominem", "Slippery Slope", "False Dilemma"],
+          ans: 1,
+          exp: "Ad Hominem attacks the person ('he missed spelling words') instead of answering Leo's actual argument about recess and focus."
+        },
+        {
+          domain: "Logic",
+          q: "Premise 1: All dragons love tacos. Premise 2: Sparky is a dragon. Conclusion: Sparky loves tacos. How does a logician classify this?",
+          opts: ["Sound, but not valid", "Both valid and sound", "Valid, but not sound", "Neither valid nor sound"],
+          ans: 2,
+          exp: "The logical structure is airtight (VALID), because IF the premises were true the conclusion would follow — but since Premise 1 isn't true in reality, it is NOT SOUND."
+        },
+        {
+          domain: "Logic",
+          q: "Before debating whether homework should be shorter, you summarize your teacher's BEST possible reasons for giving homework. You are practicing:",
+          opts: ["The Principle of Charity", "Occam's Razor", "Circular Reasoning", "Radical Skepticism"],
+          ans: 0,
+          exp: "The Principle of Charity ('steelmanning') means addressing the strongest, fairest version of someone's viewpoint instead of a weak caricature."
+        },
+        {
+          domain: "Logic",
+          q: "A friend claims: 'You're either 100% obsessed with soccer or you hate exercise completely!' Which fallacy squeezes out all reasonable middle options?",
+          opts: ["Appeal to Authority", "Hasty Generalization", "Red Herring", "False Dilemma"],
+          ans: 3,
+          exp: "A False Dilemma forces a fake 'either/or' choice when plenty of other options exist (like swimming, biking, or liking soccer casually!)."
+        },
+        {
+          domain: "Logic",
+          q: "Karl Popper would say a hypothesis like 'Invisible, undetectable gremlins hide my keys — and they vanish whenever anyone tests for them' is NOT scientific because it lacks:",
+          opts: ["Popularity", "Falsifiability", "Deductive certainty", "Poetry"],
+          ans: 1,
+          exp: "Popper's falsifiability criterion says genuine scientific claims must specify what evidence COULD prove them wrong."
+        },
+
+        {
+          domain: "Reality & Mind",
+          q: "You check a wall clock showing 4:15 PM and form a true belief that it's 4:15 PM — not realizing the clock broke exactly 12 hours earlier! Which puzzle shows this lucky true belief isn't real knowledge?",
+          opts: ["The Ship of Theseus", "Zeno's Paradox", "The Gettier Problem", "The Ring of Gyges"],
+          ans: 2,
+          exp: "Stopped-clock Gettier cases (first sketched by Bertrand Russell and generalized by Edmund Gettier) proved that 'justified true belief' fails when you get the right answer strictly by coincidence."
+        },
+        {
+          domain: "Reality & Mind",
+          q: "When you say 'I'm about 75% sure it will rain, wait — dark clouds just rolled in, now I'm 90% sure!', you are practicing:",
+          opts: ["Bayesian thinking", "Hard determinism", "Dualism", "Moral relativism"],
+          ans: 0,
+          exp: "Bayesian thinking treats confidence as flexible probabilities updated smoothly whenever new evidence arrives."
+        },
+        {
+          domain: "Reality & Mind",
+          q: "A friend says: 'If my brain obeys physics, then I have zero free will!' How does a compatibilist respond?",
+          opts: ["Brain cells break the laws of physics every Tuesday.", "Free will only applies to robots.", "Nobody actually has a brain.", "Being caused by YOUR OWN reasoning and desires isn't being forced — freedom fits alongside physics!"],
+          ans: 3,
+          exp: "Compatibilists (like Hume and Dennett) argue free will means acting from your own uncoerced reasons and values, not magically escaping cause-and-effect."
+        },
+        {
+          domain: "Reality & Mind",
+          q: "Frank Jackson's 'Mary's Room' (the color scientist stepping out of a black-and-white room to see red for the first time) is famous for highlighting:",
+          opts: ["Why red is a primary color", "Qualia — subjective 'what-it-feels-like' conscious experience", "How video cameras work", "The Harm Principle"],
+          ans: 1,
+          exp: "Mary's Room challenges strict physicalism by asking whether complete third-person physics facts leave out raw subjective experience (qualia)."
+        },
+        {
+          domain: "Reality & Mind",
+          q: "Late Ludwig Wittgenstein realized that words like 'cool,' 'checkmate,' or 'sorry' don't just label physical objects — they get their meaning from how people USE them inside social:",
+          opts: ["Theory of Forms", "Paradigm shifts", "Language games", "Monads"],
+          ans: 2,
+          exp: "In Philosophical Investigations, late Wittgenstein showed that meaning comes from active human practices he called 'language games.'"
+        },
+
+        {
+          domain: "Ethics & Society",
+          q: "You tell a friend who wants to sneak past the lunch line: 'What if EVERY student followed the rule skip-the-line-whenever-you-can? Lines would completely collapse!' Whose test did you use?",
+          opts: ["Immanuel Kant's Categorical Imperative", "Jeremy Bentham's Pleasure Scale", "Aristotle's Four Causes", "Thomas Hobbes's Leviathan"],
+          ans: 0,
+          exp: "Kant's Categorical Imperative tests whether a rule can be consistently universalized for everyone without contradicting itself — and respects others as equals."
+        },
+        {
+          domain: "Ethics & Society",
+          q: "Why do philosophers say Kant's Categorical Imperative is NOT simply identical to the Golden Rule ('Treat others how you want to be treated')?",
+          opts: ["Kant wanted people to ignore everyone else.", "They actually are 100% identical.", "Kant only cared about outcomes.", "The Golden Rule depends on your personal tastes, while Kant demands universal rational consistency and human dignity."],
+          ans: 3,
+          exp: "Someone with weird preferences ('I love loud pranks, so I'll prank everyone!') breaks the Golden Rule, whereas Kant tests universalizable moral law and dignity."
+        },
+        {
+          domain: "Ethics & Society",
+          q: "When John Rawls asks you to design fair rules for society without knowing whether you'll be born rich or poor, healthy or struggling, you are standing behind:",
+          opts: ["Plato's Cave", "The Chinese Room", "The Veil of Ignorance", "Occam's Razor"],
+          ans: 2,
+          exp: "Rawls's Veil of Ignorance strips away selfish bias so we design basic liberties and safety nets that are fair to whoever ends up least advantaged."
+        },
+        {
+          domain: "Ethics & Society",
+          q: "Your neighbor wears goofy mismatched neon hats every day. Nobody is hurt, though some people think it looks silly. Under John Stuart Mill's Harm Principle, should the town ban those hats?",
+          opts: ["No — society may only limit freedom to prevent genuine harm to others.", "Yes, if 51% of neighbors dislike them.", "Yes, to protect aesthetics.", "Only on school days."],
+          ans: 0,
+          exp: "Mill's Harm Principle protects personal individuality and liberty unless someone's actions genuinely harm other people."
+        },
+        {
+          domain: "Ethics & Society",
+          q: "Instead of judging a country ONLY by total money, Amartya Sen and Martha Nussbaum ask whether citizens genuinely have health, education, safety, and voice. This is called:",
+          opts: ["Moral Relativism", "The Capabilities Approach", "Hard Determinism", "Nominalism"],
+          ans: 1,
+          exp: "The Capabilities Approach focuses on what real people are practically able to BE and DO to live flourishing lives."
+        },
+
+        {
+          domain: "Global Wisdom",
+          q: "Someone claims: 'I'm an Epicurean, so I stay up till 4 AM binge-eating junk food and chasing luxury!' What did the REAL Epicurus actually teach?",
+          opts: ["Pleasure is evil and must be banned.", "You should only care about winning wars.", "Nothing exists except numbers.", "Simple food, loyal friends, and calm peace of mind (ataraxia) beat stressful excess every time!"],
+          ans: 3,
+          exp: "Real Epicureanism warned that wild excess brings headaches and anxiety; simple, thoughtful joys and good friendships build lasting peace."
+        },
+        {
+          domain: "Global Wisdom",
+          q: "A video claims 'Friedrich Nietzsche wanted everyone to sink into hopeless nihilism because nothing matters.' Why is that inaccurate?",
+          opts: ["Nietzsche saw nihilism as a DANGER to overcome — urging creative, life-affirming courage instead!", "Nietzsche was actually a medieval monk.", "Nietzsche invented Utilitarianism.", "Nietzsche taught Confucian rituals."],
+          ans: 0,
+          exp: "Nietzsche diagnosed the rise of nihilism as a warning and challenged people to create authentic, life-affirming meaning rather than giving up."
+        },
+        {
+          domain: "Global Wisdom",
+          q: "Your friend says: 'Daoist wu wei means chilling on the couch and never practicing piano!' What does wu wei ACTUALLY mean?",
+          opts: ["Skipping all effort forever", "Strict legal punishment", "Effortless, skillful, unforced flow — like a master musician moving smoothly without clumsy strain", "Winning debates loudly"],
+          ans: 2,
+          exp: "Wu wei ('effortless action') describes the relaxed mastery you reach when acting in harmony with the natural flow of a craft or situation."
+        },
+        {
+          domain: "Global Wisdom",
+          q: "In Mahayana Buddhism (Nagarjuna), 'emptiness' (shunyata) is often misunderstood as 'nothing exists.' What does it truly mean?",
+          opts: ["Chairs and trees are optical illusions that vanish if you blink.", "Your brain should stay empty of memories.", "Only physical atoms are real.", "Things are 'empty' of a frozen, isolated standalone essence because everything exists interdependently."],
+          ans: 3,
+          exp: "Shunyata is the flip side of Dependent Origination: nothing stands alone as an unchanging island because everything depends on everything else."
+        },
+        {
+          domain: "Global Wisdom",
+          q: "In the 1600s — the exact same era Descartes wrote in Europe — which Ethiopian philosopher wrote the Hatata, championing critical reason and equality?",
+          opts: ["Hypatia", "Zara Yaqob", "Mozi", "Adi Shankara"],
+          ans: 1,
+          exp: "Zara Yaqob (1599–1692) in Ethiopia used independent rational inquiry in his treatise Hatata, showing Enlightenment-style reason flourished globally!"
+        }
+      ];
+
+      /* ===================== STATE & HELPERS ===================== */
+      function safeGetStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSetStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) { /* ignore offline storage blocks */ }
+      }
+
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "className") { node.className = attrs[k]; }
+            else if (k === "text") { node.textContent = attrs[k]; }
+            else if (k.indexOf("on") === 0 && typeof attrs[k] === "function") {
+              node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+            } else {
+              node.setAttribute(k, attrs[k]);
+            }
+          });
+        }
+        if (children) {
+          children.forEach(function (c) {
+            if (typeof c === "string") { node.appendChild(document.createTextNode(c)); }
+            else if (c) { node.appendChild(c); }
+          });
+        }
+        return node;
+      }
+
+      /* ===================== THEME TOGGLE ===================== */
+      var themeBtn = document.getElementById("themeToggle");
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeBtn.textContent = "Light Mode";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeBtn.textContent = "Dark Mode";
+        }
+        safeSetStorage("ryan_phil_theme", theme);
+      }
+      applyTheme(safeGetStorage("ryan_phil_theme") === "dark" ? "dark" : "light");
+      themeBtn.addEventListener("click", function () {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        applyTheme(isDark ? "light" : "dark");
+      });
+
+      /* ===================== TAB NAVIGATION ===================== */
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+      var tabPanels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+      function switchTab(tabName) {
+        tabBtns.forEach(function (btn) {
+          var active = btn.getAttribute("data-tab") === tabName;
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        tabPanels.forEach(function (panel) {
+          if (panel.id === "panel-" + tabName) { panel.classList.add("active"); }
+          else { panel.classList.remove("active"); }
+        });
+      }
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      /* ===================== TAB 1: PHILOSOPHY MAP ===================== */
+      var selectedMapId = "logic";
+      var mapCoreGrid = document.getElementById("mapCoreGrid");
+      var mapGlobalGrid = document.getElementById("mapGlobalGrid");
+      var mapDetail = document.getElementById("mapDetail");
+
+      function renderMap() {
+        mapCoreGrid.innerHTML = "";
+        mapGlobalGrid.innerHTML = "";
+        MAP_NODES.forEach(function (node) {
+          var btn = el("button", {
+            type: "button",
+            className: "map-node" + (node.id === selectedMapId ? " selected" : ""),
+            onClick: function () {
+              selectedMapId = node.id;
+              renderMap();
+            }
+          }, [
+            el("span", { className: "pill " + (node.group === "core" ? "pill-accent" : "pill-indigo"), text: node.badge }),
+            el("div", { className: "map-node-title", text: node.title }),
+            el("p", { className: "map-node-q", text: node.question })
+          ]);
+          if (node.group === "core") { mapCoreGrid.appendChild(btn); }
+          else { mapGlobalGrid.appendChild(btn); }
+        });
+
+        var current = MAP_NODES.filter(function (n) { return n.id === selectedMapId; })[0] || MAP_NODES[0];
+        mapDetail.innerHTML = "";
+        var chips = el("div", { className: "chip-list" }, current.subtopics.map(function (st) {
+          return el("span", { className: "pill", text: st });
+        }));
+        mapDetail.appendChild(el("span", { className: "pill pill-accent", text: current.badge }));
+        mapDetail.appendChild(el("h3", { className: "detail-heading", text: current.title }));
+        mapDetail.appendChild(el("p", { className: "detail-pron", text: current.pron }));
+        mapDetail.appendChild(el("p", { className: "detail-question", text: "Big Question: " + current.question }));
+        mapDetail.appendChild(el("p", { text: current.plain }));
+        mapDetail.appendChild(el("div", { className: "detail-subhead", text: "What You Will Explore" }));
+        mapDetail.appendChild(chips);
+        mapDetail.appendChild(el("div", { className: "detail-subhead", text: "Key Thinkers" }));
+        mapDetail.appendChild(el("p", { style: "margin:0;", text: current.thinkers }));
+        mapDetail.appendChild(el("div", { className: "detail-subhead", text: "Where You See This in Real Life" }));
+        mapDetail.appendChild(el("p", { style: "margin:0 0 16px;", text: current.everyday }));
+        mapDetail.appendChild(el("a", {
+          className: "btn btn-primary",
+          href: current.chapter,
+          text: "Read " + current.chapterLabel + " \u2192"
+        }));
+      }
+
+      /* ===================== TAB 2: WORLD TIMELINE ===================== */
+      var activeRegion = "all";
+      var timelineSearchText = "";
+      var openTimelineIdx = {};
+      var timelineGrid = document.getElementById("timelineGrid");
+      var timelineCount = document.getElementById("timelineCount");
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+      var searchInput = document.getElementById("timelineSearch");
+
+      function renderTimeline() {
+        timelineGrid.innerHTML = "";
+        var q = timelineSearchText.trim().toLowerCase();
+        var filtered = TIMELINE.filter(function (item) {
+          var regionOk = activeRegion === "all" || item.region === activeRegion;
+          if (!regionOk) { return false; }
+          if (!q) { return true; }
+          var hay = (item.name + " " + item.era + " " + item.short + " " + item.detail + " " + item.regionLabel).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        timelineCount.textContent = "Showing " + filtered.length + " of " + TIMELINE.length + " global milestones (click any card to expand).";
+
+        if (filtered.length === 0) {
+          timelineGrid.appendChild(el("div", { className: "card", text: "No thinkers matched that filter. Try clearing the search box or choosing All Regions!" }));
+          return;
+        }
+
+        filtered.forEach(function (item) {
+          var key = item.name;
+          var isOpen = !!openTimelineIdx[key];
+          var card = el("article", {
+            className: "tl-card" + (isOpen ? " open" : "")
+          }, [
+            el("button", {
+              type: "button",
+              className: "tl-toggle",
+              "aria-expanded": isOpen ? "true" : "false",
+              onClick: function () {
+                openTimelineIdx[key] = !openTimelineIdx[key];
+                renderTimeline();
+              }
+            }, [
+              el("div", { className: "tl-meta" }, [
+                el("span", { className: "tl-era", text: item.era }),
+                el("span", { className: "pill pill-indigo", text: item.regionLabel })
+              ]),
+              el("div", { className: "tl-name", text: item.name }),
+              el("p", { className: "tl-short", text: item.short })
+            ]),
+            el("div", { className: "tl-extra" }, [
+              el("p", { style: "margin:0 0 8px;", text: item.detail }),
+              el("p", { style: "margin:0 0 8px;color:var(--warm);font-weight:600;", text: "Note: " + item.myth }),
+              el("a", {
+                href: item.chapter,
+                text: "Read more in " + item.chapter + " \u2192"
+              })
+            ])
+          ]);
+          timelineGrid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeRegion = btn.getAttribute("data-region");
+          filterBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderTimeline();
+        });
+      });
+
+      searchInput.addEventListener("input", function () {
+        timelineSearchText = searchInput.value;
+        renderTimeline();
+      });
+
+      /* ===================== TAB 3: THOUGHT EXPERIMENT LAB ===================== */
+      var activeLabId = LAB_ITEMS[0].id;
+      var labPicks = {}; // { id: choiceIndex }
+      var labList = document.getElementById("labList");
+      var labStage = document.getElementById("labStage");
+      var labProgress = document.getElementById("labProgress");
+
+      function renderLab() {
+        var exploredCount = Object.keys(labPicks).length;
+        labProgress.textContent = exploredCount + " / " + LAB_ITEMS.length + " explored";
+
+        labList.innerHTML = "";
+        LAB_ITEMS.forEach(function (item) {
+          var isDone = typeof labPicks[item.id] === "number";
+          var btn = el("button", {
+            type: "button",
+            className: "lab-item" + (item.id === activeLabId ? " active" : ""),
+            onClick: function () {
+              activeLabId = item.id;
+              renderLab();
+            }
+          }, [
+            el("span", { text: item.title }),
+            isDone ? el("span", { className: "lab-done-dot", text: "\u2713" }) : null
+          ]);
+          labList.appendChild(btn);
+        });
+
+        var current = LAB_ITEMS.filter(function (i) { return i.id === activeLabId; })[0] || LAB_ITEMS[0];
+        var pickedIdx = labPicks[current.id];
+        labStage.innerHTML = "";
+        labStage.appendChild(el("span", { className: "pill pill-warm", text: current.branch }));
+        labStage.appendChild(el("h3", { className: "detail-heading", text: current.title }));
+        labStage.appendChild(el("p", { style: "font-size:1.02rem;", text: current.setup }));
+        labStage.appendChild(el("div", { className: "detail-subhead", text: "What Would YOU Choose?" }));
+
+        var stack = el("div", { className: "choice-stack" });
+        current.choices.forEach(function (ch, idx) {
+          var cBtn = el("button", {
+            type: "button",
+            className: "choice-btn" + (pickedIdx === idx ? " picked" : ""),
+            onClick: function () {
+              labPicks[current.id] = idx;
+              renderLab();
+            }
+          }, [ch.label]);
+          stack.appendChild(cBtn);
+        });
+        labStage.appendChild(stack);
+
+        if (typeof pickedIdx === "number") {
+          var chosen = current.choices[pickedIdx];
+          var res = el("div", { className: "lab-result" }, [
+            el("div", { className: "lab-box lab-agree" }, [
+              el("strong", { text: "Who Agrees With You: " }),
+              chosen.agree
+            ]),
+            el("div", { className: "lab-box lab-challenge" }, [
+              el("strong", { text: "Who Challenges You: " }),
+              chosen.challenge
+            ]),
+            el("div", { className: "lab-box lab-takeaway" }, [
+              el("strong", { text: "Real-World Takeaway: " }),
+              chosen.takeaway
+            ])
+          ]);
+          labStage.appendChild(res);
+          labStage.appendChild(el("div", { style: "margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;" }, [
+            el("a", { href: current.chapter, text: "Explore all 25 thought experiments in " + current.chapter + " \u2192" }),
+            el("button", {
+              type: "button",
+              className: "btn",
+              text: "Try Another Choice",
+              onClick: function () {
+                delete labPicks[current.id];
+                renderLab();
+              }
+            })
+          ]));
+        } else {
+          labStage.appendChild(el("p", { style: "color:var(--text-muted);font-size:0.9rem;", text: "Pick any option above to see which philosophical schools agree with you and which push back!" }));
+        }
+      }
+
+      /* ===================== TAB 4: FLASHCARD DECK ===================== */
+      var fcCategories = ["All", "Logic", "Metaphysics & Knowledge", "Ethics & Politics", "Mind & Frontiers", "Western Thinkers", "Eastern & Global"];
+      var fcActiveCat = "All";
+      var fcReviewOnly = false;
+      var fcOrder = FLASHCARDS.map(function (_, i) { return i; });
+      var fcCursor = 0;
+      var fcFlipped = false;
+      var fcMastery = {}; // { originalIdx: "got" | "again" }
+
+      var fcCategoryBar = document.getElementById("fcCategoryBar");
+      var fcStatusText = document.getElementById("fcStatusText");
+      var fcProgressBar = document.getElementById("fcProgressBar");
+      var fcCard = document.getElementById("fcCard");
+      var fcCardCat = document.getElementById("fcCardCat");
+      var fcCardSide = document.getElementById("fcCardSide");
+      var fcCardBody = document.getElementById("fcCardBody");
+      var fcCardHint = document.getElementById("fcCardHint");
+      var fcReviewOnlyBtn = document.getElementById("fcReviewOnlyBtn");
+
+      function getVisibleCardIndices() {
+        return fcOrder.filter(function (origIdx) {
+          var card = FLASHCARDS[origIdx];
+          if (fcActiveCat !== "All" && card.cat !== fcActiveCat) { return false; }
+          if (fcReviewOnly && fcMastery[origIdx] !== "again") { return false; }
+          return true;
+        });
+      }
+
+      function renderFlashcards() {
+        fcCategoryBar.innerHTML = "";
+        fcCategories.forEach(function (cat) {
+          fcCategoryBar.appendChild(el("button", {
+            type: "button",
+            className: "filter-btn" + (cat === fcActiveCat ? " active" : ""),
+            text: cat,
+            onClick: function () {
+              fcActiveCat = cat;
+              fcCursor = 0;
+              fcFlipped = false;
+              renderFlashcards();
+            }
+          }));
+        });
+
+        var masteredCount = Object.keys(fcMastery).filter(function (k) { return fcMastery[k] === "got"; }).length;
+        var reviewCount = Object.keys(fcMastery).filter(function (k) { return fcMastery[k] === "again"; }).length;
+        var pct = Math.round((masteredCount / FLASHCARDS.length) * 100);
+        fcProgressBar.style.width = pct + "%";
+        fcReviewOnlyBtn.textContent = "Review Only (" + reviewCount + "): " + (fcReviewOnly ? "ON" : "OFF");
+
+        var deck = getVisibleCardIndices();
+        if (deck.length === 0) {
+          fcStatusText.textContent = "Mastered: " + masteredCount + " / " + FLASHCARDS.length + " (" + pct + "%)";
+          fcCardCat.textContent = fcActiveCat;
+          fcCardSide.textContent = "EMPTY";
+          fcCard.classList.remove("flipped");
+          fcCardBody.innerHTML = "";
+          fcCardBody.appendChild(el("div", { className: "fc-term", style: "font-size:1.3rem;", text: fcReviewOnly ? "No cards marked 'Review Again' in this category!" : "No cards in this filter." }));
+          fcCardHint.textContent = "Turn off 'Review Only' or choose another category.";
+          return;
+        }
+
+        if (fcCursor >= deck.length) { fcCursor = 0; }
+        if (fcCursor < 0) { fcCursor = deck.length - 1; }
+
+        var origIdx = deck[fcCursor];
+        var item = FLASHCARDS[origIdx];
+        var mark = fcMastery[origIdx];
+        var markLabel = mark === "got" ? " \u2022 Mastered" : (mark === "again" ? " \u2022 Review Again" : "");
+
+        fcStatusText.textContent = "Card " + (fcCursor + 1) + " of " + deck.length + "  |  Mastered: " + masteredCount + " / " + FLASHCARDS.length + " (" + pct + "%)";
+        fcCardCat.textContent = item.cat + markLabel;
+        fcCardSide.textContent = fcFlipped ? "ANSWER" : "TERM";
+        if (fcFlipped) { fcCard.classList.add("flipped"); } else { fcCard.classList.remove("flipped"); }
+
+        fcCardBody.innerHTML = "";
+        if (!fcFlipped) {
+          fcCardBody.appendChild(el("div", { className: "fc-term", text: item.term }));
+          fcCardBody.appendChild(el("p", { className: "fc-pron", text: item.pron }));
+          fcCardHint.textContent = "Click card or press Space / Enter to flip";
+        } else {
+          fcCardBody.appendChild(el("div", { className: "fc-term", style: "font-size:1.25rem;margin-top:8px;", text: item.term }));
+          fcCardBody.appendChild(el("p", { className: "fc-def", text: item.def }));
+          fcCardHint.textContent = "Click again to flip back, or mark 'Got It!' / 'Review Again' below";
+        }
+      }
+
+      function toggleFlip() {
+        var deck = getVisibleCardIndices();
+        if (deck.length === 0) { return; }
+        fcFlipped = !fcFlipped;
+        renderFlashcards();
+      }
+
+      fcCard.addEventListener("click", toggleFlip);
+      fcCard.addEventListener("keydown", function (ev) {
+        if (ev.key === " " || ev.key === "Enter") {
+          ev.preventDefault();
+          toggleFlip();
+        }
+      });
+
+      document.getElementById("fcPrevBtn").addEventListener("click", function () {
+        fcCursor -= 1;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("fcNextBtn").addEventListener("click", function () {
+        fcCursor += 1;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("fcGotItBtn").addEventListener("click", function () {
+        var deck = getVisibleCardIndices();
+        if (deck.length === 0) { return; }
+        fcMastery[deck[fcCursor]] = "got";
+        if (!fcReviewOnly) { fcCursor += 1; }
+        fcFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("fcAgainBtn").addEventListener("click", function () {
+        var deck = getVisibleCardIndices();
+        if (deck.length === 0) { return; }
+        fcMastery[deck[fcCursor]] = "again";
+        fcCursor += 1;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+      fcReviewOnlyBtn.addEventListener("click", function () {
+        fcReviewOnly = !fcReviewOnly;
+        fcCursor = 0;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("fcShuffleBtn").addEventListener("click", function () {
+        for (var i = fcOrder.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = fcOrder[i];
+          fcOrder[i] = fcOrder[j];
+          fcOrder[j] = tmp;
+        }
+        fcCursor = 0;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("fcResetBtn").addEventListener("click", function () {
+        fcMastery = {};
+        fcReviewOnly = false;
+        fcOrder = FLASHCARDS.map(function (_, i) { return i; });
+        fcCursor = 0;
+        fcFlipped = false;
+        renderFlashcards();
+      });
+
+      /* ===================== TAB 5: QUIZ ARENA ===================== */
+      var quizIndex = 0;
+      var quizAnswers = []; // array of chosen option indices
+      var quizContainer = document.getElementById("quizContainer");
+
+      var DOMAIN_PROFILES = {
+        "Logic": {
+          title: "The Razor-Sharp Logic Detective",
+          mentor: "Socrates & Nyaya Logicians",
+          blurb: "You love spotting sneaky fallacies, stress-testing arguments, and keeping debates crystal clear and fair!"
+        },
+        "Reality & Mind": {
+          title: "The Reality & Consciousness Architect",
+          mentor: "René Descartes, David Hume & Hypatia",
+          blurb: "You gravitate straight toward the mind-bending frontiers — time, free will, consciousness, language, and how we really know what's true."
+        },
+        "Ethics & Society": {
+          title: "The Fairness & Moral Strategist",
+          mentor: "Aristotle, Immanuel Kant & John Rawls",
+          blurb: "You care deeply about building a kinder, fairer world — balancing character, rights, liberty, and real-world well-being."
+        },
+        "Global Wisdom": {
+          title: "The Cross-Cultural Global Sage",
+          mentor: "Zhuangzi, Zara Yaqob & Nagarjuna",
+          blurb: "You shine at connecting ideas across centuries and continents — busting stereotypes and seeing the full human conversation!"
+        }
+      };
+
+      function renderQuiz() {
+        quizContainer.innerHTML = "";
+        if (quizIndex >= QUIZ_QUESTIONS.length) {
+          renderQuizSummary();
+          return;
+        }
+
+        var qObj = QUIZ_QUESTIONS[quizIndex];
+        var chosen = quizAnswers[quizIndex];
+        var answered = typeof chosen === "number";
+        var scoreSoFar = 0;
+        for (var s = 0; s < quizAnswers.length; s++) {
+          if (quizAnswers[s] === QUIZ_QUESTIONS[s].ans) { scoreSoFar += 1; }
+        }
+
+        var pct = Math.round(((quizIndex + (answered ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100);
+        quizContainer.appendChild(el("div", { style: "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;" }, [
+          el("span", { className: "pill pill-accent", text: "Question " + (quizIndex + 1) + " of " + QUIZ_QUESTIONS.length + " \u2022 " + qObj.domain }),
+          el("strong", { style: "color:var(--accent);", text: "Score: " + scoreSoFar + " / " + quizAnswers.length })
+        ]));
+        quizContainer.appendChild(el("div", { className: "progress-bar-wrap" }, [
+          el("div", { className: "progress-bar-fill", style: "width:" + pct + "%" })
+        ]));
+
+        quizContainer.appendChild(el("h3", { style: "font-family:var(--font-serif);font-size:1.22rem;margin:8px 0 16px;", text: qObj.q }));
+
+        qObj.opts.forEach(function (optText, idx) {
+          var cls = "quiz-option";
+          if (answered) {
+            if (idx === qObj.ans) { cls += " correct"; }
+            else if (idx === chosen) { cls += " wrong"; }
+          }
+          var optBtn = el("button", {
+            type: "button",
+            className: cls,
+            text: String.fromCharCode(65 + idx) + ")  " + optText,
+            onClick: function () {
+              if (answered) { return; }
+              quizAnswers[quizIndex] = idx;
+              renderQuiz();
+            }
+          });
+          if (answered) { optBtn.disabled = true; }
+          quizContainer.appendChild(optBtn);
+        });
+
+        if (answered) {
+          var isRight = chosen === qObj.ans;
+          quizContainer.appendChild(el("div", { className: "quiz-explain" }, [
+            el("strong", {
+              style: "color:" + (isRight ? "var(--ok)" : "var(--err)") + ";",
+              text: isRight ? "Spot on! " : "Good try! "
+            }),
+            qObj.exp
+          ]));
+          quizContainer.appendChild(el("div", { style: "margin-top:16px;text-align:right;" }, [
+            el("button", {
+              type: "button",
+              className: "btn btn-primary",
+              text: quizIndex === QUIZ_QUESTIONS.length - 1 ? "See My Philosopher Profile \u2192" : "Next Question \u2192",
+              onClick: function () {
+                quizIndex += 1;
+                renderQuiz();
+              }
+            })
+          ]));
+        }
+      }
+
+      function renderQuizSummary() {
+        var totalCorrect = 0;
+        var domainCorrect = { "Logic": 0, "Reality & Mind": 0, "Ethics & Society": 0, "Global Wisdom": 0 };
+        var domainTotal = { "Logic": 0, "Reality & Mind": 0, "Ethics & Society": 0, "Global Wisdom": 0 };
+
+        QUIZ_QUESTIONS.forEach(function (qObj, idx) {
+          domainTotal[qObj.domain] += 1;
+          if (quizAnswers[idx] === qObj.ans) {
+            totalCorrect += 1;
+            domainCorrect[qObj.domain] += 1;
+          }
+        });
+
+        var bestDomain = "Logic";
+        var bestScore = -1;
+        Object.keys(domainCorrect).forEach(function (d) {
+          if (domainCorrect[d] > bestScore) {
+            bestScore = domainCorrect[d];
+            bestDomain = d;
+          }
+        });
+
+        var rank = "Bold Beginner";
+        if (totalCorrect >= 18) { rank = "Master of the Global Agora"; }
+        else if (totalCorrect >= 14) { rank = "Sharp Philosopher"; }
+        else if (totalCorrect >= 10) { rank = "Curious Explorer"; }
+
+        var profile = DOMAIN_PROFILES[bestDomain];
+
+        quizContainer.appendChild(el("span", { className: "pill pill-accent", text: "Quiz Complete!" }));
+        quizContainer.appendChild(el("h3", { className: "detail-heading", text: "Final Score: " + totalCorrect + " / " + QUIZ_QUESTIONS.length + " (" + rank + ")" }));
+
+        var pCard = el("div", { className: "profile-card" }, [
+          el("span", { className: "pill pill-warm", text: "Your Philosopher Profile" }),
+          el("h3", { style: "margin-top:8px;", text: profile.title }),
+          el("p", { style: "margin:4px 0 8px;font-weight:600;", text: "Kindred Thinkers: " + profile.mentor }),
+          el("p", { style: "margin:0;", text: profile.blurb })
+        ]);
+        quizContainer.appendChild(pCard);
+
+        var dGrid = el("div", { className: "domain-grid" });
+        Object.keys(domainTotal).forEach(function (d) {
+          dGrid.appendChild(el("div", { className: "domain-stat" }, [
+            el("span", { style: "font-size:0.84rem;color:var(--text-muted);", text: d }),
+            el("strong", { text: domainCorrect[d] + " / " + domainTotal[d] })
+          ]));
+        });
+        quizContainer.appendChild(dGrid);
+
+        quizContainer.appendChild(el("div", { style: "display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;" }, [
+          el("button", {
+            type: "button",
+            className: "btn btn-primary",
+            text: "Retake Quiz",
+            onClick: function () {
+              quizIndex = 0;
+              quizAnswers = [];
+              renderQuiz();
+            }
+          }),
+          el("a", { className: "btn", href: "12-glossary-atlas-and-quizzes.md", text: "Try the 30-Question Challenge in Ch 12 \u2192" })
+        ]));
+      }
+
+      /* ===================== INITIALIZE ALL TABS ===================== */
+      renderMap();
+      renderTimeline();
+      renderLab();
+      renderFlashcards();
+      renderQuiz();
+    })();
+  </script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="philosophy"></script>
+</body>
+</html>

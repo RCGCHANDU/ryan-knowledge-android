@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "repoVersion": "2.3.0",
+  "contentHash": "7f5ccd3bd975c6aea169e70db10503be03e9d48a4937613c610b37474149797c",
+  "stats": {
+    "pillars": 6,
+    "courses": 25,
+    "chapters": 335,
+    "microCards": 4962,
+    "flashcards": 4112,
+    "glossaryTerms": 2310,
+    "bridges": 43,
+    "labs": 25,
+    "labFiles": 71
+  },
+  "files": {
+    "bridges.json": {
+      "sha256": "5e94e58315e7e5b240e0e04b1c653be2928df3337856b06e28cc1e7d00d5fdea",
+      "bytes": 61338,
+      "kind": "bridges"
+    },
+    "catalog.json": {
+      "sha256": "70f463f7a1a8bc7b44f4b733454b246d8aa614167ee9d5aad4cc4e5bab60b9aa",
+      "bytes": 176296,
+      "kind": "catalog"
+    },
+    "courses/academic-research-english.json": {
+      "sha256": "d4641ca0661567f373fecfabc2adc7a4bced111ab0c0f1e8f47e544be60f4700",
+      "bytes": 1303166,
+      "kind": "course",
+      "courseSlug": "academic-research-english"
+    },
+    "courses/applied-computing-ai.json": {
+      "sha256": "24ba4f119ff55532991c009f294dc69b373b103eefe0524ace2b26fcc1091c8f",
+      "bytes": 1960984,
+      "kind": "course",
+      "courseSlug": "applied-computing-ai"
+    },
+    "courses/chemistry.json": {
+      "sha256": "d95e81e5c8b8a54c8046c221797f50f31c05006f970c92400d263d46317cfdd8",
+      "bytes": 3177522,
+      "kind": "course",
+      "courseSlug": "chemistry"
+    },
+    "courses/cognitive-epistemology.json": {
+      "sha256": "86f9e927313c8ce8148c162f72a710fdab720e15c81a5f0b68244eb4399d5aca",
+      "bytes": 1040394,
+      "kind": "course",
+      "courseSlug": "cognitive-epistemology"
+    },
+    "courses/computation-info.json": {
+      "sha256": "37c9de2764aac058f1cab6884483e12be35c2c128e213f9b5129661d4cbc72bb",
+      "bytes": 1487164,
+      "kind": "course",
+      "courseSlug": "computation-info"
+    },
+    "courses/earth-energy-systems.json": {
+      "sha256": "c91360fee41922a7a6cda28ac88e1574750f3ce19368f36569cb5143893f9fea",
+      "bytes": 645251,
+      "kind": "course",
+      "courseSlug": "earth-energy-systems"
+    },
+    "courses/ecology.json": {
+      "sha256": "415e98d7db7a85a979f3f4ec684c58a11bdc049ba27ddbe2d5b23db9a9cf47fc",
+      "bytes": 805015,
+      "kind": "course",
+      "courseSlug": "ecology"
+    },
+    "courses/economics.json": {
+      "sha256": "23b94d524ff975cc2c182f3fc92eddf23661ec951ca620b376d49c3b26c8d97a",
+      "bytes": 1105057,
+      "kind": "course",
+      "courseSlug": "economics"
+    },
+    "courses/empirical-data-craft.json": {
+      "sha256": "069c2e5e1d414aa3db1a574be9f4dc8c33ec5459f0517075ced58e175edfc73a",
+      "bytes": 1467885,
+      "kind": "course",
+      "courseSlug": "empirical-data-craft"
+    },
+    "courses/evolutionary-biology.json": {
+      "sha256": "9748a0633a9af04d4371d6e74b3ddd70ae7531598c4b03655ad94b63f9be291d",
+      "bytes": 1224691,
+      "kind": "course",
+      "courseSlug": "evolutionary-biology"
+    },
+    "courses/game-theory.json": {
+      "sha256": "2bfa61fe2bd33a1cbf28f8f0712d7bb13cdf67de326f7061b6072b9e2a55a632",
+      "bytes": 1146116,
+      "kind": "course",
+      "courseSlug": "game-theory"
+    },
+    "courses/genetics.json": {
+      "sha256": "bea989f0ec118d7faa6126a178b2a9e75785518e6461fe4914ccbdd31ecc5440",
+      "bytes": 703357,
+      "kind": "course",
+      "courseSlug": "genetics"
+    },
+    "courses/information-retrieval.json": {
+      "sha256": "1408d065855081d89bcfcb08e117777279204ac1edd8a48c2bae97e84f61d996",
+      "bytes": 1100219,
+      "kind": "course",
+      "courseSlug": "information-retrieval"
+    },
+    "courses/institutional-history.json": {
+      "sha256": "21a582573b186b0dba4b586604508a2052d8f9a25f007dc554e76f26aac6e308",
+      "bytes": 978212,
+      "kind": "course",
+      "courseSlug": "institutional-history"
+    },
+    "courses/material-science.json": {
+      "sha256": "bae7d2776bd8d4836aa7f511646cfa132e1143d1fb8c1dc9f9810dd796b234d6",
+      "bytes": 1554478,
+      "kind": "course",
+      "courseSlug": "material-science"
+    },
+    "courses/mathematics.json": {
+      "sha256": "b587d4741b305d99508470b8e2dc0ed7e2e67ae3a7814095bc142e991ff21725",
+      "bytes": 2878255,
+      "kind": "course",
+      "courseSlug": "mathematics"
+    },
+    "courses/multimodal-representation-learning.json": {
+      "sha256": "b5fe86b40e1ec7585a14f7a5a024d6de1af234304915b0241781971c5fcfd10d",
+      "bytes": 798061,
+      "kind": "course",
+      "courseSlug": "multimodal-representation-learning"
+    },
+    "courses/neuroscience.json": {
+      "sha256": "fdf406e2ae838bb63e7d7d18926cdd090e906178a586a886ae87d2481852848b",
+      "bytes": 1034132,
+      "kind": "course",
+      "courseSlug": "neuroscience"
+    },
+    "courses/philosophy.json": {
+      "sha256": "b28e9b99f0c26e42031c7fe2ff4bc93e77a30c1278b983019a963230913502a3",
+      "bytes": 1693440,
+      "kind": "course",
+      "courseSlug": "philosophy"
+    },
+    "courses/probability-causality-decisions.json": {
+      "sha256": "1042650b0a7aa60015bbe36bd9b4f1f1f967f6eb9b0a92028462df85364be092",
+      "bytes": 2128270,
+      "kind": "course",
+      "courseSlug": "probability-causality-decisions"
+    },
+    "courses/psychology.json": {
+      "sha256": "1926c2c6a81a1dea97d92e7b89c047f6943c593ceece083662c75a6a721f5198",
+      "bytes": 1376596,
+      "kind": "course",
+      "courseSlug": "psychology"
+    },
+    "courses/rhetoric-writing-negotiation.json": {
+      "sha256": "bc0ca860539c171e801c848bd4a179c3e25e86cb5ac41fa21ceffdbd86a30362",
+      "bytes": 1285710,
+      "kind": "course",
+      "courseSlug": "rhetoric-writing-negotiation"
+    },
+    "courses/systems-dynamics.json": {
+      "sha256": "db9045c7a84c0532c57090ca4b54997e1098c6d7bef40466b20baf2f0498bc2b",
+      "bytes": 1062819,
+      "kind": "course",
+      "courseSlug": "systems-dynamics"
+    },
+    "courses/theoretical-physics.json": {
+      "sha256": "dec9c81954c673ed93cbcb4dd83403f475e48b4e548bea45db67f5634cc90b1e",
+      "bytes": 2155316,
+      "kind": "course",
+      "courseSlug": "theoretical-physics"
+    },
+    "courses/world-history.json": {
+      "sha256": "ae810bfd0810fe629cdf21c9f18d731f06258aa5e8a3df1a145c225a28ef9ee6",
+      "bytes": 758945,
+      "kind": "course",
+      "courseSlug": "world-history"
+    },
+    "flashcards.json": {
+      "sha256": "dc3c259befaadd40c2da7cefd6db10b0d0a31a19f06f0e30f8da60cfea6b670b",
+      "bytes": 4909965,
+      "kind": "flashcards"
+    },
+    "glossary.json": {
+      "sha256": "61afffc7f06cafb6d0fd1e59d2b0b17b2c6335013be58aa63352c93a7907f617",
+      "bytes": 1476148,
+      "kind": "glossary"
+    },
+    "labs/academic-research-english/index.html": {
+      "sha256": "c0ce77e29d0d465daef91a3c96a06248a963c1a878c7454219b9e2dab4e2b891",
+      "bytes": 146672,
+      "kind": "lab",
+      "sourcePath": "labs/academic-research-english/index.html"
+    },
+    "labs/applied-computing-ai/app.js": {
+      "sha256": "47ab864afa6dc2fdb90543067d31cef7fc3026db37a60c4bc964c22d27c83321",
+      "bytes": 104926,
+      "kind": "lab",
+      "sourcePath": "labs/applied-computing-ai/app.js"
+    },
+    "labs/applied-computing-ai/index.html": {
+      "sha256": "0210c090eb7ae21262ac5110f9e286ec1128f0ca4dc086431d9266c63646670a",
+      "bytes": 30065,
+      "kind": "lab",
+      "sourcePath": "labs/applied-computing-ai/index.html"
+    },
+    "labs/applied-computing-ai/styles.css": {
+      "sha256": "de60d79e5e829d50260f1dfb368f4fe0f002415eb7cfb6716e1a90a6656de6ce",
+      "bytes": 28138,
+      "kind": "lab",
+      "sourcePath": "labs/applied-computing-ai/styles.css"
+    },
+    "labs/chemistry/app.js": {
+      "sha256": "a93808c5f405e9ef4a41155479a701b6005e2310fef55704a7f513a0b3b10e06",
+      "bytes": 76558,
+      "kind": "lab",
+      "sourcePath": "labs/chemistry/app.js"
+    },
+    "labs/chemistry/content-data.js": {
+      "sha256": "e5bc7ffead4ebdd0e800920f450c14e2e9a039d6edd8a852d2f4e36c136906d8",
+      "bytes": 951381,
+      "kind": "lab",
+      "sourcePath": "labs/chemistry/content-data.js"
+    },
+    "labs/chemistry/index.html": {
+      "sha256": "906b7da74238007fbe80547296d03be83c7d1be3a7c1a3950b460a17bc5c744e",
+      "bytes": 6422,
+      "kind": "lab",
+      "sourcePath": "labs/chemistry/index.html"
+    },
+    "labs/chemistry/labs.js": {
+      "sha256": "f7bd0472457d208aae03e946a26ccaab6961ae2ba5fc73463ccbed4a37c54c71",
+      "bytes": 140446,
+      "kind": "lab",
+      "sourcePath": "labs/chemistry/labs.js"
+    },
+    "labs/chemistry/styles.css": {
+      "sha256": "51cce6378a9d8067fff33b370be1a1f1ae1d634ed77d8f26e4cb53f1b53a7522",
+      "bytes": 46100,
+      "kind": "lab",
+      "sourcePath": "labs/chemistry/styles.css"
+    },
+    "labs/cognitive-epistemology/index.html": {
+      "sha256": "f8ad743b9fb2567e0ddd8204394f3c4345fffdb285c0f8ae85236d6de7bb70a2",
+      "bytes": 674325,
+      "kind": "lab",
+      "sourcePath": "labs/cognitive-epistemology/index.html"
+    },
+    "labs/computation-info/app.js": {
+      "sha256": "a772c781dfadf26568c79dc40693075323f64d8bce344c3f025e3586701b3781",
+      "bytes": 50167,
+      "kind": "lab",
+      "sourcePath": "labs/computation-info/app.js"
+    },
+    "labs/computation-info/book_data.js": {
+      "sha256": "75e131f8f59a3774c43a034da80e157d687bb1bde0471474387d53246466bc67",
+      "bytes": 1284296,
+      "kind": "lab",
+      "sourcePath": "labs/computation-info/book_data.js"
+    },
+    "labs/computation-info/index.html": {
+      "sha256": "be282b843eed5cc0df6f36f3682828e48371db0abdd3da058b57c714eb671977",
+      "bytes": 7597,
+      "kind": "lab",
+      "sourcePath": "labs/computation-info/index.html"
+    },
+    "labs/computation-info/labs/comp_labs.js": {
+      "sha256": "691c4636669b6c16d067aa2d021f34aacb647c9714542f064bca7c7fc1c96e24",
+      "bytes": 98094,
+      "kind": "lab",
+      "sourcePath": "labs/computation-info/labs/comp_labs.js"
+    },
+    "labs/computation-info/labs/info_labs.js": {
+      "sha256": "a47534d65bd3bb8bfbabf4946891c9f2b7914bea1c9fc624423d8907b6b1d612",
+      "bytes": 87948,
+      "kind": "lab",
+      "sourcePath": "labs/computation-info/labs/info_labs.js"
+    },
+    "labs/computation-info/styles.css": {
+      "sha256": "353a0e47326fe45962f8bd1420fffb6eefd2e0a08e1769f0a7186ba61531ffad",
+      "bytes": 43815,
+      "kind": "lab",
+      "sourcePath": "labs/computation-info/styles.css"
+    },
+    "labs/earth-energy-systems/index.html": {
+      "sha256": "6f98f86bef5fd7ac46f4b95271a62e7fbbf8071aeb2b32df9916dc626f9a01fe",
+      "bytes": 138100,
+      "kind": "lab",
+      "sourcePath": "labs/earth-energy-systems/index.html"
+    },
+    "labs/earth-energy-systems/tailwind-offline.css": {
+      "sha256": "8e448add19825fb8686d41fc96c03fed782a64db2dd9f6039dd498e3d6c671d2",
+      "bytes": 12846,
+      "kind": "lab",
+      "sourcePath": "labs/earth-energy-systems/tailwind-offline.css"
+    },
+    "labs/ecology/app.js": {
+      "sha256": "51d2e76764dbd1a19e3dc0c22925f7e9a28af7fde684f626b18e88c0611cb11c",
+      "bytes": 158417,
+      "kind": "lab",
+      "sourcePath": "labs/ecology/app.js"
+    },
+    "labs/ecology/index.html": {
+      "sha256": "4243ff982b9d7cc663592635ceddd146f336e6a46b00631048e04afc7e52d476",
+      "bytes": 33751,
+      "kind": "lab",
+      "sourcePath": "labs/ecology/index.html"
+    },
+    "labs/ecology/styles.css": {
+      "sha256": "e10d759303bf3d47d3e9c61b11ac59fbd845c93a16fddf5262da5c9cfcfb7851",
+      "bytes": 32629,
+      "kind": "lab",
+      "sourcePath": "labs/ecology/styles.css"
+    },
+    "labs/economics/app.js": {
+      "sha256": "fb55593f1bab4ab27c4722610425ca084d1ad0920166daddb6f85d3c51fed9fc",
+      "bytes": 85518,
+      "kind": "lab",
+      "sourcePath": "labs/economics/app.js"
+    },
+    "labs/economics/curriculum-data.js": {
+      "sha256": "8f86500ab0b0f1192eeb997142b3ad0aeb0ee38983b67174262f1f76b1def0d5",
+      "bytes": 499718,
+      "kind": "lab",
+      "sourcePath": "labs/economics/curriculum-data.js"
+    },
+    "labs/economics/index.html": {
+      "sha256": "7b0163581d113bc7825f5a98bda2928e204e166d44b34d2c8e6540aeb9b27f48",
+      "bytes": 8575,
+      "kind": "lab",
+      "sourcePath": "labs/economics/index.html"
+    },
+    "labs/economics/simulators.js": {
+      "sha256": "20b50f0c621de6ff1138b8ab81eaeaa1d7f72f2bd13db10941363a2ad34b76a3",
+      "bytes": 128412,
+      "kind": "lab",
+      "sourcePath": "labs/economics/simulators.js"
+    },
+    "labs/economics/styles.css": {
+      "sha256": "89668825b2b8fc9b2c3e0f6a3be764763b06f0e88ff203c569c05819ab1b8e44",
+      "bytes": 40536,
+      "kind": "lab",
+      "sourcePath": "labs/economics/styles.css"
+    },
+    "labs/embed-bridge.js": {
+      "sha256": "12c8b6b7ebaf2c9b1bceb6833a2de4bb1680ca8d8ebfec160a3163a424bef965",
+      "bytes": 18698,
+      "kind": "lab",
+      "sourcePath": "labs/embed-bridge.js"
+    },
+    "labs/empirical-data-craft/app.js": {
+      "sha256": "ec636ed7009c4a72c3a40fbb614d9d1b63cf2259350459beb129f5fc02ba8e30",
+      "bytes": 111452,
+      "kind": "lab",
+      "sourcePath": "labs/empirical-data-craft/app.js"
+    },
+    "labs/empirical-data-craft/chapters-data.js": {
+      "sha256": "c42fb2e15868de3aaf2b9ed03d166bf16389422988f6c392f2f4183de08f8eb4",
+      "bytes": 435516,
+      "kind": "lab",
+      "sourcePath": "labs/empirical-data-craft/chapters-data.js"
+    },
+    "labs/empirical-data-craft/index.html": {
+      "sha256": "5d49ec50a16c791a25a86c473f26aca8f687b495615d0aae64143a1da30832c0",
+      "bytes": 3930,
+      "kind": "lab",
+      "sourcePath": "labs/empirical-data-craft/index.html"
+    },
+    "labs/empirical-data-craft/labs.js": {
+      "sha256": "f2779207c2577dd93cc974b7fac0571ab3d85353adedfea84e359c8f611c7e0a",
+      "bytes": 97976,
+      "kind": "lab",
+      "sourcePath": "labs/empirical-data-craft/labs.js"
+    },
+    "labs/empirical-data-craft/styles.css": {
+      "sha256": "ea5bee6105e53a4d016cb85dd71f245335c8162a1887f4e57338ed0753c7dd7f",
+      "bytes": 42487,
+      "kind": "lab",
+      "sourcePath": "labs/empirical-data-craft/styles.css"
+    },
+    "labs/evolutionary-biology/index.html": {
+      "sha256": "e06a7686a682c5f00b9f953a342c6cd2bd167d419cce6a7a9c1c2211aef9efa8",
+      "bytes": 207324,
+      "kind": "lab",
+      "sourcePath": "labs/evolutionary-biology/index.html"
+    },
+    "labs/game-theory/index.html": {
+      "sha256": "91d71d81c842800956b09d0223ddc34020b829626c38cb27dda35bcb8e99d2e8",
+      "bytes": 162205,
+      "kind": "lab",
+      "sourcePath": "labs/game-theory/index.html"
+    },
+    "labs/genetics/index.html": {
+      "sha256": "25a41ea4421fd35864bcc23746e19d1c1d0a5ff88f0b63a0d7b4b7172011b6d7",
+      "bytes": 165319,
+      "kind": "lab",
+      "sourcePath": "labs/genetics/index.html"
+    },
+    "labs/genetics/tailwind-offline.css": {
+      "sha256": "1363f0bbd6e620c50e82a9cf853450ea6fa1ed083c6668735144dd3fabd06a62",
+      "bytes": 14513,
+      "kind": "lab",
+      "sourcePath": "labs/genetics/tailwind-offline.css"
+    },
+    "labs/information-retrieval/index.html": {
+      "sha256": "c4dff54e35a358a33c0b29b5fd3690c3fe897b0467d9262076e0f91a991a6626",
+      "bytes": 145547,
+      "kind": "lab",
+      "sourcePath": "labs/information-retrieval/index.html"
+    },
+    "labs/institutional-history/index.html": {
+      "sha256": "df99b78e533efb10c4f799fb6754f2fc26e0a902e82e01032f2332d417ecd1fb",
+      "bytes": 176067,
+      "kind": "lab",
+      "sourcePath": "labs/institutional-history/index.html"
+    },
+    "labs/material-science/curriculum-data.js": {
+      "sha256": "5bebb9fe069bf491c610cd781d4e770f3212388f450f0735b0b7f171fee02edc",
+      "bytes": 60967,
+      "kind": "lab",
+      "sourcePath": "labs/material-science/curriculum-data.js"
+    },
+    "labs/material-science/index.html": {
+      "sha256": "7b789ef2217fb4d4f4ae0c77a6087588da3f3b60105611c593934c27b683b069",
+      "bytes": 36890,
+      "kind": "lab",
+      "sourcePath": "labs/material-science/index.html"
+    },
+    "labs/material-science/labs.js": {
+      "sha256": "714fb99ad49922e37d72a470dc5d4e4cff6c63fe2c991c6dde13b14e823becba",
+      "bytes": 140472,
+      "kind": "lab",
+      "sourcePath": "labs/material-science/labs.js"
+    },
+    "labs/material-science/styles.css": {
+      "sha256": "7c1efdd9ba0628cc37b23cb90908e1406a79f76ad9f5fcefb0effe284bed6f3b",
+      "bytes": 32365,
+      "kind": "lab",
+      "sourcePath": "labs/material-science/styles.css"
+    },
+    "labs/mathematics/app.js": {
+      "sha256": "e4d7069991fa8cadc8a479fe60f5207c7d55e22c476c1d5636969f20ca6f5b6f",
+      "bytes": 90851,
+      "kind": "lab",
+      "sourcePath": "labs/mathematics/app.js"
+    },
+    "labs/mathematics/content-data.js": {
+      "sha256": "98a32ee967f3b94725538c45d10cf9df7c6c1b2b2de1d8b3b78e1afd7a557857",
+      "bytes": 1681461,
+      "kind": "lab",
+      "sourcePath": "labs/mathematics/content-data.js"
+    },
+    "labs/mathematics/index.html": {
+      "sha256": "55b89525663cffa16fba92bbd89d228dfb1e30d524a0a5104b5b94f13745b4cf",
+      "bytes": 13602,
+      "kind": "lab",
+      "sourcePath": "labs/mathematics/index.html"
+    },
+    "labs/mathematics/labs.js": {
+      "sha256": "80959ef1263ad18d48ec3a2943d3ee5e5aa42485c14215c2834f4b80fa6ce058",
+      "bytes": 103952,
+      "kind": "lab",
+      "sourcePath": "labs/mathematics/labs.js"
+    },
+    "labs/mathematics/styles.css": {
+      "sha256": "bbcc8d8f3897f136a89649ec4f6a11c97caef5c2574779c98824840f1b103c0a",
+      "bytes": 38223,
+      "kind": "lab",
+      "sourcePath": "labs/mathematics/styles.css"
+    },
+    "labs/multimodal-representation-learning/index.html": {
+      "sha256": "f43beb15dcb5939ffecd977d07de28498d9fbf7a66d9947654918ec52d7c9f9f",
+      "bytes": 95533,
+      "kind": "lab",
+      "sourcePath": "labs/multimodal-representation-learning/index.html"
+    },
+    "labs/multimodal-representation-learning/tailwind-offline.css": {
+      "sha256": "a9bbc48ae2d97c631b93758a8c758bf68f99409486f5696add3c83476e3d5b40",
+      "bytes": 11902,
+      "kind": "lab",
+      "sourcePath": "labs/multimodal-representation-learning/tailwind-offline.css"
+    },
+    "labs/neuroscience/app.js": {
+      "sha256": "8ec4a14337c915ab633cce36a7ca7bef2f61d8f25e478454d7260313757f20ae",
+      "bytes": 131568,
+      "kind": "lab",
+      "sourcePath": "labs/neuroscience/app.js"
+    },
+    "labs/neuroscience/data.js": {
+      "sha256": "e47bdafd58648c4789cd84207b4fd73d6c92056b85756b8fcc8ee9fcd8180164",
+      "bytes": 452067,
+      "kind": "lab",
+      "sourcePath": "labs/neuroscience/data.js"
+    },
+    "labs/neuroscience/index.html": {
+      "sha256": "d353836295e69d9e04716e6d67f82395fc0e6f7184d3bb2b6123d5652527bd83",
+      "bytes": 56195,
+      "kind": "lab",
+      "sourcePath": "labs/neuroscience/index.html"
+    },
+    "labs/neuroscience/styles.css": {
+      "sha256": "d021f41e280c6413bf7a8ab4de5d611dcfef9a173d3aaabdb6c30d33513d57e6",
+      "bytes": 45838,
+      "kind": "lab",
+      "sourcePath": "labs/neuroscience/styles.css"
+    },
+    "labs/philosophy/index.html": {
+      "sha256": "5ac69bc0a1ae2fa7a10ec3948953b98c0b2652db3da7f8c96842cf1a9175c9a0",
+      "bytes": 131405,
+      "kind": "lab",
+      "sourcePath": "labs/philosophy/index.html"
+    },
+    "labs/probability-causality-decisions/app.js": {
+      "sha256": "e3b7f00949058fd630783e951dc01a948b08cb75e595fa0abf329f770f01a28d",
+      "bytes": 91531,
+      "kind": "lab",
+      "sourcePath": "labs/probability-causality-decisions/app.js"
+    },
+    "labs/probability-causality-decisions/chapters-data.js": {
+      "sha256": "b4fe7b27faad68e79b89808ebf2cd1068930a562743d78f0647bf1a86d21e009",
+      "bytes": 606508,
+      "kind": "lab",
+      "sourcePath": "labs/probability-causality-decisions/chapters-data.js"
+    },
+    "labs/probability-causality-decisions/index.html": {
+      "sha256": "1108856fc81686d1235d169adb306d812fc98fecbd5a262661429ce82a910138",
+      "bytes": 5400,
+      "kind": "lab",
+      "sourcePath": "labs/probability-causality-decisions/index.html"
+    },
+    "labs/probability-causality-decisions/labs-causality.js": {
+      "sha256": "89035f1afdc3881114bb32b4bc4694af744b7b850a0367766d5c20057123a46b",
+      "bytes": 40808,
+      "kind": "lab",
+      "sourcePath": "labs/probability-causality-decisions/labs-causality.js"
+    },
+    "labs/probability-causality-decisions/labs-decisions.js": {
+      "sha256": "e34bd930c11c42ed4a4b3231331c3157721bc1726827afeefc1077882a98e2b0",
+      "bytes": 76924,
+      "kind": "lab",
+      "sourcePath": "labs/probability-causality-decisions/labs-decisions.js"
+    },
+    "labs/probability-causality-decisions/labs-probability.js": {
+      "sha256": "7ef3a69438a4ba179a7beda1e04dd954d067fde07a41248313b6fad492fb27e9",
+      "bytes": 55607,
+      "kind": "lab",
+      "sourcePath": "labs/probability-causality-decisions/labs-probability.js"
+    },
+    "labs/probability-causality-decisions/styles.css": {
+      "sha256": "b9fb18358510a233a7165d7cc304203cc793e483ec2ea76ff14623143a77d841",
+      "bytes": 33033,
+      "kind": "lab",
+      "sourcePath": "labs/probability-causality-decisions/styles.css"
+    },
+    "labs/psychology/index.html": {
+      "sha256": "09905c322012a3c6334d9c34e9ca508f1118e3dc802330ba8037117b28e79b9b",
+      "bytes": 865542,
+      "kind": "lab",
+      "sourcePath": "labs/psychology/index.html"
+    },
+    "labs/rhetoric-writing-negotiation/index.html": {
+      "sha256": "08c30ef128962e30cdc3add3cee7b865999815fd1029430de9d8bd5e23d03844",
+      "bytes": 224764,
+      "kind": "lab",
+      "sourcePath": "labs/rhetoric-writing-negotiation/index.html"
+    },
+    "labs/systems-dynamics/index.html": {
+      "sha256": "c5bd82150df3c2bb6231f4155947485c72ae7d38d556ef3d05f620f8864ef943",
+      "bytes": 179635,
+      "kind": "lab",
+      "sourcePath": "labs/systems-dynamics/index.html"
+    },
+    "labs/systems-dynamics/tailwind-offline.css": {
+      "sha256": "07f7da922dc755b6a3f1f0fb1231851751402a6a5b6a986a842c88d574a39814",
+      "bytes": 12936,
+      "kind": "lab",
+      "sourcePath": "labs/systems-dynamics/tailwind-offline.css"
+    },
+    "labs/theoretical-physics/app.js": {
+      "sha256": "98b575a3eb8f09d496d0d13e35e8ef45a3cfdbba456f68b5405a3dab4b58af44",
+      "bytes": 81816,
+      "kind": "lab",
+      "sourcePath": "labs/theoretical-physics/app.js"
+    },
+    "labs/theoretical-physics/chapters_data.js": {
+      "sha256": "9296303988e51a5d3123992579637a27a12a05c39917888b97a4342d06f4a8cb",
+      "bytes": 639035,
+      "kind": "lab",
+      "sourcePath": "labs/theoretical-physics/chapters_data.js"
+    },
+    "labs/theoretical-physics/index.html": {
+      "sha256": "581432cec57b38845549156ee45a7b7b1c89e0023d04ad93ff4e44d078940848",
+      "bytes": 11226,
+      "kind": "lab",
+      "sourcePath": "labs/theoretical-physics/index.html"
+    },
+    "labs/theoretical-physics/labs.js": {
+      "sha256": "c4912df6445504ff05fcc4202294acadd476e87b78da13f5c39657c155da5791",
+      "bytes": 99750,
+      "kind": "lab",
+      "sourcePath": "labs/theoretical-physics/labs.js"
+    },
+    "labs/theoretical-physics/styles.css": {
+      "sha256": "6dc6e66eac1549bdb6dca49e3c232f14808ddca4698458b00af1e89cc6c1e44a",
+      "bytes": 48393,
+      "kind": "lab",
+      "sourcePath": "labs/theoretical-physics/styles.css"
+    },
+    "labs/world-history/index.html": {
+      "sha256": "b614034f5c3f6a30f67dc55f9130ea6297fff4a3cffa0b2a66ff41ecb6fd63df",
+      "bytes": 650719,
+      "kind": "lab",
+      "sourcePath": "labs/world-history/index.html"
+    }
+  }
+}

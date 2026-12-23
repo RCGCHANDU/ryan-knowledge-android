@@ -1,0 +1,43 @@
+package com.rcgchandu.ryanknowledge.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+val LightBg = Color(0xFFFAF8F5)
+val LightSurface = Color(0xFFFFFFFF)
+val LightSurfaceVariant = Color(0xFFF2EFE9)
+val LightInk = Color(0xFF1C1917)
+val LightInkMuted = Color(0xFF57534E)
+val LightOutline = Color(0xFFE4DFD5)
+val LightPrimary = Color(0xFF2563EB)
+val LightPrimaryContainer = Color(0xFFDBEAFE)
+val LightSecondary = Color(0xFF0F766E)
+val LightTertiary = Color(0xFFD97706)
+
+val SepiaBg = Color(0xFFF4ECD8)
+val SepiaSurface = Color(0xFFFBF6EA)
+val SepiaSurfaceVariant = Color(0xFFEBE0CA)
+val SepiaInk = Color(0xFF2B2118)
+val SepiaInkMuted = Color(0xFF6B5947)
+val SepiaOutline = Color(0xFFDFD2BA)
+val SepiaPrimary = Color(0xFF1D4ED8)
+val SepiaPrimaryContainer = Color(0xFFE0E7FF)
+val SepiaSecondary = Color(0xFF0F766E)
+val SepiaTertiary = Color(0xFFB45309)
+
+val AmoledBg = Color(0xFF000000)
+val AmoledSurface = Color(0xFF0D0F14)
+val AmoledSurfaceVariant = Color(0xFF161A22)
+val AmoledInk = Color(0xFFECEEF2)
+val AmoledInkMuted = Color(0xFF9CA3AF)
+val AmoledOutline = Color(0xFF242936)
+val AmoledPrimary = Color(0xFF60A5FA)
+val AmoledPrimaryContainer = Color(0xFF1E3A5F)
+val AmoledSecondary = Color(0xFF2DD4BF)
+val AmoledTertiary = Color(0xFFFBBF24)
+
+val SuccessGreen = Color(0xFF15803D)
+val SuccessGreenDark = Color(0xFF4ADE80)
+val GraceAmber = Color(0xFFD97706)
+val GraceAmberDark = Color(0xFFFBBF24)
+val ForgotCoral = Color(0xFFDC2626)
+val ForgotCoralDark = Color(0xFFF87171)

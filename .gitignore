@@ -1,0 +1,27 @@
+# Build outputs
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# Local environment & signing secrets (NEVER commit!)
+local.properties
+keystore.properties
+*.jks
+*.p12
+*.keystore
+*.pem
+*.key
+
+# Temporary E2E sync outputs (cleaned by run_e2e.py)
+app/src/test/java/com/rcgchandu/ryanknowledge/e2e/
+app/src/test/resources/e2e/

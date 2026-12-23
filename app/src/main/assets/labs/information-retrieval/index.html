@@ -1,0 +1,3444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan's IR Discovery Lab — Interactive Information Retrieval Playground</title>
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --surface: #ffffff;
+    --surface-2: #f1ece3;
+    --surface-3: #e8e1d4;
+    --text: #1f2937;
+    --text-soft: #4b5563;
+    --muted: #6b7280;
+    --border: #e2dacb;
+    --border-strong: #cfc4b0;
+
+    --teal: #0f766e;
+    --teal-soft: #e6f5f3;
+    --indigo: #4338ca;
+    --indigo-soft: #eef2ff;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --rose: #be123c;
+    --rose-soft: #ffe4e6;
+    --emerald: #047857;
+    --emerald-soft: #d1fae5;
+    --sky: #0369a1;
+    --sky-soft: #e0f2fe;
+
+    --shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.06);
+    --shadow-md: 0 6px 20px rgba(31, 41, 55, 0.08);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #13171f;
+    --surface: #1b212d;
+    --surface-2: #232b3a;
+    --surface-3: #2d3749;
+    --text: #f3f4f6;
+    --text-soft: #d1d5db;
+    --muted: #9ca3af;
+    --border: #2e384b;
+    --border-strong: #435068;
+
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.14);
+    --indigo: #818cf8;
+    --indigo-soft: rgba(129, 140, 248, 0.16);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --rose: #fb7185;
+    --rose-soft: rgba(251, 113, 133, 0.15);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52, 211, 153, 0.15);
+    --sky: #38bdf8;
+    --sky-soft: rgba(56, 189, 248, 0.15);
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--teal), var(--indigo));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .progress-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+  .progress-track {
+    width: 78px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--teal), var(--emerald));
+    transition: width 0.3s ease;
+  }
+  .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .theme-btn:hover { background: var(--surface-3); border-color: var(--border-strong); }
+
+  /* Tabs Nav */
+  .tabs-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .tabs-nav {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 8px 20px 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-soft);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .tab-btn.active {
+    background: var(--teal-soft);
+    color: var(--teal);
+    border-color: rgba(15, 118, 110, 0.28);
+  }
+  .tab-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    display: inline-block;
+  }
+  .tab-btn.visited .tab-dot {
+    background: var(--emerald);
+  }
+
+  /* Main Container */
+  .main {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 22px 20px 60px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Common Components */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+  }
+  .card h2, .card h3 {
+    margin-top: 0;
+    letter-spacing: -0.01em;
+  }
+  .card h2 { font-size: 1.28rem; margin-bottom: 8px; }
+  .card h3 { font-size: 1.02rem; margin-bottom: 10px; }
+
+  .intro-banner {
+    background: linear-gradient(135deg, var(--teal-soft), var(--indigo-soft));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .intro-text { flex: 1 1 420px; }
+  .intro-kicker {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  .intro-banner h2 {
+    margin: 0 0 6px;
+    font-size: 1.32rem;
+  }
+  .intro-banner p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.94rem;
+    max-width: 74ch;
+  }
+  .intro-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-self: center;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--surface-2);
+    transform: translateY(-1px);
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #0d665f;
+    border-color: #0d665f;
+  }
+  [data-theme="dark"] .btn-primary {
+    background: #0f766e;
+    border-color: #14b8a6;
+    color: #fff;
+  }
+  .btn-accent {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #fff;
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: #3730a3;
+  }
+  [data-theme="dark"] .btn-accent {
+    background: #4338ca;
+    border-color: #6366f1;
+    color: #fff;
+  }
+  [data-theme="dark"] .btn-accent:hover:not(:disabled) {
+    background: #3730a3;
+  }
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+  .pill-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-soft);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .pill-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  /* Badges / Pills */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .badge-teal { background: var(--teal-soft); color: var(--teal); }
+  .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-rose { background: var(--rose-soft); color: var(--rose); }
+  .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .badge-sky { background: var(--sky-soft); color: var(--sky); }
+  .badge-muted { background: var(--surface-2); color: var(--muted); }
+
+  /* Form controls */
+  input[type="text"], textarea, select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input[type="text"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px var(--teal-soft);
+  }
+  input[type="range"] {
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .mono { font-family: var(--font-mono); }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.84rem; }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .grid-2 > *, .grid-3 > *, .grid-auto > * { min-width: 0; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+  }
+  th, td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.row-highlight td { background: var(--teal-soft); }
+
+  /* Course Map Cards (Tab 0) */
+  .course-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .course-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--teal);
+    box-shadow: var(--shadow-md);
+  }
+  .course-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .course-card h3 { margin: 4px 0 4px; font-size: 1rem; }
+  .course-card p { margin: 0; font-size: 0.86rem; color: var(--text-soft); }
+
+  /* Editable Library Row */
+  .doc-edit-row {
+    display: grid;
+    grid-template-columns: 72px 155px 1fr 90px;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .doc-edit-row:last-child { border-bottom: none; }
+  @media (max-width: 740px) {
+    .doc-edit-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  /* Token Pills (Tab 1) */
+  .token-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    min-height: 52px;
+    align-items: center;
+  }
+  .tok {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .tok-keep { background: var(--teal-soft); color: var(--teal); border-color: rgba(15,118,110,0.22); }
+  .tok-stem { background: var(--indigo-soft); color: var(--indigo); border-color: rgba(67,56,202,0.24); }
+  .tok-stop { background: var(--rose-soft); color: var(--rose); text-decoration: line-through; opacity: 0.78; }
+  .tok-raw { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+
+  .pipeline-step {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .pipeline-step-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Bar Charts */
+  .mini-bar-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 48px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 0.83rem;
+  }
+  .mini-bar-track {
+    height: 12px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--teal), var(--indigo));
+    transition: width 0.25s ease;
+  }
+
+  /* Checkboxes row */
+  .checks-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .check-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 600;
+    user-select: none;
+  }
+  .check-chip input { width: 16px; height: 16px; accent-color: var(--teal); cursor: pointer; }
+
+  /* Query bar */
+  .query-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .query-bar input[type="text"] { flex: 1 1 260px; }
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  /* Result cards */
+  .rank-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--surface);
+    transition: border-color 0.15s;
+  }
+  .rank-item.rank-top {
+    border-color: var(--teal);
+    background: linear-gradient(180deg, var(--teal-soft), var(--surface) 45%);
+  }
+  .rank-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .rank-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.85rem;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .rank-top .rank-num {
+    background: var(--teal);
+    color: #fff;
+  }
+  .score-bar-track {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 6px;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--teal);
+    transition: width 0.25s ease;
+  }
+  .score-bar-fill.indigo { background: var(--indigo); }
+  .score-bar-fill.amber { background: var(--amber); }
+
+  details.math-details {
+    margin-top: 8px;
+    border-top: 1px dashed var(--border);
+    padding-top: 7px;
+  }
+  details.math-details summary {
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--indigo);
+    user-select: none;
+  }
+  .math-box {
+    margin-top: 7px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    overflow-x: auto;
+  }
+
+  /* Slider cards */
+  .slider-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .slider-group input[type="range"] { width: 100%; }
+
+  /* Metric Tiles (Tab 4) */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .metric-tile {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 13px;
+  }
+  .metric-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .metric-val { font-size: 1.55rem; font-weight: 800; font-family: var(--font-mono); margin: 3px 0 4px; color: var(--teal); }
+  .metric-sub { font-size: 0.76rem; color: var(--text-soft); }
+
+  /* Reorderable Doc Row (Tab 4) */
+  .grader-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .grader-row.in-top3 { border-left: 4px solid var(--teal); }
+  .grader-left { display: flex; align-items: center; gap: 11px; flex: 1 1 280px; }
+  .grader-actions { display: flex; align-items: center; gap: 6px; }
+
+  /* SVG Containers */
+  .svg-stage {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .svg-stage svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Two-pointer trace box */
+  .trace-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .trace-step {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--indigo);
+  }
+  .trace-step.match {
+    background: var(--emerald-soft);
+    border-left-color: var(--emerald);
+  }
+
+  /* Concept Fingerprint Bars (Tab 6) */
+  .fp-row {
+    display: grid;
+    grid-template-columns: 74px 1fr 34px;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    margin-top: 4px;
+  }
+  .fp-track {
+    height: 7px;
+    background: var(--surface-3);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .fp-fill-cat { height: 100%; background: #ec4899; border-radius: 999px; }
+  .fp-fill-space { height: 100%; background: #4f46e5; border-radius: 999px; }
+  .fp-fill-food { height: 100%; background: #d97706; border-radius: 999px; }
+
+  /* RAG Box */
+  .rag-panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 15px;
+    background: var(--surface-2);
+  }
+  .rag-panel.rag-good { border-color: var(--emerald); background: linear-gradient(180deg, var(--emerald-soft), var(--surface) 40%); }
+  .rag-panel.rag-bad { border-color: var(--rose); background: linear-gradient(180deg, var(--rose-soft), var(--surface) 40%); }
+
+  /* Callout */
+  .callout {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--amber-soft);
+    border: 1px solid rgba(180, 83, 9, 0.25);
+    color: var(--text);
+    font-size: 0.87rem;
+    margin-top: 12px;
+  }
+  .callout-teal {
+    background: var(--teal-soft);
+    border-color: rgba(15, 118, 110, 0.25);
+  }
+
+  /* Quiz (Tab 7) */
+  .quiz-q {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: var(--surface);
+  }
+  .quiz-q h3 { margin: 6px 0 12px; font-size: 1rem; }
+  .quiz-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 8px;
+  }
+  .quiz-opt {
+    text-align: left;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 0.87rem;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .quiz-opt.correct {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: var(--text);
+    font-weight: 700;
+  }
+  .quiz-opt.wrong {
+    background: var(--rose-soft);
+    border-color: var(--rose);
+    color: var(--text);
+  }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: var(--emerald-soft); border: 1px solid var(--emerald); }
+  .quiz-feedback.no { background: var(--amber-soft); border: 1px solid var(--amber); }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">IR</div>
+      <div>
+        <h1>Ryan's IR Discovery Lab</h1>
+        <p>Interactive Information Retrieval Playground — 100% Offline &amp; Hands-On</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="progress-pill" title="Explore all 7 interactive labs!">
+        <span id="progressText">0 / 7 Labs Explored</span>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+      <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </div>
+  <nav class="tabs-wrap" aria-label="IR Discovery Lab Tabs">
+    <div class="tabs-nav" id="tabsNav" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-home">🏠 Home</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-text"><span class="tab-dot"></span>1. Text Lab</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-index"><span class="tab-dot"></span>2. Inverted Index</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-rank"><span class="tab-dot"></span>3. TF-IDF &amp; BM25</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-eval"><span class="tab-dot"></span>4. Search Grader</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-pagerank"><span class="tab-dot"></span>5. PageRank</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-rag"><span class="tab-dot"></span>6. AI, RRF &amp; RAG</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-quiz"><span class="tab-dot"></span>7. Mastery Quiz</button>
+    </div>
+  </nav>
+</header>
+
+<main class="main">
+
+  <!-- ==================== TAB 0: HOME ==================== -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="intro-banner">
+      <div class="intro-text">
+        <span class="intro-kicker">Welcome, Ryan!</span>
+        <h2>How does a search engine find the exact right answer in milliseconds?</h2>
+        <p>Inside this interactive lab, you can poke, tweak, and experiment with every big idea in Information Retrieval — from chopping sentences into tokens all the way to BM25, PageRank, Hybrid Vector Search, and RAG. Every lab runs live on our 5-document <strong>Space Cats Mini-Library</strong> below!</p>
+      </div>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" onclick="switchTab('tab-text')">🚀 Start Lab 1: Text Lab</button>
+        <button type="button" class="btn" onclick="switchTab('tab-rank')">⚡ Jump to BM25</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin-bottom:2px;">🗺️ Your 7-Part Course Map</h2>
+          <p class="muted small" style="margin:0;">Click any card to open its hands-on lab. Green checkmarks track which labs you've explored!</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="resetProgressBtn">Reset Progress</button>
+      </div>
+      <div class="grid-auto" id="courseMapGrid"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <div>
+          <h2 style="margin-bottom:2px;">📚 The Space Cats Mini-Library (Editable!)</h2>
+          <p class="muted small" style="margin:0;">All labs share these 5 documents. Try editing a sentence to see how the Index, TF-IDF, BM25, and Hybrid Search react — or reset anytime!</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="badge badge-teal" id="avgdlBadge">avgdl = 10.6 words</span>
+          <button type="button" class="btn btn-sm" id="resetDocsBtn">↺ Reset to Defaults</button>
+        </div>
+      </div>
+      <div id="docsEditorList"></div>
+      <div class="callout callout-teal small">
+        <strong>Shared Preprocessing Rules:</strong>
+        Stopwords = <span class="mono">a, all, and, during, for, in, off, to, with</span> ·
+        Mini-Stemmer = <span class="mono">cats→cat, chasing→chase, dots→dot, baked→bake, astronauts→astronaut, eating→eat, rockets→rocket, beams→beam, mirrors→mirror, games→game, robots→robot</span> (plus gentle suffix rules for your own custom words!).
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 1: TEXT LAB ==================== -->
+  <section id="tab-text" class="tab-panel">
+    <div class="intro-banner">
+      <div class="intro-text">
+        <span class="intro-kicker">Part 1 · Text Preprocessing</span>
+        <h2>How Computers Clean &amp; Read Messy Text</h2>
+        <p>Before a search engine can index a sentence, it chops text into words (tokens), folds uppercase to lowercase, strips punctuation, drops filler words (stopwords), and trims endings (stemming). Toggle each switch below to watch raw English turn into clean index terms!</p>
+      </div>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="textTryBtn">✨ Try This! (Doc 5: Laser Tag)</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Pick a Document or Type Your Own</h3>
+        <div class="preset-row" id="textDocPresets"></div>
+        <label for="textInput" class="small muted" style="display:block; margin-bottom:6px; font-weight:600;">Input text:</label>
+        <textarea id="textInput" rows="3"></textarea>
+
+        <div class="checks-row">
+          <label class="check-chip"><input type="checkbox" id="optLower" checked> Lowercase</label>
+          <label class="check-chip"><input type="checkbox" id="optPunct" checked> Strip Punctuation</label>
+          <label class="check-chip"><input type="checkbox" id="optStop" checked> Remove Stopwords</label>
+          <label class="check-chip"><input type="checkbox" id="optStem" checked> Stemming</label>
+        </div>
+
+        <div id="textStatsBadges" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>2. Live Corpus Stats (Zipf &amp; Heaps Mini-Chart)</h3>
+        <p class="small muted" style="margin-top:0;">Across all 5 Space Cats docs using your current checkboxes, a few terms repeat while most appear once (<strong>Zipf's Law</strong>), and vocabulary grows slower with each new doc (<strong>Heaps' Law</strong>).</p>
+        <div id="corpusStatsSummary" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;"></div>
+        <div class="grid-2" style="gap:14px;">
+          <div>
+            <div class="small" style="font-weight:700; margin-bottom:6px;">Top Frequent Terms (Zipf)</div>
+            <div id="zipfChart"></div>
+          </div>
+          <div>
+            <div class="small" style="font-weight:700; margin-bottom:6px;">Vocabulary Growth (Heaps)</div>
+            <div id="heapsChart"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3. Step-by-Step Token Transformation</h3>
+      <div id="textPipelineSteps"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: INVERTED INDEX & BOOLEAN ==================== -->
+  <section id="tab-index" class="tab-panel">
+    <div class="intro-banner">
+      <div class="intro-text">
+        <span class="intro-kicker">Part 2 · Inverted Index &amp; Boolean Search</span>
+        <h2>Finding Anything in Milliseconds</h2>
+        <p>Instead of reading every page from start to finish, search engines build an <strong>Inverted Index</strong> — like the index at the back of a textbook, mapping each clean word straight to its document list and word positions. Run Boolean queries (<span class="mono">AND</span>, <span class="mono">OR</span>, <span class="mono">AND NOT</span>) or exact Phrase queries (<span class="mono">"red laser"</span>) to watch the two-pointer merge work step-by-step!</p>
+      </div>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="indexTryBtn">✨ Try This! (space AND cat)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="query-bar">
+        <label for="boolQueryInput" class="small" style="font-weight:700;">Boolean / Phrase Query:</label>
+        <input type="text" id="boolQueryInput" value="space AND cat" placeholder='Try: space AND cat, robot OR astronaut, "red laser"'>
+        <button type="button" class="btn btn-primary" id="runBoolBtn">🔍 Run Query</button>
+      </div>
+      <div class="preset-row">
+        <span class="small muted" style="font-weight:600;">Presets:</span>
+        <button type="button" class="pill-btn bool-preset" data-q="space AND cat">space AND cat</button>
+        <button type="button" class="pill-btn bool-preset" data-q="robot OR astronaut">robot OR astronaut</button>
+        <button type="button" class="pill-btn bool-preset" data-q="space AND NOT laser">space AND NOT laser</button>
+        <button type="button" class="pill-btn bool-preset" data-q='"red laser"'>"red laser"</button>
+        <button type="button" class="pill-btn bool-preset" data-q='"laser tag"'>"laser tag"</button>
+        <button type="button" class="pill-btn bool-preset" data-q="(robot OR cat) AND space">(robot OR cat) AND space</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3>Matched Documents</h3>
+          <div id="boolResultsBox"></div>
+        </div>
+        <div>
+          <h3>Two-Pointer Merge / Matching Steps</h3>
+          <ul class="trace-list" id="boolTraceList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <h3 style="margin-bottom:2px;">📖 Live Positional Inverted Index (Docs 1–5)</h3>
+          <p class="small muted" style="margin:0;">Highlighted rows show the postings lists touched by your query. Positions are 1-based word slots from the original sentence.</p>
+        </div>
+        <span class="badge badge-indigo" id="indexTermCount">0 terms</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Term (Stemmed)</th>
+              <th>Doc Freq (df)</th>
+              <th>Postings List (Doc ID → Word Positions)</th>
+            </tr>
+          </thead>
+          <tbody id="invertedIndexBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: RANKING LAB ==================== -->
+  <section id="tab-rank" class="tab-panel">
+    <div class="intro-banner">
+      <div class="intro-text">
+        <span class="intro-kicker">Part 3 · Classical Ranking</span>
+        <h2>TF-IDF, Vector Angles &amp; Okapi BM25</h2>
+        <p>Boolean search only says "yes" or "no" — ranking scores which matching document is the <em>best</em>! Compare classic <strong>TF-IDF</strong> side-by-side against modern <strong>BM25</strong>, drag the <span class="mono">k1</span> and <span class="mono">b</span> sliders, and watch document arrows rotate in 2D Vector Space.</p>
+      </div>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="rankTryBtn">✨ Try This! ("red laser space")</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="query-bar">
+        <label for="rankQueryInput" class="small" style="font-weight:700;">Search Query:</label>
+        <input type="text" id="rankQueryInput" value="red laser space" placeholder="Type words like: red laser space">
+        <button type="button" class="btn btn-primary" id="runRankBtn">⚖️ Score Docs</button>
+      </div>
+      <div class="preset-row">
+        <span class="small muted" style="font-weight:600;">Presets:</span>
+        <button type="button" class="pill-btn rank-preset" data-q="red laser space">red laser space</button>
+        <button type="button" class="pill-btn rank-preset" data-q="cats in space">cats in space</button>
+        <button type="button" class="pill-btn rank-preset" data-q="astronaut robot">astronaut robot</button>
+        <button type="button" class="pill-btn rank-preset" data-q="mars rockets">mars rockets</button>
+        <label class="check-chip" style="padding:5px 11px; margin-left:auto;">
+          <input type="checkbox" id="sublinearTfToggle"> Sublinear TF (<span class="mono">1 + log10(tf)</span>)
+        </label>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="slider-group">
+          <div class="slider-head">
+            <span>BM25 <span class="mono">k1</span> (Term Saturation)</span>
+            <span class="badge badge-teal mono" id="k1Value">1.20</span>
+          </div>
+          <input type="range" id="k1Slider" min="0" max="3" step="0.05" value="1.2">
+          <div class="small muted" style="margin-top:4px;">Lower <span class="mono">k1</span> = repeating a word stops giving extra credit quickly. At <span class="mono">0</span>, only presence counts!</div>
+        </div>
+        <div class="slider-group">
+          <div class="slider-head">
+            <span>BM25 <span class="mono">b</span> (Length Penalty)</span>
+            <span class="badge badge-indigo mono" id="bValue">0.75</span>
+          </div>
+          <input type="range" id="bSlider" min="0" max="1" step="0.05" value="0.75">
+          <div class="small muted" style="margin-top:4px;">Higher <span class="mono">b</span> = longer documents (like 14-word Doc 5) get penalized more compared to <span class="mono" id="rankAvgdlText">avgdl = 10.6</span>.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-teal small" id="rankInsightBox" style="margin-top:0; margin-bottom:14px;"></div>
+
+      <div class="grid-2">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">📊 TF-IDF Ranking</h3>
+            <span class="badge badge-indigo mono">IDF = log10(N / df)</span>
+          </div>
+          <div id="tfidfResults"></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">🏆 Okapi BM25 Ranking</h3>
+            <span class="badge badge-teal mono">Lucene Non-Neg IDF</span>
+          </div>
+          <div id="bm25Results"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <h3 style="margin-bottom:2px;">📐 2D Vector Space &amp; Cosine Angle Visualizer</h3>
+          <p class="small muted" style="margin:0;">Pick any two vocabulary words as X and Y axes. Arrows pointing in the same direction have a smaller angle and a higher <strong>Cosine Similarity</strong> (closer to 1.00)!</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <label class="small" style="font-weight:700;" for="vecAxisX">X-Axis:</label>
+          <select id="vecAxisX" style="width:auto;"></select>
+          <label class="small" style="font-weight:700;" for="vecAxisY">Y-Axis:</label>
+          <select id="vecAxisY" style="width:auto;"></select>
+        </div>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div class="svg-stage">
+          <svg id="vectorSvg" viewBox="0 0 460 360" role="img" aria-label="2D Vector Space Cosine Angle Visualizer"></svg>
+        </div>
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vector</th>
+                  <th id="vecColX">X (TF-IDF)</th>
+                  <th id="vecColY">Y (TF-IDF)</th>
+                  <th>2D Cosine</th>
+                  <th>Angle</th>
+                </tr>
+              </thead>
+              <tbody id="vectorTableBody"></tbody>
+            </table>
+          </div>
+          <div class="callout small" id="vectorNote"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: SEARCH GRADER ==================== -->
+  <section id="tab-eval" class="tab-panel">
+    <div class="intro-banner">
+      <div class="intro-text">
+        <span class="intro-kicker">Part 4 · Evaluation Metrics</span>
+        <h2>Be the Judge: Grade a Search Engine!</h2>
+        <p>For the query <strong class="mono">"cats in space"</strong>, human judges decided which Space Cats documents are relevant (both Yes/No and 0–3 stars). Move documents Up or Down — or load System A vs System B — and watch Precision@3, Recall@3, F1@3, AP, MRR, and NDCG@5 recalculate live!</p>
+      </div>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="evalTryBtn">✨ Try This! (System A)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="preset-row" style="margin-bottom:14px;">
+        <span class="small muted" style="font-weight:700;">Load Ranking Preset:</span>
+        <button type="button" class="pill-btn eval-preset" data-order="1,5,3,4,2">System A [1, 5, 3, 4, 2]</button>
+        <button type="button" class="pill-btn eval-preset" data-order="1,3,4,5,2">System B [1, 3, 4, 5, 2] (Ideal)</button>
+        <button type="button" class="pill-btn eval-preset" data-order="2,5,4,3,1">Worst Order [2, 5, 4, 3, 1]</button>
+      </div>
+
+      <div class="metric-grid" id="evalMetricsGrid"></div>
+
+      <div class="grid-2">
+        <div>
+          <h3>Reorder Results (Query: <span class="mono">"cats in space"</span>)</h3>
+          <p class="small muted" style="margin-top:0;">Binary Relevant = <strong>{Doc 1, Doc 3}</strong> · Graded Stars: Doc 1 = 3★, Doc 3 = 2★, Doc 4 = 1★, Doc 5 = 1★, Doc 2 = 0★. Top-3 cutoff shown with teal bar.</p>
+          <div id="graderList"></div>
+        </div>
+        <div>
+          <h3>Live DCG / NDCG@5 Breakdown</h3>
+          <p class="small muted" style="margin-top:0;">Formula: <span class="mono">DCG = Σ (2<sup>rel</sup> − 1) / log₂(rank + 1)</span>, then <span class="mono">NDCG = DCG / IDCG</span>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Doc</th>
+                  <th>Grade</th>
+                  <th>Gain (2<sup>r</sup>−1)</th>
+                  <th>log₂(i+1)</th>
+                  <th>Term</th>
+                </tr>
+              </thead>
+              <tbody id="dcgTableBody"></tbody>
+            </table>
+          </div>
+          <div class="callout callout-teal small" id="evalInsightBox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: PAGERANK ==================== -->
+  <section id="tab-pagerank" class="tab-panel">
+    <div class="intro-banner">
+      <div class="intro-text">
+        <span class="intro-kicker">Part 5 · Link Analysis &amp; PageRank</span>
+        <h2>The Random Web Surfer Simulator</h2>
+        <p>PageRank treats every hyperlink as a vote of importance — and votes from already-important pages count extra! Click <strong>Step +1 Iteration</strong> to watch surfer probability flow along arrows and node circles grow or shrink until the whole web settles.</p>
+      </div>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="prTryBtn">✨ Try This! (Run to Convergence)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+        <button type="button" class="btn btn-primary" id="prStepBtn">▶ Step +1 Iteration</button>
+        <button type="button" class="btn btn-accent" id="prConvergeBtn">⚡ Run to Convergence (30 steps)</button>
+        <button type="button" class="btn" id="prResetBtn">↺ Reset (Iter 0)</button>
+        <span class="badge badge-indigo mono" id="prIterBadge">Iteration: 0</span>
+        <span class="badge badge-emerald mono" id="prSumBadge">Total PR Sum: 1.0000</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="slider-group">
+          <div class="slider-head">
+            <span>Damping Factor <span class="mono">d</span> (Follow Link vs Teleport)</span>
+            <span class="badge badge-teal mono" id="prDValue">0.85</span>
+          </div>
+          <input type="range" id="prDSlider" min="0" max="1" step="0.05" value="0.85">
+          <div class="small muted" style="margin-top:4px;">At <span class="mono">d = 0.85</span>, the surfer follows a link 85% of the time and teleports randomly 15% of the time. At <span class="mono">d = 0</span>, every page gets equal rank!</div>
+        </div>
+        <div class="slider-group" style="display:flex; flex-direction:column; justify-content:center; gap:8px;">
+          <label style="display:flex; align-items:center; gap:9px; font-weight:700; font-size:0.88rem; cursor:pointer;">
+            <input type="checkbox" id="prDanglingToggle" style="width:17px; height:17px; accent-color:var(--teal);">
+            Add Dangling Node (Doc 6: Dead-End Page with 0 outlinks)
+          </label>
+          <label id="prFixWrap" style="display:none; align-items:center; gap:9px; font-size:0.83rem; color:var(--text-soft); cursor:pointer;">
+            <input type="checkbox" id="prDanglingFix" checked style="width:16px; height:16px; accent-color:var(--indigo);">
+            Auto-teleport surfers stuck at Dead End (uncheck to watch PageRank leak!)
+          </label>
+          <div class="small muted">Base Mini-Web links: <span class="mono">1→3,4 · 2→4 · 3→1 · 4→1,5 · 5→4,2</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:start;">
+        <div class="svg-stage">
+          <svg id="prSvg" viewBox="0 0 540 410" role="img" aria-label="Interactive PageRank Directed Graph"></svg>
+        </div>
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Page</th>
+                  <th>Outlinks</th>
+                  <th>PageRank</th>
+                  <th>Change</th>
+                </tr>
+              </thead>
+              <tbody id="prTableBody"></tbody>
+            </table>
+          </div>
+          <div class="callout callout-teal small" id="prInsightBox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: AI SEARCH, HYBRID RRF & MINI-RAG ==================== -->
+  <section id="tab-rag" class="tab-panel">
+    <div class="intro-banner">
+      <div class="intro-text">
+        <span class="intro-kicker">Part 6 · Modern Neural IR, Hybrid Search &amp; RAG</span>
+        <h2>Keywords vs Meaning + Open-Book AI (RAG)</h2>
+        <p>Keyword search (BM25) struggles with synonyms like <em>"feline"</em> vs <em>"cats"</em>, while Meaning Search (Dense Embeddings) maps concepts into coordinates. See how <strong>Reciprocal Rank Fusion (RRF)</strong> blends both worlds and feeds the best 2 docs into a grounded <strong>Mini-RAG</strong> answer!</p>
+      </div>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="ragTryBtn">✨ Try This! ("hungry feline on a spaceship")</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="query-bar">
+        <label for="ragQueryInput" class="small" style="font-weight:700;">Ask or Search:</label>
+        <input type="text" id="ragQueryInput" value="hungry feline on a spaceship" placeholder="Try: hungry feline on a spaceship">
+        <button type="button" class="btn btn-primary" id="runRagBtn">🤖 Run Hybrid + RAG</button>
+      </div>
+      <div class="preset-row">
+        <span class="small muted" style="font-weight:600;">Presets:</span>
+        <button type="button" class="pill-btn rag-preset" data-q="hungry feline on a spaceship">hungry feline on a spaceship</button>
+        <button type="button" class="pill-btn rag-preset" data-q="Mars rocket">Mars rocket</button>
+        <button type="button" class="pill-btn rag-preset" data-q="What might a space cat want for lunch?">What might a space cat want for lunch?</button>
+        <button type="button" class="pill-btn rag-preset" data-q="laser games with robots">laser games with robots</button>
+      </div>
+
+      <div class="callout callout-teal small" id="ragQueryVectorBox" style="margin-top:0; margin-bottom:16px;"></div>
+
+      <div class="grid-3">
+        <div>
+          <h3 style="margin-bottom:8px;">1. Keyword Search (BM25)</h3>
+          <p class="small muted" style="margin-top:0;">Exact stemmed word matches only.</p>
+          <div id="ragBm25Col"></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:8px;">2. Meaning Search (Dense 3D)</h3>
+          <p class="small muted" style="margin-top:0;">Cosine similarity in <span class="mono">[Cats, Space, Food]</span> space.</p>
+          <div id="ragDenseCol"></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:8px;">3. Hybrid Fusion (RRF, k=60)</h3>
+          <p class="small muted" style="margin-top:0;"><span class="mono">1/(60+r_BM25) + 1/(60+r_Dense)</span></p>
+          <div id="ragRrfCol"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📖 Mini-RAG Open-Book Answer Box</h3>
+      <p class="small muted" style="margin-top:0;">Instead of guessing from memory, Retrieval-Augmented Generation (RAG) hands the Top-2 Hybrid Search docs to the AI as an open textbook and requires citations!</p>
+      <div id="ragContextCards" class="grid-2" style="margin-bottom:14px;"></div>
+      <div class="grid-2">
+        <div class="rag-panel rag-good">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong>✅ With RAG (Open-Book Grounded Answer)</strong>
+            <span class="badge badge-emerald">Cited Evidence</span>
+          </div>
+          <div id="ragGoodAnswer" class="small"></div>
+        </div>
+        <div class="rag-panel rag-bad">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong>⚠️ Without RAG (Closed-Book Guessing Bot)</strong>
+            <span class="badge badge-rose">Hallucination Risk</span>
+          </div>
+          <div id="ragBadAnswer" class="small"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 7: QUICK INTERACTIVE QUIZ ==================== -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="intro-banner">
+      <div class="intro-text">
+        <span class="intro-kicker">Part 7 · Check Your Mastery</span>
+        <h2>10-Question IR Quick Quiz</h2>
+        <p>Test your new search-engine superpowers across all 7 parts! Pick an answer on any card to get instant friendly feedback — no pressure, and you can reset and retry anytime.</p>
+      </div>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="quizTryBtn">🎯 Jump to First Unanswered</button>
+        <button type="button" class="btn" id="quizResetBtn">↺ Reset Quiz</button>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div class="small muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Your Quiz Score</div>
+        <div style="font-size:1.5rem; font-weight:800; font-family:var(--font-mono);" id="quizScoreText">0 / 10</div>
+      </div>
+      <div style="flex:1 1 240px; max-width:380px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; margin-bottom:5px;">
+          <span id="quizRankTitle">Curious Explorer</span>
+          <span id="quizAnsweredCount">0 answered</span>
+        </div>
+        <div class="progress-track" style="width:100%; height:10px;">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </section>
+
+</main>
+
+<footer>
+  Ryan's IR Discovery Lab · Part of <em>Complete Information Retrieval for Curious Minds</em> · 100% self-contained &amp; offline-ready.
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================================
+     SHARED DATA & EXACT CURRICULUM CONSTANTS ("Space Cats Mini-Library")
+     ========================================================================= */
+  const DEFAULT_DOCS = [
+    { id: 1, title: 'Space Cats', text: 'Cats love chasing shiny red laser dots in space.' },
+    { id: 2, title: 'Pizza Robot', text: 'A clever robot baked hot cheese pizza for hungry astronauts.' },
+    { id: 3, title: 'Cat Care', text: 'Cats sleep all day and love eating fresh tuna fish.' },
+    { id: 4, title: 'Space Mission', text: 'Astronauts fly fast rockets to Mars and explore deep space.' },
+    { id: 5, title: 'Laser Tag', text: 'Red laser beams bounce off mirrors during space station laser tag games with robots.' }
+  ];
+
+  const SHARED_STOPWORDS = new Set([
+    'a', 'all', 'and', 'during', 'for', 'in', 'off', 'to', 'with'
+  ]);
+
+  const STEM_MAP = {
+    cats: 'cat',
+    chasing: 'chase',
+    dots: 'dot',
+    baked: 'bake',
+    astronauts: 'astronaut',
+    eating: 'eat',
+    rockets: 'rocket',
+    beams: 'beam',
+    mirrors: 'mirror',
+    games: 'game',
+    robots: 'robot'
+  };
+
+  // Words that must stay untouched by gentle suffix rules
+  const PROTECTED_WORDS = new Set([
+    'mars', 'cheese', 'bounce', 'explore', 'space', 'love', 'laser', 'shiny',
+    'hungry', 'clever', 'fresh', 'fish', 'station', 'pizza', 'tuna', 'sleep',
+    'fast', 'deep', 'fly', 'hot', 'red', 'tag', 'day', 'feline', 'spaceship',
+    'news', 'glass', 'class', 'boss', 'this', 'his', 'was', 'has', 'yes', 'as', 'is', 'us'
+  ]);
+
+  // Shared 5-doc Mini-Web links for Part 5 PageRank
+  const BASE_LINKS = {
+    1: [3, 4],
+    2: [4],
+    3: [1],
+    4: [1, 5],
+    5: [4, 2]
+  };
+
+  // Evaluation benchmark (Part 4)
+  const EVAL_BENCHMARK = {
+    query: 'cats in space',
+    binaryRelevant: new Set([1, 3]),
+    gradedRel: { 1: 3, 2: 0, 3: 2, 4: 1, 5: 1 }
+  };
+
+  // 3D Semantic Concept Vectors [Cats/Pets, Space/Sci-Fi, Food/Hunger]
+  const DEFAULT_DOC_VECTORS = {
+    1: [0.9, 0.9, 0.0], // Space Cats
+    2: [0.0, 0.5, 0.9], // Pizza Robot
+    3: [0.9, 0.0, 0.8], // Cat Care
+    4: [0.0, 1.0, 0.0], // Space Mission
+    5: [0.0, 0.85, 0.0] // Laser Tag
+  };
+
+  // Concept lexicon for mapping custom queries & edited docs into [Cats, Space, Food]
+  const CONCEPT_LEXICON = {
+    // Cats / Pets
+    cat: [1.0, 0, 0], cats: [1.0, 0, 0], feline: [1.0, 0, 0], felines: [1.0, 0, 0],
+    kitty: [1.0, 0, 0], kitten: [1.0, 0, 0], pet: [0.8, 0, 0], pets: [0.8, 0, 0],
+    meow: [0.9, 0, 0], purr: [0.9, 0, 0], paws: [0.8, 0, 0], chase: [0.4, 0, 0],
+    chasing: [0.4, 0, 0], sleep: [0.3, 0, 0], animal: [0.7, 0, 0],
+    // Space / Sci-Fi
+    space: [0, 1.0, 0], spaceship: [0, 1.0, 0], rocket: [0, 1.0, 0], rockets: [0, 1.0, 0],
+    mars: [0, 1.0, 0], astronaut: [0, 0.9, 0], astronauts: [0, 0.9, 0],
+    orbit: [0, 1.0, 0], planet: [0, 1.0, 0], galaxy: [0, 1.0, 0], star: [0, 0.9, 0],
+    station: [0, 0.8, 0], laser: [0, 0.7, 0], robot: [0, 0.7, 0], robots: [0, 0.7, 0],
+    alien: [0, 0.9, 0], moon: [0, 0.9, 0], explore: [0, 0.6, 0], fly: [0, 0.5, 0],
+    // Food / Hunger
+    hungry: [0, 0, 1.0], hunger: [0, 0, 1.0], food: [0, 0, 1.0], lunch: [0, 0, 1.0],
+    dinner: [0, 0, 1.0], breakfast: [0, 0, 1.0], snack: [0, 0, 0.9], meal: [0, 0, 1.0],
+    eat: [0, 0, 1.0], eating: [0, 0, 1.0], pizza: [0, 0, 1.0], cheese: [0, 0, 0.9],
+    tuna: [0.3, 0, 1.0], fish: [0.2, 0, 0.9], bake: [0, 0, 0.8], baked: [0, 0, 0.8],
+    fresh: [0, 0, 0.5], hot: [0, 0, 0.4], tasty: [0, 0, 0.8], delicious: [0, 0, 0.8],
+    starving: [0, 0, 1.0], cook: [0, 0, 0.8], treat: [0.2, 0, 0.8]
+  };
+
+  const COURSE_PARTS = [
+    { tab: 'tab-text', num: 1, title: 'Text Preprocessing Lab', desc: 'Watch sentences split into tokens, drop stopwords, stem endings, and reveal Zipf & Heaps laws.', badge: 'Part 1' },
+    { tab: 'tab-index', num: 2, title: 'Inverted Index & Boolean Lab', desc: 'Explore the positional inverted index and trace two-pointer merges for AND, OR, NOT & phrases.', badge: 'Part 2' },
+    { tab: 'tab-rank', num: 3, title: 'TF-IDF, Vectors & BM25 Lab', desc: 'Compare TF-IDF vs BM25 live with k1 & b sliders plus an interactive 2D Cosine angle visualizer.', badge: 'Part 3' },
+    { tab: 'tab-eval', num: 4, title: 'Search Grader Lab', desc: 'Reorder results for "cats in space" and watch Precision@3, Recall@3, AP, MRR, and NDCG@5 update.', badge: 'Part 4' },
+    { tab: 'tab-pagerank', num: 5, title: 'PageRank Random Surfer Lab', desc: 'Step through the 5-doc Mini-Web graph, tweak damping d, and test a dead-end dangling node.', badge: 'Part 5' },
+    { tab: 'tab-rag', num: 6, title: 'AI Search, RRF & Mini-RAG', desc: 'Pit BM25 against 3D semantic embeddings, combine with RRF, and see open-book RAG beat guessing.', badge: 'Part 6' },
+    { tab: 'tab-quiz', num: 7, title: 'Quick Mastery Quiz', desc: 'Check what you have mastered with 10 friendly multiple-choice questions and instant explanations.', badge: 'Part 7' }
+  ];
+
+  const QUIZ_QUESTIONS = [
+    {
+      part: 'Part 1 · Text',
+      q: 'Why do modern search engines often keep stopwords like "to", "be", or "not" in their index?',
+      opts: [
+        'Because stopwords are needed for exact phrases like "to be or not to be".',
+        'Because computers cannot tell which words are short.',
+        'Because stopwords always have the highest IDF score.',
+        'Because removing stopwords makes queries slower.'
+      ],
+      ans: 0,
+      why: 'Dropping stopwords used to save disk space, but today storage is cheap and keeping them preserves exact phrases and titles like "The Who" or "to be or not to be"!'
+    },
+    {
+      part: 'Part 1 · Laws',
+      q: 'What does Zipf\'s Law say about the words in any large collection of documents?',
+      opts: [
+        'Every word in English appears roughly the exact same number of times.',
+        'A tiny handful of words appear tons of times, while most words are very rare.',
+        'Longer documents always have fewer unique words.',
+        'Vocabulary stops growing after 100 documents.'
+      ],
+      ans: 1,
+      why: 'Zipf\'s Law describes the "long tail" of language: a few common words dominate counts, while thousands of specific words appear only a few times.'
+    },
+    {
+      part: 'Part 2 · Indexes',
+      q: 'Why is an Inverted Index way faster than scanning every document from start to finish?',
+      opts: [
+        'It deletes half of the documents automatically.',
+        'It maps each word straight to the list of document IDs that contain it, skipping non-matching docs.',
+        'It translates English into numbers between 0 and 1.',
+        'It only searches document titles and ignores body text.'
+      ],
+      ans: 1,
+      why: 'Just like the index at the back of a textbook, an inverted index lets the search engine jump directly to the postings lists for your query words!'
+    },
+    {
+      part: 'Part 2 · Phrases',
+      q: 'To answer an exact phrase query like "red laser", what extra information must the inverted index store?',
+      opts: [
+        'The font color of each word.',
+        'The word positions inside each document (a Positional Index).',
+        'Only the total number of sentences in the library.',
+        'The PageRank of every word.'
+      ],
+      ans: 1,
+      why: 'A Positional Index stores exact word positions (like red @ pos 5, laser @ pos 6 in Doc 1) so the engine can check that "laser" comes right after "red"!'
+    },
+    {
+      part: 'Part 3 · TF-IDF',
+      q: 'In our 5-doc library, "mars" appears in 1 doc while "space" appears in 3 docs. Which word gets a HIGHER IDF score?',
+      opts: [
+        '"space", because it appears in more documents.',
+        '"mars", because rarer words are stronger clues about what you want!',
+        'Both get the exact same IDF score.',
+        'Neither — IDF ignores how many documents contain a word.'
+      ],
+      ans: 1,
+      why: 'IDF = log10(N / df). Rarer words have smaller df, so N / df is bigger! log10(5/1) = 0.699 for "mars" vs log10(5/3) = 0.222 for "space".'
+    },
+    {
+      part: 'Part 3 · BM25',
+      q: 'In Okapi BM25, what does the parameter k1 control?',
+      opts: [
+        'How quickly repeating the same word stops giving extra credit (term saturation).',
+        'How many web pages a crawler visits per second.',
+        'How many stars a human judge can give.',
+        'The teleportation probability of a random surfer.'
+      ],
+      ans: 0,
+      why: 'k1 controls TF saturation (diminishing returns): mentioning "laser" twice is helpful, but mentioning it 50 times should not be 25x better!'
+    },
+    {
+      part: 'Part 4 · Evaluation',
+      q: 'System A [1,5,3,4,2] and System B [1,3,4,5,2] BOTH score Precision@3 = 66.7% and Recall@3 = 100%. Which metric reveals System B is better?',
+      opts: [
+        'F1@3, because it checks the exact order inside the top 3.',
+        'Average Precision (AP) and NDCG@5, because they reward putting the best results higher up!',
+        'Document length avgdl.',
+        'Vocabulary size.'
+      ],
+      ans: 1,
+      why: 'P@3, R@3, and F1@3 treat ranks 1, 2, and 3 equally. AP (1.000 vs 0.833) and NDCG@5 (1.000 vs 0.973) give extra credit for ranking Doc 3 at #2 instead of #3!'
+    },
+    {
+      part: 'Part 5 · PageRank',
+      q: 'Why does the PageRank random surfer sometimes "teleport" (with probability 1 − d) to a random page?',
+      opts: [
+        'To make the math harder.',
+        'To escape spider traps (loops) and dead ends (dangling nodes with 0 outgoing links).',
+        'To delete low-scoring websites from the internet.',
+        'To make every website end up with the exact same score.'
+      ],
+      ans: 1,
+      why: 'Without teleportation, surfers can get trapped forever in closed loops or vanish at dead-end pages. Teleportation guarantees PageRank converges cleanly!'
+    },
+    {
+      part: 'Part 6 · Hybrid & RRF',
+      q: 'Why do modern search engines combine BM25 + Dense Vector Search using Reciprocal Rank Fusion (RRF)?',
+      opts: [
+        'Because BM25 nails exact words/names ("Mars") while Dense nails synonyms ("feline" ≈ "cat"), and RRF blends their ranks smoothly!',
+        'Because RRF deletes all documents that mention cats.',
+        'Because Dense search does not use vectors.',
+        'Because BM25 cannot score more than 5 documents.'
+      ],
+      ans: 0,
+      why: 'BM25 and Dense Search have complementary superpowers, and RRF (1/(60+rank)) combines their rankings without messy score-scaling bugs!'
+    },
+    {
+      part: 'Part 6 · RAG',
+      q: 'Why is Retrieval-Augmented Generation (RAG) compared to giving an AI an "open-book exam"?',
+      opts: [
+        'Because the AI must read every book on Earth before answering.',
+        'Because RAG retrieves relevant documents first and asks the AI to answer using those exact sources with citations.',
+        'Because RAG turns off the AI completely.',
+        'Because RAG only works for math equations.'
+      ],
+      ans: 1,
+      why: 'Giving the AI freshly retrieved context cards grounds its answer in real evidence, dramatically reducing made-up facts (hallucinations)!'
+    }
+  ];
+
+  /* =========================================================================
+     APP STATE
+     ========================================================================= */
+  let state = {
+    docs: DEFAULT_DOCS.map(d => ({ ...d })),
+    visitedLabs: new Set(),
+    evalOrder: [1, 5, 3, 4, 2],
+    prIter: 0,
+    prScores: [0.2, 0.2, 0.2, 0.2, 0.2],
+    prPrevScores: [0.2, 0.2, 0.2, 0.2, 0.2],
+    prD: 0.85,
+    prDangling: false,
+    prDanglingFix: true,
+    quizAnswers: {} // index -> chosen option
+  };
+
+  /* =========================================================================
+     UTILITIES & STORAGE (SAFE FOR file://)
+     ========================================================================= */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeStorageGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeStorageSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  function rawWords(text) {
+    return String(text || '').trim().split(/\s+/).filter(Boolean);
+  }
+
+  function stripPunct(word) {
+    return word.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '');
+  }
+
+  function stemWord(w) {
+    const lw = w.toLowerCase();
+    if (STEM_MAP[lw]) return STEM_MAP[lw];
+    if (PROTECTED_WORDS.has(lw) || lw.length <= 3) return lw;
+    if (lw.length > 4 && lw.endsWith('ies')) return lw.slice(0, -3) + 'y';
+    if (lw.length > 5 && lw.endsWith('ing')) return lw.slice(0, -3);
+    if (lw.length > 4 && lw.endsWith('ed')) return lw.slice(0, -2);
+    if (lw.length > 4 && /(sh|ch|x|z|s)es$/.test(lw)) return lw.slice(0, -2);
+    if (lw.length > 3 && lw.endsWith('s') && !lw.endsWith('ss') && !lw.endsWith('us') && !lw.endsWith('is')) {
+      return lw.slice(0, -1);
+    }
+    return lw;
+  }
+
+  // Standard indexing pipeline returning tokens with 1-based original word positions
+  function preprocessForIndex(text) {
+    const words = rawWords(text);
+    const result = [];
+    for (let i = 0; i < words.length; i++) {
+      const cleaned = stripPunct(words[i]).toLowerCase();
+      if (!cleaned) continue;
+      if (SHARED_STOPWORDS.has(cleaned)) continue;
+      result.push({ term: stemWord(cleaned), pos: i + 1, raw: words[i] });
+    }
+    return result;
+  }
+
+  function getDocLength(doc) {
+    return rawWords(doc.text).length;
+  }
+
+  function getAvgDl(docs) {
+    if (!docs.length) return 1;
+    const sum = docs.reduce((acc, d) => acc + getDocLength(d), 0);
+    return sum / docs.length;
+  }
+
+  function buildInvertedIndex(docs) {
+    // Map: term -> { term, df, postings: [ { docId, tf, positions: [...] } ] }
+    const map = new Map();
+    for (const doc of docs) {
+      const tokens = preprocessForIndex(doc.text);
+      const docTerms = new Map();
+      for (const tok of tokens) {
+        if (!docTerms.has(tok.term)) docTerms.set(tok.term, []);
+        docTerms.get(tok.term).push(tok.pos);
+      }
+      for (const [term, positions] of docTerms.entries()) {
+        if (!map.has(term)) map.set(term, { term, df: 0, postings: [] });
+        const entry = map.get(term);
+        entry.df += 1;
+        entry.postings.push({ docId: doc.id, tf: positions.length, positions });
+      }
+    }
+    const sorted = Array.from(map.values()).sort((a, b) => a.term.localeCompare(b.term));
+    return { map, list: sorted };
+  }
+
+  /* =========================================================================
+     THEME & PROGRESS & TAB SWITCHING
+     ========================================================================= */
+  function initTheme() {
+    const saved = safeStorageGet('ir-lab-theme');
+    if (saved === 'dark') applyTheme('dark');
+    else applyTheme('light');
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const curr = document.documentElement.getAttribute('data-theme');
+      const next = curr === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      safeStorageSet('ir-lab-theme', next);
+      // Redraw SVGs so theme colors stay crisp
+      renderVectorSpace();
+      renderPageRank();
+    });
+  }
+
+  function applyTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    document.getElementById('themeIcon').textContent = mode === 'dark' ? '☀️' : '🌙';
+    document.getElementById('themeLabel').textContent = mode === 'dark' ? 'Light Mode' : 'Dark Mode';
+  }
+
+  function loadProgress() {
+    const saved = safeStorageGet('ir-lab-visited');
+    if (saved) {
+      try {
+        const arr = JSON.parse(saved);
+        if (Array.isArray(arr)) arr.forEach(t => state.visitedLabs.add(t));
+      } catch (e) {}
+    }
+    updateProgressUI();
+  }
+
+  function markVisited(tabId) {
+    if (tabId === 'tab-home') return;
+    if (!state.visitedLabs.has(tabId)) {
+      state.visitedLabs.add(tabId);
+      safeStorageSet('ir-lab-visited', JSON.stringify(Array.from(state.visitedLabs)));
+      updateProgressUI();
+    }
+  }
+
+  function updateProgressUI() {
+    const count = state.visitedLabs.size;
+    document.getElementById('progressText').textContent = `${count} / 7 Labs Explored`;
+    document.getElementById('progressFill').style.width = `${Math.round((count / 7) * 100)}%`;
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const id = btn.getAttribute('data-tab');
+      btn.classList.toggle('visited', state.visitedLabs.has(id));
+    });
+    renderCourseMap();
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const isMatch = btn.getAttribute('data-tab') === tabId;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === tabId);
+    });
+    markVisited(tabId);
+    // Ensure SVGs & charts are fresh
+    if (tabId === 'tab-text') renderTextLab();
+    if (tabId === 'tab-index') renderIndexLab();
+    if (tabId === 'tab-rank') renderRankingLab();
+    if (tabId === 'tab-eval') renderEvalLab();
+    if (tabId === 'tab-pagerank') renderPageRank();
+    if (tabId === 'tab-rag') renderRagLab();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  window.switchTab = switchTab;
+
+  /* =========================================================================
+     TAB 0: HOME, COURSE MAP & EDITABLE LIBRARY
+     ========================================================================= */
+  function renderCourseMap() {
+    const grid = document.getElementById('courseMapGrid');
+    grid.innerHTML = COURSE_PARTS.map(p => {
+      const done = state.visitedLabs.has(p.tab);
+      return `
+        <div class="course-card">
+          <div>
+            <div class="course-card-top">
+              <span class="badge badge-indigo">${escapeHtml(p.badge)}</span>
+              <span class="badge ${done ? 'badge-emerald' : 'badge-muted'}">${done ? 'Explored ✓' : 'Not tried yet'}</span>
+            </div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.desc)}</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-sm btn-primary" onclick="switchTab('${p.tab}')">Open Lab →</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderDocsEditor() {
+    const container = document.getElementById('docsEditorList');
+    const avgdl = getAvgDl(state.docs);
+    document.getElementById('avgdlBadge').textContent = `avgdl = ${avgdl.toFixed(1)} words`;
+
+    container.innerHTML = state.docs.map((d, idx) => {
+      const wc = getDocLength(d);
+      return `
+        <div class="doc-edit-row">
+          <span class="badge badge-teal">Doc ${d.id}</span>
+          <input type="text" data-doc-idx="${idx}" data-field="title" value="${escapeHtml(d.title)}" aria-label="Doc ${d.id} title">
+          <input type="text" data-doc-idx="${idx}" data-field="text" value="${escapeHtml(d.text)}" aria-label="Doc ${d.id} text">
+          <span class="small muted mono" style="text-align:right;">${wc} words</span>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const idx = Number(inp.getAttribute('data-doc-idx'));
+        const field = inp.getAttribute('data-field');
+        state.docs[idx][field] = inp.value;
+        const avg = getAvgDl(state.docs);
+        document.getElementById('avgdlBadge').textContent = `avgdl = ${avg.toFixed(1)} words`;
+        inp.closest('.doc-edit-row').querySelector('.mono').textContent = `${getDocLength(state.docs[idx])} words`;
+        refreshAllDocDependentLabs();
+      });
+    });
+  }
+
+  function refreshAllDocDependentLabs() {
+    renderTextPresets();
+    renderTextLab();
+    renderIndexLab();
+    populateVectorAxisSelects();
+    renderRankingLab();
+    renderRagLab();
+  }
+
+  /* =========================================================================
+     TAB 1: TEXT PREPROCESSING LAB (PART 1)
+     ========================================================================= */
+  function renderTextPresets() {
+    const wrap = document.getElementById('textDocPresets');
+    wrap.innerHTML = `<span class="small muted" style="font-weight:600;">Pick a Doc:</span>` +
+      state.docs.map(d =>
+        `<button type="button" class="pill-btn text-doc-pick" data-id="${d.id}">Doc ${d.id}: ${escapeHtml(d.title)}</button>`
+      ).join('');
+
+    wrap.querySelectorAll('.text-doc-pick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.getAttribute('data-id'));
+        const doc = state.docs.find(x => x.id === id);
+        if (doc) {
+          document.getElementById('textInput').value = doc.text;
+          renderTextLab();
+        }
+      });
+    });
+  }
+
+  function applyTextOptions(text, opts) {
+    const step0 = rawWords(text);
+    const step1 = opts.lower ? step0.map(w => w.toLowerCase()) : [...step0];
+    const step2 = opts.punct ? step1.map(w => stripPunct(w)).filter(Boolean) : [...step1];
+
+    const step3Marked = step2.map(w => {
+      const isStop = opts.stop && SHARED_STOPWORDS.has(w.toLowerCase());
+      return { word: w, removed: isStop };
+    });
+    const step3Kept = step3Marked.filter(x => !x.removed).map(x => x.word);
+
+    const step4Detailed = step3Kept.map(w => {
+      if (!opts.stem) return { before: w, after: w, changed: false };
+      const stemmed = stemWord(w);
+      if (!opts.lower && stemmed === w.toLowerCase()) {
+        return { before: w, after: w, changed: false };
+      }
+      return { before: w, after: stemmed, changed: stemmed !== w.toLowerCase() };
+    });
+
+    return { step0, step1, step2, step3Marked, step3Kept, step4Detailed };
+  }
+
+  function renderTextLab() {
+    const text = document.getElementById('textInput').value;
+    const opts = {
+      lower: document.getElementById('optLower').checked,
+      punct: document.getElementById('optPunct').checked,
+      stop: document.getElementById('optStop').checked,
+      stem: document.getElementById('optStem').checked
+    };
+
+    const res = applyTextOptions(text, opts);
+    const finalTokens = res.step4Detailed.map(x => x.after);
+    const vocab = new Set(finalTokens);
+    const stopRemovedCount = res.step3Marked.filter(x => x.removed).length;
+    const stemmedCount = res.step4Detailed.filter(x => x.changed).length;
+
+    document.getElementById('textStatsBadges').innerHTML = `
+      <span class="badge badge-teal">Raw Words: ${res.step0.length}</span>
+      <span class="badge badge-indigo">Final Tokens: ${finalTokens.length}</span>
+      <span class="badge badge-emerald">Unique Terms: ${vocab.size}</span>
+      <span class="badge badge-rose">Stopwords Dropped: ${stopRemovedCount}</span>
+      <span class="badge badge-amber">Words Stemmed: ${stemmedCount}</span>
+    `;
+
+    const stepsHtml = `
+      <div class="pipeline-step">
+        <div class="pipeline-step-head">
+          <strong>Step 1 · Tokenization (Split into raw tokens)</strong>
+          <span class="badge badge-muted">${res.step0.length} tokens</span>
+        </div>
+        <div class="token-flow">
+          ${res.step0.length ? res.step0.map(w => `<span class="tok tok-raw">${escapeHtml(w)}</span>`).join('') : '<span class="muted small">Type some text above to see tokens!</span>'}
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-step-head">
+          <strong>Step 2 · Normalization (${opts.lower ? 'Lowercase ON' : 'Lowercase OFF'} · ${opts.punct ? 'Strip Punctuation ON' : 'Strip Punctuation OFF'})</strong>
+          <span class="badge badge-muted">${res.step2.length} tokens</span>
+        </div>
+        <div class="token-flow">
+          ${res.step2.map(w => `<span class="tok tok-keep">${escapeHtml(w)}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-step-head">
+          <strong>Step 3 · Stopword Filtering (${opts.stop ? 'ON — crossed-out words removed' : 'OFF — keeping all filler words'})</strong>
+          <span class="badge badge-rose">${stopRemovedCount} removed</span>
+        </div>
+        <div class="token-flow">
+          ${res.step3Marked.map(x => x.removed
+            ? `<span class="tok tok-stop" title="Stopword removed">${escapeHtml(x.word)}</span>`
+            : `<span class="tok tok-keep">${escapeHtml(x.word)}</span>`
+          ).join('')}
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-step-head">
+          <strong>Step 4 · Stemming (${opts.stem ? 'ON — purple pills were trimmed to root' : 'OFF — keeping full endings'})</strong>
+          <span class="badge badge-indigo">${stemmedCount} stemmed</span>
+        </div>
+        <div class="token-flow">
+          ${res.step4Detailed.map(x => x.changed
+            ? `<span class="tok tok-stem" title="${escapeHtml(x.before)} → ${escapeHtml(x.after)}">${escapeHtml(x.before)} → ${escapeHtml(x.after)}</span>`
+            : `<span class="tok tok-keep">${escapeHtml(x.after)}</span>`
+          ).join('')}
+        </div>
+      </div>
+    `;
+    document.getElementById('textPipelineSteps').innerHTML = stepsHtml;
+
+    // Corpus Zipf & Heaps mini charts across all 5 docs with current checkboxes
+    const termCounts = new Map();
+    const seenVocab = new Set();
+    let totalTokens = 0;
+    const heapsPoints = [];
+
+    for (const doc of state.docs) {
+      const r = applyTextOptions(doc.text, opts);
+      const toks = r.step4Detailed.map(x => x.after);
+      totalTokens += toks.length;
+      toks.forEach(t => {
+        termCounts.set(t, (termCounts.get(t) || 0) + 1);
+        seenVocab.add(t);
+      });
+      heapsPoints.push({ label: `After Doc ${doc.id}`, vocabSize: seenVocab.size });
+    }
+
+    document.getElementById('corpusStatsSummary').innerHTML = `
+      <span class="badge badge-teal">Total Corpus Tokens: ${totalTokens}</span>
+      <span class="badge badge-indigo">Vocabulary Size (V): ${seenVocab.size}</span>
+    `;
+
+    const topTerms = Array.from(termCounts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 7);
+    const maxFreq = topTerms.length ? topTerms[0][1] : 1;
+
+    document.getElementById('zipfChart').innerHTML = topTerms.map(([term, cnt]) => `
+      <div class="mini-bar-row">
+        <span class="mono" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(term)}</span>
+        <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${(cnt / maxFreq) * 100}%"></div></div>
+        <span class="mono" style="text-align:right;">${cnt}x</span>
+      </div>
+    `).join('');
+
+    const maxVocab = heapsPoints.length ? heapsPoints[heapsPoints.length - 1].vocabSize : 1;
+    document.getElementById('heapsChart').innerHTML = heapsPoints.map(pt => `
+      <div class="mini-bar-row">
+        <span class="small">${escapeHtml(pt.label)}</span>
+        <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${(pt.vocabSize / Math.max(1, maxVocab)) * 100}%; background: linear-gradient(90deg, var(--indigo), var(--sky));"></div></div>
+        <span class="mono" style="text-align:right;">${pt.vocabSize}</span>
+      </div>
+    `).join('');
+  }
+
+  /* =========================================================================
+     TAB 2: INVERTED INDEX & BOOLEAN / PHRASE LAB (PART 2)
+     ========================================================================= */
+  function intersectTwoPointer(listA, listB, labelA, labelB, traces) {
+    const out = [];
+    let i = 0, j = 0;
+    traces.push({ text: `Intersect ${labelA} [${listA.join(', ')}] AND ${labelB} [${listB.join(', ')}]`, match: false });
+    while (i < listA.length && j < listB.length) {
+      const a = listA[i], b = listB[j];
+      if (a === b) {
+        out.push(a);
+        traces.push({ text: `p1=Doc ${a}, p2=Doc ${b} → MATCH! Add Doc ${a}, advance both pointers`, match: true });
+        i++; j++;
+      } else if (a < b) {
+        traces.push({ text: `p1=Doc ${a} < p2=Doc ${b} → Advance p1`, match: false });
+        i++;
+      } else {
+        traces.push({ text: `p1=Doc ${a} > p2=Doc ${b} → Advance p2`, match: false });
+        j++;
+      }
+    }
+    return out;
+  }
+
+  function unionTwoPointer(listA, listB, labelA, labelB, traces) {
+    const out = [];
+    let i = 0, j = 0;
+    traces.push({ text: `Union ${labelA} [${listA.join(', ')}] OR ${labelB} [${listB.join(', ')}]`, match: false });
+    while (i < listA.length && j < listB.length) {
+      const a = listA[i], b = listB[j];
+      if (a === b) {
+        out.push(a);
+        traces.push({ text: `p1=Doc ${a}, p2=Doc ${b} → Same doc, add Doc ${a} once & advance both`, match: true });
+        i++; j++;
+      } else if (a < b) {
+        out.push(a);
+        traces.push({ text: `p1=Doc ${a} < p2=Doc ${b} → Add Doc ${a}, advance p1`, match: true });
+        i++;
+      } else {
+        out.push(b);
+        traces.push({ text: `p2=Doc ${b} < p1=Doc ${a} → Add Doc ${b}, advance p2`, match: true });
+        j++;
+      }
+    }
+    while (i < listA.length) {
+      out.push(listA[i]);
+      traces.push({ text: `Remaining p1=Doc ${listA[i]} → Add Doc ${listA[i]}`, match: true });
+      i++;
+    }
+    while (j < listB.length) {
+      out.push(listB[j]);
+      traces.push({ text: `Remaining p2=Doc ${listB[j]} → Add Doc ${listB[j]}`, match: true });
+      j++;
+    }
+    return out;
+  }
+
+  function andNotTwoPointer(listA, listB, labelA, labelB, traces) {
+    const out = [];
+    let i = 0, j = 0;
+    traces.push({ text: `Difference ${labelA} [${listA.join(', ')}] AND NOT ${labelB} [${listB.join(', ')}]`, match: false });
+    while (i < listA.length && j < listB.length) {
+      const a = listA[i], b = listB[j];
+      if (a === b) {
+        traces.push({ text: `p1=Doc ${a} == p2=Doc ${b} → Excluded by NOT! Skip Doc ${a}`, match: false });
+        i++; j++;
+      } else if (a < b) {
+        out.push(a);
+        traces.push({ text: `p1=Doc ${a} < p2=Doc ${b} → Not in exclude list! Keep Doc ${a}`, match: true });
+        i++;
+      } else {
+        traces.push({ text: `p1=Doc ${a} > p2=Doc ${b} → Advance p2`, match: false });
+        j++;
+      }
+    }
+    while (i < listA.length) {
+      out.push(listA[i]);
+      traces.push({ text: `Remaining p1=Doc ${listA[i]} → Keep Doc ${listA[i]}`, match: true });
+      i++;
+    }
+    return out;
+  }
+
+  function evaluatePhrase(phraseText, idx, touchedTerms, traces) {
+    const words = rawWords(phraseText).map(w => stripPunct(w).toLowerCase()).filter(Boolean);
+    const contentSlots = [];
+    for (let k = 0; k < words.length; k++) {
+      if (!SHARED_STOPWORDS.has(words[k])) {
+        const stemmed = stemWord(words[k]);
+        contentSlots.push({ term: stemmed, offset: k, raw: words[k] });
+        touchedTerms.add(stemmed);
+      }
+    }
+    if (!contentSlots.length) {
+      traces.push({ text: `Phrase "${phraseText}" only contains stopwords (removed from index) → 0 matches`, match: false });
+      return { docs: [], phraseMatches: new Map() };
+    }
+
+    const firstSlot = contentSlots[0];
+    const firstEntry = idx.map.get(firstSlot.term);
+    if (!firstEntry) {
+      traces.push({ text: `Phrase term "${firstSlot.term}" not found in index → 0 matches`, match: false });
+      return { docs: [], phraseMatches: new Map() };
+    }
+
+    // Start with candidate docIds from intersecting all phrase terms
+    let candidateDocs = firstEntry.postings.map(p => p.docId);
+    for (let s = 1; s < contentSlots.length; s++) {
+      const entry = idx.map.get(contentSlots[s].term);
+      const nextDocs = entry ? entry.postings.map(p => p.docId) : [];
+      candidateDocs = intersectTwoPointer(candidateDocs, nextDocs, contentSlots[s - 1].term, contentSlots[s].term, traces);
+    }
+
+    // Verify exact adjacent positions using positional index!
+    const matchedDocs = [];
+    const phraseMatches = new Map();
+    for (const docId of candidateDocs) {
+      const posLists = contentSlots.map(slot => {
+        const posting = idx.map.get(slot.term).postings.find(p => p.docId === docId);
+        return posting ? posting.positions : [];
+      });
+      const hits = [];
+      for (const startPos of posLists[0]) {
+        let allMatch = true;
+        for (let s = 1; s < contentSlots.length; s++) {
+          const expectedPos = startPos + (contentSlots[s].offset - firstSlot.offset);
+          if (!posLists[s].includes(expectedPos)) {
+            allMatch = false;
+            break;
+          }
+        }
+        if (allMatch) {
+          const endPos = startPos + (contentSlots[contentSlots.length - 1].offset - firstSlot.offset);
+          hits.push([startPos, endPos]);
+        }
+      }
+      if (hits.length) {
+        matchedDocs.push(docId);
+        phraseMatches.set(docId, hits);
+        traces.push({
+          text: `Doc ${docId}: Positional check PASSED for "${phraseText}" at pos ${hits.map(h => h[0] === h[1] ? `#${h[0]}` : `#${h[0]}–#${h[1]}`).join(', ')}`,
+          match: true
+        });
+      } else {
+        traces.push({
+          text: `Doc ${docId}: Contains terms, but NOT adjacent in order → Rejected`,
+          match: false
+        });
+      }
+    }
+    return { docs: matchedDocs, phraseMatches };
+  }
+
+  function tokenizeBooleanQuery(q) {
+    const tokens = [];
+    let i = 0;
+    while (i < q.length) {
+      if (/\s/.test(q[i])) { i++; continue; }
+      if (q[i] === '(' || q[i] === ')') { tokens.push({ type: q[i] }); i++; continue; }
+      if (q[i] === '"') {
+        let j = i + 1;
+        while (j < q.length && q[j] !== '"') j++;
+        tokens.push({ type: 'PHRASE', value: q.slice(i + 1, j) });
+        i = j + 1;
+        continue;
+      }
+      let j = i;
+      while (j < q.length && !/[\s()"]/.test(q[j])) j++;
+      const word = q.slice(i, j);
+      const upper = word.toUpperCase();
+      if (upper === 'AND' || upper === 'OR' || upper === 'NOT') {
+        tokens.push({ type: upper });
+      } else {
+        tokens.push({ type: 'TERM', value: word });
+      }
+      i = j;
+    }
+    return tokens;
+  }
+
+  // Recursive descent parser for Boolean + Phrase queries:
+  // expr -> orExpr
+  // orExpr -> andExpr ( 'OR' andExpr )*
+  // andExpr -> notExpr ( ('AND' 'NOT' | 'AND' | implicit) notExpr )*
+  // notExpr -> 'NOT' notExpr | primary
+  // primary -> '(' expr ')' | PHRASE | TERM
+  function evaluateBooleanQuery(queryStr, docs, idx) {
+    const tokens = tokenizeBooleanQuery(queryStr);
+    const allDocIds = docs.map(d => d.id).sort((a, b) => a - b);
+    const touchedTerms = new Set();
+    const traces = [];
+    const phraseHits = new Map();
+    let pos = 0;
+
+    if (!tokens.length) return { docs: [], touchedTerms, traces: [{ text: 'Enter a Boolean or Phrase query above!', match: false }], phraseHits };
+
+    function peek() { return tokens[pos]; }
+    function consume() { return tokens[pos++]; }
+
+    function parseOr() {
+      let left = parseAnd();
+      while (peek() && peek().type === 'OR') {
+        consume();
+        const right = parseAnd();
+        const docsRes = unionTwoPointer(left.docs, right.docs, left.label, right.label, traces);
+        left = { docs: docsRes, label: `(${left.label} OR ${right.label})` };
+      }
+      return left;
+    }
+
+    function parseAnd() {
+      let left = parseNot();
+      while (peek() && peek().type !== 'OR' && peek().type !== ')') {
+        if (peek().type === 'AND') {
+          consume();
+          if (peek() && peek().type === 'NOT') {
+            consume();
+            const right = parsePrimary();
+            const docsRes = andNotTwoPointer(left.docs, right.docs, left.label, right.label, traces);
+            left = { docs: docsRes, label: `(${left.label} AND NOT ${right.label})` };
+          } else {
+            const right = parseNot();
+            const docsRes = intersectTwoPointer(left.docs, right.docs, left.label, right.label, traces);
+            left = { docs: docsRes, label: `(${left.label} AND ${right.label})` };
+          }
+        } else {
+          // Implicit AND between adjacent terms
+          const right = parseNot();
+          const docsRes = intersectTwoPointer(left.docs, right.docs, left.label, right.label, traces);
+          left = { docs: docsRes, label: `(${left.label} AND ${right.label})` };
+        }
+      }
+      return left;
+    }
+
+    function parseNot() {
+      if (peek() && peek().type === 'NOT') {
+        consume();
+        const inner = parseNot();
+        const docsRes = andNotTwoPointer(allDocIds, inner.docs, 'ALL', inner.label, traces);
+        return { docs: docsRes, label: `(NOT ${inner.label})` };
+      }
+      return parsePrimary();
+    }
+
+    function parsePrimary() {
+      const tok = peek();
+      if (!tok) return { docs: [], label: '?' };
+      if (tok.type === '(') {
+        consume();
+        const inner = parseOr();
+        if (peek() && peek().type === ')') consume();
+        return inner;
+      }
+      if (tok.type === 'PHRASE') {
+        consume();
+        const res = evaluatePhrase(tok.value, idx, touchedTerms, traces);
+        res.phraseMatches.forEach((v, k) => phraseHits.set(k, v));
+        return { docs: res.docs, label: `"${tok.value}"` };
+      }
+      if (tok.type === 'TERM') {
+        consume();
+        const cleaned = stripPunct(tok.value).toLowerCase();
+        const stemmed = stemWord(cleaned);
+        touchedTerms.add(stemmed);
+        const entry = idx.map.get(stemmed);
+        const postings = entry ? entry.postings.map(p => p.docId) : [];
+        const stemNote = stemmed !== cleaned ? ` (stemmed from "${cleaned}")` : '';
+        traces.push({
+          text: `Lookup "${stemmed}"${stemNote} → postings [${postings.join(', ')}]`,
+          match: postings.length > 0
+        });
+        return { docs: postings, label: stemmed };
+      }
+      consume();
+      return { docs: [], label: '?' };
+    }
+
+    const finalRes = parseOr();
+    return { docs: finalRes.docs, touchedTerms, traces, phraseHits };
+  }
+
+  function renderIndexLab() {
+    const idx = buildInvertedIndex(state.docs);
+    const query = document.getElementById('boolQueryInput').value;
+    const result = evaluateBooleanQuery(query, state.docs, idx);
+
+    document.getElementById('indexTermCount').textContent = `${idx.list.length} unique terms`;
+
+    // Matched docs box
+    const resBox = document.getElementById('boolResultsBox');
+    if (!result.docs.length) {
+      resBox.innerHTML = `<div class="rank-item"><span class="badge badge-rose">0 Matches</span><p class="small muted" style="margin:6px 0 0;">No documents matched that Boolean query. Notice how strict Boolean search can cause "famine" (0 results)!</p></div>`;
+    } else {
+      resBox.innerHTML = result.docs.map(docId => {
+        const doc = state.docs.find(d => d.id === docId);
+        const ph = result.phraseHits.get(docId);
+        const phBadge = ph ? `<span class="badge badge-indigo">Phrase pos: ${ph.map(h => h[0] === h[1] ? `#${h[0]}` : `#${h[0]}–#${h[1]}`).join(', ')}</span>` : '';
+        return `
+          <div class="rank-item rank-top">
+            <div class="rank-head">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="badge badge-teal">Doc ${doc.id}</span>
+                <strong>${escapeHtml(doc.title)}</strong>
+              </div>
+              ${phBadge}
+            </div>
+            <p class="small" style="margin:6px 0 0;">${escapeHtml(doc.text)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Two-pointer trace list
+    const traceEl = document.getElementById('boolTraceList');
+    traceEl.innerHTML = result.traces.map((t, i) =>
+      `<li class="trace-step ${t.match ? 'match' : ''}"><strong>${i + 1}.</strong> ${escapeHtml(t.text)}</li>`
+    ).join('');
+
+    // Full Inverted Index table
+    const tbody = document.getElementById('invertedIndexBody');
+    tbody.innerHTML = idx.list.map(entry => {
+      const isHit = result.touchedTerms.has(entry.term);
+      const postingsHtml = entry.postings.map(p =>
+        `<span class="badge ${isHit ? 'badge-teal' : 'badge-muted'} mono" style="margin:2px 4px 2px 0;">Doc ${p.docId} (pos: ${p.positions.join(', ')})</span>`
+      ).join('');
+      return `
+        <tr class="${isHit ? 'row-highlight' : ''}">
+          <td class="mono" style="font-weight:700;">${escapeHtml(entry.term)}</td>
+          <td class="mono">${entry.df}</td>
+          <td>${postingsHtml}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  /* =========================================================================
+     TAB 3: RANKING LAB — TF-IDF, COSINE & BM25 (PART 3)
+     ========================================================================= */
+  function computeTfIdfAndBm25(queryStr, docs, k1, b, sublinearTf) {
+    const N = docs.length;
+    const avgdl = getAvgDl(docs);
+    const idx = buildInvertedIndex(docs);
+
+    // Preprocess query terms
+    const qTokens = preprocessForIndex(queryStr);
+    const qTermCounts = new Map();
+    qTokens.forEach(tok => qTermCounts.set(tok.term, (qTermCounts.get(tok.term) || 0) + 1));
+    const uniqueQTerms = Array.from(qTermCounts.keys());
+
+    // Precompute full-doc TF-IDF vector norms for exact full-vocabulary Cosine Similarity
+    const docNorms = new Map();
+    for (const doc of docs) {
+      const dTokens = preprocessForIndex(doc.text);
+      const dCounts = new Map();
+      dTokens.forEach(tok => dCounts.set(tok.term, (dCounts.get(tok.term) || 0) + 1));
+      let sumSq = 0;
+      for (const [term, tf] of dCounts.entries()) {
+        const entry = idx.map.get(term);
+        const idf = entry ? Math.log10(N / entry.df) : 0;
+        const tfW = sublinearTf ? (1 + Math.log10(tf)) : tf;
+        const w = tfW * idf;
+        sumSq += w * w;
+      }
+      docNorms.set(doc.id, Math.sqrt(sumSq));
+    }
+
+    // Query vector norm (using TF-IDF weights on query terms)
+    let qNormSq = 0;
+    const qWeights = new Map();
+    for (const [term, qtf] of qTermCounts.entries()) {
+      const entry = idx.map.get(term);
+      const idf = entry ? Math.log10(N / entry.df) : 0;
+      const qtfW = sublinearTf ? (1 + Math.log10(qtf)) : qtf;
+      const qw = qtfW * idf;
+      qWeights.set(term, qw);
+      qNormSq += qw * qw;
+    }
+    const qNorm = Math.sqrt(qNormSq);
+
+    const tfidfList = [];
+    const bm25List = [];
+
+    for (const doc of docs) {
+      const dl = getDocLength(doc);
+      let tfidfSum = 0;
+      let dotProd = 0;
+      let bm25Sum = 0;
+      const tfidfTerms = [];
+      const bm25Terms = [];
+
+      for (const term of uniqueQTerms) {
+        const entry = idx.map.get(term);
+        const df = entry ? entry.df : 0;
+        const posting = entry ? entry.postings.find(p => p.docId === doc.id) : null;
+        const tf = posting ? posting.tf : 0;
+        const qtf = qTermCounts.get(term);
+        const qtfW = sublinearTf ? (1 + Math.log10(qtf)) : qtf;
+
+        // TF-IDF: IDF = log10(N / df)
+        const idf = df > 0 ? Math.log10(N / df) : 0;
+        const tfW = tf > 0 ? (sublinearTf ? (1 + Math.log10(tf)) : tf) : 0;
+        const tfidfContrib = tfW * idf * qtfW;
+        tfidfSum += tfidfContrib;
+        dotProd += (tfW * idf) * (qWeights.get(term) || 0);
+        tfidfTerms.push({ term, tf, df, tfW, idf, contrib: tfidfContrib });
+
+        // BM25 (Lucene non-negative IDF variant):
+        // IDF_BM25(t) = ln((N - df + 0.5) / (df + 0.5) + 1)
+        const idfBm25 = df > 0 ? Math.log((N - df + 0.5) / (df + 0.5) + 1) : 0;
+        const lenNorm = 1 - b + b * (dl / avgdl);
+        const bm25Contrib = tf > 0 ? idfBm25 * ((tf * (k1 + 1)) / (tf + k1 * lenNorm)) : 0;
+        bm25Sum += bm25Contrib;
+        bm25Terms.push({ term, tf, df, idfBm25, lenNorm, contrib: bm25Contrib });
+      }
+
+      const dNorm = docNorms.get(doc.id) || 0;
+      const cosine = (qNorm > 0 && dNorm > 0) ? (dotProd / (qNorm * dNorm)) : 0;
+
+      tfidfList.push({ doc, dl, score: tfidfSum, cosine, terms: tfidfTerms });
+      bm25List.push({ doc, dl, score: bm25Sum, terms: bm25Terms });
+    }
+
+    tfidfList.sort((a, b) => (b.score - a.score) || (a.doc.id - b.doc.id));
+    bm25List.sort((a, b) => (b.score - a.score) || (a.doc.id - b.doc.id));
+
+    return { tfidfList, bm25List, uniqueQTerms, avgdl, idx };
+  }
+
+  function populateVectorAxisSelects() {
+    const idx = buildInvertedIndex(state.docs);
+    const terms = idx.list.map(e => e.term);
+    const selX = document.getElementById('vecAxisX');
+    const selY = document.getElementById('vecAxisY');
+    const prevX = selX.value;
+    const prevY = selY.value;
+
+    const optsHtml = terms.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    selX.innerHTML = optsHtml;
+    selY.innerHTML = optsHtml;
+
+    selX.value = terms.includes(prevX) ? prevX : (terms.includes('laser') ? 'laser' : terms[0] || '');
+    selY.value = terms.includes(prevY) ? prevY : (terms.includes('space') ? 'space' : terms[1] || terms[0] || '');
+  }
+
+  function renderRankingLab() {
+    const queryStr = document.getElementById('rankQueryInput').value;
+    const k1 = parseFloat(document.getElementById('k1Slider').value);
+    const b = parseFloat(document.getElementById('bSlider').value);
+    const sublinearTf = document.getElementById('sublinearTfToggle').checked;
+
+    document.getElementById('k1Value').textContent = k1.toFixed(2);
+    document.getElementById('bValue').textContent = b.toFixed(2);
+
+    const { tfidfList, bm25List, uniqueQTerms, avgdl } = computeTfIdfAndBm25(queryStr, state.docs, k1, b, sublinearTf);
+    document.getElementById('rankAvgdlText').textContent = `avgdl = ${avgdl.toFixed(1)}`;
+
+    const maxTfidf = Math.max(0.0001, ...tfidfList.map(x => x.score));
+    const maxBm25 = Math.max(0.0001, ...bm25List.map(x => x.score));
+
+    // Insight callout comparing #1 in TF-IDF vs BM25
+    const topT = tfidfList[0];
+    const topB = bm25List[0];
+    const insightEl = document.getElementById('rankInsightBox');
+    if (!uniqueQTerms.length) {
+      insightEl.innerHTML = `<strong>Tip:</strong> Type at least one content word (not just stopwords) to compare TF-IDF vs BM25!`;
+    } else if (topT.score === 0) {
+      insightEl.innerHTML = `<strong>No exact keyword match!</strong> None of the 5 docs contain <span class="mono">[${escapeHtml(uniqueQTerms.join(', '))}]</span>. Try Tab 6 (AI Meaning Search) to see how embeddings handle synonyms!`;
+    } else if (topT.doc.id !== topB.doc.id) {
+      insightEl.innerHTML = `<strong>Aha! Different Winners!</strong> TF-IDF crowns <strong>Doc ${topT.doc.id} (${escapeHtml(topT.doc.title)}, ${topT.dl} words)</strong> #1, while BM25 crowns <strong>Doc ${topB.doc.id} (${escapeHtml(topB.doc.title)}, ${topB.dl} words)</strong> #1 because BM25 saturates repeated words (<span class="mono">k1=${k1.toFixed(2)}</span>) and adjusts for document length (<span class="mono">b=${b.toFixed(2)}</span>). Try dragging <span class="mono">b</span> toward 0 to watch them flip!`;
+    } else {
+      insightEl.innerHTML = `<strong>Both agree on #1:</strong> <strong>Doc ${topB.doc.id} (${escapeHtml(topB.doc.title)})</strong> tops both TF-IDF and BM25! Notice how changing <span class="mono">k1</span> and <span class="mono">b</span> shifts the gap between #1 and #2.`;
+    }
+
+    // Render TF-IDF Column
+    document.getElementById('tfidfResults').innerHTML = tfidfList.map((item, rank) => {
+      const pct = (item.score / maxTfidf) * 100;
+      const lines = item.terms.map(t =>
+        `"${t.term}": tf=${t.tf} (w=${t.tfW.toFixed(3)}), df=${t.df}, IDF=log10(${state.docs.length}/${t.df || '0'})=${t.idf.toFixed(4)} → ${t.contrib.toFixed(4)}`
+      ).join('<br>');
+      return `
+        <div class="rank-item ${rank === 0 && item.score > 0 ? 'rank-top' : ''}">
+          <div class="rank-head">
+            <div style="display:flex; align-items:center; gap:9px;">
+              <span class="rank-num">#${rank + 1}</span>
+              <div>
+                <strong>Doc ${item.doc.id}: ${escapeHtml(item.doc.title)}</strong>
+                <span class="small muted">(${item.dl} words)</span>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-indigo mono">${item.score.toFixed(4)}</span>
+              <span class="badge badge-muted mono" title="Full-doc Cosine Similarity">cos=${item.cosine.toFixed(3)}</span>
+            </div>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill indigo" style="width:${pct}%"></div></div>
+          <div class="small muted">${escapeHtml(item.doc.text)}</div>
+          <details class="math-details">
+            <summary>Show per-term TF-IDF math</summary>
+            <div class="math-box">${lines || 'No query terms.'}<br><strong>Total TF-IDF = ${item.score.toFixed(4)}</strong> · Full-Doc Cosine = ${item.cosine.toFixed(4)}</div>
+          </details>
+        </div>
+      `;
+    }).join('');
+
+    // Render BM25 Column
+    document.getElementById('bm25Results').innerHTML = bm25List.map((item, rank) => {
+      const pct = (item.score / maxBm25) * 100;
+      const lines = item.terms.map(t =>
+        `"${t.term}": tf=${t.tf}, df=${t.df}, IDF_BM25=${t.idfBm25.toFixed(4)}, lenNorm=${t.lenNorm.toFixed(4)} → ${t.contrib.toFixed(4)}`
+      ).join('<br>');
+      return `
+        <div class="rank-item ${rank === 0 && item.score > 0 ? 'rank-top' : ''}">
+          <div class="rank-head">
+            <div style="display:flex; align-items:center; gap:9px;">
+              <span class="rank-num">#${rank + 1}</span>
+              <div>
+                <strong>Doc ${item.doc.id}: ${escapeHtml(item.doc.title)}</strong>
+                <span class="small muted">(${item.dl} words)</span>
+              </div>
+            </div>
+            <span class="badge badge-teal mono">${item.score.toFixed(4)}</span>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%"></div></div>
+          <div class="small muted">${escapeHtml(item.doc.text)}</div>
+          <details class="math-details">
+            <summary>Show per-term BM25 math</summary>
+            <div class="math-box">${lines || 'No query terms.'}<br><strong>Total BM25 = ${item.score.toFixed(4)}</strong> (|D|=${item.dl}, avgdl=${avgdl.toFixed(1)}, k1=${k1.toFixed(2)}, b=${b.toFixed(2)})</div>
+          </details>
+        </div>
+      `;
+    }).join('');
+
+    renderVectorSpace();
+  }
+
+  function renderVectorSpace() {
+    const svg = document.getElementById('vectorSvg');
+    const termX = document.getElementById('vecAxisX').value;
+    const termY = document.getElementById('vecAxisY').value;
+    const queryStr = document.getElementById('rankQueryInput').value;
+    const sublinearTf = document.getElementById('sublinearTfToggle').checked;
+
+    document.getElementById('vecColX').textContent = `"${termX}"`;
+    document.getElementById('vecColY').textContent = `"${termY}"`;
+
+    const N = state.docs.length;
+    const idx = buildInvertedIndex(state.docs);
+    const idfOf = t => {
+      const e = idx.map.get(t);
+      return e && e.df > 0 ? Math.log10(N / e.df) : 0;
+    };
+    const tfWOf = tf => tf > 0 ? (sublinearTf ? (1 + Math.log10(tf)) : tf) : 0;
+
+    const idfX = idfOf(termX);
+    const idfY = idfOf(termY);
+
+    // Query vector in 2D
+    const qToks = preprocessForIndex(queryStr).map(x => x.term);
+    const qTfX = qToks.filter(t => t === termX).length;
+    const qTfY = qToks.filter(t => t === termY).length;
+    // If query has neither term, show a helpful reference query [1,1]*idf so Ryan can still inspect angles
+    const qHasAxes = (qTfX > 0 || qTfY > 0);
+    const qx = qHasAxes ? tfWOf(qTfX) * idfX : idfX;
+    const qy = qHasAxes ? tfWOf(qTfY) * idfY : idfY;
+    const qMag = Math.hypot(qx, qy);
+
+    const colors = ['#0f766e', '#d97706', '#be123c', '#0369a1', '#7c3aed'];
+    const docVecs = state.docs.map((doc, i) => {
+      const entryX = idx.map.get(termX);
+      const entryY = idx.map.get(termY);
+      const pX = entryX ? entryX.postings.find(p => p.docId === doc.id) : null;
+      const pY = entryY ? entryY.postings.find(p => p.docId === doc.id) : null;
+      const x = tfWOf(pX ? pX.tf : 0) * idfX;
+      const y = tfWOf(pY ? pY.tf : 0) * idfY;
+      const mag = Math.hypot(x, y);
+      const cos = (mag > 0 && qMag > 0) ? Math.min(1, (x * qx + y * qy) / (mag * qMag)) : 0;
+      const angleDeg = (mag > 0 && qMag > 0) ? (Math.acos(cos) * 180 / Math.PI) : null;
+      return { doc, x, y, mag, cos, angleDeg, color: colors[i % colors.length] };
+    });
+
+    const maxCoord = Math.max(0.4, qx, qy, ...docVecs.map(v => Math.max(v.x, v.y))) * 1.18;
+    const ox = 56, oy = 308, w = 360, h = 264;
+    const toSvgX = val => ox + (val / maxCoord) * w;
+    const toSvgY = val => oy - (val / maxCoord) * h;
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const axisColor = isDark ? '#9ca3af' : '#4b5563';
+    const gridColor = isDark ? '#2e384b' : '#ddd6c7';
+    const qColor = isDark ? '#818cf8' : '#4338ca';
+
+    let defs = `<defs>`;
+    defs += `<marker id="arr-q" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="${qColor}"/></marker>`;
+    docVecs.forEach(v => {
+      defs += `<marker id="arr-d${v.doc.id}" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="${v.color}"/></marker>`;
+    });
+    defs += `</defs>`;
+
+    let grid = '';
+    for (let g = 1; g <= 4; g++) {
+      const gx = ox + (g / 4) * w;
+      const gy = oy - (g / 4) * h;
+      const val = ((g / 4) * maxCoord).toFixed(2);
+      grid += `<line x1="${gx}" y1="${oy}" x2="${gx}" y2="${oy - h}" stroke="${gridColor}" stroke-dasharray="3 3"/>`;
+      grid += `<line x1="${ox}" y1="${gy}" x2="${ox + w}" y2="${gy}" stroke="${gridColor}" stroke-dasharray="3 3"/>`;
+      grid += `<text x="${gx}" y="${oy + 16}" fill="${axisColor}" font-size="10" text-anchor="middle" font-family="monospace">${val}</text>`;
+      grid += `<text x="${ox - 8}" y="${gy + 3}" fill="${axisColor}" font-size="10" text-anchor="end" font-family="monospace">${val}</text>`;
+    }
+
+    const axes = `
+      <line x1="${ox}" y1="${oy}" x2="${ox + w + 12}" y2="${oy}" stroke="${axisColor}" stroke-width="1.8"/>
+      <line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy - h - 12}" stroke="${axisColor}" stroke-width="1.8"/>
+      <text x="${ox + w / 2}" y="${oy + 36}" fill="${axisColor}" font-size="12" font-weight="700" text-anchor="middle">Term X: "${escapeHtml(termX)}" (TF-IDF)</text>
+      <text x="16" y="${oy - h / 2}" fill="${axisColor}" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 16 ${oy - h / 2})">Term Y: "${escapeHtml(termY)}"</text>
+    `;
+
+    // Query arrow + Track occupied label positions so overlapping vectors never collide
+    let arrows = '';
+    const labelSlots = [];
+    if (qMag > 0) {
+      const ex = toSvgX(qx), ey = toSvgY(qy);
+      const qLabel = qHasAxes ? 'Query' : 'Ref Query (1,1)';
+      const qlx = Math.min(qHasAxes ? 410 : 352, ex + 8);
+      const qly = Math.max(20, ey - 8);
+      labelSlots.push({ x: qlx, y: qly });
+      arrows += `<line x1="${ox}" y1="${oy}" x2="${ex}" y2="${ey}" stroke="${qColor}" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arr-q)"/>`;
+      arrows += `<text x="${qlx}" y="${qly}" fill="${qColor}" font-size="12" font-weight="800">${qLabel}</text>`;
+    }
+
+    docVecs.forEach(v => {
+      if (v.mag === 0) return;
+      const ex = toSvgX(v.x), ey = toSvgY(v.y);
+      arrows += `<line x1="${ox}" y1="${oy}" x2="${ex}" y2="${ey}" stroke="${v.color}" stroke-width="2.6" marker-end="url(#arr-d${v.doc.id})"/>`;
+      let lx = Math.min(410, ex + 8);
+      let ly = Math.max(24, ey + 4);
+      while (labelSlots.some(s => Math.abs(s.x - lx) < 56 && Math.abs(s.y - ly) < 16)) {
+        ly += 16;
+      }
+      ly = Math.min(oy - 6, ly);
+      labelSlots.push({ x: lx, y: ly });
+      arrows += `<text x="${lx}" y="${ly}" fill="${v.color}" font-size="11.5" font-weight="700">Doc ${v.doc.id}</text>`;
+    });
+
+    svg.innerHTML = defs + grid + axes + arrows;
+
+    // Table
+    const qRow = `
+      <tr class="row-highlight">
+        <td><strong style="color:${qColor}">${qHasAxes ? 'Query' : 'Ref Query'}</strong></td>
+        <td class="mono">${qx.toFixed(3)}</td>
+        <td class="mono">${qy.toFixed(3)}</td>
+        <td class="mono">1.000</td>
+        <td class="mono">0.0°</td>
+      </tr>
+    `;
+    document.getElementById('vectorTableBody').innerHTML = qRow + docVecs.map(v => `
+      <tr>
+        <td><strong style="color:${v.color}">Doc ${v.doc.id}: ${escapeHtml(v.doc.title)}</strong></td>
+        <td class="mono">${v.x.toFixed(3)}</td>
+        <td class="mono">${v.y.toFixed(3)}</td>
+        <td class="mono">${v.mag > 0 ? v.cos.toFixed(3) : '0.000'}</td>
+        <td class="mono">${v.angleDeg !== null ? v.angleDeg.toFixed(1) + '°' : '—'}</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('vectorNote').innerHTML = qHasAxes
+      ? `<strong>Why Cosine beats raw arrow length:</strong> Even if a long document has a longer arrow, Cosine Similarity only cares about the <em>angle</em> between arrows — 0° means a perfect match (<span class="mono">cos = 1.000</span>), and 90° means zero overlap (<span class="mono">cos = 0.000</span>)!`
+      : `<strong>Note:</strong> Your current search query does not contain "${escapeHtml(termX)}" or "${escapeHtml(termY)}", so we drew a reference query containing both words equally. Pick terms from your query above to see your exact query arrow!`;
+  }
+
+  /* =========================================================================
+     TAB 4: SEARCH GRADER LAB (PART 4)
+     ========================================================================= */
+  function computeEvalMetrics(order) {
+    const relSet = EVAL_BENCHMARK.binaryRelevant;
+    const grades = EVAL_BENCHMARK.gradedRel;
+    const totalRel = relSet.size;
+
+    // Precision@3, Recall@3, F1@3
+    let relInTop3 = 0;
+    for (let i = 0; i < Math.min(3, order.length); i++) {
+      if (relSet.has(order[i])) relInTop3++;
+    }
+    const pAt3 = relInTop3 / 3;
+    const rAt3 = totalRel > 0 ? (relInTop3 / totalRel) : 0;
+    const f1At3 = (pAt3 + rAt3) > 0 ? (2 * pAt3 * rAt3) / (pAt3 + rAt3) : 0;
+
+    // Average Precision (AP)
+    let hitSoFar = 0;
+    let sumPrec = 0;
+    let firstRelRank = null;
+    for (let i = 0; i < order.length; i++) {
+      const rank = i + 1;
+      if (relSet.has(order[i])) {
+        hitSoFar++;
+        sumPrec += hitSoFar / rank;
+        if (firstRelRank === null) firstRelRank = rank;
+      }
+    }
+    const ap = totalRel > 0 ? (sumPrec / totalRel) : 0;
+    const mrr = firstRelRank !== null ? (1 / firstRelRank) : 0;
+
+    // DCG@5, IDCG@5, NDCG@5: DCG = sum (2^rel_i - 1) / log2(i + 1)
+    const dcgRows = order.map((docId, i) => {
+      const rank = i + 1;
+      const rel = grades[docId] || 0;
+      const gain = Math.pow(2, rel) - 1;
+      const discount = Math.log2(rank + 1);
+      const contrib = gain / discount;
+      return { rank, docId, rel, gain, discount, contrib };
+    });
+    const dcg = dcgRows.reduce((s, r) => s + r.contrib, 0);
+
+    const idealGrades = Object.values(grades).sort((a, b) => b - a);
+    const idcg = idealGrades.reduce((s, rel, i) => s + (Math.pow(2, rel) - 1) / Math.log2(i + 2), 0);
+    const ndcg = idcg > 0 ? (dcg / idcg) : 0;
+
+    return { pAt3, rAt3, f1At3, ap, mrr, dcg, idcg, ndcg, dcgRows, relInTop3, firstRelRank };
+  }
+
+  function renderEvalLab() {
+    const m = computeEvalMetrics(state.evalOrder);
+
+    document.getElementById('evalMetricsGrid').innerHTML = `
+      <div class="metric-tile">
+        <div class="metric-label">Precision@3</div>
+        <div class="metric-val">${(m.pAt3 * 100).toFixed(1)}%</div>
+        <div class="metric-sub">${m.relInTop3} of top 3 relevant (${m.pAt3.toFixed(4)})</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">Recall@3</div>
+        <div class="metric-val">${(m.rAt3 * 100).toFixed(1)}%</div>
+        <div class="metric-sub">${m.relInTop3} of 2 total relevant (${m.rAt3.toFixed(4)})</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">F1@3</div>
+        <div class="metric-val">${(m.f1At3 * 100).toFixed(1)}%</div>
+        <div class="metric-sub">Harmonic mean (${m.f1At3.toFixed(4)})</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">Avg Precision (AP)</div>
+        <div class="metric-val" style="color:var(--indigo);">${m.ap.toFixed(4)}</div>
+        <div class="metric-sub">Rewards putting good docs first</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">MRR</div>
+        <div class="metric-val" style="color:var(--sky);">${m.mrr.toFixed(4)}</div>
+        <div class="metric-sub">First relevant at rank #${m.firstRelRank}</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">NDCG@5</div>
+        <div class="metric-val" style="color:var(--emerald);">${m.ndcg.toFixed(4)}</div>
+        <div class="metric-sub">DCG ${m.dcg.toFixed(3)} / IDCG ${m.idcg.toFixed(3)}</div>
+      </div>
+    `;
+
+    // Reorderable list (always uses DEFAULT_DOCS labels for benchmark clarity)
+    const listEl = document.getElementById('graderList');
+    listEl.innerHTML = state.evalOrder.map((docId, idx) => {
+      const doc = DEFAULT_DOCS.find(d => d.id === docId);
+      const isRel = EVAL_BENCHMARK.binaryRelevant.has(docId);
+      const grade = EVAL_BENCHMARK.gradedRel[docId];
+      const stars = '★'.repeat(grade) + '☆'.repeat(3 - grade);
+      return `
+        <div class="grader-row ${idx < 3 ? 'in-top3' : ''}">
+          <div class="grader-left">
+            <span class="rank-num">#${idx + 1}</span>
+            <div>
+              <div>
+                <strong>Doc ${doc.id}: ${escapeHtml(doc.title)}</strong>
+                <span class="badge ${isRel ? 'badge-emerald' : 'badge-muted'}" style="margin-left:4px;">${isRel ? 'Relevant ✓' : 'Not Rel'}</span>
+                <span class="badge badge-amber" style="margin-left:4px;">${stars} (${grade})</span>
+              </div>
+              <div class="small muted">${escapeHtml(doc.text)}</div>
+            </div>
+          </div>
+          <div class="grader-actions">
+            <button type="button" class="btn btn-sm eval-move" data-idx="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Move Doc ${doc.id} up">↑ Up</button>
+            <button type="button" class="btn btn-sm eval-move" data-idx="${idx}" data-dir="1" ${idx === state.evalOrder.length - 1 ? 'disabled' : ''} aria-label="Move Doc ${doc.id} down">↓ Down</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.eval-move').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-idx'));
+        const dir = Number(btn.getAttribute('data-dir'));
+        const swapIdx = idx + dir;
+        if (swapIdx >= 0 && swapIdx < state.evalOrder.length) {
+          const tmp = state.evalOrder[idx];
+          state.evalOrder[idx] = state.evalOrder[swapIdx];
+          state.evalOrder[swapIdx] = tmp;
+          renderEvalLab();
+        }
+      });
+    });
+
+    // DCG Table
+    document.getElementById('dcgTableBody').innerHTML = m.dcgRows.map(r => `
+      <tr>
+        <td class="mono">#${r.rank}</td>
+        <td><strong>Doc ${r.docId}</strong></td>
+        <td class="mono">${r.rel}</td>
+        <td class="mono">${r.gain}</td>
+        <td class="mono">${r.discount.toFixed(4)}</td>
+        <td class="mono" style="font-weight:700;">${r.contrib.toFixed(4)}</td>
+      </tr>
+    `).join('') + `
+      <tr class="row-highlight">
+        <td colspan="5"><strong>Total DCG@5 (IDCG@5 = ${m.idcg.toFixed(4)})</strong></td>
+        <td class="mono"><strong>${m.dcg.toFixed(4)}</strong></td>
+      </tr>
+    `;
+
+    const orderKey = state.evalOrder.join(',');
+    let insight = `Current order <span class="mono">[${state.evalOrder.join(', ')}]</span> earns <strong>NDCG@5 = ${m.ndcg.toFixed(4)}</strong> and <strong>AP = ${m.ap.toFixed(4)}</strong>.`;
+    if (orderKey === '1,5,3,4,2') {
+      insight = `<strong>System A vs System B Clue!</strong> System A gets P@3 = 66.7%, R@3 = 100%, F1@3 = 80.0%, and MRR = 1.000 — identical to System B! Click <em>Move Up</em> on Doc 3 (to get System B) and watch <strong>AP</strong> jump from 0.8333 → 1.0000 and <strong>NDCG@5</strong> jump from 0.9733 → 1.0000!`;
+    } else if (orderKey === '1,3,4,5,2') {
+      insight = `<strong>Perfect Score!</strong> System B puts every document in ideal graded order (3★ → 2★ → 1★ → 1★ → 0★), achieving AP = 1.0000 and NDCG@5 = 1.0000!`;
+    } else if (orderKey === '2,5,4,3,1') {
+      insight = `<strong>Worst Order!</strong> Even though all 5 docs are still on the page, burying Doc 1 at #5 and Doc 3 at #4 crushes MRR to 0.2500, AP to 0.3250, and NDCG@5 to 0.5223!`;
+    }
+    document.getElementById('evalInsightBox').innerHTML = insight;
+  }
+
+  /* =========================================================================
+     TAB 5: PAGERANK RANDOM SURFER LAB (PART 5)
+     ========================================================================= */
+  function getPrGraph() {
+    const nodes = [
+      { id: 1, label: 'Doc 1', sub: 'Space Cats', x: 145, y: 95, subAbove: true },
+      { id: 2, label: 'Doc 2', sub: 'Pizza Robot', x: 395, y: 310 },
+      { id: 3, label: 'Doc 3', sub: 'Cat Care', x: 80, y: 260 },
+      { id: 4, label: 'Doc 4', sub: 'Space Mission', x: 265, y: 205 },
+      { id: 5, label: 'Doc 5', sub: 'Laser Tag', x: 405, y: 95, subAbove: true }
+    ];
+    const links = {
+      1: [...BASE_LINKS[1]],
+      2: [...BASE_LINKS[2]],
+      3: [...BASE_LINKS[3]],
+      4: [...BASE_LINKS[4]],
+      5: [...BASE_LINKS[5]]
+    };
+    if (state.prDangling) {
+      nodes.push({ id: 6, label: 'Doc 6', sub: 'Dead-End Page', x: 472, y: 205, dangling: true });
+      links[5].push(6);
+      links[6] = [];
+    }
+    return { nodes, links };
+  }
+
+  function resetPageRank() {
+    const { nodes } = getPrGraph();
+    const n = nodes.length;
+    state.prIter = 0;
+    state.prScores = Array(n).fill(1 / n);
+    state.prPrevScores = Array(n).fill(1 / n);
+    renderPageRank();
+  }
+
+  function stepPageRank(steps) {
+    const { nodes, links } = getPrGraph();
+    const n = nodes.length;
+    const d = state.prD;
+
+    for (let s = 0; s < steps; s++) {
+      const prev = [...state.prScores];
+      const next = Array(n).fill((1 - d) / n);
+      let danglingMass = 0;
+
+      for (let i = 0; i < n; i++) {
+        const id = nodes[i].id;
+        const outs = links[id] || [];
+        if (outs.length === 0) {
+          danglingMass += prev[i];
+        } else {
+          const share = (d * prev[i]) / outs.length;
+          for (const targetId of outs) {
+            const tIdx = nodes.findIndex(nd => nd.id === targetId);
+            if (tIdx >= 0) next[tIdx] += share;
+          }
+        }
+      }
+
+      if (danglingMass > 0 && state.prDanglingFix) {
+        const bonus = (d * danglingMass) / n;
+        for (let i = 0; i < n; i++) next[i] += bonus;
+      }
+
+      state.prPrevScores = prev;
+      state.prScores = next;
+      state.prIter += 1;
+    }
+    renderPageRank();
+  }
+
+  function renderPageRank() {
+    const { nodes, links } = getPrGraph();
+    const n = nodes.length;
+    const totalSum = state.prScores.reduce((a, b) => a + b, 0);
+
+    document.getElementById('prIterBadge').textContent = `Iteration: ${state.prIter}`;
+    document.getElementById('prSumBadge').textContent = `Total PR Sum: ${totalSum.toFixed(4)}`;
+    document.getElementById('prSumBadge').className = `badge mono ${Math.abs(totalSum - 1) < 0.005 ? 'badge-emerald' : 'badge-rose'}`;
+    document.getElementById('prDValue').textContent = state.prD.toFixed(2);
+    document.getElementById('prFixWrap').style.display = state.prDangling ? 'flex' : 'none';
+
+    // Draw SVG directed graph
+    const svg = document.getElementById('prSvg');
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const edgeColor = isDark ? '#94a3b8' : '#64748b';
+    const nodeFill = isDark ? '#1e293b' : '#ffffff';
+    const textColor = isDark ? '#f8fafc' : '#1e293b';
+    const subColor = isDark ? '#cbd5e1' : '#475569';
+    const accent = isDark ? '#2dd4bf' : '#0f766e';
+    const danger = isDark ? '#fb7185' : '#be123c';
+
+    // Compute dynamic node radii scaled smoothly by PR
+    const radii = nodes.map((_, i) => 22 + Math.min(26, state.prScores[i] * 78));
+
+    let html = `<defs>
+      <marker id="pr-arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="3.5" orient="auto">
+        <path d="M0,0.5 L8,3.5 L0,6.5 z" fill="${edgeColor}"/>
+      </marker>
+    </defs>`;
+
+    // Draw edges (curve bidirectional edges so opposing arrows never overlap!)
+    for (let i = 0; i < n; i++) {
+      const u = nodes[i];
+      const outs = links[u.id] || [];
+      for (const targetId of outs) {
+        const j = nodes.findIndex(nd => nd.id === targetId);
+        if (j < 0) continue;
+        const v = nodes[j];
+        const isBidi = (links[v.id] || []).includes(u.id);
+
+        const dx = v.x - u.x;
+        const dy = v.y - u.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist, uy = dy / dist;
+        const nx = -uy, ny = ux; // perpendicular normal
+
+        const rStart = radii[i] + 2;
+        const rEnd = radii[j] + 5;
+
+        if (isBidi) {
+          const curveOffset = 22;
+          const mx = (u.x + v.x) / 2 + nx * curveOffset;
+          const my = (u.y + v.y) / 2 + ny * curveOffset;
+          // Start/end trimmed along tangent toward control point
+          const sd = Math.hypot(mx - u.x, my - u.y) || 1;
+          const ed = Math.hypot(v.x - mx, v.y - my) || 1;
+          const sx = u.x + ((mx - u.x) / sd) * rStart;
+          const sy = u.y + ((my - u.y) / sd) * rStart;
+          const ex = v.x - ((v.x - mx) / ed) * rEnd;
+          const ey = v.y - ((v.y - my) / ed) * rEnd;
+          html += `<path d="M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${edgeColor}" stroke-width="2" marker-end="url(#pr-arrow)"/>`;
+        } else {
+          const sx = u.x + ux * rStart;
+          const sy = u.y + uy * rStart;
+          const ex = v.x - ux * rEnd;
+          const ey = v.y - uy * rEnd;
+          html += `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${edgeColor}" stroke-width="2" marker-end="url(#pr-arrow)"/>`;
+        }
+      }
+    }
+
+    // Find highest PR node
+    const maxPr = Math.max(...state.prScores);
+
+    // Draw nodes
+    nodes.forEach((nd, i) => {
+      const r = radii[i];
+      const score = state.prScores[i];
+      const isTop = score >= maxPr - 1e-6 && state.prIter > 0;
+      const strokeCol = nd.dangling ? danger : (isTop ? accent : (isDark ? '#818cf8' : '#4338ca'));
+      const fillCol = isTop ? (isDark ? 'rgba(45,212,191,0.18)' : '#e6f5f3') : (nd.dangling ? (isDark ? 'rgba(251,113,133,0.15)' : '#ffe4e6') : nodeFill);
+
+      const subY = nd.subAbove ? (nd.y - r - 8) : (nd.y + r + 14);
+      html += `
+        <g>
+          <circle cx="${nd.x}" cy="${nd.y}" r="${r.toFixed(1)}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${isTop ? 3.5 : 2.4}" style="transition: r 0.25s ease;"/>
+          <text x="${nd.x}" y="${nd.y - 4}" text-anchor="middle" fill="${textColor}" font-size="12" font-weight="800">${nd.label}</text>
+          <text x="${nd.x}" y="${nd.y + 12}" text-anchor="middle" fill="${strokeCol}" font-size="11.5" font-weight="700" font-family="monospace">${score.toFixed(4)}</text>
+          <text x="${nd.x}" y="${subY.toFixed(1)}" text-anchor="middle" fill="${subColor}" font-size="10.5" font-weight="600">${nd.sub}</text>
+        </g>
+      `;
+    });
+
+    svg.innerHTML = html;
+
+    // Score Table sorted by PR descending
+    const rows = nodes.map((nd, i) => ({
+      nd,
+      score: state.prScores[i],
+      delta: state.prScores[i] - state.prPrevScores[i],
+      outs: links[nd.id] || []
+    })).sort((a, b) => (b.score - a.score) || (a.nd.id - b.nd.id));
+
+    document.getElementById('prTableBody').innerHTML = rows.map((r, rank) => {
+      const cleanDelta = Math.abs(r.delta) < 0.00005 ? 0 : r.delta;
+      const sign = cleanDelta > 0 ? '+' : '';
+      const deltaColor = cleanDelta > 0 ? 'var(--emerald)' : (cleanDelta < 0 ? 'var(--rose)' : 'var(--muted)');
+      const outStr = r.outs.length ? r.outs.map(x => `Doc ${x}`).join(', ') : 'None (Dead End!)';
+      return `
+        <tr class="${rank === 0 && state.prIter > 0 ? 'row-highlight' : ''}">
+          <td><strong>${r.nd.label}</strong> <span class="small muted">(${r.nd.sub})</span></td>
+          <td class="mono small">${outStr}</td>
+          <td class="mono" style="font-weight:800;">${r.score.toFixed(4)}</td>
+          <td class="mono small" style="color:${deltaColor};">${state.prIter === 0 ? '—' : sign + cleanDelta.toFixed(4)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    // Pedagogical insight
+    const top = rows[0];
+    let msg = '';
+    if (state.prIter === 0) {
+      msg = `<strong>Starting Point (Iter 0):</strong> All ${n} pages begin with equal importance (<span class="mono">${(1 / n).toFixed(4)}</span>). Click <strong>Step +1 Iteration</strong> to watch surfer traffic flow!`;
+    } else if (state.prDangling && !state.prDanglingFix) {
+      msg = `<strong>Watch the Leak!</strong> Because Doc 6 has 0 outgoing links and dead-end redistribution is OFF, surfers vanish at Doc 6 and Total PR Sum drops to <span class="mono">${totalSum.toFixed(4)}</span>! Re-check the dead-end fix to teleport stuck surfers back into the web.`;
+    } else if (state.prD === 0) {
+      msg = `<strong>Pure Teleportation (d = 0):</strong> The surfer ignores all links and jumps randomly every step, so every page stays tied at <span class="mono">${(1 / n).toFixed(4)}</span>!`;
+    } else {
+      msg = `<strong>After ${state.prIter} iteration${state.prIter === 1 ? '' : 's'}:</strong> <strong>${top.nd.label} (${top.nd.sub})</strong> leads with <span class="mono">${top.score.toFixed(4)}</span>! Notice why: Doc 4 receives votes from 3 pages (Docs 1, 2, 5), and Doc 1 receives a big boost right back from Doc 4 and Doc 3!`;
+    }
+    document.getElementById('prInsightBox').innerHTML = msg;
+  }
+
+  /* =========================================================================
+     TAB 6: AI SEARCH, HYBRID RRF & MINI-RAG LAB (PART 6)
+     ========================================================================= */
+  function textToConceptVector(text, docId) {
+    // If default doc is untouched, use the crisp canonical 3D concept vectors
+    if (docId && DEFAULT_DOCS[docId - 1] && DEFAULT_DOCS[docId - 1].text === text) {
+      return [...DEFAULT_DOC_VECTORS[docId]];
+    }
+    const words = rawWords(text).map(w => stripPunct(w).toLowerCase()).filter(Boolean);
+    const vec = [0, 0, 0];
+    const matchedCues = [];
+    for (const w of words) {
+      const stem = stemWord(w);
+      const hit = CONCEPT_LEXICON[w] || CONCEPT_LEXICON[stem];
+      if (hit) {
+        vec[0] += hit[0];
+        vec[1] += hit[1];
+        vec[2] += hit[2];
+        matchedCues.push(w);
+      }
+    }
+    // Cap nicely in [0, 1] by dividing by max(1, maxComponent) so bars stay clean
+    const maxC = Math.max(vec[0], vec[1], vec[2]);
+    if (maxC > 1) {
+      vec[0] = +(vec[0] / maxC).toFixed(2);
+      vec[1] = +(vec[1] / maxC).toFixed(2);
+      vec[2] = +(vec[2] / maxC).toFixed(2);
+    }
+    return docId ? vec : { vec, matchedCues };
+  }
+
+  function cosine3D(a, b) {
+    const dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const ma = Math.hypot(a[0], a[1], a[2]);
+    const mb = Math.hypot(b[0], b[1], b[2]);
+    return (ma > 0 && mb > 0) ? (dot / (ma * mb)) : 0;
+  }
+
+  function fingerprintHtml(vec) {
+    return `
+      <div class="fp-row"><span>🐱 Cats</span><div class="fp-track"><div class="fp-fill-cat" style="width:${Math.round(vec[0] * 100)}%"></div></div><span class="mono">${vec[0].toFixed(2)}</span></div>
+      <div class="fp-row"><span>🚀 Space</span><div class="fp-track"><div class="fp-fill-space" style="width:${Math.round(vec[1] * 100)}%"></div></div><span class="mono">${vec[1].toFixed(2)}</span></div>
+      <div class="fp-row"><span>🍕 Food</span><div class="fp-track"><div class="fp-fill-food" style="width:${Math.round(vec[2] * 100)}%"></div></div><span class="mono">${vec[2].toFixed(2)}</span></div>
+    `;
+  }
+
+  function buildRagAnswers(queryStr, top2) {
+    const qLower = queryStr.toLowerCase();
+    const d1 = top2[0], d2 = top2[1];
+    const has = id => top2.some(x => x.doc.id === id);
+    const cite1 = `<strong>[Doc ${d1.doc.id}: ${escapeHtml(d1.doc.title)}]</strong>`;
+    const cite2 = `<strong>[Doc ${d2.doc.id}: ${escapeHtml(d2.doc.title)}]</strong>`;
+
+    const isDefaultPair = (d1.doc.text === DEFAULT_DOCS[d1.doc.id - 1].text) && (d2.doc.text === DEFAULT_DOCS[d2.doc.id - 1].text);
+    let good = '';
+    let bad = '';
+
+    if (isDefaultPair && has(1) && has(3) && (qLower.includes('lunch') || qLower.includes('food') || qLower.includes('eat') || qLower.includes('hungry') || qLower.includes('feline') || qLower.includes('cat'))) {
+      good = `Based strictly on the 2 retrieved cards (${cite1} and ${cite2}): Space cats love chasing shiny red laser dots in space <strong>[Doc 1]</strong>, and cats love eating fresh tuna fish <strong>[Doc 3]</strong> — so fresh tuna fish is the best evidence-backed meal for a space cat!`;
+      bad = `"Every space cat's official NASA lunch is freeze-dried Jupiter salmon tacos with zero-gravity milkshakes, served every Tuesday at 1:00 PM!" <br><span class="muted"><em>(Completely made up! Nothing in the Space Cats library says that!)</em></span>`;
+    } else if (isDefaultPair && has(1) && has(2) && (qLower.includes('feline') || qLower.includes('hungry') || qLower.includes('spaceship') || qLower.includes('cat'))) {
+      good = `Based strictly on the 2 retrieved cards (${cite1} and ${cite2}): Cats love chasing shiny red laser dots in space <strong>[Doc 1]</strong>, and a clever robot baked hot cheese pizza for hungry astronauts <strong>[Doc 2]</strong>. Every single fact is grounded in the retrieved top-2 context cards — no guessing!`;
+      bad = `"Hungry felines aboard the Spaceship Whiskers always order double-pepperoni moon calzones from an octopus chef!" <br><span class="muted"><em>(Hallucinated! Sounds fun, but completely invented without checking the library!)</em></span>`;
+    } else if (qLower.includes('mars') || qLower.includes('rocket')) {
+      good = `Using only the retrieved sources ${cite1} and ${cite2}: "${escapeHtml(d1.doc.text)}" <strong>[Doc ${d1.doc.id}]</strong>. Also related: "${escapeHtml(d2.doc.text)}" <strong>[Doc ${d2.doc.id}]</strong>.`;
+      bad = `"The Mars Rocket 9000 runs on melted cheddar cheese fuel and landed on Mars in 1994 with 400 robot cats aboard!" <br><span class="muted"><em>(Hallucinated details — confident tone, zero factual grounding!)</em></span>`;
+    } else if (qLower.includes('laser') || qLower.includes('robot')) {
+      good = `Using our top 2 retrieved sources ${cite1} and ${cite2}: "${escapeHtml(d1.doc.text)}" <strong>[Doc ${d1.doc.id}]</strong>, and "${escapeHtml(d2.doc.text)}" <strong>[Doc ${d2.doc.id}]</strong>.`;
+      bad = `"Space laser tag was invented by Saturn penguins in 2088 using rainbow plasma hoops!" <br><span class="muted"><em>(Total guesswork without checking the library!)</em></span>`;
+    } else {
+      good = `Here is what our Mini-Library says for <em>"${escapeHtml(queryStr)}"</em> using the top 2 retrieved cards: ${cite1} states "${escapeHtml(d1.doc.text)}", and ${cite2} states "${escapeHtml(d2.doc.text)}". Every claim links directly back to a real document!`;
+      bad = `"According to my fuzzy memory, astronauts built a giant underwater roller coaster on Pluto for dancing penguins!" <br><span class="muted"><em>(Closed-book bots invent plausible-sounding nonsense when they cannot look up your documents!)</em></span>`;
+    }
+    return { good, bad };
+  }
+
+  function renderRagLab() {
+    const queryStr = document.getElementById('ragQueryInput').value;
+    const { bm25List } = computeTfIdfAndBm25(queryStr, state.docs, 1.2, 0.75, false);
+
+    // Dense 3D embedding search
+    const qInfo = textToConceptVector(queryStr, null);
+    const qVec = qInfo.vec;
+
+    const denseList = state.docs.map(doc => {
+      const dVec = textToConceptVector(doc.text, doc.id);
+      const sim = cosine3D(qVec, dVec);
+      return { doc, vec: dVec, score: sim };
+    }).sort((a, b) => (b.score - a.score) || (a.doc.id - b.doc.id));
+
+    // Rank maps (1-indexed)
+    const bm25RankMap = new Map();
+    bm25List.forEach((item, i) => bm25RankMap.set(item.doc.id, i + 1));
+    const denseRankMap = new Map();
+    denseList.forEach((item, i) => denseRankMap.set(item.doc.id, i + 1));
+
+    // Reciprocal Rank Fusion: RRF(d) = 1/(60 + rank_BM25) + 1/(60 + rank_Dense)
+    const rrfList = state.docs.map(doc => {
+      const rB = bm25RankMap.get(doc.id);
+      const rD = denseRankMap.get(doc.id);
+      const rrf = (1 / (60 + rB)) + (1 / (60 + rD));
+      return { doc, rB, rD, score: rrf };
+    }).sort((a, b) => (b.score - a.score) || (a.doc.id - b.doc.id));
+
+    // Query vector summary box
+    const cueStr = qInfo.matchedCues.length ? qInfo.matchedCues.map(c => `<span class="badge badge-indigo mono">${escapeHtml(c)}</span>`).join(' ') : '<span class="muted">No concept keywords detected — try words like cat, feline, space, Mars, rocket, hungry, pizza, tuna!</span>';
+    document.getElementById('ragQueryVectorBox').innerHTML = `
+      <strong>Query Concept Vector [Cats, Space, Food]:</strong>
+      <span class="badge badge-teal mono">[${qVec.map(v => v.toFixed(2)).join(', ')}]</span>
+      <span style="margin-left:8px;">Concept cues spotted: ${cueStr}</span>
+    `;
+
+    // Column 1: BM25
+    const maxB = Math.max(0.0001, ...bm25List.map(x => x.score));
+    document.getElementById('ragBm25Col').innerHTML = bm25List.map((item, i) => `
+      <div class="rank-item ${i === 0 && item.score > 0 ? 'rank-top' : ''}">
+        <div class="rank-head">
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span class="rank-num">#${i + 1}</span>
+            <strong>Doc ${item.doc.id}: ${escapeHtml(item.doc.title)}</strong>
+          </div>
+          <span class="badge ${item.score > 0 ? 'badge-teal' : 'badge-muted'} mono">${item.score.toFixed(3)}</span>
+        </div>
+        <div class="score-bar-track"><div class="score-bar-fill" style="width:${(item.score / maxB) * 100}%"></div></div>
+        <div class="small muted">${item.score > 0 ? 'Matched exact stemmed words' : '0 keyword overlap!'}</div>
+      </div>
+    `).join('');
+
+    // Column 2: Dense
+    document.getElementById('ragDenseCol').innerHTML = denseList.map((item, i) => `
+      <div class="rank-item ${i === 0 && item.score > 0 ? 'rank-top' : ''}">
+        <div class="rank-head">
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span class="rank-num">#${i + 1}</span>
+            <strong>Doc ${item.doc.id}: ${escapeHtml(item.doc.title)}</strong>
+          </div>
+          <span class="badge badge-indigo mono">cos ${item.score.toFixed(3)}</span>
+        </div>
+        ${fingerprintHtml(item.vec)}
+      </div>
+    `).join('');
+
+    // Column 3: Hybrid RRF
+    const maxRrf = Math.max(0.0001, ...rrfList.map(x => x.score));
+    document.getElementById('ragRrfCol').innerHTML = rrfList.map((item, i) => `
+      <div class="rank-item ${i < 2 ? 'rank-top' : ''}">
+        <div class="rank-head">
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span class="rank-num">#${i + 1}</span>
+            <strong>Doc ${item.doc.id}: ${escapeHtml(item.doc.title)}</strong>
+          </div>
+          <span class="badge badge-amber mono">${item.score.toFixed(5)}</span>
+        </div>
+        <div class="score-bar-track"><div class="score-bar-fill amber" style="width:${(item.score / maxRrf) * 100}%"></div></div>
+        <div class="mono small muted">1/(60+${item.rB}) + 1/(60+${item.rD})</div>
+        ${i < 2 ? '<span class="badge badge-emerald" style="margin-top:5px;">Sent to RAG ✓</span>' : ''}
+      </div>
+    `).join('');
+
+    // Mini-RAG Bottom Panel
+    const top2 = rrfList.slice(0, 2);
+    document.getElementById('ragContextCards').innerHTML = top2.map((item, i) => `
+      <div class="rank-item rank-top" style="margin-bottom:0;">
+        <div class="rank-head">
+          <strong>Retrieved Context #${i + 1}: [Doc ${item.doc.id} — ${escapeHtml(item.doc.title)}]</strong>
+          <span class="badge badge-amber mono">RRF ${item.score.toFixed(5)}</span>
+        </div>
+        <p class="small" style="margin:6px 0 0;">"${escapeHtml(item.doc.text)}"</p>
+      </div>
+    `).join('');
+
+    const answers = buildRagAnswers(queryStr, top2);
+    document.getElementById('ragGoodAnswer').innerHTML = answers.good;
+    document.getElementById('ragBadAnswer').innerHTML = answers.bad;
+  }
+
+  /* =========================================================================
+     TAB 7: QUICK INTERACTIVE QUIZ (PART 7)
+     ========================================================================= */
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+      const chosen = state.quizAnswers[qIdx];
+      const answered = chosen !== undefined;
+      const isRight = chosen === item.ans;
+
+      const optsHtml = item.opts.map((optText, oIdx) => {
+        let cls = 'quiz-opt';
+        if (answered) {
+          if (oIdx === item.ans) cls += ' correct';
+          else if (oIdx === chosen) cls += ' wrong';
+        }
+        return `<button type="button" class="${cls}" data-q="${qIdx}" data-o="${oIdx}" ${answered ? 'disabled' : ''}><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${escapeHtml(optText)}</button>`;
+      }).join('');
+
+      return `
+        <div class="quiz-q" id="quiz-card-${qIdx}">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-indigo">Q${qIdx + 1} · ${escapeHtml(item.part)}</span>
+            ${answered ? `<span class="badge ${isRight ? 'badge-emerald' : 'badge-rose'}">${isRight ? 'Correct ✓' : 'Not quite!'}</span>` : ''}
+          </div>
+          <h3>${escapeHtml(item.q)}</h3>
+          <div class="quiz-opts">${optsHtml}</div>
+          <div class="quiz-feedback ${answered ? 'show ' + (isRight ? 'ok' : 'no') : ''}">
+            <strong>${isRight ? 'Spot on!' : 'Good try!'}</strong> ${escapeHtml(item.why)}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.getAttribute('data-q'));
+        const oIdx = Number(btn.getAttribute('data-o'));
+        state.quizAnswers[qIdx] = oIdx;
+        renderQuiz();
+      });
+    });
+
+    // Update score banner
+    const total = QUIZ_QUESTIONS.length;
+    const answeredKeys = Object.keys(state.quizAnswers);
+    const correctCount = answeredKeys.filter(k => state.quizAnswers[k] === QUIZ_QUESTIONS[Number(k)].ans).length;
+    document.getElementById('quizScoreText').textContent = `${correctCount} / ${total}`;
+    document.getElementById('quizAnsweredCount').textContent = `${answeredKeys.length} of ${total} answered`;
+    document.getElementById('quizProgressFill').style.width = `${Math.round((correctCount / total) * 100)}%`;
+
+    let title = 'Curious Explorer';
+    if (correctCount >= 9) title = 'IR Grandmaster 🏆';
+    else if (correctCount >= 7) title = 'Search Engine Wizard ⚡';
+    else if (correctCount >= 4) title = 'Index Apprentice 🔍';
+    document.getElementById('quizRankTitle').textContent = title;
+  }
+
+  /* =========================================================================
+     WIRE UP ALL EVENTS & INITIALIZE
+     ========================================================================= */
+  function initEvents() {
+    // Tab navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    // Home controls
+    document.getElementById('resetDocsBtn').addEventListener('click', () => {
+      state.docs = DEFAULT_DOCS.map(d => ({ ...d }));
+      renderDocsEditor();
+      document.getElementById('textInput').value = state.docs[0].text;
+      refreshAllDocDependentLabs();
+    });
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      state.visitedLabs.clear();
+      safeStorageSet('ir-lab-visited', '[]');
+      updateProgressUI();
+    });
+
+    // Tab 1: Text Lab
+    document.getElementById('textInput').value = state.docs[0].text;
+    ['textInput', 'optLower', 'optPunct', 'optStop', 'optStem'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTextLab);
+      document.getElementById(id).addEventListener('change', renderTextLab);
+    });
+    document.getElementById('textTryBtn').addEventListener('click', () => {
+      document.getElementById('textInput').value = state.docs[4].text;
+      ['optLower', 'optPunct', 'optStop', 'optStem'].forEach(id => { document.getElementById(id).checked = true; });
+      renderTextLab();
+    });
+
+    // Tab 2: Inverted Index
+    document.getElementById('runBoolBtn').addEventListener('click', renderIndexLab);
+    document.getElementById('boolQueryInput').addEventListener('input', renderIndexLab);
+    document.getElementById('indexTryBtn').addEventListener('click', () => {
+      document.getElementById('boolQueryInput').value = 'space AND cat';
+      renderIndexLab();
+    });
+    document.querySelectorAll('.bool-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('boolQueryInput').value = btn.getAttribute('data-q');
+        renderIndexLab();
+      });
+    });
+
+    // Tab 3: Ranking Lab
+    document.getElementById('runRankBtn').addEventListener('click', renderRankingLab);
+    ['rankQueryInput', 'k1Slider', 'bSlider', 'sublinearTfToggle'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderRankingLab);
+      document.getElementById(id).addEventListener('change', renderRankingLab);
+    });
+    ['vecAxisX', 'vecAxisY'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderVectorSpace);
+    });
+    document.getElementById('rankTryBtn').addEventListener('click', () => {
+      document.getElementById('rankQueryInput').value = 'red laser space';
+      document.getElementById('k1Slider').value = '1.2';
+      document.getElementById('bSlider').value = '0.75';
+      document.getElementById('sublinearTfToggle').checked = false;
+      document.getElementById('vecAxisX').value = 'laser';
+      document.getElementById('vecAxisY').value = 'space';
+      renderRankingLab();
+    });
+    document.querySelectorAll('.rank-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('rankQueryInput').value = btn.getAttribute('data-q');
+        renderRankingLab();
+      });
+    });
+
+    // Tab 4: Search Grader
+    document.getElementById('evalTryBtn').addEventListener('click', () => {
+      state.evalOrder = [1, 5, 3, 4, 2];
+      renderEvalLab();
+    });
+    document.querySelectorAll('.eval-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.evalOrder = btn.getAttribute('data-order').split(',').map(Number);
+        renderEvalLab();
+      });
+    });
+
+    // Tab 5: PageRank
+    document.getElementById('prStepBtn').addEventListener('click', () => stepPageRank(1));
+    document.getElementById('prConvergeBtn').addEventListener('click', () => stepPageRank(30));
+    document.getElementById('prResetBtn').addEventListener('click', resetPageRank);
+    document.getElementById('prTryBtn').addEventListener('click', () => {
+      state.prD = 0.85;
+      state.prDangling = false;
+      state.prDanglingFix = true;
+      document.getElementById('prDSlider').value = '0.85';
+      document.getElementById('prDanglingToggle').checked = false;
+      document.getElementById('prDanglingFix').checked = true;
+      resetPageRank();
+      stepPageRank(30);
+    });
+    document.getElementById('prDSlider').addEventListener('input', e => {
+      state.prD = parseFloat(e.target.value);
+      resetPageRank();
+    });
+    document.getElementById('prDanglingToggle').addEventListener('change', e => {
+      state.prDangling = e.target.checked;
+      resetPageRank();
+    });
+    document.getElementById('prDanglingFix').addEventListener('change', e => {
+      state.prDanglingFix = e.target.checked;
+      resetPageRank();
+    });
+
+    // Tab 6: AI Search, RRF & Mini-RAG
+    document.getElementById('runRagBtn').addEventListener('click', renderRagLab);
+    document.getElementById('ragQueryInput').addEventListener('input', renderRagLab);
+    document.getElementById('ragTryBtn').addEventListener('click', () => {
+      document.getElementById('ragQueryInput').value = 'hungry feline on a spaceship';
+      renderRagLab();
+    });
+    document.querySelectorAll('.rag-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('ragQueryInput').value = btn.getAttribute('data-q');
+        renderRagLab();
+      });
+    });
+
+    // Tab 7: Quiz
+    document.getElementById('quizResetBtn').addEventListener('click', () => {
+      state.quizAnswers = {};
+      renderQuiz();
+    });
+    document.getElementById('quizTryBtn').addEventListener('click', () => {
+      const firstOpen = QUIZ_QUESTIONS.findIndex((_, i) => state.quizAnswers[i] === undefined);
+      const targetIdx = firstOpen >= 0 ? firstOpen : 0;
+      const el = document.getElementById(`quiz-card-${targetIdx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  // Boot!
+  initTheme();
+  loadProgress();
+  renderDocsEditor();
+  renderTextPresets();
+  populateVectorAxisSelects();
+  initEvents();
+
+  // Pre-render all labs so switching tabs is instant & never blank
+  renderTextLab();
+  renderIndexLab();
+  renderRankingLab();
+  renderEvalLab();
+  resetPageRank();
+  renderRagLab();
+  renderQuiz();
+})();
+</script>
+<script src="../embed-bridge.js" data-rkr-lab="information-retrieval"></script>
+</body>
+</html>

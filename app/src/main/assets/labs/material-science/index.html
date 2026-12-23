@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material Science Explorer — For Ryan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <line x1="14" y1="2" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+            <line x1="25" y1="19.5" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+            <line x1="3" y1="19.5" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+            <circle cx="14" cy="14" r="3.2" fill="currentColor"/>
+            <circle cx="14" cy="2" r="2.2" fill="currentColor"/>
+            <circle cx="25" cy="19.5" r="2.2" fill="currentColor"/>
+            <circle cx="3" cy="19.5" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">Material Science Explorer</h1>
+          <p class="brand-sub">A calm, hands-on guide to the atoms behind everyday stuff — for Ryan</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="progress-pill" class="progress-pill" aria-live="polite">0 / 7 Units • 0 / 5 Missions</div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode" title="Toggle light/dark mode">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="Main sections">
+      <div class="container nav-tabs" role="tablist">
+        <button type="button" id="nav-tab-curriculum" class="nav-tab is-active" role="tab" aria-selected="true" aria-controls="view-curriculum" data-view="curriculum">
+          <span class="nav-num">1</span> Guided Curriculum <span class="nav-hint">Units 1–7</span>
+        </button>
+        <button type="button" id="nav-tab-labs" class="nav-tab" role="tab" aria-selected="false" aria-controls="view-labs" data-view="labs">
+          <span class="nav-num">2</span> Interactive Labs <span class="nav-hint">6 Simulators</span>
+        </button>
+        <button type="button" id="nav-tab-study" class="nav-tab" role="tab" aria-selected="false" aria-controls="view-study" data-view="study">
+          <span class="nav-num">3</span> Flashcards &amp; Glossary <span class="nav-hint">Quick Review</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <!-- ====================================================================
+         VIEW 1: GUIDED CURRICULUM NAVIGATOR (UNITS 1-7)
+         ==================================================================== -->
+    <section id="view-curriculum" class="view-section is-active" role="tabpanel" aria-labelledby="nav-tab-curriculum">
+      <div class="calm-intro-bar">
+        <div class="intro-copy">
+          <h2>Take it one unit at a time</h2>
+          <p>Click any unit below to explore bite-sized ideas, everyday analogies, myth-busters, and a quick stress-free check-in. Your progress saves automatically right in your browser.</p>
+        </div>
+        <div class="progress-widget" aria-label="Curriculum completion progress">
+          <div class="progress-meta">
+            <span>Journey Progress</span>
+            <strong id="unit-progress-text">0 of 7 units completed</strong>
+          </div>
+          <div id="unit-progress-bar" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+            <div id="unit-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="unit-selector-list" class="unit-selector-strip" role="tablist" aria-label="Curriculum Units"></div>
+
+      <div id="unit-detail-panel" class="unit-detail-panel" aria-live="polite"></div>
+
+      <aside class="companion-panel" aria-label="Companion Reading Guides">
+        <div class="companion-head">
+          <h3>Companion Reading &amp; Hands-On Guides</h3>
+          <p>Ready to dive deeper offline? Open any of the full Markdown handbooks in your course folder:</p>
+        </div>
+        <div id="companion-links-grid" class="companion-grid"></div>
+      </aside>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: 6 INTERACTIVE PHYSICS SIMULATORS
+         ==================================================================== -->
+    <section id="view-labs" class="view-section" role="tabpanel" aria-labelledby="nav-tab-labs" hidden>
+      <div class="lab-selector-bar" role="tablist" aria-label="Interactive Science Labs">
+        <button type="button" id="lab-tab-bonding" class="lab-pill is-active" role="tab" aria-selected="true" aria-controls="lab-bonding" data-lab="lab-bonding">
+          <span class="pill-tag">Lab 1</span> Atomic Bonding
+        </button>
+        <button type="button" id="lab-tab-crystal" class="lab-pill" role="tab" aria-selected="false" aria-controls="lab-crystal" data-lab="lab-crystal">
+          <span class="pill-tag">Lab 2</span> Crystals &amp; Dislocations
+        </button>
+        <button type="button" id="lab-tab-tensile" class="lab-pill" role="tab" aria-selected="false" aria-controls="lab-tensile" data-lab="lab-tensile">
+          <span class="pill-tag">Lab 3</span> Stress-Strain Tester
+        </button>
+        <button type="button" id="lab-tab-heat" class="lab-pill" role="tab" aria-selected="false" aria-controls="lab-heat" data-lab="lab-heat">
+          <span class="pill-tag">Lab 4</span> Blacksmith &amp; Fe-C
+        </button>
+        <button type="button" id="lab-tab-bandgap" class="lab-pill" role="tab" aria-selected="false" aria-controls="lab-bandgap" data-lab="lab-bandgap">
+          <span class="pill-tag">Lab 5</span> Band Gap &amp; Color
+        </button>
+        <button type="button" id="lab-tab-ashby" class="lab-pill" role="tab" aria-selected="false" aria-controls="lab-ashby" data-lab="lab-ashby">
+          <span class="pill-tag">Lab 6</span> Ashby Selector
+        </button>
+      </div>
+
+      <!-- LAB 1: ATOMIC BONDING & PROPERTY PREDICTOR -->
+      <article id="lab-bonding" class="lab-stage is-active" role="tabpanel" aria-labelledby="lab-tab-bonding">
+        <div class="lab-header">
+          <div>
+            <span class="unit-badge unit-1">Unit 1 Lab</span>
+            <h2>Atomic Bonding &amp; Property Predictor</h2>
+            <p class="lab-lead">Pick a real material or drag the sliders to see how electron behavior and energy-well depth predict melting point, stiffness, conductivity, and bendability.</p>
+          </div>
+          <button type="button" id="bond-anim-toggle" class="btn-secondary" aria-pressed="true">Pause Motion</button>
+        </div>
+
+        <div class="control-ribbon">
+          <div class="preset-group" role="group" aria-label="Bonding material presets">
+            <button type="button" class="chip-btn is-active" data-bond-preset="ionic">Ionic (NaCl Salt)</button>
+            <button type="button" class="chip-btn" data-bond-preset="covalent">Covalent (Diamond)</button>
+            <button type="button" class="chip-btn" data-bond-preset="metallic">Metallic (Copper)</button>
+            <button type="button" class="chip-btn" data-bond-preset="secondary">Secondary / Polymer (PE)</button>
+          </div>
+
+          <div class="slider-pair">
+            <label class="slider-control" for="bond-en-slider">
+              <span>Electronegativity Diff (ΔEN) <strong id="bond-en-val">2.2</strong></span>
+              <input type="range" id="bond-en-slider" min="0" max="3.2" step="0.1" value="2.2">
+            </label>
+            <label class="slider-control" for="bond-strength-slider">
+              <span><span>Bond Energy Depth (E<sub>b</sub>)</span> <strong id="bond-strength-val">410 kJ/mol</strong></span>
+              <input type="range" id="bond-strength-slider" min="15" max="720" step="5" value="410">
+            </label>
+          </div>
+        </div>
+
+        <div class="dual-canvas-grid">
+          <figure class="canvas-card">
+            <figcaption class="canvas-title">Live Atomic Interaction <span id="bond-type-badge" class="status-badge">Ionic Crystal</span></figcaption>
+            <div class="canvas-wrap ratio-4-3">
+              <canvas id="canvas-bond-atoms" aria-label="Animated atomic bonding model"></canvas>
+            </div>
+          </figure>
+
+          <figure class="canvas-card">
+            <figcaption class="canvas-title">Interatomic Potential Energy Well U(r)</figcaption>
+            <div class="canvas-wrap ratio-4-3">
+              <canvas id="canvas-bond-well" aria-label="Potential energy well graph"></canvas>
+            </div>
+          </figure>
+        </div>
+
+        <div class="readout-grid cols-4">
+          <div class="stat-tile">
+            <span class="stat-label">Predicted Melting Point</span>
+            <strong id="bond-tm-val" class="stat-value">~801 °C (High)</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Stiffness (Young’s Modulus)</span>
+            <strong id="bond-stiff-val" class="stat-value">Medium-High</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Electrical Conductivity</span>
+            <strong id="bond-cond-val" class="stat-value">Insulator (Solid)</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Ductility vs. Brittleness</span>
+            <strong id="bond-duct-val" class="stat-value">Brittle Cleavage</strong>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <strong>Why this happens:</strong>
+          <p id="bond-explain-text"></p>
+        </div>
+      </article>
+
+      <!-- LAB 2: CRYSTAL LATTICE & DISLOCATION EXPLORER -->
+      <article id="lab-crystal" class="lab-stage" role="tabpanel" aria-labelledby="lab-tab-crystal" hidden>
+        <div class="lab-header">
+          <div>
+            <span class="unit-badge unit-2">Unit 2 Lab</span>
+            <h2>Crystal Lattice &amp; Dislocation “Rug Wrinkle” Explorer</h2>
+            <p class="lab-lead">Rotate 3D atomic unit cells to compare packing efficiency, then push a dislocation across a crystal to see why metals bend easily!</p>
+          </div>
+        </div>
+
+        <div class="subpanel-stack">
+          <!-- Part A: 3D Crystal Viewer -->
+          <div class="subpanel">
+            <div class="subpanel-head">
+              <h3>Part A — 3D Atomic Packing Explorer</h3>
+              <button type="button" id="crystal-spin-toggle" class="btn-secondary" aria-pressed="true">Pause Spin</button>
+            </div>
+
+            <div class="preset-group" role="group" aria-label="Crystal lattice structures">
+              <button type="button" class="chip-btn" data-lattice="sc">Simple Cubic (52%)</button>
+              <button type="button" class="chip-btn" data-lattice="bcc">BCC (68%)</button>
+              <button type="button" class="chip-btn is-active" data-lattice="fcc">FCC (74%)</button>
+              <button type="button" class="chip-btn" data-lattice="hcp">HCP (74%)</button>
+              <button type="button" class="chip-btn" data-lattice="diamond">Diamond Cubic (34%)</button>
+              <button type="button" class="chip-btn" data-lattice="amorphous">Amorphous Glass</button>
+            </div>
+
+            <div class="crystal-layout">
+              <div class="canvas-card">
+                <div class="canvas-title">Interactive 3D View <span class="hint-inline">Drag to rotate</span></div>
+                <div class="canvas-wrap ratio-square">
+                  <canvas id="canvas-crystal-3d" aria-label="3D rotatable crystal lattice visualization"></canvas>
+                </div>
+                <div class="slider-pair compact">
+                  <label class="slider-control" for="crystal-rot-slider">
+                    <span>Rotation Angle <strong id="crystal-rot-val">28°</strong></span>
+                    <input type="range" id="crystal-rot-slider" min="0" max="360" step="1" value="28">
+                  </label>
+                  <label class="slider-control" for="crystal-radius-slider">
+                    <span>Atom Sphere Size <strong id="crystal-radius-val">62%</strong></span>
+                    <input type="range" id="crystal-radius-slider" min="35" max="100" step="1" value="62">
+                  </label>
+                </div>
+              </div>
+
+              <div class="crystal-info">
+                <h4 id="crystal-name-val">Face-Centered Cubic (FCC)</h4>
+                <div class="readout-grid cols-2">
+                  <div class="stat-tile">
+                    <span class="stat-label">Atomic Packing Factor</span>
+                    <strong id="crystal-apf-val" class="stat-value">74% (0.74)</strong>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-label">Coordination Number</span>
+                    <strong id="crystal-cn-val" class="stat-value">12 neighbors</strong>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-label">Atoms per Unit Cell</span>
+                    <strong id="crystal-atoms-val" class="stat-value">4 atoms</strong>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-label">Real-World Examples</span>
+                    <strong id="crystal-examples-val" class="stat-value">Cu, Al, Au, γ-Fe</strong>
+                  </div>
+                </div>
+                <div class="insight-box">
+                  <strong>Structure Note:</strong>
+                  <p id="crystal-note-text"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part B: Push the Dislocation -->
+          <div class="subpanel">
+            <div class="subpanel-head">
+              <h3>Part B — “Push the Dislocation!” Rug-Wrinkle Simulator</h3>
+              <div class="btn-row">
+                <button type="button" id="disloc-play-btn" class="btn-primary">Animate Glide</button>
+                <button type="button" id="disloc-reset-btn" class="btn-secondary">Reset</button>
+              </div>
+            </div>
+
+            <label class="slider-control" for="disloc-slider">
+              <span>Apply Shear Stress (Push the Extra Half-Plane Across) <strong id="disloc-val">0%</strong></span>
+              <input type="range" id="disloc-slider" min="0" max="100" step="1" value="0">
+            </label>
+
+            <div class="canvas-card">
+              <div class="canvas-wrap ratio-wide">
+                <canvas id="canvas-dislocation" aria-label="Edge dislocation gliding across a slip plane"></canvas>
+              </div>
+            </div>
+
+            <div class="insight-box">
+              <strong>What you’re seeing:</strong>
+              <p id="disloc-status-text"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 3: STRESS-STRAIN & FRACTURE TENSILE TESTER -->
+      <article id="lab-tensile" class="lab-stage" role="tabpanel" aria-labelledby="lab-tab-tensile" hidden>
+        <div class="lab-header">
+          <div>
+            <span class="unit-badge unit-4">Unit 4 Lab</span>
+            <h2>Stress-Strain &amp; Fracture Tensile Tester</h2>
+            <p class="lab-lead">Pull five real materials to their breaking point! Watch the dog-bone stretch, neck, or snap while the live curve reveals stiffness, strength, and toughness.</p>
+          </div>
+        </div>
+
+        <div class="control-ribbon">
+          <div class="preset-group" role="group" aria-label="Tensile test materials">
+            <button type="button" class="chip-btn is-active" data-tensile-mat="steel">Mild Steel (A36)</button>
+            <button type="button" class="chip-btn" data-tensile-mat="glass">Window Glass</button>
+            <button type="button" class="chip-btn" data-tensile-mat="aluminum">Aluminum 6061-T6</button>
+            <button type="button" class="chip-btn" data-tensile-mat="rubber">Natural Rubber</button>
+            <button type="button" class="chip-btn" data-tensile-mat="silk">Spider Silk</button>
+          </div>
+
+          <div class="tensile-action-row">
+            <label class="slider-control grow" for="tensile-pull-slider">
+              <span>Pull / Stretch Specimen <strong id="tensile-pull-val">0% of test</strong></span>
+              <input type="range" id="tensile-pull-slider" min="0" max="100" step="0.5" value="0">
+            </label>
+            <div class="btn-row">
+              <button type="button" id="tensile-auto-btn" class="btn-primary">Auto-Pull</button>
+              <button type="button" id="tensile-unload-btn" class="btn-secondary">Release Load</button>
+              <button type="button" id="tensile-reset-btn" class="btn-secondary">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dual-canvas-grid">
+          <figure class="canvas-card">
+            <figcaption class="canvas-title">Virtual Tensile Machine <span id="tensile-region-badge" class="status-badge">Unloaded</span></figcaption>
+            <div class="canvas-wrap ratio-4-3">
+              <canvas id="canvas-tensile-specimen" aria-label="Virtual dog-bone specimen under tensile load"></canvas>
+            </div>
+          </figure>
+
+          <figure class="canvas-card">
+            <figcaption class="canvas-title">Live Stress-Strain Curve (Shaded Area = Toughness)</figcaption>
+            <div class="canvas-wrap ratio-4-3">
+              <canvas id="canvas-tensile-curve" aria-label="Live stress-strain curve graph"></canvas>
+            </div>
+          </figure>
+        </div>
+
+        <div class="readout-grid cols-4">
+          <div class="stat-tile">
+            <span class="stat-label">Engineering Stress (σ)</span>
+            <strong id="tensile-stress-val" class="stat-value">0 MPa</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Engineering Strain (ε)</span>
+            <strong id="tensile-strain-val" class="stat-value">0.0%</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Young’s Modulus (E)</span>
+            <strong id="tensile-modulus-val" class="stat-value">200 GPa</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Energy Absorbed (Toughness)</span>
+            <strong id="tensile-toughness-val" class="stat-value">0.0 MJ/m³</strong>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <strong>Material Behavior Note:</strong>
+          <p id="tensile-note-text"></p>
+        </div>
+      </article>
+
+      <!-- LAB 4: BLACKSMITH'S HEAT-TREATMENT & FE-C SANDBOX -->
+      <article id="lab-heat" class="lab-stage" role="tabpanel" aria-labelledby="lab-tab-heat" hidden>
+        <div class="lab-header">
+          <div>
+            <span class="unit-badge unit-3">Unit 3 Lab</span>
+            <h2>Blacksmith’s Heat-Treatment &amp; Fe-C Sandbox</h2>
+            <p class="lab-lead">Choose your carbon recipe, heat steel into glowing FCC Austenite, then pick a cooling path to forge completely different microstructures from the exact same bar!</p>
+          </div>
+        </div>
+
+        <div class="control-ribbon">
+          <div class="blacksmith-controls">
+            <div>
+              <div class="mini-label">Step 1 — Pick Carbon % (Steel Zone: 0–2.14 wt% C)</div>
+              <div class="preset-group" role="group" aria-label="Steel carbon presets">
+                <button type="button" class="chip-btn" data-carbon-preset="0.15">0.15% C Mild</button>
+                <button type="button" class="chip-btn" data-carbon-preset="0.45">0.45% C Medium</button>
+                <button type="button" class="chip-btn is-active" data-carbon-preset="0.77">0.77% C Eutectoid</button>
+                <button type="button" class="chip-btn" data-carbon-preset="1.10">1.10% C Tool Steel</button>
+              </div>
+              <label class="slider-control mt-sm" for="heat-carbon-slider">
+                <span>Carbon Composition <strong id="heat-carbon-val">0.77 wt% C</strong></span>
+                <input type="range" id="heat-carbon-slider" min="0.10" max="1.40" step="0.01" value="0.77">
+              </label>
+            </div>
+
+            <div>
+              <div class="mini-label">Step 2 — Heat &amp; Choose Cooling Path</div>
+              <div class="btn-row wrap">
+                <button type="button" id="heat-furnace-btn" class="btn-primary">🔥 Heat to Austenite (γ)</button>
+                <button type="button" class="chip-btn is-active" data-cool-path="anneal">Slow Anneal</button>
+                <button type="button" class="chip-btn" data-cool-path="normalize">Air Normalize</button>
+                <button type="button" class="chip-btn" data-cool-path="quench">Fast Water Quench</button>
+                <button type="button" class="chip-btn" data-cool-path="temper">Quench + Temper</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dual-canvas-grid">
+          <figure class="canvas-card">
+            <figcaption class="canvas-title">Simplified Iron-Carbon (Fe-C) Steel Map <span id="heat-phase-badge" class="status-badge">Pearlite (Room Temp)</span></figcaption>
+            <div class="canvas-wrap ratio-4-3">
+              <canvas id="canvas-fec-diagram" aria-label="Iron-Carbon phase diagram showing steel zone and cooling path"></canvas>
+            </div>
+          </figure>
+
+          <figure class="canvas-card">
+            <figcaption class="canvas-title">Microscope Grain Viewer <span id="heat-micro-name" class="hint-inline">Coarse Pearlite</span></figcaption>
+            <div class="canvas-wrap ratio-4-3">
+              <canvas id="canvas-microstructure" aria-label="Simulated optical microstructure of heat-treated steel"></canvas>
+            </div>
+          </figure>
+        </div>
+
+        <div class="heat-meters-grid">
+          <div class="meter-card">
+            <div class="meter-row">
+              <span>Hardness</span>
+              <strong id="heat-hardness-val">20 HRC</strong>
+            </div>
+            <div class="meter-track"><div id="heat-hardness-bar" class="meter-fill fill-hard" style="width: 32%"></div></div>
+
+            <div class="meter-row mt-sm">
+              <span>Toughness (Impact Resistance)</span>
+              <strong id="heat-toughness-val">High</strong>
+            </div>
+            <div class="meter-track"><div id="heat-toughness-bar" class="meter-fill fill-tough" style="width: 72%"></div></div>
+
+            <div class="meter-row mt-sm">
+              <span>Ductility (Formability)</span>
+              <strong id="heat-ductility-val">Good</strong>
+            </div>
+            <div class="meter-track"><div id="heat-ductility-bar" class="meter-fill fill-duct" style="width: 68%"></div></div>
+          </div>
+
+          <div class="use-case-card">
+            <span class="stat-label">Best Real-World Match</span>
+            <strong id="heat-use-val" class="use-case-title">Machinable Blank / Soft Steel Rod</strong>
+            <p id="heat-explain-text"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 5: BAND GAP, COLOR & SEMICONDUCTOR STUDIO -->
+      <article id="lab-bandgap" class="lab-stage" role="tabpanel" aria-labelledby="lab-tab-bandgap" hidden>
+        <div class="lab-header">
+          <div>
+            <span class="unit-badge unit-6">Unit 6 Lab</span>
+            <h2>Band Gap, Color &amp; Semiconductor Studio</h2>
+            <p class="lab-lead">Slide the Band Gap E<sub>g</sub> from shiny metals through silicon and colorful semiconductors to crystal-clear quartz—and test heating &amp; doping!</p>
+          </div>
+        </div>
+
+        <div class="control-ribbon">
+          <div class="preset-group" role="group" aria-label="Band gap material presets">
+            <button type="button" class="chip-btn" data-bg-preset="metal">Metal (0.0 eV)</button>
+            <button type="button" class="chip-btn is-active" data-bg-preset="si">Silicon (1.12 eV)</button>
+            <button type="button" class="chip-btn" data-bg-preset="red">Red Cu₂O (2.0 eV)</button>
+            <button type="button" class="chip-btn" data-bg-preset="yellow">Yellow CdS (2.42 eV)</button>
+            <button type="button" class="chip-btn" data-bg-preset="quartz">Quartz / Diamond (5.5+ eV)</button>
+          </div>
+
+          <div class="slider-pair">
+            <label class="slider-control" for="bg-eg-slider">
+              <span><span>Band Gap Energy (E<sub>g</sub>)</span> <strong id="bg-eg-val">1.12 eV</strong></span>
+              <input type="range" id="bg-eg-slider" min="0" max="6.5" step="0.02" value="1.12">
+            </label>
+            <label class="slider-control" for="bg-temp-slider">
+              <span>Temperature <strong id="bg-temp-val">300 K (Room)</strong></span>
+              <input type="range" id="bg-temp-slider" min="100" max="600" step="10" value="300">
+            </label>
+          </div>
+
+          <div class="doping-row">
+            <span class="mini-label">Semiconductor Doping Mode:</span>
+            <div class="preset-group" role="group" aria-label="Semiconductor doping type">
+              <button type="button" class="chip-btn is-active" data-doping="intrinsic">Intrinsic (Pure)</button>
+              <button type="button" class="chip-btn" data-doping="ntype">n-type (+ Phosphorus e⁻)</button>
+              <button type="button" class="chip-btn" data-doping="ptype">p-type (+ Boron Holes h⁺)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dual-canvas-grid">
+          <figure class="canvas-card">
+            <figcaption class="canvas-title">Valence &amp; Conduction Bands <span id="bg-class-badge" class="status-badge">Semiconductor</span></figcaption>
+            <div class="canvas-wrap ratio-4-3">
+              <canvas id="canvas-bandgap-bands" aria-label="Electronic band structure with moving electrons and holes"></canvas>
+            </div>
+          </figure>
+
+          <figure class="canvas-card">
+            <figcaption class="canvas-title">Visible Light Absorption &amp; Material Appearance</figcaption>
+            <div class="canvas-wrap ratio-4-3">
+              <canvas id="canvas-bandgap-photons" aria-label="Visible spectrum photons interacting with band gap"></canvas>
+            </div>
+          </figure>
+        </div>
+
+        <div class="bandgap-readout-row">
+          <div class="swatch-card">
+            <div id="bg-swatch" class="material-swatch" aria-label="Predicted visual appearance swatch"></div>
+            <div>
+              <span class="stat-label">Predicted Appearance</span>
+              <strong id="bg-color-name" class="stat-value">Opaque Dark Silvery-Gray</strong>
+            </div>
+          </div>
+
+          <div class="stat-tile">
+            <span class="stat-label">Absorption Cutoff (λ = 1240 / E<sub>g</sub>)</span>
+            <strong id="bg-lambda-val" class="stat-value">1107 nm (Infrared)</strong>
+          </div>
+
+          <div class="stat-tile">
+            <span class="stat-label">Electrical Conductivity</span>
+            <strong id="bg-cond-val" class="stat-value">Moderate (Tunable)</strong>
+          </div>
+
+          <div class="stat-tile">
+            <span class="stat-label">When Heated ↑</span>
+            <strong id="bg-temp-effect-val" class="stat-value">Conductivity Increases</strong>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <strong>Optical &amp; Electronic Physics:</strong>
+          <p id="bg-explain-text"></p>
+        </div>
+      </article>
+
+      <!-- LAB 6: ASHBY ENGINEERING SELECTOR & MISSION CHALLENGE -->
+      <article id="lab-ashby" class="lab-stage" role="tabpanel" aria-labelledby="lab-tab-ashby" hidden>
+        <div class="lab-header">
+          <div>
+            <span class="unit-badge unit-7">Units 5 &amp; 7 Lab</span>
+            <h2>Ashby Engineering Selector &amp; Mission Challenge</h2>
+            <p class="lab-lead">Explore a real log-log Ashby property map! Click any material dot to inspect its specs, toggle design slope lines, and solve 5 real engineering missions.</p>
+          </div>
+          <div id="ashby-mission-score" class="progress-pill">0 / 5 Missions Solved</div>
+        </div>
+
+        <div class="control-ribbon">
+          <div class="ashby-toolbar">
+            <div class="preset-group" role="group" aria-label="Ashby Y-axis property">
+              <button type="button" class="chip-btn is-active" data-ashby-axis="modulus">Y-Axis: Stiffness E (GPa)</button>
+              <button type="button" class="chip-btn" data-ashby-axis="strength">Y-Axis: Strength σ (MPa)</button>
+            </div>
+            <div class="preset-group" role="group" aria-label="Ashby performance slope guide lines">
+              <button type="button" class="chip-btn" data-ashby-slope="none">No Guide Line</button>
+              <button type="button" class="chip-btn" data-ashby-slope="linear">Tie: E/ρ (Slope 1)</button>
+              <button type="button" class="chip-btn is-active" data-ashby-slope="beam">Beam: E¹/²/ρ (Slope 2)</button>
+              <button type="button" class="chip-btn" data-ashby-slope="panel">Panel: E¹/³/ρ (Slope 3)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ashby-grid">
+          <div class="canvas-card">
+            <div class="canvas-title">Interactive Log-Log Ashby Chart <span class="hint-inline">Click or hover a material dot</span></div>
+            <div class="canvas-wrap ratio-ashby">
+              <canvas id="canvas-ashby-chart" aria-label="Interactive log-log Ashby material selection chart"></canvas>
+            </div>
+          </div>
+
+          <div class="ashby-sidebar">
+            <div class="inspector-card">
+              <span class="stat-label">Selected Material Inspector</span>
+              <h3 id="ashby-mat-name">Carbon Fiber Composite (CFRP)</h3>
+              <span id="ashby-mat-family" class="status-badge">Composites</span>
+              <div id="ashby-mat-stats" class="mini-spec-grid"></div>
+              <p id="ashby-mat-desc" class="muted-copy"></p>
+            </div>
+
+            <div class="mission-card">
+              <h3>Engineering Mission Challenge</h3>
+              <div id="ashby-mission-tabs" class="mission-tab-row" role="tablist" aria-label="Engineering Missions"></div>
+              <div id="ashby-mission-prompt" class="mission-brief"></div>
+              <div class="mission-action-row">
+                <label class="sr-only" for="ashby-mission-picker">Choose a candidate material</label>
+                <select id="ashby-mission-picker" class="select-input"></select>
+                <button type="button" id="ashby-mission-submit" class="btn-primary">Test Material</button>
+              </div>
+              <div id="ashby-mission-feedback" class="mission-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: FLASHCARDS & SEARCHABLE MINI-GLOSSARY
+         ==================================================================== -->
+    <section id="view-study" class="view-section" role="tabpanel" aria-labelledby="nav-tab-study" hidden>
+      <div class="study-grid">
+        <!-- Flashcard Deck -->
+        <div class="study-card">
+          <div class="study-head">
+            <div>
+              <h2>2-Minute Flashcard Deck</h2>
+              <p class="muted-copy">Click the card (or press Space when focused) to flip. Review at your own calm pace.</p>
+            </div>
+            <label class="inline-filter" for="fc-unit-filter">
+              <span>Filter:</span>
+              <select id="fc-unit-filter" class="select-input compact-select">
+                <option value="all">All 7 Units</option>
+                <option value="1">Unit 1: Atomic Lego</option>
+                <option value="2">Unit 2: Crystals &amp; Glass</option>
+                <option value="3">Unit 3: Diffusion &amp; Phases</option>
+                <option value="4">Unit 4: Push, Pull &amp; Break</option>
+                <option value="5">Unit 5: 5 Great Families</option>
+                <option value="6">Unit 6: Invisible Powers</option>
+                <option value="7">Unit 7: Real World &amp; Future</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="fc-progress-text" class="fc-meta" aria-live="polite">Card 1 of 28 • 0 mastered</div>
+
+          <button type="button" id="fc-card-btn" class="flashcard" aria-pressed="false" aria-label="Flashcard. Click to flip between term and definition.">
+            <span class="flashcard-inner">
+              <span class="flashcard-face flashcard-front">
+                <span id="fc-front-unit" class="unit-badge unit-1">Unit 1</span>
+                <span id="fc-front-term" class="fc-term">MSE Tetrahedron</span>
+                <span class="fc-cue">Click or press Space to reveal explanation →</span>
+              </span>
+              <span class="flashcard-face flashcard-back">
+                <span class="fc-back-label">Plain-English Meaning</span>
+                <span id="fc-back-def" class="fc-def"></span>
+                <span id="fc-back-example" class="fc-example"></span>
+              </span>
+            </span>
+          </button>
+
+          <div class="fc-controls">
+            <button type="button" id="fc-prev-btn" class="btn-secondary">← Previous</button>
+            <button type="button" id="fc-flip-btn" class="btn-secondary">Flip Card</button>
+            <button type="button" id="fc-mastered-btn" class="btn-primary">Mark “Got It”</button>
+            <button type="button" id="fc-next-btn" class="btn-secondary">Next →</button>
+            <button type="button" id="fc-shuffle-btn" class="btn-ghost">Shuffle</button>
+          </div>
+        </div>
+
+        <!-- Searchable Mini-Glossary -->
+        <div class="study-card">
+          <div class="study-head">
+            <div>
+              <h2>Searchable Mini-Glossary</h2>
+              <p class="muted-copy">Instant plain-English definitions—no heavy textbook walls.</p>
+            </div>
+            <span id="glossary-count" class="status-badge">40 terms</span>
+          </div>
+
+          <div class="glossary-controls">
+            <label class="sr-only" for="glossary-search">Search glossary terms</label>
+            <input type="search" id="glossary-search" class="search-input" placeholder="Search a term (e.g., austenite, phonon, gorilla glass, toughness)...">
+            <label class="sr-only" for="glossary-unit-filter">Filter glossary by unit</label>
+            <select id="glossary-unit-filter" class="select-input compact-select">
+              <option value="all">All Units</option>
+              <option value="1">Unit 1</option>
+              <option value="2">Unit 2</option>
+              <option value="3">Unit 3</option>
+              <option value="4">Unit 4</option>
+              <option value="5">Unit 5</option>
+              <option value="6">Unit 6</option>
+              <option value="7">Unit 7</option>
+            </select>
+          </div>
+
+          <div id="glossary-list" class="glossary-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Material Science Explorer</strong> — Built offline-first for Ryan. Everything runs locally in your browser with zero internet required.</p>
+      <p class="footer-links">
+        <a href="../00-START-HERE.md">Start Here</a> ·
+        <a href="../reference/kitchen-labs.md">Kitchen Labs</a> ·
+        <a href="../reference/mastery-quizzes.md">Mastery Quizzes</a> ·
+        <a href="../reference/glossary.md">Full Glossary</a>
+      </p>
+    </div>
+  </footer>
+
+  <script defer src="curriculum-data.js"></script>
+  <script defer src="labs.js"></script>
+
+  <script src="../embed-bridge.js" data-rkr-lab="material-science"></script>
+</body>
+</html>
